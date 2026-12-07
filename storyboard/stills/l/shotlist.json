@@ -11,22 +11,22 @@
  },
  {
   "n": 3,
-  "seconds": 15,
+  "seconds": 13,
   "title": "The village wakes"
  },
  {
   "n": 4,
-  "seconds": 14,
+  "seconds": 12,
   "title": "The boy walks"
  },
  {
   "n": 5,
-  "seconds": 12,
+  "seconds": 10,
   "title": "His mother and sister"
  },
  {
   "n": 6,
-  "seconds": 15,
+  "seconds": 13,
   "title": "On his fathers shoulders"
  },
  {
@@ -36,7 +36,7 @@
  },
  {
   "n": 8,
-  "seconds": 13,
+  "seconds": 11,
   "title": "Black shapes"
  },
  {
@@ -46,7 +46,7 @@
  },
  {
   "n": 10,
-  "seconds": 12,
+  "seconds": 10,
   "title": "Cold stone"
  },
  {
@@ -66,6 +66,11 @@
  },
  {
   "n": 14,
+  "seconds": 12,
+  "title": "His family in the sun"
+ },
+ {
+  "n": 15,
   "seconds": 15,
   "title": "He takes it all in"
  }

@@ -1,11 +1,11 @@
-# Shot list L: 14 longer shots, 180 s. Same stills as list K with shots 7-10 and The hush removed. No rendering: copies from stills/k.
+# Shot list L: 15 longer shots, 180 s. Same stills as list K with shots 7-10 and The hush removed. No rendering: copies from stills/k.
 # Each entry: (seconds, title, shot number in stills/k).
 import json,os,shutil
 K='/home/user/misc/storyboard/stills/k'; OUT='/home/user/misc/storyboard/stills/l'; os.makedirs(OUT,exist_ok=True)
-L=[(10,'The boy wakes',2),(11,'Out the door after his father',3),(15,'The village wakes',4),
-(14,'The boy walks',5),(12,'His mother and sister',6),(15,'On his fathers shoulders',11),(11,'He senses it',12),
-(13,'Black shapes',14),(9,'The torches go out',13),(12,'Cold stone',15),
-(13,'Father points',17),(15,'Light in his eyes',19),(15,'SUNRISE',18),(15,'He takes it all in',22)]
+L=[(10,'The boy wakes',2),(11,'Out the door after his father',3),(13,'The village wakes',4),
+(12,'The boy walks',5),(10,'His mother and sister',6),(13,'On his fathers shoulders',11),(11,'He senses it',12),
+(11,'Black shapes',14),(9,'The torches go out',13),(10,'Cold stone',15),
+(13,'Father points',17),(15,'Light in his eyes',19),(15,'SUNRISE',18),(12,'His family in the sun',21),(15,'He takes it all in',22)]
 assert sum(x[0] for x in L)==180
 for i,(d,t,k) in enumerate(L,1):
     for e in ('jpg','txt'): shutil.copy(f'{K}/shot{k:02d}.{e}',f'{OUT}/shot{i:02d}.{e}')
