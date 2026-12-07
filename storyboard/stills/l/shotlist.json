@@ -16,12 +16,12 @@
  },
  {
   "n": 4,
-  "seconds": 12,
+  "seconds": 14,
   "title": "The village wakes"
  },
  {
   "n": 5,
-  "seconds": 10,
+  "seconds": 12,
   "title": "The boy walks"
  },
  {
@@ -31,7 +31,7 @@
  },
  {
   "n": 7,
-  "seconds": 12,
+  "seconds": 14,
   "title": "On his fathers shoulders"
  },
  {
@@ -41,7 +41,7 @@
  },
  {
   "n": 9,
-  "seconds": 10,
+  "seconds": 12,
   "title": "Black shapes"
  },
  {
@@ -56,7 +56,7 @@
  },
  {
   "n": 12,
-  "seconds": 12,
+  "seconds": 14,
   "title": "The hush"
  },
  {
@@ -71,7 +71,7 @@
  },
  {
   "n": 15,
-  "seconds": 12,
+  "seconds": 14,
   "title": "Light in his eyes"
  },
  {
@@ -81,12 +81,7 @@
  },
  {
   "n": 17,
-  "seconds": 9,
+  "seconds": 12,
   "title": "His family in the sun"
- },
- {
-  "n": 18,
-  "seconds": 15,
-  "title": "The whole circle"
  }
 ]
