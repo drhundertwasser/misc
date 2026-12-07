@@ -11,7 +11,7 @@ B='/home/user/misc/storyboard'; C=B+'/clips/kling_l'; SND=B+'/sound'; T='/tmp/cl
 L=json.load(open(B+'/stills/l/shotlist.json'))
 FADE_IN=1.5; FADE_OUT=3.0
 NO_LEAD={'Out the door after his father'}          # this shot's sound must not start during the shot before it
-HUSH={'On his fathers shoulders':(900,-8,-3),'Black shapes':(700,-12,-7),'SUNRISE':(1000,-10,None),'He takes it all in':(1500,-6,None)}  # lowpass Hz, crowd dB, footsteps layer dB
+HUSH={'On his fathers shoulders':(900,-8,-3),'Black shapes':(700,-12,-7),'SUNRISE':(1000,-10,None)}  # lowpass Hz, crowd dB, footsteps layer dB
 def sh(a): subprocess.run(['ffmpeg','-y','-loglevel','error']+a,check=True)
 def vol(f,ss,t):
     e=subprocess.run(['ffmpeg','-hide_banner','-ss',str(ss),'-t',str(t),'-i',f,'-af','volumedetect','-f','null','-'],capture_output=True,text=True).stderr
@@ -38,6 +38,7 @@ for i,x in enumerate(L):
         PRE=1.5; ss=max(0.0,td-PRE); pre=td-ss; k=max(1.0,min(2.2,(d-pre)/max(0.5,cd-td-0.1))); print(f'torches plunge at {td:.2f} s in the clip -> {pre:.2f} s into the shot; dark tail slowed x{k:.2f}')
         pre_in=['-ss',f'{ss:.3f}']; td=pre
         vf=f"setpts='if(lt(T,{pre}),PTS,{pre}/TB+(PTS-{pre}/TB)*{k:.3f})',"+vf+f",tpad=stop_mode=clone:stop_duration=6[m];color=black:s=1920x1080:r=24,format=yuva420p,geq=lum=0:cb=128:cr=128:a='255*0.82*clip((Y-400)/260,0,1)',fade=t=in:st={pre+0.05}:d=0.35:alpha=1[k];[m][k]overlay=shortest=1"
+    if t=='Father points': vf+=',eq=gamma=1.22:brightness=0.012'      # just a little brighter
     if t=='Light in his eyes':
         # the ribbon of sun appears across his whole face at once: very dim at first, then slowly brightening (blend from a shadowed grade to the real picture)
         vf+=",split[lo][hi];[lo]curves=all='0/0 0.16/0.16 1/0.21',eq=saturation=0.6[dk];[hi][dk]blend=all_expr='A*pow(clip((T-1.5)/10,0,1),1.7)+B*(1-pow(clip((T-1.5)/10,0,1),1.7))'"
@@ -69,11 +70,20 @@ for i in range(1,len(A)):
     if L[i]['title'] in NO_LEAD: x=0.15
     if L[i-1]['title']=='The torches go out': x=min(x,2.0)      # keep the dark hush long
     X.append(round(x,2)); print(f"cut into shot {i+1} ({L[i]['title']}): loudness jump {jump:.1f} dB -> sound starts {X[i]} s early")
-ins=[]; fc=[]; mix=[]; t=0.0
+ins=[]; fc=[]; mix=[]; t=0.0; N=len(A)
 for i,(a,d,_,_) in enumerate(A):
-    ins+=['-i',a]; last=(i==len(A)-1); fo=FADE_OUT if last else max(0.15,min(X[i+1],3.5))
-    fc.append(f"[{i}:a]asplit=2[b{i}][p{i}];[b{i}]afade=t=out:st={d-fo}:d={fo}:curve=qsin,adelay={int(t*1000)}:all=1[B{i}]"); mix.append(f'[B{i}]')
-    if i>0: fc.append(f"[p{i}]atrim=0:{X[i]},areverse,afade=t=in:st=0:d={X[i]}:curve=qua,adelay={int((t-X[i])*1000)}:all=1[P{i}]"); mix.append(f'[P{i}]')
+    ins+=['-i',a]; last=(i==N-1); wide=(i==N-2)
+    if wide:
+        # level evened out, then a steady rise through this shot AND on under the last shot (its own tail played backwards, seamless), no dip at the cut
+        dn=A[N-1][1]
+        fc.append(f"[{i}:a]dynaudnorm=f=200:g=5:m=60:p=0.35,asplit=3[b{i}][p{i}][c{i}];[b{i}]volume='0.55+0.45*t/{d}':eval=frame,adelay={int(t*1000)}:all=1[B{i}]"); mix.append(f'[B{i}]')
+        fc.append(f"[c{i}]atrim={d-dn}:{d},asetpts=PTS-STARTPTS,areverse,volume='1.0+0.35*t/{dn}':eval=frame,afade=t=out:st={dn-FADE_OUT}:d={FADE_OUT},adelay={int((t+d)*1000)}:all=1[C{i}]"); mix.append(f'[C{i}]')
+    elif last:
+        fc.append(f"[{i}:a]asplit=2[b{i}][p{i}];[b{i}]volume=-9dB,afade=t=out:st={d-FADE_OUT}:d={FADE_OUT},adelay={int(t*1000)}:all=1[B{i}]"); mix.append(f'[B{i}]')
+    else:
+        fo=max(0.15,min(X[i+1],3.5))
+        fc.append(f"[{i}:a]asplit=2[b{i}][p{i}];[b{i}]afade=t=out:st={d-fo}:d={fo}:curve=qsin,adelay={int(t*1000)}:all=1[B{i}]"); mix.append(f'[B{i}]')
+    if i>0 and not last: fc.append(f"[p{i}]atrim=0:{X[i]},areverse,afade=t=in:st=0:d={X[i]}:curve=qua,adelay={int((t-X[i])*1000)}:all=1[P{i}]"); mix.append(f'[P{i}]')
     else: fc.append(f"[p{i}]anullsink")
     t+=d
 fc.append(''.join(mix)+f"amix=inputs={len(mix)}:normalize=0:duration=longest,afade=t=in:st=0:d={FADE_IN},alimiter=limit=0.95[out]")
