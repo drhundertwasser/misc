@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Light Shot Finder</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a working previs tool: quiet, dark, the frame is everything
+   IDEA   a camera viewfinder on a set: 2.39 frame, lens chips, a slate strip of chosen frames
+   PICTURE the live 3D frame itself, full width
+   COLOUR night black, chalk ink, torch amber, gold for the active choice
+   TYPE   Barlow Condensed labels + Barlow
+   LAYOUT frame on top, controls in one wrapping band, captured shots strip below */
+:root{color-scheme:dark;--bg:#0b0c11;--panel:#14161e;--line:#2a2d3a;--ink:#ece4d3;--mute:#a69f92;--amber:#e8913a;--gold:#f2c35a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Barlow,system-ui,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:14px max(2vw,12px) 40px}
+h1{font:600 26px/1.1 "Barlow Condensed",sans-serif;margin:0 0 10px}
+.vf{position:relative;aspect-ratio:2.39/1;background:#000;border:1px solid var(--line);overflow:hidden;touch-action:none}
+.vf canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.vf::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 .55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:overlay;opacity:.5}
+.thirds{position:absolute;inset:0;pointer-events:none;display:none;background:linear-gradient(90deg,transparent calc(33.33% - .5px),rgba(242,195,90,.35) calc(33.33% - .5px) calc(33.33% + .5px),transparent 0,transparent calc(66.66% - .5px),rgba(242,195,90,.35) 0 calc(66.66% + .5px),transparent 0),linear-gradient(transparent calc(33.33% - .5px),rgba(242,195,90,.35) 0 calc(33.33% + .5px),transparent 0,transparent calc(66.66% - .5px),rgba(242,195,90,.35) 0 calc(66.66% + .5px),transparent 0)}
+.vf.grid .thirds{display:block}
+.hud{position:absolute;left:10px;bottom:8px;font:600 14px "Barlow Condensed",sans-serif;color:var(--gold);text-shadow:0 1px 3px #000;pointer-events:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lbl{color:var(--mute);font-size:13px;margin-right:2px}
+button{font:600 14px Barlow,sans-serif;color:var(--ink);background:var(--panel);border:1px solid #3a3e4d;min-height:38px;padding:0 12px;cursor:pointer}
+button:hover{border-color:var(--amber)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button.on{background:var(--gold);color:#160c03;border-color:var(--gold)}
+button.cap{background:var(--amber);color:#160c03;border-color:var(--amber)}
+input[type=range]{accent-color:var(--amber);width:120px}
+.help{color:var(--mute);font-size:13px;margin:8px 0 0}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:16px}
+.shot{display:grid;gap:4px;background:var(--panel);border:1px solid var(--line);padding:6px}
+.shot img{width:100%;aspect-ratio:2.39/1;object-fit:cover;display:block;cursor:pointer}
+.shot b{font:600 17px "Barlow Condensed",sans-serif}
+.shot span{color:var(--mute);font-size:13px}
+.shot input{font:15px Barlow,sans-serif;background:#0b0c11;color:var(--ink);border:1px solid #3a3e4d;padding:6px}
+.shot .row{display:flex;justify-content:space-between;gap:6px;align-items:center}
+.shot button{min-height:32px;padding:0 8px;font-size:13px}
+.empty{color:var(--mute);margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Shot finder: the hut before dawn</h1>
+<div class="vf grid" id="vf"><div class="load" id="load">Loading the set…</div><div class="thirds"></div><div class="hud" id="hud"></div></div>
+
+<div class="bar">
+<div class="grp"><span class="lbl">Start from</span><span id="presets" class="grp"></span></div>
+</div>
+<div class="bar">
+<div class="grp"><span class="lbl">Lens</span><span id="lenses" class="grp"></span><input type="range" id="lens" min="12" max="300" value="21" aria-label="Focal length"></div>
+<div class="grp"><span class="lbl">Father</span><button id="pStrike" class="on">Striking flint</button><button id="pTorch">Holding torch</button></div>
+</div>
+<div class="bar">
+<div class="grp"><button id="bSpark">Strike spark (space)</button><button id="bTorch">Torch on/off (T)</button></div>
+<div class="grp"><span class="lbl">Work light</span><input type="range" id="work" min="0" max="100" value="35" aria-label="Work light"><span class="lbl">Moon</span><input type="range" id="moon" min="0" max="100" value="0" aria-label="Moonlight from door"></div>
+<div class="grp"><button id="bGrid" class="on">Thirds</button><button id="bCap" class="cap">Capture frame (C)</button><button id="bCopy">Copy shot notes</button><span class="lbl" id="msg" aria-live="polite"></span></div>
+</div>
+<p class="help">Drag to orbit, right-drag or two fingers to slide, scroll to move closer. W A S D to walk the camera, Q and E to lower and raise it. Set work light to 0 to see the shot as it would be filmed.</p>
+<div class="strip" id="strip"></div>
+<p class="empty" id="empty">No frames captured yet. Find a shot and press Capture.</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const vf=$('vf');
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled=true;
+vf.prepend(renderer.domElement);$('load').remove();
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x000000);
+const cam=new THREE.PerspectiveCamera(40,2.39,0.005,60);
+const controls=new THREE.OrbitControls(cam,renderer.domElement);
+controls.enableDamping=true;controls.dampingFactor=.12;controls.zoomSpeed=.6;controls.rotateSpeed=.5;controls.panSpeed=.6;
+
+const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.9,...o});
+const mat={skin:M(0x8a5a3c,{roughness:.75}),cloth:M(0x3a2c22),fur:M(0x2b2119),stone:M(0x5e5d60),pyr:M(0xb8962e,{metalness:.7,roughness:.35}),flint:M(0x6c7076,{roughness:.4}),thatch:M(0x3e311f),wood:M(0x3a2a1a),floor:M(0x2a2018),tinder:M(0x8a7448)};
+const add=(m,p)=>{m.castShadow=m.receiveShadow=true;(p||scene).add(m);return m};
+const Y=V(0,1,0);
+const limb=(a,b,r,m,p)=>{const d=b.clone().sub(a),len=d.length();const mesh=new THREE.Mesh(new THREE.CapsuleGeometry(r,Math.max(len,.001),4,10),m);mesh.position.copy(a).addScaledVector(d,.5);mesh.quaternion.setFromUnitVectors(Y,d.normalize());return add(mesh,p)};
+const ball=(c,r,m,p,sy=1)=>{const s=new THREE.Mesh(new THREE.SphereGeometry(r,20,14),m);s.position.copy(c);s.scale.y=sy;return add(s,p)};
+
+/* set */
+add(new THREE.Mesh(new THREE.CircleGeometry(3.4,48),mat.floor)).rotation.x=-Math.PI/2;
+const wall=add(new THREE.Mesh(new THREE.CylinderGeometry(3.2,3.2,1.5,48,1,true,Math.PI/2+.28,Math.PI*2-.56),M(0x2e2418,{side:THREE.DoubleSide})));wall.position.y=.75;
+const roof=add(new THREE.Mesh(new THREE.ConeGeometry(3.5,3.3,48,1,true),M(0x3e311f,{side:THREE.DoubleSide})));roof.position.y=1.5+1.65;
+for(let i=0;i<8;i++){const a=i/8*Math.PI*2+.2;limb(V(Math.sin(a)*2.2,0,Math.cos(a)*2.2),V(Math.sin(a)*2.2,2.3,Math.cos(a)*2.2),.06,mat.wood)}
+for(let i=0;i<10;i++){const a=i/10*Math.PI*2;const s=add(new THREE.Mesh(new THREE.DodecahedronGeometry(.075),mat.stone));s.position.set(Math.sin(a)*.34,.04,Math.cos(a)*.34);s.rotation.set(a,a*2,0)}
+ball(V(.12,.03,0),.07,mat.tinder,null,.45);
+let sd=7;const R=()=>(sd=sd*16807%2147483647)/2147483647;
+for(let i=0;i<34;i++){const c=V(.12+(R()-.5)*.35,.05+R()*.1,(R()-.5)*.35),a=R()*Math.PI,l=.18+R()*.3;limb(c.clone().add(V(Math.cos(a)*l/2,(R()-.5)*.05,Math.sin(a)*l/2)),c.clone().add(V(-Math.cos(a)*l/2,(R()-.5)*.05,-Math.sin(a)*l/2)),.005+R()*.007,mat.wood)}
+/* family asleep across the hearth */
+const sleeper=(x,z0,z1,r,hr)=>{limb(V(x,r,z0),V(x,r,z1),r,mat.fur);ball(V(x,hr,z0-r-hr*.6),hr,mat.skin)};
+sleeper(-.9,-.45,.55,.12,.095);sleeper(-1.36,-.6,.9,.16,.11);sleeper(-1.13,-.25,.3,.09,.08);
+
+/* father, kneeling, facing the hearth (-x) */
+const HEAD=V(.42,1.28,0);
+const fixed=new THREE.Group();scene.add(fixed);
+for(const s of[1,-1]){limb(V(.95,.06,.15*s),V(.55,.09,.15*s),.06,mat.cloth,fixed);limb(V(.55,.09,.15*s),V(.72,.5,.12*s),.08,mat.cloth,fixed)}
+limb(V(.72,.55,0),V(.5,1.05,0),.17,mat.cloth,fixed);limb(V(.5,1.08,0),V(.44,1.18,0),.05,mat.skin,fixed);
+const head=ball(HEAD,.115,mat.skin,fixed,1.12);
+const beard=ball(V(.35,1.2,0),.07,mat.fur,fixed,.9);
+const arms=new THREE.Group();scene.add(arms);
+const torch=new THREE.Group();scene.add(torch);
+const flame=new THREE.Mesh(new THREE.ConeGeometry(.045,.2,12),new THREE.MeshBasicMaterial({color:0xffb050,transparent:true,opacity:.92}));
+const flame2=new THREE.Mesh(new THREE.ConeGeometry(.07,.3,12),new THREE.MeshBasicMaterial({color:0xff6a1a,transparent:true,opacity:.35,blending:THREE.AdditiveBlending,depthWrite:false}));
+const torchLight=new THREE.PointLight(0xff9a3c,0,9,2);torchLight.castShadow=true;torchLight.shadow.mapSize.set(512,512);torchLight.shadow.bias=-.002;scene.add(torchLight);
+const sparkLight=new THREE.PointLight(0xffa040,0,2.5,2);sparkLight.castShadow=true;sparkLight.shadow.mapSize.set(256,256);scene.add(sparkLight);
+let pose='strike',torchOn=false,strikeAt=V(.16,.43,.01),torchTop=V(.12,1.47,.24);
+function build(){
+ arms.clear();torch.clear();
+ const sh=s=>V(.5,1.05,.2*s);
+ if(pose==='strike'){
+  const eR=V(.38,.72,.27),hR=V(.17,.45,.07),eL=V(.38,.7,-.27),hL=V(.15,.41,-.05);
+  limb(sh(1),eR,.05,mat.cloth,arms);limb(eR,hR,.042,mat.skin,arms);limb(sh(-1),eL,.05,mat.cloth,arms);limb(eL,hL,.042,mat.skin,arms);
+  ball(hR,.048,mat.skin,arms,.8);ball(hL,.048,mat.skin,arms,.8);
+  const f=add(new THREE.Mesh(new THREE.DodecahedronGeometry(.028),mat.flint),arms);f.position.set(.15,.45,.04);
+  const p=add(new THREE.Mesh(new THREE.IcosahedronGeometry(.032),mat.pyr),arms);p.position.set(.13,.41,-.02);
+  strikeAt=V(.14,.43,.01);
+ }else{
+  const eR=V(.32,.88,.32),hR=V(.19,1.1,.27),eL=V(.45,.72,-.28),hL=V(.36,.5,-.18);
+  limb(sh(1),eR,.05,mat.cloth,arms);limb(eR,hR,.042,mat.skin,arms);limb(sh(-1),eL,.05,mat.cloth,arms);limb(eL,hL,.042,mat.skin,arms);
+  ball(hR,.048,mat.skin,arms,.8);ball(hL,.048,mat.skin,arms,.8);
+  limb(V(.2,.98,.27),V(.12,1.38,.24),.018,mat.wood,torch);ball(V(.125,1.37,.24),.04,M(0x1c140c),torch,1.4);
+  torchTop=V(.12,1.47,.24);torch.add(flame,flame2);flame.position.copy(torchTop);flame2.position.copy(torchTop).add(V(0,.03,0));
+  strikeAt=V(.12,1.4,.24);
+ }
+ flame.visible=flame2.visible=torchOn&&pose==='torch';
+}
+build();
+
+const hemi=new THREE.HemisphereLight(0x9a8a78,0x1a1410,.35);scene.add(hemi);
+const moon=new THREE.SpotLight(0x6f86c8,0,14,.5,.6,1.5);moon.position.set(5,1.6,0);moon.target.position.set(0,.4,0);scene.add(moon,moon.target);
+
+/* sparks */
+const sparks=[];const sg=new THREE.SphereGeometry(.0035,6,4);const sm=new THREE.MeshBasicMaterial({color:0xffb24d});
+function strike(){const n=2+Math.floor(Math.random()*3);for(let i=0;i<n;i++){const m=new THREE.Mesh(sg,sm);m.position.copy(strikeAt);m.userData={v:V((Math.random()-.5)*.6,Math.random()*.4,(Math.random()-.5)*.6),life:.35+Math.random()*.4};scene.add(m);sparks.push(m)}sparkLight.position.copy(strikeAt);sparkLight.intensity=2.2}
+
+/* lenses and presets */
+const LENSES=[14,18,21,35,50,85,100,150,300];
+const fovFor=f=>2*Math.atan(36/2.39/2/f)*180/Math.PI;
+let lens=21;
+const setLens=f=>{lens=f;cam.fov=fovFor(f);cam.updateProjectionMatrix();$('lens').value=f;document.querySelectorAll('#lenses button').forEach(b=>b.classList.toggle('on',+b.dataset.f===f))};
+$('lenses').innerHTML=LENSES.map(f=>`<button data-f="${f}">${f}</button>`).join('');
+$('lenses').onclick=e=>{const b=e.target.closest('button');if(b)setLens(+b.dataset.f)};
+$('lens').oninput=e=>setLens(+e.target.value);
+const PRESETS=[
+ {n:'Father\'s eyes',p:[.34,1.27,0],t:[.15,.43,0],f:21,pose:'strike'},
+ {n:'Macro on the flint',p:[.04,.47,.13],t:[.14,.43,.01],f:100,pose:'strike'},
+ {n:'Under the kindling',p:[.12,.035,.01],t:[.4,1.25,0],f:18,pose:'strike'},
+ {n:'Face, torch',p:[-.12,1.27,.06],t:[.42,1.28,.02],f:85,pose:'torch',torch:true,work:0},
+ {n:'Boy on the floor',p:[-.88,.15,-.5],t:[.4,1.1,0],f:21,pose:'torch',torch:true},
+ {n:'Doorway',p:[3.5,1.15,.35],t:[0,.6,0],f:50},
+ {n:'Overhead',p:[.02,4.3,.25],t:[0,0,0],f:18}];
+$('presets').innerHTML=PRESETS.map((p,i)=>`<button data-i="${i}">${p.n}</button>`).join('');
+let presetName='Free';
+function setPose(p){pose=p;$('pStrike').classList.toggle('on',p==='strike');$('pTorch').classList.toggle('on',p==='torch');build()}
+function setTorch(on){torchOn=on;if(on&&pose!=='torch')setPose('torch');build()}
+function preset(i){const p=PRESETS[i];cam.position.set(...p.p);controls.target.set(...p.t);setLens(p.f);if(p.pose)setPose(p.pose);if(p.torch!==undefined)setTorch(p.torch);if(p.work!==undefined){$('work').value=p.work}controls.update();presetName=p.n;document.querySelectorAll('#presets button').forEach((b,k)=>b.classList.toggle('on',k===i))}
+$('presets').onclick=e=>{const b=e.target.closest('button');if(b)preset(+b.dataset.i)};
+controls.addEventListener('start',()=>{presetName='Free';document.querySelectorAll('#presets button').forEach(b=>b.classList.remove('on'))});
+$('pStrike').onclick=()=>{torchOn=false;setPose('strike')};$('pTorch').onclick=()=>setPose('torch');
+$('bSpark').onclick=strike;$('bTorch').onclick=()=>setTorch(!torchOn);
+$('bGrid').onclick=()=>{vf.classList.toggle('grid');$('bGrid').classList.toggle('on')};
+
+/* keyboard walk */
+const keys={};
+addEventListener('keydown',e=>{if(e.target.closest('input'))return;const k=e.key.toLowerCase();keys[k]=true;if(k===' '){e.preventDefault();strike()}if(k==='t')setTorch(!torchOn);if(k==='c')capture()});
+addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
+
+/* resize */
+function size(){const w=vf.clientWidth,h=vf.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(vf);size();
+
+/* captured shots */
+let shots=[];try{shots=JSON.parse(localStorage.getItem('fl-shots')||'[]')}catch(e){shots=[]}
+const save=()=>{try{localStorage.setItem('fl-shots',JSON.stringify(shots))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function desc(s){return `${s.f}mm, camera ${s.h.toFixed(2)} m high, looking ${s.tilt>0?'up':'down'} ${Math.abs(s.tilt)}°, ${s.torch?'torch lit':'no torch'}, work light ${s.work}%`}
+function drawStrip(){$('empty').style.display=shots.length?'none':'block';$('strip').innerHTML=shots.map((s,i)=>`<div class="shot"><img src="${s.img}" alt="Frame ${i+1}" data-i="${i}"><div class="row"><b>Frame ${i+1}</b><button data-del="${i}">Remove</button></div><span>${esc(s.from)}. ${esc(desc(s))}</span><input id="note${i}" data-n="${i}" placeholder="Note (emotion, action)" value="${esc(s.note||'')}"></div>`).join('')}
+function capture(){renderer.render(scene,cam);const c=document.createElement('canvas');c.width=600;c.height=251;c.getContext('2d').drawImage(renderer.domElement,0,0,600,251);const dir=new THREE.Vector3();cam.getWorldDirection(dir);
+ shots.push({img:c.toDataURL('image/jpeg',.8),f:lens,h:cam.position.y,tilt:Math.round(Math.asin(dir.y)*180/Math.PI),torch:torchOn,work:+$('work').value,from:presetName,p:cam.position.toArray(),t:controls.target.toArray(),pose,note:''});save();drawStrip();$('msg').textContent='Captured frame '+shots.length}
+$('bCap').onclick=capture;
+$('strip').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){shots.splice(+d.dataset.del,1);save();drawStrip();return}const im=e.target.closest('img[data-i]');if(im){const s=shots[+im.dataset.i];cam.position.fromArray(s.p);controls.target.fromArray(s.t);setLens(s.f);setPose(s.pose);setTorch(s.torch);$('work').value=s.work;controls.update()}});
+$('strip').addEventListener('input',e=>{const n=e.target.dataset.n;if(n!==undefined){shots[+n].note=e.target.value;save()}});
+$('bCopy').onclick=async()=>{const t=shots.map((s,i)=>`Frame ${i+1}: ${s.from}. ${desc(s)}.${s.note?' Note: '+s.note:''}`).join('\n')||'No frames yet.';try{await navigator.clipboard.writeText(t);$('msg').textContent='Notes copied'}catch(e){$('msg').textContent='Copy was blocked here'}};
+drawStrip();
+
+/* loop */
+let last=performance.now();
+function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ const sp=(keys.shift?1.6:.5)*dt,fw=new THREE.Vector3();cam.getWorldDirection(fw);fw.y=0;fw.normalize();const rt=V(-fw.z,0,fw.x),mv=V(0,0,0);
+ if(keys.w||keys.arrowup)mv.add(fw);if(keys.s||keys.arrowdown)mv.sub(fw);if(keys.d||keys.arrowright)mv.add(rt);if(keys.a||keys.arrowleft)mv.sub(rt);if(keys.e)mv.y+=1;if(keys.q)mv.y-=1;
+ if(mv.lengthSq()){mv.multiplyScalar(sp);cam.position.add(mv);controls.target.add(mv);presetName='Free'}
+ controls.update();
+ hemi.intensity=+$('work').value/100*.9;moon.intensity=+$('moon').value/100*3;
+ const on=torchOn&&pose==='torch';flame.visible=flame2.visible=on;
+ if(on){const fl=.85+Math.sin(now*.017)*.08+Math.sin(now*.041)*.06+Math.random()*.05;torchLight.position.copy(torchTop).add(V(0,.05,0));torchLight.intensity=2.4*fl;flame.scale.set(1,fl*1.1,1);flame2.scale.set(1,fl,1)}else torchLight.intensity=0;
+ sparkLight.intensity*=Math.pow(.004,dt);
+ for(let i=sparks.length-1;i>=0;i--){const s=sparks[i],u=s.userData;u.life-=dt;u.v.y-=3*dt;s.position.addScaledVector(u.v,dt);if(u.life<=0||s.position.y<.01){scene.remove(s);sparks.splice(i,1)}}
+ head.visible=beard.visible=cam.position.distanceTo(HEAD)>.2;
+ const dir=new THREE.Vector3();cam.getWorldDirection(dir);
+ $('hud').textContent=`${lens}mm  ·  ${cam.position.y.toFixed(2)} m high  ·  ${dir.y>0?'up':'down'} ${Math.abs(Math.round(Math.asin(dir.y)*180/Math.PI))}°  ·  ${presetName}`;
+ renderer.render(scene,cam);requestAnimationFrame(tick)}
+preset(0);requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
