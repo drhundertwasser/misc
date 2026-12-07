@@ -60,6 +60,8 @@ LAY={  # file: (target mean dB, extra filter, envelope over film time)
  'crickets2':(-36,'highpass=f=800,',[(0,0),(O-1,0),(O+2,.6),(BW-1,.6),(BW+1,1.7),(MS-1,1.7),(MS+1,.5),(DUNK-1,.5),(DUNK+2,1.1),(FP,1.0),(LE+3,0)]),
  'torches2':(-32,'',[(0,.9),(BW-1,1),(BW+1,.6),(MS-1,.6),(MS+1,1),(DUNK-0.1,1),(DUNK+0.1,0)]),
  'steps2':(-30,'',[(0,0),(V-1,0),(V+1,.9),(BW-1,.9),(BW+1,.6),(MS-1,.6),(MS+1,1),(SE,1),(SE+2,.5),(BS,.4),(BS+4,0)]),
+ 'march3':(-26,'',[(0,0),(SH-2.5,0),(SH+1.5,1.3),(SE-0.5,1.3),(SE+2,.4),(BS,.35),(BS+4,0)]),     # the big march: thousands of feet
+ 'field3':(-30,'',[(0,0),(SH-2.5,0),(SH+1.5,1.2),(SE-0.5,1.2),(SE+2,.3),(BS,.3),(BS+4,0)]),      # and a wide field of torches
  'hush2':(-36,'lowpass=f=5000,',[(0,0),(SH-1,0),(SH+2,.5),(BS,.8),(DUNK,.8),(DUNK+2,.9),(CS,.7),(TA,.7),(TOTAL,1.7)]),
  'birds2':(-38,'',[(0,0),(FP,0),(LE,.4),(SR,.8),(TA,1.0),(TOTAL,1.8)]),
 }
