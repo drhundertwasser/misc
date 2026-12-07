@@ -35,11 +35,12 @@ for i,x in enumerate(L):
         # start PRE seconds before the plunge, then stretch the dark aftermath to fill the shot; dim the lower frame fast so no straggler or ember shows,
         # leaving the stars and stone silhouettes at the top untouched
         td=dunk_time(src); cd=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',src],capture_output=True,text=True).stdout)
-        PRE=1.5; ss=max(0.0,td-PRE); pre=td-ss; k=max(1.0,min(2.2,(d-pre)/max(0.5,cd-td-0.1))); print(f'torches plunge at {td:.2f} s in the clip -> {pre:.2f} s into the shot; dark tail slowed x{k:.2f}')
+        PRE=1.5; ss=max(0.0,td-PRE); pre=td-ss; k=max(1.0,min(2.7,(d-pre)/max(0.5,min(cd,8.6)-td)))   # stop before the camera tilts off the stones; print(f'torches plunge at {td:.2f} s in the clip -> {pre:.2f} s into the shot; dark tail slowed x{k:.2f}')
         pre_in=['-ss',f'{ss:.3f}']; td=pre
-        vf=f"setpts='if(lt(T,{pre}),PTS,{pre}/TB+(PTS-{pre}/TB)*{k:.3f})',"+vf+f",tpad=stop_mode=clone:stop_duration=6[m];color=black:s=1920x1080:r=24,format=yuva420p,geq=lum=0:cb=128:cr=128:a='255*0.82*clip((Y-400)/260,0,1)',fade=t=in:st={pre+0.05}:d=0.35:alpha=1[k];[m][k]overlay=shortest=1"
+        vf=f"setpts='if(lt(T,{pre}),PTS,{pre}/TB+(PTS-{pre}/TB)*{k:.3f})',"+vf+f",tpad=stop_mode=clone:stop_duration=6[m];color=black:s=1920x1080:r=24,format=yuva420p,geq=lum=0:cb=128:cr=128:a='255*0.94*clip((Y-470)/130,0,1)',fade=t=in:st={pre+0.05}:d=0.35:alpha=1[k];[m][k]overlay=shortest=1"
     if t=='Father points': vf+=',eq=gamma=1.22:brightness=0.012'      # just a little brighter
     if t=='Light in his eyes':
+        pre_in=['-ss','5.0']; vf='setpts=1.5*PTS,'+vf      # skip the part where the light creeps out from his nose; use only the full ribbon
         # the ribbon of sun appears across his whole face at once: very dim at first, then slowly brightening (blend from a shadowed grade to the real picture)
         vf+=",split[lo][hi];[lo]curves=all='0/0 0.16/0.16 1/0.21',eq=saturation=0.6[dk];[hi][dk]blend=all_expr='A*pow(clip((T-1.5)/10,0,1),1.7)+B*(1-pow(clip((T-1.5)/10,0,1),1.7))'"
     if i==0: vf+=f",fade=t=in:st=0:d={FADE_IN}"
