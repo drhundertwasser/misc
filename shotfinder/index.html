@@ -58,6 +58,7 @@ input[type=range]{width:150px;accent-color:var(--amber)}
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="head.js"></script>
 <script>
 const $=id=>document.getElementById(id),V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const vf=$('vf');
@@ -72,7 +73,7 @@ const controls=new THREE.OrbitControls(cam,renderer.domElement);controls.enableD
 /* ---- the father's head (face looks toward +z) ---- */
 const head=new THREE.Group();head.position.set(0,1.62,0);scene.add(head);
 /* scanned head (Lee Perry-Smith, CC BY 3.0, Infinite Realities), scaled to real size */
-new THREE.GLTFLoader().load('head.glb',g=>{
+new THREE.GLTFLoader().parse(Uint8Array.from(atob(window.HEAD_B64),c=>c.charCodeAt(0)).buffer,'',g=>{
  const m=g.scene.children[0];m.material=new THREE.MeshStandardMaterial({color:0xa07458,roughness:.62});m.castShadow=m.receiveShadow=true;
  const box=new THREE.Box3().setFromObject(m),sz=box.getSize(new THREE.Vector3()),c=box.getCenter(new THREE.Vector3());
  const k=.58/sz.y;m.scale.multiplyScalar(k);m.position.set(-c.x*k,-box.max.y*k+.13,-c.z*k);head.add(m)});
