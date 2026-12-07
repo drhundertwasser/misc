@@ -12,7 +12,7 @@ CAM9={
 11:"16mm at a child's height. MOVE: handheld pushing forward through the village lane as weathered faces lean down into frame smiling, a hand touches his head.",
 12:"High above the plain looking down on a winding river of torches. MOVE: rising higher and higher, slowly tilting down.",
 13:"Right at the top of an upright, the stone knob in foreground. MOVE: slow creep in as the lintel, its hollow socket carved in its UNDERSIDE, slides across from the crib toward the knob.",
-14:"Over the supervisor's dark shoulder from slightly below, 135mm. MOVE: handheld drift around his shoulder toward the distant Heel Stone his staff points at.",
+14:"Over the master builder's dark shoulder from slightly below, 135mm. MOVE: handheld drift around his shoulder toward the distant Heel Stone his staff points at.",
 15:"Fisheye on the ground looking straight up. MOVE: spinning as he falls; legs and torches stride overhead against the stars, then two hands reach down.",
 16:"800mm telephoto from deep in the crowd. MOVE: slow push in, isolating the boy's sharp face between huge blurred dark heads.",
 17:"Child's height between two dark backs. MOVE: creeping forward; the keyhole gap widens to reveal the whole stone circle ringed by torches under the stars.",
