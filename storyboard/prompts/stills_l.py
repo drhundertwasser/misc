@@ -6,7 +6,7 @@ L=[(8,'Father wakes him',1),(8,'The boy wakes',2),(8,'Out the door after his fat
 (12,'The boy walks',5),(8,'His mother and sister',6),(14,'On his fathers shoulders',11),(7,'He senses it',12),
 (12,'Black shapes',14),(7,'The torches go out',13),(8,'Cold stone',15),
 (12,'Father points',17),(15,'SUNRISE',18),(14,'Light in his eyes',19),(9,'The old man weeps',20),
-(9,'His family in the sun',21),(15,'The whole circle',22)]
+(9,'His family in the sun',21),(15,'He takes it all in',22)]
 assert sum(x[0] for x in L)==180
 for i,(d,t,k) in enumerate(L,1):
     for e in ('jpg','txt'): shutil.copy(f'{K}/shot{k:02d}.{e}',f'{OUT}/shot{i:02d}.{e}')

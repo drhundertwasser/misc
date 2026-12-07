@@ -1,0 +1,8 @@
+# Final shot of list L (shot 17): replaces the aerial with the boy's own view from inside the circle. Writes stills/k/shot22 (the aerial is kept as shot22_aerial).
+import urllib.request,shutil,os,stills_h as H
+K='/home/user/misc/storyboard/stills/k'
+if not os.path.exists(f'{K}/shot22_aerial.jpg'): shutil.copy(f'{K}/shot22.jpg',f'{K}/shot22_aerial.jpg')
+p=H.DAWN+("SHOT: the boy's own eyes, hand-held from a small child's height, standing INSIDE the great stone circle, a very wide view tilted UP and slightly crooked, as he turns to take it all in. Colossal pillars of pale dressed stone tower over us on every side, leaning in with the wide-angle perspective, carrying a ring of huge stone beams far overhead that curves across the top of the frame against a deep blue sky. The first low sun pours in sideways through the gaps between the pillars: hard orange light on one face of each stone, the other faces still cold blue, long shafts of gold through hanging smoke and mist. Around us at the bottom and edges of the frame, close, the dark backs, shoulders and tipped-back heads of adults all looking up, rimmed in orange, steam rising from them; a small child's dirty hand, our own, reaches up into the bottom of the frame toward the light. Birds wheel through the gap of sky. No torches, no fire. Rough, real, slightly blurred with movement, not symmetrical, not a postcard.")
+open(f'{K}/shot22.txt','w').write(p)
+r=H.post('bytedance/seedream/v5.5/text-to-image',{'prompt':p,'image_size':{'width':2560,'height':1440},'num_images':1,'output_format':'jpeg'})
+urllib.request.urlretrieve(r['images'][0]['url'],f'{K}/shot22.jpg'); print('ok')
