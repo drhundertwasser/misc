@@ -59,6 +59,12 @@ input[type=range]{width:150px;accent-color:var(--amber)}
 <p class="help">Drag to orbit around him. Scroll or pinch to move closer. Right-drag to slide the camera. The torch is the only light; raise the work light to see while you set up, then drop it to zero.</p>
 <div id="empty">No frames yet. Find a frame and press Capture.</div>
 <div class="strip" id="strip"></div>
+<h2 style="font-size:17px;margin:26px 0 10px">Previs clips · shot 1</h2>
+<div class="strip" style="grid-template-columns:repeat(auto-fill,minmax(340px,1fr))">
+ <div class="shot"><video src="clips/shot01_swing_in.mp4" controls playsinline preload="metadata" style="width:100%;display:block;aspect-ratio:16/9;background:#000"></video><div class="row"><b>Swing in</b></div><span>85mm on his face, slow push. Black, then the torch arcs up and his face burns out of the dark.</span></div>
+ <div class="shot"><video src="clips/shot01_flame_leads.mp4" controls playsinline preload="metadata" style="width:100%;display:block;aspect-ratio:16/9;background:#000"></video><div class="row"><b>Flame leads</b></div><span>24mm, low behind the torch. The camera rides up with the flame until his face fills the frame from below.</span></div>
+ <div class="shot"><video src="clips/shot01_light_first.mp4" controls playsinline preload="metadata" style="width:100%;display:block;aspect-ratio:16/9;background:#000"></video><div class="row"><b>Light first</b></div><span>135mm on his eyes, nearly still. Black; the light arrives before anything else moves.</span></div>
+</div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
@@ -161,15 +167,35 @@ drawStrip();
 
 /* ---- loop ---- */
 let last=performance.now();
-function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;
- if(playing){pt+=dt/1.6;tt=Math.max(0,Math.min(1,pt));$('tt').value=tt*1000;if(pt>=1)playing=false}
- controls.update();
+/* ---- suggested shots: scripted camera, lens, arm swing and flame ---- */
+const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)};
+const FACE=V(0,1.6,.08),TP={r:30,f:-10,e:105,t:-20};
+const SUG=[
+ {n:'Swing in',dur:5,swing:[.7,2.3],hand:.0025,at:t=>({p:V(.08,1.6,.8).lerp(V(.06,1.6,.66),ease(t/5)),tg:V(-.05,1.6,.06),f:85})},
+ {n:'Flame leads',dur:5,swing:[.6,3.4],hand:.006,at:(t,fp)=>{const e=ease((t-2.2)/2.4);return {p:fp.clone().add(V(.12,-.1,.3)).lerp(V(-.02,1.42,.42),e),tg:fp.clone().lerp(FACE,ease((t-1.2)/2.6)),f:24}}},
+ {n:'Light first',dur:6,swing:[.6,4.2],hand:.0012,at:()=>({p:V(.03,1.62,.58),tg:V(0,1.615,.07),f:135})}];
+$('presets').insertAdjacentHTML('afterend',' <span class="grp"><span class="lbl">Suggested shots</span>'+SUG.map((x,i)=>`<button class="go" data-s="${i}">${x.n}</button>`).join('')+'</span>');
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sug=SUG[+b.dataset.s];sugT0=performance.now();controls.enabled=false;presetName=sug.n});
+let sug=null,sugT0=0,fireK=1,recording=false;
+const hh=(t,k)=>V(Math.sin(t*1.7+k)+.6*Math.sin(t*4.3+2*k),Math.sin(t*1.3+3+k)+.5*Math.sin(t*3.7+k),.5*Math.sin(t*2.1+k));
+function applySug(s,t,now){
+ $('aR').value=TP.r;$('aS').value=TP.f;$('aE').value=TP.e;$('aT').value=TP.t;lit=true;
+ tt=ease((t-s.swing[0])/(s.swing[1]-s.swing[0]));$('tt').value=tt*1000;fireK=clamp((t-s.swing[0])/.3);
+ poseArm(tt);const fp=V(0,0,0);fire.getWorldPosition(fp);const st=s.at(t,fp);
+ cam.position.copy(st.p).addScaledVector(hh(t,0),s.hand);const tg=st.tg.clone().addScaledVector(hh(t,5),s.hand*.6);
+ controls.target.copy(tg);cam.lookAt(tg);if(st.f!==lens)setLens(st.f);frame(now)}
+window.renderSug=(i,t)=>{recording=true;applySug(SUG[i],t,t*1000)};
+function frame(now){
  poseArm(tt);
- const fl1=1+.15*Math.sin(now/53)+.1*Math.sin(now/31+1),on=lit;
- fire.intensity=on?1.4*fl1:0;fl.forEach((m,i)=>{m.visible=on;m.scale.set(1+.1*Math.sin(now/40+i),fl1,1+.1*Math.cos(now/47+i))});
+ const fl1=(1+.15*Math.sin(now/53)+.1*Math.sin(now/31+1))*(fireK<1?.6+.8*fireK:1),on=lit&&fireK>0;
+ fire.intensity=on?1.4*fl1*fireK:0;fl.forEach((m,i)=>{m.visible=on;const k=Math.max(.05,fireK);m.scale.set((1+.1*Math.sin(now/40+i))*k,fl1*k,(1+.1*Math.cos(now/47+i))*k)});
  renderer.render(scene,cam);
  const dir=new THREE.Vector3();cam.getWorldDirection(dir);
- $('hud').textContent=`${lens}mm  ·  ${(cam.position.distanceTo(head.position)*100).toFixed(0)} cm  ·  ${dir.y>=0?'up':'down'} ${Math.abs(Math.round(Math.asin(dir.y)*180/Math.PI))}°  ·  ${presetName}`;
+ $('hud').textContent=`${lens}mm  ·  ${(cam.position.distanceTo(head.position)*100).toFixed(0)} cm  ·  ${dir.y>=0?'up':'down'} ${Math.abs(Math.round(Math.asin(dir.y)*180/Math.PI))}°  ·  ${presetName}`}
+function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(!recording){
+  if(sug){const t=(now-sugT0)/1000;applySug(sug,Math.min(t,sug.dur),now);if(t>sug.dur){sug=null;controls.enabled=true}}
+  else{if(playing){pt+=dt/1.6;tt=Math.max(0,Math.min(1,pt));$('tt').value=tt*1000;if(pt>=1)playing=false}fireK=1;controls.update();frame(now)}}
  requestAnimationFrame(tick)}
 new ResizeObserver(size).observe(vf);size();setLens(85);preset(0);requestAnimationFrame(tick);
 </script>
