@@ -46,12 +46,17 @@ input[type=range]{width:150px;accent-color:var(--amber)}
  <div class="grp"><span class="lbl">Lens</span><span id="lenses" class="grp"></span></div>
 </div>
 <div class="band">
- <div class="grp"><span class="lbl">Torch</span><input type="range" id="tt" min="0" max="1000" value="1000" aria-label="Torch position"><button class="go" id="play">Play entry</button></div>
- <div class="grp"><span class="lbl">Enters from</span><button data-from="right" class="on">Right</button><button data-from="left">Left</button><button data-from="below">Below</button></div>
+ <div class="grp"><span class="lbl">Arm swing</span><input type="range" id="tt" min="0" max="1000" value="1000" aria-label="Arm swing, from lowered to pose"><button class="go" id="play">Play swing</button><button id="lit" class="on">Torch lit</button></div>
+</div>
+<div class="band">
+ <div class="grp"><span class="lbl">Arm up</span><input type="range" id="aR" min="0" max="175" value="70" aria-label="Arm raise"></div>
+ <div class="grp"><span class="lbl">Arm forward</span><input type="range" id="aS" min="-40" max="130" value="35" aria-label="Arm forward"></div>
+ <div class="grp"><span class="lbl">Elbow</span><input type="range" id="aE" min="0" max="150" value="60" aria-label="Elbow bend"></div>
+ <div class="grp"><span class="lbl">Torch tilt</span><input type="range" id="aT" min="-70" max="70" value="5" aria-label="Torch tilt"></div>
  <div class="grp"><span class="lbl">Work light</span><input type="range" id="work" min="0" max="100" value="0" aria-label="Work light"></div>
  <div class="grp"><button id="grid">Thirds</button><button class="go" id="cap">Capture frame</button><span id="msg"></span></div>
 </div>
-<p class="help">Drag to orbit around his face. Scroll or pinch to move closer. Right-drag to slide the camera. The torch is the only light; raise the work light to see while you set up, then drop it to zero.</p>
+<p class="help">Drag to orbit around him. Scroll or pinch to move closer. Right-drag to slide the camera. The torch is the only light; raise the work light to see while you set up, then drop it to zero.</p>
 <div id="empty">No frames yet. Find a frame and press Capture.</div>
 <div class="strip" id="strip"></div>
 </div>
@@ -59,24 +64,43 @@ input[type=range]{width:150px;accent-color:var(--amber)}
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="head.js"></script>
+<script src="body.js"></script>
 <script>
 const $=id=>document.getElementById(id),V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const vf=$('vf');
 const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.shadowMap.enabled=true;renderer.localClippingEnabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
 vf.prepend(renderer.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0);
 const cam=new THREE.PerspectiveCamera(20,16/9,.01,50);
 const controls=new THREE.OrbitControls(cam,renderer.domElement);controls.enableDamping=true;controls.target.set(0,1.62,0);
 
-/* ---- the father's head (face looks toward +z) ---- */
-const head=new THREE.Group();head.position.set(0,1.62,0);scene.add(head);
-/* scanned head (Lee Perry-Smith, CC BY 3.0, Infinite Realities), scaled to real size */
+/* ---- the father: rigged body (three.js Xbot) with a scanned head on top. Faces +z, his right arm is at -x ---- */
+const head=new THREE.Group();head.position.set(0,1.645,0);scene.add(head);
+const fleshM=new THREE.MeshStandardMaterial({color:0xa07458,roughness:.62,clippingPlanes:[new THREE.Plane(V(0,1,0),-1.43)]});
+/* scanned head (Lee Perry-Smith, CC BY 3.0, Infinite Realities), scaled to real size, cut off at the neck */
 new THREE.GLTFLoader().parse(Uint8Array.from(atob(window.HEAD_B64),c=>c.charCodeAt(0)).buffer,'',g=>{
- const m=g.scene.children[0];m.material=new THREE.MeshStandardMaterial({color:0xa07458,roughness:.62});m.castShadow=m.receiveShadow=true;
+ const m=g.scene.children[0];m.material=fleshM;m.castShadow=m.receiveShadow=true;
  const box=new THREE.Box3().setFromObject(m),sz=box.getSize(new THREE.Vector3()),c=box.getCenter(new THREE.Vector3());
  const k=.58/sz.y;m.scale.multiplyScalar(k);m.position.set(-c.x*k,-box.max.y*k+.13,-c.z*k);head.add(m)});
+const B={},REST={};
+new THREE.GLTFLoader().parse(Uint8Array.from(atob(window.BODY_B64),c=>c.charCodeAt(0)).buffer,'',g=>{
+ g.scene.traverse(n=>{if(n.isMesh){n.material=n.name==='Beta_Joints'?new THREE.MeshStandardMaterial({color:0x2b2118,roughness:1}):new THREE.MeshStandardMaterial({color:0x4a3a2a,roughness:.95});n.castShadow=n.receiveShadow=true;n.frustumCulled=false}
+  if(n.isBone){B[n.name.replace('mixamorig','')]=n;REST[n.name.replace('mixamorig','')]=n.quaternion.clone()}});
+ B.Head.scale.setScalar(.001);scene.add(g.scene);
+});
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(8,8),new THREE.MeshStandardMaterial({color:0x2a2218,roughness:1}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+/* point a bone so that its child lies along a world direction */
+const _a=V(0,0,0),_b=V(0,0,0),_q=new THREE.Quaternion(),_w=new THREE.Quaternion(),_p=new THREE.Quaternion();
+function aim(bone,child,dir){bone.updateWorldMatrix(true,true);bone.getWorldPosition(_a);child.getWorldPosition(_b);
+ _q.setFromUnitVectors(_b.sub(_a).normalize(),dir);bone.getWorldQuaternion(_w);bone.parent.getWorldQuaternion(_p);
+ bone.quaternion.copy(_p.invert().multiply(_q.multiply(_w)));bone.updateWorldMatrix(false,true)}
+const D=Math.PI/180;
+function armDirs(raise,fwd,elbow){ // his right arm
+ const h=V(-Math.cos(fwd*D),0,Math.sin(fwd*D));const up=V(0,-Math.cos(raise*D),0).addScaledVector(h,Math.sin(raise*D)).normalize();
+ let ax=new THREE.Vector3().crossVectors(up,V(.35,.5,.8).normalize());if(ax.lengthSq()<1e-4)ax.set(1,0,0);ax.normalize();
+ return [up,up.clone().applyAxisAngle(ax,elbow*D)]}
 /* ---- torch ---- */
 const torch=new THREE.Group();scene.add(torch);
 const wood=new THREE.MeshStandardMaterial({color:0x3a2616,roughness:.9});
@@ -86,20 +110,19 @@ const fl=[];[[.035,.2,0xffd27a,.95],[.055,.3,0xff8a2a,.45],[.08,.4,0xff5a10,.18]
 const fire=new THREE.PointLight(0xff8c3a,0,4,2);fire.position.y=.12;fire.castShadow=true;fire.shadow.mapSize.set(1024,1024);fire.shadow.bias=-.002;fire.shadow.normalBias=.004;fire.shadow.camera.near=.02;torch.add(fire);
 const work=new THREE.HemisphereLight(0x8090a8,0x201810,0);scene.add(work);
 
-/* torch path: from off-frame (relative to camera) to its resting spot beside the face */
-let from='right',tt=1;
-function torchPos(t){
- const fw=new THREE.Vector3();cam.getWorldDirection(fw);const rt=new THREE.Vector3().crossVectors(fw,cam.up).normalize(),up=new THREE.Vector3().crossVectors(rt,fw).normalize();
- const face=head.position.clone().add(V(0,-.04,.09));const d=cam.position.distanceTo(face);
- const rest=face.clone().addScaledVector(rt,.15).addScaledVector(up,-.1).addScaledVector(fw,-.14); // beside his cheek, toward camera-right
- if(from==='left')rest.copy(face).addScaledVector(rt,-.15).addScaledVector(up,-.1).addScaledVector(fw,-.14);
- if(from==='below')rest.copy(face).addScaledVector(rt,.1).addScaledVector(up,-.2).addScaledVector(fw,-.06);
- const halfW=Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*cam.aspect*d,halfH=Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*d;
- const off=rest.clone();
- if(from==='right')off.addScaledVector(rt,halfW*1.6+.3);if(from==='left')off.addScaledVector(rt,-(halfW*1.6+.3));if(from==='below')off.addScaledVector(up,-(halfH*1.6+.3));
- const e=1-Math.pow(1-t,3);return off.lerp(rest,e);
+let tt=1,lit=true;
+const pose=()=>({r:+$('aR').value,f:+$('aS').value,e:+$('aE').value,t:+$('aT').value});
+const LOW={r:8,f:10,e:12,t:-25};
+function poseArm(t){ if(!B.RightArm)return;
+ const P=pose(),e=t*t*(3-2*t),L=(a,b)=>a+(b-a)*e;
+ for(const k in REST)B[k].quaternion.copy(REST[k]);
+ const [u,f]=armDirs(L(LOW.r,P.r),L(LOW.f,P.f),L(LOW.e,P.e));
+ aim(B.RightArm,B.RightForeArm,u);aim(B.RightForeArm,B.RightHand,f);
+ aim(B.LeftArm,B.LeftForeArm,V(.25,-1,.05).normalize());aim(B.LeftForeArm,B.LeftHand,V(.2,-1,.35).normalize());
+ const hand=V(0,0,0);B.RightHand.getWorldPosition(hand);hand.addScaledVector(f,.07);
+ const tilt=L(LOW.t,P.t)*D,axis=V(1,0,0);const tu=V(0,1,0).applyAxisAngle(axis,tilt).applyAxisAngle(V(0,0,1),-.15*e);
+ torch.quaternion.setFromUnitVectors(V(0,1,0),tu);torch.position.copy(hand).addScaledVector(tu,.22);
 }
-
 /* ---- lenses and presets ---- */
 const LENSES=[14,24,35,50,85,100,135];let lens=85;
 const fovFor=f=>2*Math.atan(12/f)*180/Math.PI; // vertical fov, 24mm-tall gate
@@ -107,34 +130,33 @@ function setLens(f){lens=f;cam.fov=fovFor(f);cam.updateProjectionMatrix();docume
 $('lenses').innerHTML=LENSES.map(f=>`<button data-f="${f}">${f}</button>`).join('');
 $('lenses').onclick=e=>{const b=e.target.closest('button');if(b){setLens(+b.dataset.f);presetName='Free'}};
 const PRESETS=[
- {n:'Face fills frame',p:[.1,1.585,.72],t:[.01,1.580,.06],f:85,from:'right'},
- {n:'From below',p:[.05,1.315,.34],t:[0,1.595,0],f:24,from:'right'},
- {n:'Profile, hard',p:[.6,1.585,.1],t:[0,1.580,.02],f:100,from:'left'},
- {n:'Eyes only',p:[.03,1.595,.42],t:[0,1.590,.07],f:135,from:'right'},
- {n:'Over the flame',p:[.3,1.505,.45],t:[0,1.595,0],f:35,from:'below'}];
+ {n:'Face fills frame',p:[.1,1.61,.72],t:[.01,1.605,.06],f:85},
+ {n:'From below',p:[.05,1.34,.34],t:[0,1.62,0],f:24},
+ {n:'Profile, hard',p:[.6,1.61,.1],t:[0,1.605,.02],f:100},
+ {n:'Eyes only',p:[.03,1.62,.42],t:[0,1.615,.07],f:135},
+ {n:'Whole body',p:[.9,1.1,3.2],t:[0,1.0,0],f:35}];
 $('presets').innerHTML=PRESETS.map((p,i)=>`<button data-i="${i}">${p.n}</button>`).join('');
 let presetName='';
-function preset(i){const p=PRESETS[i];cam.position.set(...p.p);controls.target.set(...p.t);setLens(p.f);setFrom(p.from);controls.update();presetName=p.n;document.querySelectorAll('#presets button').forEach((b,k)=>b.classList.toggle('on',k===i))}
+function preset(i){const p=PRESETS[i];cam.position.set(...p.p);controls.target.set(...p.t);setLens(p.f);controls.update();presetName=p.n;document.querySelectorAll('#presets button').forEach((b,k)=>b.classList.toggle('on',k===i))}
 $('presets').onclick=e=>{const b=e.target.closest('button');if(b)preset(+b.dataset.i)};
 controls.addEventListener('start',()=>{presetName='Free';document.querySelectorAll('#presets button').forEach(b=>b.classList.remove('on'))});
-function setFrom(f){from=f;document.querySelectorAll('[data-from]').forEach(b=>b.classList.toggle('on',b.dataset.from===f))}
-document.querySelectorAll('[data-from]').forEach(b=>b.onclick=()=>setFrom(b.dataset.from));
+$('lit').onclick=()=>{lit=!lit;$('lit').classList.toggle('on',lit)};
 $('tt').oninput=e=>{tt=e.target.value/1000;playing=false};
 $('work').oninput=e=>work.intensity=e.target.value/100*1.2;
 $('grid').onclick=()=>{vf.classList.toggle('g');$('grid').classList.toggle('on',vf.classList.contains('g'))};$('grid').classList.add('on');
 let playing=false,pt=0;$('play').onclick=()=>{playing=true;pt=-.5};
 
 /* ---- capture strip ---- */
-let shots=JSON.parse(localStorage.getItem('sf1')||'[]');
-const save=()=>{try{localStorage.setItem('sf1',JSON.stringify(shots))}catch(e){$('msg').textContent='Storage full: remove some frames'}};
+let shots=JSON.parse(localStorage.getItem('sf2')||'[]');
+const save=()=>{try{localStorage.setItem('sf2',JSON.stringify(shots))}catch(e){$('msg').textContent='Storage full: remove some frames'}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function drawStrip(){$('empty').style.display=shots.length?'none':'block';$('strip').innerHTML=shots.map((s,i)=>`<div class="shot"><img src="${s.img}" alt="Frame ${i+1}" data-i="${i}"><div class="row"><b>Frame ${i+1}</b><button data-del="${i}">Remove</button></div><span>${esc(s.d)}</span></div>`).join('')}
 function size(){const w=vf.clientWidth,h=vf.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 function desc(){const dir=new THREE.Vector3();cam.getWorldDirection(dir);const dist=cam.position.distanceTo(head.position);const tilt=Math.round(Math.asin(dir.y)*180/Math.PI);
- return `${lens}mm · ${(dist*100).toFixed(0)} cm from face · ${tilt>=0?'up':'down'} ${Math.abs(tilt)}° · torch ${Math.round(tt*100)}% in from ${from}`}
+ return `${lens}mm · ${(dist*100).toFixed(0)} cm from face · ${tilt>=0?'up':'down'} ${Math.abs(tilt)}° · arm ${Object.entries(pose()).map(([k,v])=>k+v).join(' ')} · swing ${Math.round(tt*100)}%`}
 $('cap').onclick=()=>{renderer.render(scene,cam);const c=document.createElement('canvas');c.width=480;c.height=270;c.getContext('2d').drawImage(renderer.domElement,0,0,480,270);
- shots.push({img:c.toDataURL('image/jpeg',.82),d:desc(),p:cam.position.toArray(),t:controls.target.toArray(),f:lens,from,tt});save();drawStrip();$('msg').textContent='Captured frame '+shots.length};
-$('strip').onclick=e=>{const d=e.target.dataset;if(d.del!==undefined){shots.splice(+d.del,1);save();drawStrip()}else if(d.i!==undefined){const s=shots[+d.i];cam.position.set(...s.p);controls.target.set(...s.t);setLens(s.f);setFrom(s.from);tt=s.tt;$('tt').value=tt*1000;controls.update();presetName='Frame '+(+d.i+1)}};
+ shots.push({img:c.toDataURL('image/jpeg',.82),d:desc(),p:cam.position.toArray(),t:controls.target.toArray(),f:lens,tt,pose:pose()});save();drawStrip();$('msg').textContent='Captured frame '+shots.length};
+$('strip').onclick=e=>{const d=e.target.dataset;if(d.del!==undefined){shots.splice(+d.del,1);save();drawStrip()}else if(d.i!==undefined){const s=shots[+d.i];cam.position.set(...s.p);controls.target.set(...s.t);setLens(s.f);if(s.pose){$('aR').value=s.pose.r;$('aS').value=s.pose.f;$('aE').value=s.pose.e;$('aT').value=s.pose.t}tt=s.tt;$('tt').value=tt*1000;controls.update();presetName='Frame '+(+d.i+1)}};
 drawStrip();
 
 /* ---- loop ---- */
@@ -142,8 +164,8 @@ let last=performance.now();
 function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  if(playing){pt+=dt/1.6;tt=Math.max(0,Math.min(1,pt));$('tt').value=tt*1000;if(pt>=1)playing=false}
  controls.update();
- torch.position.copy(torchPos(tt));torch.rotation.z=from==='right'?.25*(1-tt)+.05:from==='left'?-.25*(1-tt)-.05:0;
- const fl1=1+.15*Math.sin(now/53)+.1*Math.sin(now/31+1),on=tt>0.001;
+ poseArm(tt);
+ const fl1=1+.15*Math.sin(now/53)+.1*Math.sin(now/31+1),on=lit;
  fire.intensity=on?1.4*fl1:0;fl.forEach((m,i)=>{m.visible=on;m.scale.set(1+.1*Math.sin(now/40+i),fl1,1+.1*Math.cos(now/47+i))});
  renderer.render(scene,cam);
  const dir=new THREE.Vector3();cam.getWorldDirection(dir);
