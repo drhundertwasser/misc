@@ -75,7 +75,7 @@ const head=new THREE.Group();head.position.set(0,1.62,0);scene.add(head);
 new THREE.GLTFLoader().load('head.glb',g=>{
  const m=g.scene.children[0];m.material=new THREE.MeshStandardMaterial({color:0xa07458,roughness:.62});m.castShadow=m.receiveShadow=true;
  const box=new THREE.Box3().setFromObject(m),sz=box.getSize(new THREE.Vector3()),c=box.getCenter(new THREE.Vector3());
- const k=.5/sz.y;m.scale.multiplyScalar(k);m.position.set(-c.x*k,-box.max.y*k+.115,-c.z*k);head.add(m)});
+ const k=.58/sz.y;m.scale.multiplyScalar(k);m.position.set(-c.x*k,-box.max.y*k+.13,-c.z*k);head.add(m)});
 /* ---- torch ---- */
 const torch=new THREE.Group();scene.add(torch);
 const wood=new THREE.MeshStandardMaterial({color:0x3a2616,roughness:.9});
@@ -89,9 +89,9 @@ const work=new THREE.HemisphereLight(0x8090a8,0x201810,0);scene.add(work);
 let from='right',tt=1;
 function torchPos(t){
  const fw=new THREE.Vector3();cam.getWorldDirection(fw);const rt=new THREE.Vector3().crossVectors(fw,cam.up).normalize(),up=new THREE.Vector3().crossVectors(rt,fw).normalize();
- const face=head.position.clone();const d=cam.position.distanceTo(face);
- const rest=face.clone().addScaledVector(rt,.2).addScaledVector(up,-.05).addScaledVector(fw,.02); // beside his cheek, toward camera-right
- if(from==='left')rest.copy(face).addScaledVector(rt,-.2).addScaledVector(up,-.05).addScaledVector(fw,.02);
+ const face=head.position.clone().add(V(0,-.04,.09));const d=cam.position.distanceTo(face);
+ const rest=face.clone().addScaledVector(rt,.15).addScaledVector(up,-.1).addScaledVector(fw,-.14); // beside his cheek, toward camera-right
+ if(from==='left')rest.copy(face).addScaledVector(rt,-.15).addScaledVector(up,-.1).addScaledVector(fw,-.14);
  if(from==='below')rest.copy(face).addScaledVector(rt,.1).addScaledVector(up,-.2).addScaledVector(fw,-.06);
  const halfW=Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*cam.aspect*d,halfH=Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*d;
  const off=rest.clone();
@@ -106,11 +106,11 @@ function setLens(f){lens=f;cam.fov=fovFor(f);cam.updateProjectionMatrix();docume
 $('lenses').innerHTML=LENSES.map(f=>`<button data-f="${f}">${f}</button>`).join('');
 $('lenses').onclick=e=>{const b=e.target.closest('button');if(b){setLens(+b.dataset.f);presetName='Free'}};
 const PRESETS=[
- {n:'Face fills frame',p:[.09,1.635,.72],t:[-.035,1.625,0],f:85,from:'right'},
- {n:'From below',p:[.05,1.36,.34],t:[0,1.64,0],f:24,from:'right'},
- {n:'Profile, hard',p:[.6,1.63,.1],t:[0,1.625,.02],f:100,from:'left'},
- {n:'Eyes only',p:[.03,1.64,.42],t:[0,1.635,.07],f:135,from:'right'},
- {n:'Over the flame',p:[.3,1.55,.45],t:[0,1.64,0],f:35,from:'below'}];
+ {n:'Face fills frame',p:[.1,1.585,.72],t:[.01,1.580,.06],f:85,from:'right'},
+ {n:'From below',p:[.05,1.315,.34],t:[0,1.595,0],f:24,from:'right'},
+ {n:'Profile, hard',p:[.6,1.585,.1],t:[0,1.580,.02],f:100,from:'left'},
+ {n:'Eyes only',p:[.03,1.595,.42],t:[0,1.590,.07],f:135,from:'right'},
+ {n:'Over the flame',p:[.3,1.505,.45],t:[0,1.595,0],f:35,from:'below'}];
 $('presets').innerHTML=PRESETS.map((p,i)=>`<button data-i="${i}">${p.n}</button>`).join('');
 let presetName='';
 function preset(i){const p=PRESETS[i];cam.position.set(...p.p);controls.target.set(...p.t);setLens(p.f);setFrom(p.from);controls.update();presetName=p.n;document.querySelectorAll('#presets button').forEach((b,k)=>b.classList.toggle('on',k===i))}
