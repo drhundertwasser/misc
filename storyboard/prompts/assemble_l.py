@@ -11,7 +11,7 @@ B='/home/user/misc/storyboard'; C=B+'/clips/kling_l'; SND=B+'/sound'; T='/tmp/cl
 L=json.load(open(B+'/stills/l/shotlist.json'))
 FADE_IN=1.5; FADE_OUT=3.0
 NO_LEAD={'Out the door after his father'}          # this shot's sound must not start during the shot before it
-HUSH={'On his fathers shoulders':(600,-14,-4),'Black shapes':(600,-14,-8),'SUNRISE':(1000,-10,None),'He takes it all in':(1500,-6,None)}  # lowpass Hz, crowd dB, footsteps layer dB
+HUSH={'On his fathers shoulders':(900,-8,-3),'Black shapes':(700,-12,-7),'SUNRISE':(1000,-10,None),'He takes it all in':(1500,-6,None)}  # lowpass Hz, crowd dB, footsteps layer dB
 def sh(a): subprocess.run(['ffmpeg','-y','-loglevel','error']+a,check=True)
 def vol(f,ss,t):
     e=subprocess.run(['ffmpeg','-hide_banner','-ss',str(ss),'-t',str(t),'-i',f,'-af','volumedetect','-f','null','-'],capture_output=True,text=True).stderr
@@ -28,13 +28,22 @@ def dunk_time(v):
 vparts=[]; A=[]
 for i,x in enumerate(L):
     n=x['n']; d=x['seconds']; t=x['title']; src=f'{C}/shot{n:02d}.mp4'; v=f'{T}/v{n:02d}.mp4'; raw=f'{T}/r{n:02d}.wav'; a=f'{T}/a{n:02d}.wav'
-    vf='scale=1920:1080,fps=24,setsar=1'; td=None
+    vf='scale=1920:1080,fps=24,setsar=1'; td=None; ss=0.0
     if t=='His family in the sun': vf+=f",eq=eval=frame:brightness='-0.06+0.08*t/{d}'"      # very slow, slight brightening
+    pre_in=[]
     if t=='The torches go out':
-        td=dunk_time(src); print(f'torches plunge at {td:.2f} s'); vf+=f"[m];color=black:s=1920x1080:r=24,format=yuva420p,colorchannelmixer=aa=0.72,fade=t=in:st={td+0.15}:d=1.0:alpha=1[k];[m][k]overlay=shortest=1"
+        # start PRE seconds before the plunge, then stretch the dark aftermath to fill the shot; dim the lower frame fast so no straggler or ember shows,
+        # leaving the stars and stone silhouettes at the top untouched
+        td=dunk_time(src); cd=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',src],capture_output=True,text=True).stdout)
+        PRE=1.5; ss=max(0.0,td-PRE); pre=td-ss; k=max(1.0,min(2.2,(d-pre)/max(0.5,cd-td-0.1))); print(f'torches plunge at {td:.2f} s in the clip -> {pre:.2f} s into the shot; dark tail slowed x{k:.2f}')
+        pre_in=['-ss',f'{ss:.3f}']; td=pre
+        vf=f"setpts='if(lt(T,{pre}),PTS,{pre}/TB+(PTS-{pre}/TB)*{k:.3f})',"+vf+f",tpad=stop_mode=clone:stop_duration=6[m];color=black:s=1920x1080:r=24,format=yuva420p,geq=lum=0:cb=128:cr=128:a='255*0.82*clip((Y-400)/260,0,1)',fade=t=in:st={pre+0.05}:d=0.35:alpha=1[k];[m][k]overlay=shortest=1"
+    if t=='Light in his eyes':
+        # the ribbon of sun appears across his whole face at once: very dim at first, then slowly brightening (blend from a shadowed grade to the real picture)
+        vf+=",split[lo][hi];[lo]curves=all='0/0 0.16/0.16 1/0.21',eq=saturation=0.6[dk];[hi][dk]blend=all_expr='A*pow(clip((T-1.5)/10,0,1),1.7)+B*(1-pow(clip((T-1.5)/10,0,1),1.7))'"
     if i==0: vf+=f",fade=t=in:st=0:d={FADE_IN}"
     if i==len(L)-1: vf+=f",fade=t=out:st={d-FADE_OUT}:d={FADE_OUT}"
-    sh(['-i',src,'-t',str(d),'-an','-filter_complex',f'[0:v]{vf},format=yuv420p[o]','-map','[o]','-c:v','libx264','-crf','18','-preset','medium',v])
+    sh(pre_in+['-i',src,'-t',str(d),'-an','-filter_complex',f'[0:v]{vf},format=yuv420p[o]','-map','[o]','-c:v','libx264','-crf','18','-preset','medium',v])
     has_a=subprocess.run(['ffprobe','-v','error','-select_streams','a','-show_entries','stream=index','-of','csv=p=0',src],capture_output=True,text=True).stdout.strip()!=''
     if has_a: sh(['-i',src,'-t',str(d),'-vn','-ar','48000','-ac','2','-af',f'apad=whole_dur={d}',raw])
     else: sh(['-f','lavfi','-i','anullsrc=r=48000:cl=stereo','-t',str(d),raw])
@@ -45,12 +54,13 @@ for i,x in enumerate(L):
             loop(f'{SND}/march.mp3',d,f'{T}/march{n}.wav')
             sh(['-i',raw,'-i',f'{T}/march{n}.wav','-filter_complex',f'[0:a]lowpass=f={lp},volume={cdb}dB[c];[1:a]volume={fdb}dB[m];[c][m]amix=inputs=2:normalize=0:duration=first[o]','-map','[o]',a])
     elif t=='The boy walks':
-        loop(f'{SND}/crickets.mp3',d,f'{T}/crk.wav',0.3)
-        sh(['-i',raw,'-i',f'{T}/crk.wav','-filter_complex','[1:a]highpass=f=1500,volume=9dB[k];[0:a][k]amix=inputs=2:normalize=0:duration=first[o]','-map','[o]',a])
+        loop(f'{SND}/crickets.mp3',d,f'{T}/crk.wav',0.3); loop(f'{SND}/march.mp3',d,f'{T}/stp.wav')
+        sh(['-i',f'{T}/crk.wav','-i',f'{T}/stp.wav','-filter_complex','[0:a]highpass=f=1200,volume=20dB[k];[1:a]lowpass=f=3000,volume=-9dB[m];[k][m]amix=inputs=2:normalize=0:duration=first[o]','-map','[o]',a])
     elif t=='The torches go out':
-        # before the dunk: the clip's own quiet fire sound; at the dunk: one quench; after: near silence
-        sh(['-i',raw,'-i',f'{SND}/quench.mp3','-filter_complex',
-            f"[0:a]lowpass=f=2500,volume='if(lt(t,{td-0.1}),0.5,0.03)':eval=frame[c];[1:a]aresample=48000,volume=2dB,afade=t=out:st=2.8:d=1.2,adelay={int(td*1000)}:all=1[q];[c][q]amix=inputs=2:normalize=0:duration=first[o]",'-map','[o]',a])
+        # before the plunge: quiet fire; at the plunge: ONE quench; after: hush, only faint crickets
+        loop(f'{SND}/crickets.mp3',d,f'{T}/crk2.wav',0.3)
+        sh(['-ss',f'{ss:.3f}','-i',raw,'-i',f'{SND}/quench.mp3','-i',f'{T}/crk2.wav','-filter_complex',
+            f"[0:a]atrim=0:{td},lowpass=f=2500,volume=0.5,afade=t=out:st={max(0,td-0.15)}:d=0.15,apad=whole_dur={d}[c];[1:a]aresample=48000,volume=3dB,afade=t=out:st=2.8:d=1.2,adelay={int(td*1000)}:all=1[q];[2:a]highpass=f=1200,volume=12dB,afade=t=in:st={td+3}:d=4,volume='if(lt(t,{td+3}),0,1)':eval=frame[k];[c][q][k]amix=inputs=3:normalize=0:duration=first[o]",'-map','[o]','-t',str(d),a])
     else: sh(['-i',raw,'-c','copy',a])
     vparts.append(v); A.append((a,d,vol(a,0,3),vol(a,max(0,d-3),3)))
 X=[0.0]
