@@ -26,7 +26,7 @@
  },
  {
   "n": 6,
-  "seconds": 8,
+  "seconds": 10,
   "title": "His mother and sister"
  },
  {
@@ -36,7 +36,7 @@
  },
  {
   "n": 8,
-  "seconds": 7,
+  "seconds": 9,
   "title": "He senses it"
  },
  {
@@ -51,7 +51,7 @@
  },
  {
   "n": 11,
-  "seconds": 8,
+  "seconds": 10,
   "title": "Cold stone"
  },
  {
@@ -71,16 +71,11 @@
  },
  {
   "n": 15,
-  "seconds": 9,
-  "title": "The old man weeps"
- },
- {
-  "n": 16,
-  "seconds": 9,
+  "seconds": 12,
   "title": "His family in the sun"
  },
  {
-  "n": 17,
+  "n": 16,
   "seconds": 15,
   "title": "He takes it all in"
  }
