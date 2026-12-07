@@ -12,7 +12,7 @@
  {
   "n": 3,
   "seconds": 13,
-  "title": "The village wakes"
+  "title": "The village sets off"
  },
  {
   "n": 4,
@@ -41,7 +41,7 @@
  },
  {
   "n": 9,
-  "seconds": 9,
+  "seconds": 15,
   "title": "The torches go out"
  },
  {
@@ -73,5 +73,10 @@
   "n": 15,
   "seconds": 15,
   "title": "He takes it all in"
+ },
+ {
+  "n": 16,
+  "seconds": 10,
+  "title": "His father"
  }
 ]
