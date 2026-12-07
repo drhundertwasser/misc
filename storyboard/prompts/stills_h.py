@@ -1,5 +1,5 @@
 # Start/key frames, version H: slow reveal. Stones stay hidden until shot 24 (revelation) and 26 (full circle).
-# Play order: 1, 3-22, 24, 25, 23, 26. Shot 2 is cut.
+# Play order: 1, 3, 5-22, 24, 25, 23, 26. Shots 2 and 4 are cut.
 import json,os,sys,urllib.request,concurrent.futures as cf
 S='/tmp/claude-0/s/493982551386/scratchpad'; K=os.environ['FAL_KEY']
 OUT='/home/user/misc/storyboard/stills/h'
