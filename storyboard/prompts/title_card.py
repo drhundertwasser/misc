@@ -14,7 +14,7 @@ mask=Image.new('L',(W,H),0); dim=Image.new('L',(W,H),0)
 line(mask,'FIRST LIGHT',font('Cinzel',104,500),372,16)
 line(mask,'by',font('CormorantGaramond',50,500),520,2)
 line(mask,'PHILIP SHANE',font('Cinzel',62,500),608,12)
-line(dim,'TOOLS',font('Cinzel',42,800),884,10)
+line(dim,'Tools',font('CormorantGaramond',46,700),880,3)
 line(dim,'Claude Opus & Fable  \u2022  Seedream  \u2022  Kling  \u2022  ElevenLabs',font('CormorantGaramond',38,600),956,1.5)
 # gold: a soft vertical gradient, lighter at the top of each line
 gold=Image.new('RGB',(W,H)); px=gold.load()
