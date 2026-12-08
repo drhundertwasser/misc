@@ -23,7 +23,8 @@ def env(p):
 # ---------- picture ----------
 ST={}; t=0.0
 for x in L: ST[x['title']]=t; t+=x['seconds']
-TOTAL=t; vparts=[]; DUNK=ST['The torches go out']+PRE
+TOTAL=t; vparts=[]
+TD=dunk_time(f'{C}/shot09a.mp4'); TSS=max(0.0,TD-PRE); DUNK=ST['The torches go out']+(TD-TSS); print(f'torches: plunge at {TD:.2f} s in clip A -> {TD-TSS:.2f} s into the shot')
 if 'audio' not in sys.argv:
   for i,x in enumerate(L):
     n=x['n']; d=x['seconds']; ti=x['title']; src=f'{C}/shot{n:02d}.mp4'; v=f'{T}/v{n:02d}.mp4'
@@ -31,17 +32,12 @@ if 'audio' not in sys.argv:
     base='scale=1920:1080,fps=24,setsar=1'; vf=base; pre_in=[]
     if ti=='His family in the sun': vf+=f",eq=eval=frame:brightness='-0.06+0.08*t/{d}'"      # very slow, slight brightening
     if ti=='The torches go out':
-        # the dunk lands PRE seconds into the shot; the dark aftermath is slowed to fill the rest; any leftover orange glint is faded to black (stars and stones untouched)
-        td=dunk_time(src); cd=dur(src); ss=max(0.0,td-PRE); pre=td-ss; k0=PRE/pre; k=max(1.0,min(2.5,(d-PRE)/max(0.5,cd-td-0.1)))
-        print(f'torches: plunge at {td:.2f} s in the clip; lead-in x{k0:.2f}, dark tail x{k:.2f}')
-        pre_in=['-ss',f'{ss:.3f}']
-        r=f"clip((T-{PRE+0.05})/0.45,0,1)"; mk="255*max(clip((r(X,Y)-b(X,Y)-3)/6,0,1)*clip((r(X,Y)-14)/8,0,1),clip((r(X,Y)-45)/25,0,1)*clip((Y-135)/20,0,1))"      # every fire-lit pixel, plus white flame cores below the sky
-        vf=(f"setpts='if(lt(T,{pre}),PTS*{k0:.3f},{PRE}/TB+(PTS-{pre}/TB)*{k:.3f})',"+base+",tpad=stop_mode=clone:stop_duration=8,split=3[o][m0][d0];"
-            f"[m0]scale=640:360,format=gbrp,geq=r='{mk}':g='{mk}':b='{mk}',format=gray,gblur=sigma=2.5,scale=1920:1080,format=gray[m];"
-            f"[d0]lutrgb=r='min(val,10+(val-10)*0.05)':g='min(val,10+(val-10)*0.05)':b='min(val,11+(val-11)*0.06)'[dim];[o]split[o1][o2];[o1][dim]blend=all_expr='A*(1-{r})+B*{r}'[dk];[o2][dk][m]maskedmerge")
-    if ti=='Black shapes':   # NO zoom: one fixed frame, using the clip after its own pull-back has finished; the stones run out of the top of frame throughout
-        pre_in=['-ss','3.2']; vf="setpts=1.45*PTS,fps=24,scale=3840:2160,crop=2370:1334:820:455,scale=1920:1080,setsar=1"
-    if ti=='His father': pre_in=['-ss','3.2']; vf='setpts=2.2*PTS,minterpolate=fps=24:mi_mode=blend,'+base   # the hint of a smile begins about 3 s in, well before the fade
+        # two natural renders: A (torches into the water, light dies) then B (the dark that follows), joined with a short dissolve. No grading tricks.
+        A=f'{C}/shot09a.mp4'; Bc=f'{C}/shot09b.mp4'; la=dur(A)-TSS-0.1
+        sh(['-ss',f'{TSS:.3f}','-t',f'{la:.3f}','-i',A,'-i',Bc,'-filter_complex',f"[0:v]{base}[a];[1:v]{base}[b];[a][b]xfade=transition=fade:duration=0.5:offset={la-0.5:.3f},tpad=stop_mode=clone:stop_duration=6,format=yuv420p[o]",'-map','[o]','-t',str(d),'-an','-c:v','libx264','-crf','18','-preset','medium',v]); continue
+    if ti=='Black shapes': vf='fps=24,scale=3840:2160,crop=2370:1334:820:455,scale=1920:1080,setsar=1'    # same fixed framing as before (tops of the stones out of frame); the render itself is locked off
+    if ti=='His father': vf="setpts='if(lt(T,5.5),PTS/1.8,5.5/1.8/TB+(PTS-5.5/TB)*1.56)',minterpolate=fps=24:mi_mode=blend,"+base   # the smile starts about 3 s in and grows gently to the end
+    if ti=='He takes it all in': vf='setpts=1.128*PTS,'+base      # stop before the arms start to come down: hands stay up to the cut
     if ti=='Light in his eyes':
         # only the sunlit skin is held back at first and then released: the light is there on every face at once, very dim, and slowly brightens. Nothing else is graded.
         f="pow(clip((T-0.5)/9,0,1),1.5)"
@@ -52,24 +48,29 @@ if 'audio' not in sys.argv:
     if i==len(L)-1: vf+=f",fade=t=out:st={d-FADE_OUT}:d={FADE_OUT}"
     sh(pre_in+['-i',src,'-t',str(d),'-an','-filter_complex',f'[0:v]{vf},format=yuv420p[o]','-map','[o]','-c:v','libx264','-crf','18','-preset','medium',v])
 for x in L: vparts.append(f"{T}/v{x['n']:02d}.mp4")
+# end title card: fades in after the last shot has faded out
+CARD=8.0
+sh(['-loop','1','-t',str(CARD),'-i',B+'/title_card.png','-vf',f'scale=1920:1080,fps=24,setsar=1,fade=t=in:st=0.6:d=1.6,fade=t=out:st={CARD-1.6}:d=1.6,format=yuv420p','-c:v','libx264','-crf','18','-preset','medium',f'{T}/vcard.mp4'])
+vparts.append(f'{T}/vcard.mp4')
 # ---------- sound ----------
 s=lambda ti: ST[ti]
 W,O,V,BW,MS,SH,SE,BS,TQ,CS,FP,LE,SR,FA,TA,HF=[ST[x['title']] for x in L]
 LAY={  # file: (target mean dB, extra filter, envelope over film time)
  'wind3':(-36,'',[(0,.6),(O,.6),(O+2,1),(TA,1),(TOTAL,1.5)]),
  'crickets2':(-36,'highpass=f=800,',[(0,0),(O-1,0),(O+2,.6),(BW-1,.6),(BW+1,1.7),(MS-1,1.7),(MS+1,.5),(DUNK-1,.5),(DUNK+2,1.1),(FP,1.0),(LE+3,0)]),
- 'torches2':(-32,'',[(0,.9),(BW-1,1),(BW+1,.6),(MS-1,.6),(MS+1,1),(DUNK-0.1,1),(DUNK+0.1,0)]),
- 'march3':(-30,'lowpass=f=300,',[(0,0),(SH-1.5,0),(SH+1.5,1.2),(SE-1,1.2),(SE+1.5,0)]),     # the big march: a deep low rumble only, no shuffling
- 'field3':(-30,'',[(0,0),(SH-1.5,0),(SH+1.5,1.2),(SE-1,1.2),(SE+2,.3),(BS,.3),(BS+4,0)]),
+ 'torches2':(-32,'',[(0,.9),(DUNK-0.1,1),(DUNK+0.1,0)]),
+ 'march':(-35,'lowpass=f=3500,',[(0,0),(BW-0.5,0),(BW+1.5,1),(MS-1.5,1),(MS+0.5,0)]),     # soft footsteps under the boy walking (the earlier ones)
+ 'march3':(-26,'highpass=f=150,',[(0,0),(SH-1.5,0),(SH+1.5,1.2),(SE-1,1.2),(SE+1.5,0)]),     # the big march: thousands walking
+ 'field3':(-28,'',[(0,0),(SH-1.5,0),(SH+1.5,1.2),(SE-1,1.2),(SE+2,.3),(BS,.3),(BS+4,0)]),            # and their torches
  'birds2':(-38,'',[(0,0),(FP,0),(LE,.4),(SR,.8),(TA,1.0),(TOTAL,1.8)]),
 }
 ins=[]; fc=[]; mix=[]; k=0
 for name,(tg,flt,pts) in LAY.items():
     src=f'{SND}/{name}.mp3'; d0=dur(src); g=tg-vol(src); lp=f'{T}/{name}.wav'; one=f'{T}/{name}_loop.wav'
     # a seamless loop: the end of the clip is crossfaded into its own first 2 seconds, then the loop is repeated to the film's length
-    e=d0-0.1; F="aresample=48000,aformat=channel_layouts=stereo"
-    sh(['-i',src,'-i',src,'-i',src,'-filter_complex',f"[0:a]{F},atrim=2:{e-2},asetpts=PTS-STARTPTS[body];[1:a]{F},atrim={e-2}:{e},asetpts=PTS-STARTPTS,afade=t=out:st=0:d=2[tl];[2:a]{F},atrim=0:2,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=2[hd];[tl][hd]amix=inputs=2:normalize=0[x];[body][x]concat=n=2:v=0:a=1[o]",'-map','[o]',one])
-    n=int(TOTAL/(e-2))+2; open(f'{T}/{name}.txt','w').write(f"file '{one}'\n"*n)
+    e=d0-0.1; xf=min(2.0,d0/5); F="aresample=48000,aformat=channel_layouts=stereo"
+    sh(['-i',src,'-i',src,'-i',src,'-filter_complex',f"[0:a]{F},atrim={xf}:{e-xf},asetpts=PTS-STARTPTS[body];[1:a]{F},atrim={e-xf}:{e},asetpts=PTS-STARTPTS,afade=t=out:st=0:d={xf}[tl];[2:a]{F},atrim=0:{xf},asetpts=PTS-STARTPTS,afade=t=in:st=0:d={xf}[hd];[tl][hd]amix=inputs=2:normalize=0[x];[body][x]concat=n=2:v=0:a=1[o]",'-map','[o]',one])
+    n=int(TOTAL/(e-xf))+2; open(f'{T}/{name}.txt','w').write(f"file '{one}'\n"*n)
     sh(['-f','concat','-safe','0','-i',f'{T}/{name}.txt','-t',str(TOTAL),'-af',f"{flt}volume={g:.1f}dB,volume='{env(pts)}':eval=frame",lp])
     ins+=['-i',lp]; mix.append(f'[{k}:a]'); k+=1
 ins+=['-i',f'{SND}/quench.mp3']; fc.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,volume=-5dB,afade=t=out:st=2.6:d=1.4,adelay={int(DUNK*1000)}:all=1[q]"); mix.append('[q]'); k+=1
@@ -81,10 +82,10 @@ for x in L:
     if subprocess.run(['ffprobe','-v','error','-select_streams','a','-show_entries','stream=index','-of','csv=p=0',src],capture_output=True,text=True).stdout.strip()=='': continue
     raw=f"{T}/c{x['n']:02d}.wav"; sh(['-i',src,'-t',str(d),'-vn','-ar','48000','-ac','2',raw]); g=min(12,CLOSE[ti]-vol(raw))
     ins+=['-i',raw]; fc.append(f"[{k}:a]volume={g:.1f}dB,afade=t=in:st=0:d=0.8,afade=t=out:st={d-1.2}:d=1.2,adelay={int(ST[ti]*1000)}:all=1[c{k}]"); mix.append(f'[c{k}]'); k+=1
-fc.append(''.join(mix)+f"amix=inputs={len(mix)}:normalize=0:duration=longest,volume=6dB,afade=t=in:st=0:d={FADE_IN},afade=t=out:st={TOTAL-FADE_OUT}:d={FADE_OUT},alimiter=limit=0.9[out]")
-sh(ins+['-filter_complex',';'.join(fc),'-map','[out]','-t',str(TOTAL),f'{T}/mix.wav'])
+fc.append(''.join(mix)+f"amix=inputs={len(mix)}:normalize=0:duration=longest,volume=6dB,afade=t=in:st=0:d={FADE_IN},afade=t=out:st={TOTAL-FADE_OUT}:d={FADE_OUT},alimiter=limit=0.9,apad=pad_dur={CARD}[out]")
+sh(ins+['-filter_complex',';'.join(fc),'-map','[out]','-t',str(TOTAL+CARD),f'{T}/mix.wav'])
 open(f'{T}/list.txt','w').write(''.join(f"file '{p}'\n" for p in vparts))
-sh(['-f','concat','-safe','0','-i',f'{T}/list.txt','-i',f'{T}/mix.wav','-map','0:v','-map','1:a','-c:v','libx264','-crf','23','-preset','medium','-c:a','aac','-b:a','192k','-t',str(TOTAL),'-movflags','+faststart',B+'/First_Light.mp4'])
+sh(['-f','concat','-safe','0','-i',f'{T}/list.txt','-i',f'{T}/mix.wav','-map','0:v','-map','1:a','-c:v','libx264','-crf','23','-preset','medium','-c:a','aac','-b:a','192k','-t',str(TOTAL+CARD),'-movflags','+faststart',B+'/First_Light.mp4'])
 print('film',dur(B+'/First_Light.mp4'))
 for x in L:
     a=ST[x['title']]; d=x['seconds']; print(f"{x['n']:2d} {x['title'][:28]:28s} start {vol(f'{T}/mix.wav',a,2):6.1f}  mid {vol(f'{T}/mix.wav',a+d/2-1,2):6.1f}  end {vol(f'{T}/mix.wav',a+d-2,2):6.1f} dB")
