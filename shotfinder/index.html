@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>First Light Shot Finder</title>
+<meta name="claude:search" content="A 3D previs viewfinder for one shot of a short film: a man's head and a burning torch lit only by the flame. Orbit and zoom the camera, choose a lens, swing the torch arm and capture frames. Record a camera move as a take, play it back and save it so it can be turned into a video. Like a virtual camera or storyboard tool.">
 <style>
 /* A previs viewfinder for shot 1: only the father's head and the torch. 16:9 frame, lens chips, torch-entry slider, captured strip. */
 :root{color-scheme:dark;--bg:#0b0c11;--panel:#14161e;--line:#2a2d3a;--ink:#ece4d3;--mute:#a69f92;--amber:#e8913a;--gold:#f2c35a}
@@ -56,7 +57,10 @@ input[type=range]{width:150px;accent-color:var(--amber)}
  <div class="grp"><span class="lbl">Work light</span><input type="range" id="work" min="0" max="100" value="0" aria-label="Work light"></div>
  <div class="grp"><button id="grid">Thirds</button><button class="go" id="cap">Capture frame</button><span id="msg"></span></div>
 </div>
-<p class="help">Drag to orbit around him. Scroll or pinch to move closer. Right-drag to slide the camera. The torch is the only light; raise the work light to see while you set up, then drop it to zero.</p>
+<div class="band">
+ <div class="grp"><span class="lbl">Camera move</span><button class="go" id="rec">Record move</button><button id="ply" disabled>Play take</button><button id="send" disabled>Send take to Claude</button><span id="rmsg" class="lbl"></span></div>
+</div>
+<p class="help"><b>To record a move:</b> press Record move, then do the move: drag, scroll, slide the arm or press Play swing. Press Stop (it stops by itself at 15 seconds). Play take shows it again. Send take to Claude saves it so Claude can turn it into a video clip. Drag to orbit around him. Scroll or pinch to move closer. Right-drag to slide the camera. The torch is the only light; raise the work light to see while you set up, then drop it to zero.</p>
 <div id="empty">No frames yet. Find a frame and press Capture.</div>
 <div class="strip" id="strip"></div>
 <h2 style="font-size:17px;margin:26px 0 10px">Previs clips · shot 1</h2>
@@ -194,9 +198,32 @@ function frame(now){
  $('hud').textContent=`${lens}mm  ·  ${(cam.position.distanceTo(head.position)*100).toFixed(0)} cm  ·  ${dir.y>=0?'up':'down'} ${Math.abs(Math.round(Math.asin(dir.y)*180/Math.PI))}°  ·  ${presetName}`}
 function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  if(!recording){
-  if(sug){const t=(now-sugT0)/1000;applySug(sug,Math.min(t,sug.dur),now);if(t>sug.dur){sug=null;controls.enabled=true}}
-  else{if(playing){pt+=dt/1.6;tt=Math.max(0,Math.min(1,pt));$('tt').value=tt*1000;if(pt>=1)playing=false}fireK=1;controls.update();frame(now)}}
+  if(replay!==null){const t=(now-replay)/1000;fireK=1;setSt(stAt(take,Math.min(t,take.dur)));frame(now);if(t>take.dur){replay=null;controls.enabled=true;$('rmsg').textContent='Take: '+take.dur.toFixed(1)+' s'}}
+  else if(sug){const t=(now-sugT0)/1000;applySug(sug,Math.min(t,sug.dur),now);if(t>sug.dur){sug=null;controls.enabled=true}}
+  else{if(playing){pt+=dt/1.6;tt=Math.max(0,Math.min(1,pt));$('tt').value=tt*1000;if(pt>=1)playing=false}fireK=1;controls.update();frame(now);
+   if(rec){const e=(now-recT0)/1000;while(take.frames.length<=e*take.fps)take.frames.push(st());$('rmsg').textContent='Recording '+e.toFixed(1)+' s';if(e>=15)stopRec()}}}
  requestAnimationFrame(tick)}
+/* ---- record a camera move: 24 samples a second of camera, lens, arm and torch ---- */
+let take=null,rec=false,recT0=0,replay=null;
+try{take=JSON.parse(localStorage.getItem('sfTake')||'null')}catch(e){}
+const r4=v=>+(+v).toFixed(4);
+const st=()=>({p:cam.position.toArray().map(r4),t:controls.target.toArray().map(r4),f:lens,tt:r4(tt),lit,pose:pose()});
+function setSt(s){cam.position.fromArray(s.p);controls.target.fromArray(s.t);cam.lookAt(controls.target);if(s.f!==lens)setLens(s.f);tt=s.tt;lit=s.lit;$('tt').value=tt*1000;$('aR').value=s.pose.r;$('aS').value=s.pose.f;$('aE').value=s.pose.e;$('aT').value=s.pose.t}
+function stAt(tk,t){const n=tk.frames.length,x=Math.max(0,Math.min(n-1,t*tk.fps)),i=Math.floor(x),j=Math.min(n-1,i+1),k=x-i,a=tk.frames[i],b=tk.frames[j],m=(u,w)=>u.map((v,q)=>v+(w[q]-v)*k);
+ return {p:m(a.p,b.p),t:m(a.t,b.t),f:a.f,tt:a.tt+(b.tt-a.tt)*k,lit:a.lit,pose:a.pose}}
+function recUI(){const ok=!!(take&&take.frames&&take.frames.length>1);$('ply').disabled=!ok||rec;$('send').disabled=!ok||rec;$('rec').textContent=rec?'Stop':'Record move';$('rec').classList.toggle('on',rec);if(ok&&!rec)$('rmsg').textContent='Take: '+take.dur.toFixed(1)+' s'}
+function stopRec(){rec=false;take.dur=(take.frames.length-1)/take.fps;try{localStorage.setItem('sfTake',JSON.stringify(take))}catch(e){}recUI()}
+$('rec').onclick=()=>{if(rec){stopRec();return}replay=null;sug=null;controls.enabled=true;take={fps:24,frames:[],made:new Date().toLocaleString()};rec=true;recT0=performance.now();recUI()};
+$('ply').onclick=()=>{if(take&&take.frames.length>1){replay=performance.now();controls.enabled=false}};
+$('send').onclick=async()=>{const b=$('send');b.disabled=true;$('rmsg').textContent='Saving the take...';
+ try{const db=await claude.use('db');if(!db)throw new Error('Saving is not available in this view');
+  const c=document.createElement('canvas');c.width=480;c.height=270;setSt(take.frames[0]);renderer.render(scene,cam);c.getContext('2d').drawImage(renderer.domElement,0,0,480,270);
+  await db.doc('takes/t'+Date.now()).set({made:take.made,fps:take.fps,dur:take.dur,frames:JSON.stringify(take.frames),first:c.toDataURL('image/jpeg',.7)});
+  $('rmsg').textContent='Sent. Tell Claude in a comment that the take is ready.'}
+ catch(e){$('rmsg').textContent='Could not save: '+(e&&e.message||e)}
+ b.disabled=false};
+window.renderTake=(tk,t)=>{recording=true;fireK=1;setSt(stAt(tk,t));frame(t*1000)};
+recUI();
 new ResizeObserver(size).observe(vf);size();setLens(85);preset(0);requestAnimationFrame(tick);
 </script>
 </body>
