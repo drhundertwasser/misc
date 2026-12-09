@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Light Shot Finder</title>
+<meta name="claude:search" content="A 3D previs viewfinder for one shot of a short film: a man's head and a burning torch lit only by the flame. Orbit and zoom the camera, choose a lens, swing the torch arm and capture frames. Record a camera move as a take, play it back and save it so it can be turned into a video. Like a virtual camera or storyboard tool.">
+<style>
+/* A previs viewfinder for shot 1: only the father's head and the torch. 16:9 frame, lens chips, torch-entry slider, captured strip. */
+:root{color-scheme:dark;--bg:#0b0c11;--panel:#14161e;--line:#2a2d3a;--ink:#ece4d3;--mute:#a69f92;--amber:#e8913a;--gold:#f2c35a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:14px max(2vw,12px) 40px}
+h1{font-size:20px;margin:0 0 10px;letter-spacing:.02em}
+.vf{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--line);overflow:hidden;touch-action:none}
+.vf canvas{width:100%;height:100%;display:block}
+.hud{position:absolute;left:10px;bottom:8px;font:12px ui-monospace,monospace;color:#cfc6b4;text-shadow:0 1px 2px #000;pointer-events:none}
+.thirds{position:absolute;inset:0;pointer-events:none;display:none;background:
+ linear-gradient(90deg,transparent calc(33.33% - .5px),#fff3 calc(33.33% - .5px),#fff3 calc(33.33% + .5px),transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),#fff3 calc(66.66% - .5px),#fff3 calc(66.66% + .5px),transparent calc(66.66% + .5px)),
+ linear-gradient(0deg,transparent calc(33.33% - .5px),#fff3 calc(33.33% - .5px),#fff3 calc(33.33% + .5px),transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),#fff3 calc(66.66% - .5px),#fff3 calc(66.66% + .5px),transparent calc(66.66% + .5px))}
+.vf.g .thirds{display:block}
+.band{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:var(--panel);border:1px solid var(--line);border-top:0;padding:10px 12px}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lbl{color:var(--mute);font-size:13px;margin-right:2px}
+button{background:#1d2029;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px 11px;font:inherit;font-size:14px;cursor:pointer;min-height:36px}
+button:hover{border-color:#4a4f63}
+button.on{background:var(--gold);color:#1a1408;border-color:var(--gold)}
+button.go{background:var(--amber);color:#1a1006;border-color:var(--amber);font-weight:600}
+input[type=range]{width:150px;accent-color:var(--amber)}
+.help{color:var(--mute);font-size:13px;margin:8px 0 16px}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.shot{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.shot img{width:100%;aspect-ratio:16/9;display:block;cursor:pointer}
+.shot .row{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;font-size:13px}
+.shot span{display:block;padding:0 8px 8px;color:var(--mute);font-size:12px}
+.shot button{min-height:28px;padding:2px 8px;font-size:12px}
+#empty{color:var(--mute);font-size:14px}
+#msg{color:var(--gold);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Shot 1 · father and torch</h1>
+<div class="vf g" id="vf"><div class="thirds"></div><div class="hud" id="hud"></div></div>
+<div class="band">
+ <div class="grp"><span class="lbl">Start from</span><span id="presets" class="grp"></span></div>
+ <div class="grp"><span class="lbl">Lens</span><span id="lenses" class="grp"></span></div>
+</div>
+<div class="band">
+ <div class="grp"><span class="lbl">Arm swing</span><input type="range" id="tt" min="0" max="1000" value="1000" aria-label="Arm swing, from lowered to pose"><button class="go" id="play">Play swing</button><button id="lit" class="on">Torch lit</button></div>
+</div>
+<div class="band">
+ <div class="grp"><span class="lbl">Arm up</span><input type="range" id="aR" min="0" max="175" value="70" aria-label="Arm raise"></div>
+ <div class="grp"><span class="lbl">Arm forward</span><input type="range" id="aS" min="-40" max="130" value="35" aria-label="Arm forward"></div>
+ <div class="grp"><span class="lbl">Elbow</span><input type="range" id="aE" min="0" max="150" value="60" aria-label="Elbow bend"></div>
+ <div class="grp"><span class="lbl">Torch tilt</span><input type="range" id="aT" min="-70" max="70" value="5" aria-label="Torch tilt"></div>
+ <div class="grp"><span class="lbl">Work light</span><input type="range" id="work" min="0" max="100" value="0" aria-label="Work light"></div>
+ <div class="grp"><button id="grid">Thirds</button><button class="go" id="cap">Capture frame</button><span id="msg"></span></div>
+</div>
+<div class="band">
+ <div class="grp"><span class="lbl">Camera move</span><button class="go" id="rec">Record move</button><button id="ply" disabled>Play take</button><button id="send" disabled>Send take to Claude</button><span id="rmsg" class="lbl"></span></div>
+</div>
+<p class="help"><b>To record a move:</b> press Record move, then do the move: drag, scroll, slide the arm or press Play swing. Press Stop (it stops by itself at 15 seconds). Play take shows it again. Send take to Claude saves it so Claude can turn it into a video clip. Drag to orbit around him. Scroll or pinch to move closer. Right-drag to slide the camera. The torch is the only light; raise the work light to see while you set up, then drop it to zero.</p>
+<div id="empty">No frames yet. Find a frame and press Capture.</div>
+<div class="strip" id="strip"></div>
+<h2 style="font-size:17px;margin:26px 0 10px">Previs clips · shot 1</h2>
+<div class="strip" style="grid-template-columns:repeat(auto-fill,minmax(340px,1fr))">
+ <div class="shot"><video src="clips/shot01_swing_in.mp4" controls playsinline preload="metadata" style="width:100%;display:block;aspect-ratio:16/9;background:#000"></video><div class="row"><b>Swing in</b></div><span>85mm on his face, slow push. Black, then the torch arcs up and his face burns out of the dark.</span></div>
+ <div class="shot"><video src="clips/shot01_flame_leads.mp4" controls playsinline preload="metadata" style="width:100%;display:block;aspect-ratio:16/9;background:#000"></video><div class="row"><b>Flame leads</b></div><span>24mm, low behind the torch. The camera rides up with the flame until his face fills the frame from below.</span></div>
+ <div class="shot"><video src="clips/shot01_light_first.mp4" controls playsinline preload="metadata" style="width:100%;display:block;aspect-ratio:16/9;background:#000"></video><div class="row"><b>Light first</b></div><span>135mm on his eyes, nearly still. Black; the light arrives before anything else moves.</span></div>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="head.js"></script>
+<script src="body.js"></script>
+<script>
+const $=id=>document.getElementById(id),V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const vf=$('vf');
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.shadowMap.enabled=true;renderer.localClippingEnabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+vf.prepend(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0);
+const cam=new THREE.PerspectiveCamera(20,16/9,.01,50);
+const controls=new THREE.OrbitControls(cam,renderer.domElement);controls.enableDamping=true;controls.target.set(0,1.62,0);
+
+/* ---- the father: rigged body (three.js Xbot) with a scanned head on top. Faces +z, his right arm is at -x ---- */
+const head=new THREE.Group();head.position.set(0,1.645,0);scene.add(head);
+const fleshM=new THREE.MeshStandardMaterial({color:0xa07458,roughness:.62,clippingPlanes:[new THREE.Plane(V(0,1,0),-1.43)]});
+/* scanned head (Lee Perry-Smith, CC BY 3.0, Infinite Realities), scaled to real size, cut off at the neck */
+new THREE.GLTFLoader().parse(Uint8Array.from(atob(window.HEAD_B64),c=>c.charCodeAt(0)).buffer,'',g=>{
+ const m=g.scene.children[0];m.material=fleshM;m.castShadow=m.receiveShadow=true;
+ const box=new THREE.Box3().setFromObject(m),sz=box.getSize(new THREE.Vector3()),c=box.getCenter(new THREE.Vector3());
+ const k=.58/sz.y;m.scale.multiplyScalar(k);m.position.set(-c.x*k,-box.max.y*k+.13,-c.z*k);head.add(m)});
+const B={},REST={};
+new THREE.GLTFLoader().parse(Uint8Array.from(atob(window.BODY_B64),c=>c.charCodeAt(0)).buffer,'',g=>{
+ g.scene.traverse(n=>{if(n.isMesh){n.material=n.name==='Beta_Joints'?new THREE.MeshStandardMaterial({color:0x2b2118,roughness:1}):new THREE.MeshStandardMaterial({color:0x4a3a2a,roughness:.95});n.castShadow=n.receiveShadow=true;n.frustumCulled=false}
+  if(n.isBone){B[n.name.replace('mixamorig','')]=n;REST[n.name.replace('mixamorig','')]=n.quaternion.clone()}});
+ B.Head.scale.setScalar(.001);scene.add(g.scene);
+});
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(8,8),new THREE.MeshStandardMaterial({color:0x2a2218,roughness:1}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+/* point a bone so that its child lies along a world direction */
+const _a=V(0,0,0),_b=V(0,0,0),_q=new THREE.Quaternion(),_w=new THREE.Quaternion(),_p=new THREE.Quaternion();
+function aim(bone,child,dir){bone.updateWorldMatrix(true,true);bone.getWorldPosition(_a);child.getWorldPosition(_b);
+ _q.setFromUnitVectors(_b.sub(_a).normalize(),dir);bone.getWorldQuaternion(_w);bone.parent.getWorldQuaternion(_p);
+ bone.quaternion.copy(_p.invert().multiply(_q.multiply(_w)));bone.updateWorldMatrix(false,true)}
+const D=Math.PI/180;
+function armDirs(raise,fwd,elbow){ // his right arm
+ const h=V(-Math.cos(fwd*D),0,Math.sin(fwd*D));const up=V(0,-Math.cos(raise*D),0).addScaledVector(h,Math.sin(raise*D)).normalize();
+ let ax=new THREE.Vector3().crossVectors(up,V(.35,.5,.8).normalize());if(ax.lengthSq()<1e-4)ax.set(1,0,0);ax.normalize();
+ return [up,up.clone().applyAxisAngle(ax,elbow*D)]}
+/* ---- torch ---- */
+const torch=new THREE.Group();scene.add(torch);
+const wood=new THREE.MeshStandardMaterial({color:0x3a2616,roughness:.9});
+const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.014,.018,.6,10),wood);shaft.position.y=-.3;shaft.castShadow=true;torch.add(shaft);
+const bind=new THREE.Mesh(new THREE.CylinderGeometry(.03,.024,.1,12),new THREE.MeshStandardMaterial({color:0x2a1c10,roughness:1,emissive:0x331100}));torch.add(bind);
+const fl=[];[[.035,.2,0xffd27a,.95],[.055,.3,0xff8a2a,.45],[.08,.4,0xff5a10,.18]].forEach(([r,h,c,o])=>{const m=new THREE.Mesh(new THREE.ConeGeometry(r,h,14,1,true),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));m.position.y=.05+h/2;torch.add(m);fl.push(m)});
+const fire=new THREE.PointLight(0xff8c3a,0,4,2);fire.position.y=.12;fire.castShadow=true;fire.shadow.mapSize.set(1024,1024);fire.shadow.bias=-.002;fire.shadow.normalBias=.004;fire.shadow.camera.near=.02;torch.add(fire);
+const work=new THREE.HemisphereLight(0x8090a8,0x201810,0);scene.add(work);
+
+let tt=1,lit=true;
+const pose=()=>({r:+$('aR').value,f:+$('aS').value,e:+$('aE').value,t:+$('aT').value});
+const LOW={r:8,f:10,e:12,t:-25};
+function poseArm(t){ if(!B.RightArm)return;
+ const P=pose(),e=t*t*(3-2*t),L=(a,b)=>a+(b-a)*e;
+ for(const k in REST)B[k].quaternion.copy(REST[k]);
+ const [u,f]=armDirs(L(LOW.r,P.r),L(LOW.f,P.f),L(LOW.e,P.e));
+ aim(B.RightArm,B.RightForeArm,u);aim(B.RightForeArm,B.RightHand,f);
+ aim(B.LeftArm,B.LeftForeArm,V(.25,-1,.05).normalize());aim(B.LeftForeArm,B.LeftHand,V(.2,-1,.35).normalize());
+ const hand=V(0,0,0);B.RightHand.getWorldPosition(hand);hand.addScaledVector(f,.07);
+ const tilt=L(LOW.t,P.t)*D,axis=V(1,0,0);const tu=V(0,1,0).applyAxisAngle(axis,tilt).applyAxisAngle(V(0,0,1),-.15*e);
+ torch.quaternion.setFromUnitVectors(V(0,1,0),tu);torch.position.copy(hand).addScaledVector(tu,.22);
+}
+/* ---- lenses and presets ---- */
+const LENSES=[14,24,35,50,85,100,135];let lens=85;
+const fovFor=f=>2*Math.atan(12/f)*180/Math.PI; // vertical fov, 24mm-tall gate
+function setLens(f){lens=f;cam.fov=fovFor(f);cam.updateProjectionMatrix();document.querySelectorAll('#lenses button').forEach(b=>b.classList.toggle('on',+b.dataset.f===f))}
+$('lenses').innerHTML=LENSES.map(f=>`<button data-f="${f}">${f}</button>`).join('');
+$('lenses').onclick=e=>{const b=e.target.closest('button');if(b){setLens(+b.dataset.f);presetName='Free'}};
+const PRESETS=[
+ {n:'Face fills frame',p:[.1,1.61,.72],t:[.01,1.605,.06],f:85},
+ {n:'From below',p:[.05,1.34,.34],t:[0,1.62,0],f:24},
+ {n:'Profile, hard',p:[.6,1.61,.1],t:[0,1.605,.02],f:100},
+ {n:'Eyes only',p:[.03,1.62,.42],t:[0,1.615,.07],f:135},
+ {n:'Whole body',p:[.9,1.1,3.2],t:[0,1.0,0],f:35}];
+$('presets').innerHTML=PRESETS.map((p,i)=>`<button data-i="${i}">${p.n}</button>`).join('');
+let presetName='';
+function preset(i){const p=PRESETS[i];cam.position.set(...p.p);controls.target.set(...p.t);setLens(p.f);controls.update();presetName=p.n;document.querySelectorAll('#presets button').forEach((b,k)=>b.classList.toggle('on',k===i))}
+$('presets').onclick=e=>{const b=e.target.closest('button');if(b)preset(+b.dataset.i)};
+controls.addEventListener('start',()=>{presetName='Free';document.querySelectorAll('#presets button').forEach(b=>b.classList.remove('on'))});
+$('lit').onclick=()=>{lit=!lit;$('lit').classList.toggle('on',lit)};
+$('tt').oninput=e=>{tt=e.target.value/1000;playing=false};
+$('work').oninput=e=>work.intensity=e.target.value/100*1.2;
+$('grid').onclick=()=>{vf.classList.toggle('g');$('grid').classList.toggle('on',vf.classList.contains('g'))};$('grid').classList.add('on');
+let playing=false,pt=0;$('play').onclick=()=>{playing=true;pt=-.5};
+
+/* ---- capture strip ---- */
+let shots=JSON.parse(localStorage.getItem('sf2')||'[]');
+const save=()=>{try{localStorage.setItem('sf2',JSON.stringify(shots))}catch(e){$('msg').textContent='Storage full: remove some frames'}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function drawStrip(){$('empty').style.display=shots.length?'none':'block';$('strip').innerHTML=shots.map((s,i)=>`<div class="shot"><img src="${s.img}" alt="Frame ${i+1}" data-i="${i}"><div class="row"><b>Frame ${i+1}</b><button data-del="${i}">Remove</button></div><span>${esc(s.d)}</span></div>`).join('')}
+function size(){const w=vf.clientWidth,h=vf.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+function desc(){const dir=new THREE.Vector3();cam.getWorldDirection(dir);const dist=cam.position.distanceTo(head.position);const tilt=Math.round(Math.asin(dir.y)*180/Math.PI);
+ return `${lens}mm · ${(dist*100).toFixed(0)} cm from face · ${tilt>=0?'up':'down'} ${Math.abs(tilt)}° · arm ${Object.entries(pose()).map(([k,v])=>k+v).join(' ')} · swing ${Math.round(tt*100)}%`}
+$('cap').onclick=()=>{renderer.render(scene,cam);const c=document.createElement('canvas');c.width=480;c.height=270;c.getContext('2d').drawImage(renderer.domElement,0,0,480,270);
+ shots.push({img:c.toDataURL('image/jpeg',.82),d:desc(),p:cam.position.toArray(),t:controls.target.toArray(),f:lens,tt,pose:pose()});save();drawStrip();$('msg').textContent='Captured frame '+shots.length};
+$('strip').onclick=e=>{const d=e.target.dataset;if(d.del!==undefined){shots.splice(+d.del,1);save();drawStrip()}else if(d.i!==undefined){const s=shots[+d.i];cam.position.set(...s.p);controls.target.set(...s.t);setLens(s.f);if(s.pose){$('aR').value=s.pose.r;$('aS').value=s.pose.f;$('aE').value=s.pose.e;$('aT').value=s.pose.t}tt=s.tt;$('tt').value=tt*1000;controls.update();presetName='Frame '+(+d.i+1)}};
+drawStrip();
+
+/* ---- loop ---- */
+let last=performance.now();
+/* ---- suggested shots: scripted camera, lens, arm swing and flame ---- */
+const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)};
+const FACE=V(0,1.6,.08),TP={r:30,f:-10,e:105,t:-20};
+const SUG=[
+ {n:'Swing in',dur:5,swing:[.7,2.3],hand:.0025,at:t=>({p:V(.08,1.6,.8).lerp(V(.06,1.6,.66),ease(t/5)),tg:V(-.05,1.6,.06),f:85})},
+ {n:'Flame leads',dur:5,swing:[.6,3.4],hand:.006,at:(t,fp)=>{const e=ease((t-2.2)/2.4);return {p:fp.clone().add(V(.12,-.1,.3)).lerp(V(-.02,1.42,.42),e),tg:fp.clone().lerp(FACE,ease((t-1.2)/2.6)),f:24}}},
+ {n:'Light first',dur:6,swing:[.6,4.2],hand:.0012,at:()=>({p:V(.03,1.62,.58),tg:V(0,1.615,.07),f:135})}];
+$('presets').insertAdjacentHTML('afterend',' <span class="grp"><span class="lbl">Suggested shots</span>'+SUG.map((x,i)=>`<button class="go" data-s="${i}">${x.n}</button>`).join('')+'</span>');
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sug=SUG[+b.dataset.s];sugT0=performance.now();controls.enabled=false;presetName=sug.n});
+let sug=null,sugT0=0,fireK=1,recording=false;
+const hh=(t,k)=>V(Math.sin(t*1.7+k)+.6*Math.sin(t*4.3+2*k),Math.sin(t*1.3+3+k)+.5*Math.sin(t*3.7+k),.5*Math.sin(t*2.1+k));
+function applySug(s,t,now){
+ $('aR').value=TP.r;$('aS').value=TP.f;$('aE').value=TP.e;$('aT').value=TP.t;lit=true;
+ tt=ease((t-s.swing[0])/(s.swing[1]-s.swing[0]));$('tt').value=tt*1000;fireK=clamp((t-s.swing[0])/.3);
+ poseArm(tt);const fp=V(0,0,0);fire.getWorldPosition(fp);const st=s.at(t,fp);
+ cam.position.copy(st.p).addScaledVector(hh(t,0),s.hand);const tg=st.tg.clone().addScaledVector(hh(t,5),s.hand*.6);
+ controls.target.copy(tg);cam.lookAt(tg);if(st.f!==lens)setLens(st.f);frame(now)}
+window.renderSug=(i,t)=>{recording=true;applySug(SUG[i],t,t*1000)};
+function frame(now){
+ poseArm(tt);
+ const fl1=(1+.15*Math.sin(now/53)+.1*Math.sin(now/31+1))*(fireK<1?.6+.8*fireK:1),on=lit&&fireK>0;
+ fire.intensity=on?1.4*fl1*fireK:0;fl.forEach((m,i)=>{m.visible=on;const k=Math.max(.05,fireK);m.scale.set((1+.1*Math.sin(now/40+i))*k,fl1*k,(1+.1*Math.cos(now/47+i))*k)});
+ renderer.render(scene,cam);
+ const dir=new THREE.Vector3();cam.getWorldDirection(dir);
+ $('hud').textContent=`${lens}mm  ·  ${(cam.position.distanceTo(head.position)*100).toFixed(0)} cm  ·  ${dir.y>=0?'up':'down'} ${Math.abs(Math.round(Math.asin(dir.y)*180/Math.PI))}°  ·  ${presetName}`}
+function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(!recording){
+  if(replay!==null){const t=(now-replay)/1000;fireK=1;setSt(stAt(take,Math.min(t,take.dur)));frame(now);if(t>take.dur){replay=null;controls.enabled=true;$('rmsg').textContent='Take: '+take.dur.toFixed(1)+' s'}}
+  else if(sug){const t=(now-sugT0)/1000;applySug(sug,Math.min(t,sug.dur),now);if(t>sug.dur){sug=null;controls.enabled=true}}
+  else{if(playing){pt+=dt/1.6;tt=Math.max(0,Math.min(1,pt));$('tt').value=tt*1000;if(pt>=1)playing=false}fireK=1;controls.update();frame(now);
+   if(rec){const e=(now-recT0)/1000;while(take.frames.length<=e*take.fps)take.frames.push(st());$('rmsg').textContent='Recording '+e.toFixed(1)+' s';if(e>=15)stopRec()}}}
+ requestAnimationFrame(tick)}
+/* ---- record a camera move: 24 samples a second of camera, lens, arm and torch ---- */
+let take=null,rec=false,recT0=0,replay=null;
+try{take=JSON.parse(localStorage.getItem('sfTake')||'null')}catch(e){}
+const r4=v=>+(+v).toFixed(4);
+const st=()=>({p:cam.position.toArray().map(r4),t:controls.target.toArray().map(r4),f:lens,tt:r4(tt),lit,pose:pose()});
+function setSt(s){cam.position.fromArray(s.p);controls.target.fromArray(s.t);cam.lookAt(controls.target);if(s.f!==lens)setLens(s.f);tt=s.tt;lit=s.lit;$('tt').value=tt*1000;$('aR').value=s.pose.r;$('aS').value=s.pose.f;$('aE').value=s.pose.e;$('aT').value=s.pose.t}
+function stAt(tk,t){const n=tk.frames.length,x=Math.max(0,Math.min(n-1,t*tk.fps)),i=Math.floor(x),j=Math.min(n-1,i+1),k=x-i,a=tk.frames[i],b=tk.frames[j],m=(u,w)=>u.map((v,q)=>v+(w[q]-v)*k);
+ return {p:m(a.p,b.p),t:m(a.t,b.t),f:a.f,tt:a.tt+(b.tt-a.tt)*k,lit:a.lit,pose:a.pose}}
+function recUI(){const ok=!!(take&&take.frames&&take.frames.length>1);$('ply').disabled=!ok||rec;$('send').disabled=!ok||rec;$('rec').textContent=rec?'Stop':'Record move';$('rec').classList.toggle('on',rec);if(ok&&!rec)$('rmsg').textContent='Take: '+take.dur.toFixed(1)+' s'}
+function stopRec(){rec=false;take.dur=(take.frames.length-1)/take.fps;try{localStorage.setItem('sfTake',JSON.stringify(take))}catch(e){}recUI()}
+$('rec').onclick=()=>{if(rec){stopRec();return}replay=null;sug=null;controls.enabled=true;take={fps:24,frames:[],made:new Date().toLocaleString()};rec=true;recT0=performance.now();recUI()};
+$('ply').onclick=()=>{if(take&&take.frames.length>1){replay=performance.now();controls.enabled=false}};
+$('send').onclick=async()=>{const b=$('send');b.disabled=true;$('rmsg').textContent='Saving the take...';
+ try{const db=await claude.use('db');if(!db)throw new Error('Saving is not available in this view');
+  const c=document.createElement('canvas');c.width=480;c.height=270;setSt(take.frames[0]);renderer.render(scene,cam);c.getContext('2d').drawImage(renderer.domElement,0,0,480,270);
+  await db.doc('takes/t'+Date.now()).set({made:take.made,fps:take.fps,dur:take.dur,frames:JSON.stringify(take.frames),first:c.toDataURL('image/jpeg',.7)});
+  $('rmsg').textContent='Sent. Tell Claude in a comment that the take is ready.'}
+ catch(e){$('rmsg').textContent='Could not save: '+(e&&e.message||e)}
+ b.disabled=false};
+window.renderTake=(tk,t)=>{recording=true;fireK=1;setSt(stAt(tk,t));frame(t*1000)};
+recUI();
+new ResizeObserver(size).observe(vf);size();setLens(85);preset(0);requestAnimationFrame(tick);
+</script>
+</body>
+</html>
