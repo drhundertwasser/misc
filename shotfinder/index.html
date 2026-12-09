@@ -36,12 +36,20 @@ input[type=range]{width:150px;accent-color:var(--amber)}
 .shot button{min-height:28px;padding:2px 8px;font-size:12px}
 #empty{color:var(--mute);font-size:14px}
 #msg{color:var(--gold);font-size:13px}
+.h2{font-size:17px;margin:22px 0 8px}
+.band.top{border-top:1px solid var(--line)}
+.th{width:80px;aspect-ratio:16/9;border:1px solid var(--line);border-radius:4px;cursor:pointer;display:block}
+.th[hidden],#tk[hidden],#recb[hidden]{display:none}
+select,input[type=text]{background:#1d2029;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px 9px;font:inherit;font-size:14px;min-height:36px}
+button:disabled{opacity:.45;cursor:default}
+#recb{position:absolute;top:10px;left:12px;font:600 15px ui-monospace,monospace;color:#fff;background:#c22;padding:3px 10px;border-radius:5px;pointer-events:none}
+#recb.cd{background:#0009;font-size:64px;top:50%;left:50%;transform:translate(-50%,-50%);padding:6px 30px}
 </style>
 </head>
 <body>
 <div class="wrap">
 <h1>Shot 1 · father and torch</h1>
-<div class="vf g" id="vf"><div class="thirds"></div><div class="hud" id="hud"></div></div>
+<div class="vf g" id="vf"><div class="thirds"></div><div id="recb" hidden></div><div class="hud" id="hud"></div></div>
 <div class="band">
  <div class="grp"><span class="lbl">Start from</span><span id="presets" class="grp"></span></div>
  <div class="grp"><span class="lbl">Lens</span><span id="lenses" class="grp"></span></div>
@@ -57,10 +65,22 @@ input[type=range]{width:150px;accent-color:var(--amber)}
  <div class="grp"><span class="lbl">Work light</span><input type="range" id="work" min="0" max="100" value="0" aria-label="Work light"></div>
  <div class="grp"><button id="grid">Thirds</button><button class="go" id="cap">Capture frame</button><span id="msg"></span></div>
 </div>
-<div class="band">
- <div class="grp"><span class="lbl">Camera move</span><button class="go" id="rec">Record move</button><button id="ply" disabled>Play take</button><button id="send" disabled>Send take to Claude</button><span id="rmsg" class="lbl"></span></div>
+<h2 class="h2">Make a camera move</h2>
+<div class="band top">
+ <div class="grp"><span class="lbl"><b>1 · Start and end</b></span>
+  <button id="setA">Set start</button><img id="thA" class="th" alt="Start frame" hidden>
+  <button id="setB">Set end</button><img id="thB" class="th" alt="End frame" hidden></div>
+ <div class="grp"><label class="lbl" for="len">Length</label><select id="len"><option>3</option><option>5</option><option selected>7</option><option>10</option><option>15</option></select><span class="lbl">seconds</span>
+  <select id="ez" aria-label="Speed"><option value="1">Ease in and out</option><option value="0">Constant speed</option></select>
+  <button class="go" id="mk" disabled>Preview move</button></div>
+ <div class="grp"><span class="lbl">or record it by hand</span><button id="rec">Record freehand</button></div>
 </div>
-<p class="help"><b>To record a move:</b> press Record move, then do the move: drag, scroll, slide the arm or press Play swing. Press Stop (it stops by itself at 15 seconds). Play take shows it again. Send take to Claude saves it so Claude can turn it into a video clip. Drag to orbit around him. Scroll or pinch to move closer. Right-drag to slide the camera. The torch is the only light; raise the work light to see while you set up, then drop it to zero.</p>
+<div class="band" id="tk" hidden>
+ <div class="grp"><span class="lbl"><b>2 · Your take</b></span><button id="ply">Play</button><input type="range" id="scr" min="0" max="1000" value="0" aria-label="Scrub through the take" style="width:220px"><span id="rmsg" class="lbl"></span><button id="vid">Save as video</button></div>
+ <div class="grp" style="flex:1 1 100%"><span class="lbl"><b>3 · Send</b></span><input id="note" type="text" maxlength="600" placeholder="Optional note for Claude: what should happen in this shot?" style="flex:1 1 300px"><button class="go" id="send">Send to Claude</button></div>
+ <div id="smsg" style="flex:1 1 100%;color:var(--gold);font-size:13px" role="status"></div>
+</div>
+<p class="help"><b>Easiest way to make a move:</b> frame the first picture and press Set start. Frame the last picture (move the camera, change the lens, slide the arm) and press Set end. Pick a length and press Preview move: the page glides smoothly from one to the other. <b>Freehand</b> records whatever you do live after a 3-second countdown; press Stop when done. When you like the take, press Send to Claude: it saves the move and tells Claude in one step. Drag to orbit around him. Scroll or pinch to move closer. Right-drag to slide the camera. The torch is the only light; raise the work light to see while you set up, then drop it to zero.</p>
 <div id="empty">No frames yet. Find a frame and press Capture.</div>
 <div class="strip" id="strip"></div>
 <h2 style="font-size:17px;margin:26px 0 10px">Previs clips · shot 1</h2>
@@ -198,32 +218,60 @@ function frame(now){
  $('hud').textContent=`${lens}mm  ·  ${(cam.position.distanceTo(head.position)*100).toFixed(0)} cm  ·  ${dir.y>=0?'up':'down'} ${Math.abs(Math.round(Math.asin(dir.y)*180/Math.PI))}°  ·  ${presetName}`}
 function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  if(!recording){
-  if(replay!==null){const t=(now-replay)/1000;fireK=1;setSt(stAt(take,Math.min(t,take.dur)));frame(now);if(t>take.dur){replay=null;controls.enabled=true;$('rmsg').textContent='Take: '+take.dur.toFixed(1)+' s'}}
+  if(replay!==null){const t=(now-replay)/1000;fireK=1;setSt(stAt(take,Math.min(t,take.dur)));frame(now);$('scr').value=Math.min(1,t/take.dur)*1000;if(t>take.dur){replay=null;controls.enabled=true;const d=replayDone;replayDone=null;d&&d()}}
   else if(sug){const t=(now-sugT0)/1000;applySug(sug,Math.min(t,sug.dur),now);if(t>sug.dur){sug=null;controls.enabled=true}}
   else{if(playing){pt+=dt/1.6;tt=Math.max(0,Math.min(1,pt));$('tt').value=tt*1000;if(pt>=1)playing=false}fireK=1;controls.update();frame(now);
-   if(rec){const e=(now-recT0)/1000;while(take.frames.length<=e*take.fps)take.frames.push(st());$('rmsg').textContent='Recording '+e.toFixed(1)+' s';if(e>=15)stopRec()}}}
+   if(rec){const e=(now-recT0)/1000,rb=$('recb');
+    if(e<0){rb.className='cd';rb.textContent=Math.ceil(-e)}
+    else{rb.className='';rb.textContent='REC '+e.toFixed(1)+' s';while(take.frames.length<=e*take.fps)take.frames.push(st());if(e>=15)stopRec()}}}}
  requestAnimationFrame(tick)}
-/* ---- record a camera move: 24 samples a second of camera, lens, arm and torch ---- */
-let take=null,rec=false,recT0=0,replay=null;
-try{take=JSON.parse(localStorage.getItem('sfTake')||'null')}catch(e){}
+/* ---- camera moves: a take is 24 samples a second of camera, lens, arm and torch. Made from a start and an end, or recorded by hand ---- */
+let take=null,rec=false,recT0=0,replay=null,replayDone=null,A=null,Bs=null;
+try{take=JSON.parse(localStorage.getItem('sfTake')||'null');const ab=JSON.parse(localStorage.getItem('sfAB')||'{}');A=ab.A||null;Bs=ab.B||null}catch(e){}
 const r4=v=>+(+v).toFixed(4);
 const st=()=>({p:cam.position.toArray().map(r4),t:controls.target.toArray().map(r4),f:lens,tt:r4(tt),lit,pose:pose()});
-function setSt(s){cam.position.fromArray(s.p);controls.target.fromArray(s.t);cam.lookAt(controls.target);if(s.f!==lens)setLens(s.f);tt=s.tt;lit=s.lit;$('tt').value=tt*1000;$('aR').value=s.pose.r;$('aS').value=s.pose.f;$('aE').value=s.pose.e;$('aT').value=s.pose.t}
-function stAt(tk,t){const n=tk.frames.length,x=Math.max(0,Math.min(n-1,t*tk.fps)),i=Math.floor(x),j=Math.min(n-1,i+1),k=x-i,a=tk.frames[i],b=tk.frames[j],m=(u,w)=>u.map((v,q)=>v+(w[q]-v)*k);
- return {p:m(a.p,b.p),t:m(a.t,b.t),f:a.f,tt:a.tt+(b.tt-a.tt)*k,lit:a.lit,pose:a.pose}}
-function recUI(){const ok=!!(take&&take.frames&&take.frames.length>1);$('ply').disabled=!ok||rec;$('send').disabled=!ok||rec;$('rec').textContent=rec?'Stop':'Record move';$('rec').classList.toggle('on',rec);if(ok&&!rec)$('rmsg').textContent='Take: '+take.dur.toFixed(1)+' s'}
-function stopRec(){rec=false;take.dur=(take.frames.length-1)/take.fps;try{localStorage.setItem('sfTake',JSON.stringify(take))}catch(e){}recUI()}
-$('rec').onclick=()=>{if(rec){stopRec();return}replay=null;sug=null;controls.enabled=true;take={fps:24,frames:[],made:new Date().toLocaleString()};rec=true;recT0=performance.now();recUI()};
-$('ply').onclick=()=>{if(take&&take.frames.length>1){replay=performance.now();controls.enabled=false}};
-$('send').onclick=async()=>{const b=$('send');b.disabled=true;$('rmsg').textContent='Saving the take...';
- try{const db=await claude.use('db');if(!db)throw new Error('Saving is not available in this view');
-  const c=document.createElement('canvas');c.width=480;c.height=270;setSt(take.frames[0]);renderer.render(scene,cam);c.getContext('2d').drawImage(renderer.domElement,0,0,480,270);
-  await db.doc('takes/t'+Date.now()).set({made:take.made,fps:take.fps,dur:take.dur,frames:JSON.stringify(take.frames),first:c.toDataURL('image/jpeg',.7)});
-  $('rmsg').textContent='Sent. Tell Claude in a comment that the take is ready.'}
- catch(e){$('rmsg').textContent='Could not save: '+(e&&e.message||e)}
- b.disabled=false};
+function setSt(s){cam.position.fromArray(s.p);controls.target.fromArray(s.t);cam.lookAt(controls.target);if(s.f!==lens)setLens(s.f);tt=s.tt;lit=s.lit;$('lit').classList.toggle('on',lit);$('tt').value=tt*1000;$('aR').value=s.pose.r;$('aS').value=s.pose.f;$('aE').value=s.pose.e;$('aT').value=s.pose.t}
+/* blend two states: the camera swings around its target instead of cutting straight through, the lens zooms evenly */
+function mix(a,b,k){const ta=V(...a.t),tb=V(...b.t),oa=new THREE.Spherical().setFromVector3(V(...a.p).sub(ta)),ob=new THREE.Spherical().setFromVector3(V(...b.p).sub(tb)),L=(x,y)=>x+(y-x)*k;
+ let d=ob.theta-oa.theta;d=((d+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
+ const t=ta.lerp(tb,k),p=V(0,0,0).setFromSpherical(new THREE.Spherical(L(oa.radius,ob.radius),L(oa.phi,ob.phi),oa.theta+d*k)).add(t);
+ return {p:p.toArray().map(r4),t:t.toArray().map(r4),f:r4(Math.exp(L(Math.log(a.f),Math.log(b.f)))),tt:r4(L(a.tt,b.tt)),lit:k<.5?a.lit:b.lit,pose:{r:r4(L(a.pose.r,b.pose.r)),f:r4(L(a.pose.f,b.pose.f)),e:r4(L(a.pose.e,b.pose.e)),t:r4(L(a.pose.t,b.pose.t))}}}
+function stAt(tk,t){const n=tk.frames.length,x=Math.max(0,Math.min(n-1,t*tk.fps)),i=Math.floor(x),j=Math.min(n-1,i+1);return mix(tk.frames[i],tk.frames[j],x-i)}
+function thumb(s){const keep=st();setSt(s);frame(performance.now());const c=document.createElement('canvas');c.width=160;c.height=90;c.getContext('2d').drawImage(renderer.domElement,0,0,160,90);setSt(keep);return c.toDataURL('image/jpeg',.7)}
+function keepTake(){try{localStorage.setItem('sfTake',JSON.stringify(take))}catch(e){}}
+function recUI(){const ok=!!(take&&take.frames&&take.frames.length>1&&!rec);$('tk').hidden=!ok;$('mk').disabled=!(A&&Bs)||rec;$('rec').textContent=rec?'Stop':'Record freehand';$('rec').classList.toggle('on',rec);$('recb').hidden=!rec;
+ if(ok)$('rmsg').textContent=take.dur.toFixed(1)+' s · '+(take.kind==='ab'?'start to end':'freehand')}
+function abUI(){[['thA',A],['thB',Bs]].forEach(([id,s])=>{const im=$(id);im.hidden=!s;if(s)im.src=s.img});try{localStorage.setItem('sfAB',JSON.stringify({A,B:Bs}))}catch(e){}recUI()}
+$('setA').onclick=()=>{A=st();A.img=thumb(A);abUI();$('smsg').textContent=''};
+$('setB').onclick=()=>{Bs=st();Bs.img=thumb(Bs);abUI();$('smsg').textContent=''};
+$('thA').onclick=()=>{replay=null;setSt(A);controls.update()};$('thB').onclick=()=>{replay=null;setSt(Bs);controls.update()};
+function play(){if(take&&take.frames.length>1){sug=null;playing=false;replay=performance.now();controls.enabled=false}}
+$('mk').onclick=()=>{const dur=+$('len').value,n=dur*24,ez=$('ez').value==='1',fr=[];for(let i=0;i<=n;i++)fr.push(mix(A,Bs,ez?ease(i/n):i/n));
+ take={fps:24,dur,kind:'ab',frames:fr,made:new Date().toLocaleString()};keepTake();recUI();$('smsg').textContent='';play()};
+function stopRec(){rec=false;if(take.frames.length<2){take=null;try{take=JSON.parse(localStorage.getItem('sfTake')||'null')}catch(e){}}else{take.dur=(take.frames.length-1)/take.fps;keepTake()}recUI()}
+$('rec').onclick=()=>{if(rec){stopRec();return}replay=null;sug=null;controls.enabled=true;take={fps:24,kind:'free',frames:[],made:new Date().toLocaleString()};rec=true;recT0=performance.now()+3000;$('smsg').textContent='';recUI()};
+$('ply').onclick=play;
+$('scr').oninput=e=>{if(!take)return;replay=null;replayDone=null;controls.enabled=true;setSt(stAt(take,e.target.value/1000*take.dur));controls.update()};
+const cap=n=>{try{return window.claude?claude.use(n).catch(()=>null):Promise.resolve(null)}catch(e){return Promise.resolve(null)}};
+/* send: save the take where Claude can read it, then post a comment that brings Claude in */
+$('send').onclick=async()=>{const b=$('send'),say=m=>$('smsg').textContent=m;if(!take)return;b.disabled=true;say('Sending...');
+ const note=$('note').value.trim(),id='t'+Date.now();let cm=null,anchor=null;
+ try{cm=await cap('comments');if(cm&&await cm.canSendToClaude()==='available')anchor=await cm.anchorFor($('tk'));else cm=null}catch(e){cm=null}
+ try{const db=await cap('db');if(!db)throw new Error('saving is not available in this view');
+  await db.doc('takes/'+id).set({made:take.made,fps:take.fps,dur:take.dur,kind:take.kind||'free',note,frames:JSON.stringify(take.frames.map(({img,...f})=>f))})}
+ catch(e){say('Could not save the take: '+(e&&e.message||e));b.disabled=false;return}
+ let told=false;if(cm){try{await cm.sendToClaude({anchor,text:('New take ready: '+take.dur.toFixed(1)+' s, '+(take.kind==='ab'?'start to end':'freehand')+' ('+id+').'+(note?' Note: '+note:'')).slice(0,1500)});told=true}catch(e){}}
+ say(told?'Sent at '+new Date().toLocaleTimeString()+'. Claude has been told and will answer in the comments.':'Saved at '+new Date().toLocaleTimeString()+'. One more step: leave a comment on this page saying the take is ready, so Claude knows.');b.disabled=false};
+/* save the take as a video file, recorded from the viewfinder while it plays */
+$('vid').onclick=async()=>{const say=m=>$('smsg').textContent=m,b=$('vid');if(!take||!window.MediaRecorder){say('This browser cannot record video.');return}
+ const dl=await cap('downloads');if(!dl){say('Saving files is not available in this view.');return}
+ const mime=['video/mp4','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));if(!mime){say('This browser cannot record video.');return}
+ b.disabled=true;say('Recording the take...');const ch=[],mr=new MediaRecorder(renderer.domElement.captureStream(30),{mimeType:mime,videoBitsPerSecond:8e6});
+ mr.ondataavailable=e=>e.data.size&&ch.push(e.data);
+ mr.onstop=async()=>{try{await dl.save({filename:'shot01_take.'+(mime==='video/mp4'?'mp4':'webm'),data:new Blob(ch,{type:mime})});say('Video saved.')}catch(e){say(e&&e.code==='declined'?'Not saved.':'Could not save the video.')}b.disabled=false};
+ mr.start();play();replayDone=()=>setTimeout(()=>mr.stop(),150)};
 window.renderTake=(tk,t)=>{recording=true;fireK=1;setSt(stAt(tk,t));frame(t*1000)};
-recUI();
+abUI();
 new ResizeObserver(size).observe(vf);size();setLens(85);preset(0);requestAnimationFrame(tick);
 </script>
 </body>
