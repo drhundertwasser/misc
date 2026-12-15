@@ -1,0 +1,69 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-15T00:29:51Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "How I made First Light inside Claude",
+ "order": [
+  "cover",
+  "goal",
+  "way",
+  "way2",
+  "hub",
+  "need",
+  "fal",
+  "key",
+  "live",
+  "open",
+  "open2",
+  "story",
+  "rules",
+  "page",
+  "first",
+  "cast",
+  "cast2",
+  "cast4",
+  "stills",
+  "video",
+  "need2",
+  "edit",
+  "notes",
+  "need3",
+  "finder",
+  "end"
+ ],
+ "cover": "cover",
+ "sections": {
+  "s1": {
+   "description": "Setup: Claude as the hub and the API key.",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "The real conversation: first message, story, cast, stills, video, sound.",
+   "start": "open"
+  },
+  "s3": {
+   "description": "Directing by notes, the Shot Finder, and what to try yourself.",
+   "start": "notes"
+  }
+ },
+ "faces": {
+  "cinzel": {
+   "family": "Cinzel",
+   "href": "https://fonts.googleapis.com/css2?family=Cinzel:wght@400..700&family=EB+Garamond:wght@400;600&display=swap"
+  },
+  "eb-garamond": {
+   "family": "EB Garamond",
+   "href": "https://fonts.googleapis.com/css2?family=Cinzel:wght@400..700&family=EB+Garamond:wght@400;600&display=swap"
+  }
+ },
+ "designSystems": []
+}
