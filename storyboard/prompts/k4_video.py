@@ -1,10 +1,13 @@
 # Renders on the newer video model (Kling 4.0 image-to-video), which makes ONE take of up to 30 seconds
 # and accepts a start picture, an end picture and pictures in between.
 # Usage: python3 k4_video.py <job> [<job> ...]
+#        python3 k4_video.py finish <draft job>     (turns an approved cheap draft into the full-quality clip)
+# A job marked draft=True runs on Kling 4.5 Preview in its cheap low-resolution Draft Mode (start and end picture only, no pictures in between).
+# The draft comes back with a draft id, kept in clips/kling_l/<out>.draft.txt; 'finish' sends that id back within 14 days and gets the same take at full quality.
 # Each job writes clips/kling_l/<out>.mp4 (and the words used as <out>.txt). It never touches a clip that is in the film.
 # This model has no "negative prompt" and no sound switch, so everything it must not do is written into the words.
 import json,os,sys,time,base64,subprocess,urllib.request
-K=os.environ['FAL_KEY']; B='/home/user/misc/storyboard'; S='/tmp/claude-0/s/493982551386/scratchpad'; EP='kling/v4/image-to-video'
+K=os.environ['FAL_KEY']; B='/home/user/misc/storyboard'; S='/tmp/claude-0/s/493982551386/scratchpad'; EP='kling/v4/image-to-video'; EP45='kling/v4.5-preview/image-to-video'; FIN='kling/v4.5-preview/draft-to-video'
 STYLE=(" STYLE: documentary footage on grainy 16mm film. One single continuous unbroken take with no cut. The camera is on a heavy tripod, completely static and locked off for the whole shot: "
        "no pan, no tilt, no zoom, no push in, no pull back, no drift, no shake. Real-time natural motion, never slow motion and never sped up. Neolithic Britain 2500 BC, deep night. "
        "The people are weathered, grave and unsmiling, hushed and reverent, like a congregation at a rite. Nobody speaks, nobody smiles, nobody looks at the camera. "
@@ -35,7 +38,10 @@ TORCHWALK=("One unbroken 30-second take. "
        "19 to 23 seconds: all together, in one single slow shared movement, everyone rises to their feet at the same moment and the same unhurried speed, leaving the dead torches lying where they are with their heads in the water. "
        "23 to 30 seconds: all together they turn away from the water and walk slowly and silently away from the camera toward the black standing stones, like a procession, their backs to us. "
        "Nobody hurries, nobody looks back, nobody looks toward the camera, nobody picks up a torch. They are still walking away when the shot ends. Once the fire is out the picture stays dark, lit only by starlight.")
+PINS=" The shot begins exactly as @image_1 and ends exactly as @image_2."
 J={
+# cheap draft of the same 30-second take (start: torches lit; end: the last frame of the original shot, everyone walking away toward the stones)
+'torch30d':dict(out='shot09_k45_draft',dur=30,draft=True,start=B+'/stills/k/shot13.jpg',end=B+'/stills/r8/shot09_walk_end.jpg',p=TORCHWALK+PINS),
 # start: torches lit; in between: bowed in the dark, then every face lifted; end: the last frame of the original shot, everyone walking away toward the stones
 'torch30':dict(out='shot09_k4_walk',dur=30,start=B+'/stills/k/shot13.jpg',mid=[B+'/stills/r8/shot09_k0.jpg',B+'/stills/r8/k1a.jpg'],end=B+'/stills/r8/shot09_walk_end.jpg',p=TORCHWALK),
 # start: torches lit; in between: every face lifted (still kneeling); end: everyone standing, faces up
@@ -48,14 +54,20 @@ def uri(p,tag):
     t=f'{S}/k4v_{tag}.jpg'; subprocess.run(['ffmpeg','-y','-loglevel','error','-i',p,'-vf','scale=1920:1080','-q:v','2',t],check=True)
     return 'data:image/jpeg;base64,'+base64.b64encode(open(t,'rb').read()).decode()
 sf=S+'/k4_video_state.json'; st=json.load(open(sf)) if os.path.exists(sf) else {}
+if sys.argv[1:2]==['finish']:
+    # full-quality version of an approved draft: the same take, finished at 1080p. Writes clips/kling_l/<out>_full.mp4
+    k=sys.argv[2]; o=J[k]['out']; did=json.load(open(f"{B}/clips/kling_l/{o}.draft.txt"))['draft_id']; fk=k+'_full'
+    if fk not in st or st[fk]['done']=='error':
+        r=req('https://queue.fal.run/'+FIN,{'draft_id':did}); st[fk]={'status_url':r['status_url'],'response_url':r['response_url'],'done':False}; json.dump(st,open(sf,'w')); print('submitted',fk,flush=True)
+    J[fk]=dict(out=o+'_full'); sys.argv[1:]=[fk]
 for k in sys.argv[1:]:
     j=J[k]
     if k in st and st[k]['done'] in (False,True): continue      # never pay for the same job twice
     p=j['p']+j.get('style',STYLE); assert len(p)<26000,(k,len(p)); open(f"{B}/clips/kling_l/{j['out']}.txt",'w').write(p)
-    d={'prompt':p,'start_image_url':uri(j['start'],k+'s'),'duration':j['dur'],'resolution':'1080p'}
+    d={'prompt':p,'start_image_url':uri(j['start'],k+'s'),'duration':j['dur'],'resolution':'480p' if j.get('draft') else '1080p'}
     if j.get('mid'): d['middle_image_urls']=[uri(m,f'{k}m{i}') for i,m in enumerate(j['mid'])]
     if j.get('end'): d['end_image_url']=uri(j['end'],k+'e')
-    r=req('https://queue.fal.run/'+EP,d); st[k]={'status_url':r['status_url'],'response_url':r['response_url'],'done':False}; json.dump(st,open(sf,'w')); print('submitted',k,flush=True)
+    r=req('https://queue.fal.run/'+(EP45 if j.get('draft') else EP),d); st[k]={'status_url':r['status_url'],'response_url':r['response_url'],'done':False}; json.dump(st,open(sf,'w')); print('submitted',k,flush=True)
 while any(st[k]['done'] is False for k in sys.argv[1:]):
     for k in sys.argv[1:]:
         if st[k]['done'] is not False: continue
@@ -64,7 +76,9 @@ while any(st[k]['done'] is False for k in sys.argv[1:]):
             if s=='COMPLETED':
                 r=req(st[k]['response_url'])
                 if 'video' not in r: print('failed',k,json.dumps(r)[:600],flush=True); st[k]['done']='error'; json.dump(st,open(sf,'w')); continue
-                urllib.request.urlretrieve(r['video']['url'],f"{B}/clips/kling_l/{J[k]['out']}.mp4"); st[k]['done']=True; json.dump(st,open(sf,'w')); print('done',k,flush=True)
+                urllib.request.urlretrieve(r['video']['url'],f"{B}/clips/kling_l/{J[k]['out']}.mp4")
+                if r.get('draft_id'): open(f"{B}/clips/kling_l/{J[k]['out']}.draft.txt",'w').write(json.dumps({'draft_id':r['draft_id'],'draft_expires_at':r.get('draft_expires_at')}))
+                st[k]['done']=True; json.dump(st,open(sf,'w')); print('done',k,flush=True)
         except Exception as e:
             m=str(e)[:300]; print('err',k,m,flush=True)
             if '422' in m or '400' in m:
