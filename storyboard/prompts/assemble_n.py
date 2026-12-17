@@ -3,11 +3,11 @@
 #   wind (whole film), crickets (night, featured under the boy walking, back after the torches go out), torch crackle (until the dunk),
 #   many soft footsteps (while they walk), a silent crowd breathing and rustling (from the big march on, never dies), dawn birds (from first light, growing to the end),
 #   ONE quench at the dunk. Kling's own sound is used only on the intimate close shots, levelled and faded at both ends. No crowd noise from Kling anywhere.
-import json,math,os,re,subprocess,sys
+import json,os,re,subprocess,sys
 B='/home/user/misc/storyboard'; C=B+'/clips/kling_l'; SND=B+'/sound'; T='/tmp/claude-0/s/493982551386/scratchpad/asm'; os.makedirs(T,exist_ok=True)
 L=json.load(open(B+'/stills/l/shotlist.json'))
 for x in L:
-    if x['title']=='The torches go out': x['seconds']=20.8     # was 20: the rise at the end is eased in, and the row is held standing for a moment before the cut
+    if x['title']=='The torches go out': x['seconds']=15     # was 20: the shot is now ONE render with no joins, and a render is 15 seconds at most
 FADE_IN=1.5; FADE_OUT=3.0; PRE=3.0     # PRE: the torches are dunked this many seconds into their shot
 ONLY=[int(a) for a in sys.argv[1:] if a.isdigit()]     # rebuild the picture of these shots only
 def sh(a): subprocess.run(['ffmpeg','-y','-loglevel','error']+a,check=True)
@@ -18,10 +18,7 @@ def vol(f,ss=None,t=None):
 def dunk_time(v):
     e=subprocess.run(['ffmpeg','-hide_banner','-i',v,'-vf','fps=8,signalstats,metadata=print:key=lavfi.signalstats.YAVG','-f','null','-'],capture_output=True,text=True).stderr
     y=[float(x) for x in re.findall(r'YAVG=([\d.]+)',e)]; best=max(range(8,len(y)-4),key=lambda i:sum(y[i-4:i])-sum(y[i:i+4])); return best/8.0
-def rgb(p,n):   # average red, green and blue of frame n of a clip
-    raw=subprocess.run(['ffmpeg','-v','error','-i',p,'-vf',f"select=eq(n\\,{n}),scale=480:270",'-vsync','0','-frames:v','1','-pix_fmt','rgb24','-f','rawvideo','-'],capture_output=True).stdout
-    return [sum(raw[k::3])/(len(raw)/3) for k in range(3)]
-RITE9='shot09_rite'; RISE9='shot09_rise'    # the torch shot's renders after the dunk: the shared lift of faces, and everyone rising
+TORCH9='shot09_one'    # the torch shot's render
 def env(p):
     e=str(p[-1][1])
     for (t0,v0),(t1,v1) in reversed(list(zip(p,p[1:]))): e=f"if(lt(t,{t1}),{v0}+({v1-v0})*(t-{t0})/({t1-t0}),{e})"
@@ -31,7 +28,7 @@ ST={}; t=0.0
 for x in L: ST[x['title']]=t; t+=x['seconds']
 TOTAL=t; vparts=[]
 CARD=11.6      # 10 s held, then a 1.6 s fade out
-TD=dunk_time(f'{C}/shot09a.mp4'); TSS=max(0.0,TD-PRE); DUNK=ST['The torches go out']+(TD-TSS); print(f'torches: plunge at {TD:.2f} s in clip A -> {TD-TSS:.2f} s into the shot')
+TD=dunk_time(f'{C}/{TORCH9}.mp4'); TSS=max(0.0,TD-PRE); DUNK=ST['The torches go out']+(TD-TSS); print(f'torches: plunge at {TD:.2f} s in the clip -> {TD-TSS:.2f} s into the shot')
 if 'audio' not in sys.argv:
   for i,x in enumerate(L):
     n=x['n']; d=x['seconds']; ti=x['title']; src=f'{C}/shot{n:02d}.mp4'; v=f'{T}/v{n:02d}.mp4'
@@ -40,21 +37,9 @@ if 'audio' not in sys.argv:
     if ti=='His family in the sun': vf+=f",eq=eval=frame:brightness='-0.06+0.08*t/{d}'"      # very slow, slight brightening
     # (a lift of the father's hand and forearm in this shot was tried and dropped: the shot is graded exactly as in the earlier cut)
     if ti=='The torches go out':
-        # One continuous piece of action from three renders. Each one starts on the exact frame where the one before it ends, so nothing changes at a join.
-        # A: torches into the water, the light dies, and everyone stays bowed and motionless (the whole clip, to A_OUT).
-        # D: they stay bowed, then every face lifts to the sky together and holds (starts on A's frame at A_OUT, ends on a key picture). E: all rise as one and stand (starts on D's last frame).
-        # Nothing is moving but smoke and water at either join. Each join is a 6-frame blend from the outgoing clip's last frame, and D and E are matched in level
-        # to the frame they start on (a render comes back a touch darker than the picture it was started from).
-        A=f'{C}/shot09a.mp4'; Dc=f'{C}/{RITE9}.mp4'; Ec=f'{C}/{RISE9}.mp4'; A_OUT=7.0; D_OUT=8.0; X=0.25
-        a=rgb(A,round(A_OUT*24)); d0=rgb(Dc,0); gd=[a[k]/d0[k] for k in range(3)]; dn=rgb(Dc,round(D_OUT*24)); e0=rgb(Ec,0); ge=[gd[k]*dn[k]/e0[k] for k in range(3)]
-        cm=lambda g: f"colorchannelmixer=rr={g[0]:.4f}:gg={g[1]:.4f}:bb={g[2]:.4f}"; print('torch shot level match',[round(x,3) for x in gd],[round(x,3) for x in ge])
-        hold=f"tpad=stop_mode=clone:stop_duration={X}"
-        # E is eased in: it starts at S0 of normal speed and reaches full speed after R seconds of the render, so the rise begins gently out of the stillness
-        # instead of everything starting to move at once on the join (which reads as a splice). Frames in between are blended.
-        S0=0.4; R=1.5; ease=f"setpts='if(lt(T,{R}),{R/(1-S0):.4f}*log(({S0}+{(1-S0)/R:.4f}*T)/{S0}),{R/(1-S0)*math.log(1/S0):.4f}+T-{R})/TB',minterpolate=fps=24:mi_mode=blend"
-        sh(['-t',f'{A_OUT:.3f}','-i',A,'-t',f'{D_OUT:.3f}','-i',Dc,'-i',Ec,'-filter_complex',
-            f"[0:v]{base},{hold}[a];[1:v]{base},{cm(gd)},{hold}[d];[2:v]{ease},{base},{cm(ge)}[e];[a][d]xfade=transition=fade:duration={X}:offset={A_OUT:.3f}[ad];[ad][e]xfade=transition=fade:duration={X}:offset={A_OUT+D_OUT:.3f},tpad=stop_mode=clone:stop_duration=2,format=yuv420p[o]",
-            '-map','[o]','-t',str(d),'-an','-c:v','libx264','-crf','18','-preset','medium',v]); continue
+        # ONE render, start to finish, with no joins inside the shot: the torches go into the water together, the light dies, everyone stays bowed and motionless,
+        # then every face lifts to the sky together and holds. (Joined versions were tried and every join showed.)
+        src=f'{C}/{TORCH9}.mp4'
     if ti=='Black shapes': vf='fps=24,scale=3840:2160,crop=2370:1334:820:455,scale=1920:1080,setsar=1'    # same fixed framing as before (tops of the stones out of frame); the render itself is locked off
     if ti=='His father': vf="setpts='if(lt(T,5.5),PTS/1.8,5.5/1.8/TB+(PTS-5.5/TB)*1.56)',minterpolate=fps=24:mi_mode=blend,"+base   # the smile starts about 3 s in and grows gently to the end
     if ti=='He takes it all in': vf='setpts=1.23*PTS,'+base      # stop before the arms start to come down: hands stay up to the cut
