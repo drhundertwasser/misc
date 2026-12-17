@@ -28,7 +28,7 @@ ST={}; t=0.0
 for x in L: ST[x['title']]=t; t+=x['seconds']
 TOTAL=t; vparts=[]
 CARD=11.6      # 10 s held, then a 1.6 s fade out
-TD=dunk_time(f'{C}/{TORCH9}.mp4'); TSS=max(0.0,TD-PRE); DUNK=ST['The torches go out']+(TD-TSS); print(f'torches: plunge at {TD:.2f} s in the clip -> {TD-TSS:.2f} s into the shot')
+TD=dunk_time(f'{C}/{TORCH9}.mp4'); TSS=0.0; DUNK=ST['The torches go out']+(TD-TSS); print(f'torches: plunge at {TD:.2f} s in the clip -> {TD-TSS:.2f} s into the shot')
 if 'audio' not in sys.argv:
   for i,x in enumerate(L):
     n=x['n']; d=x['seconds']; ti=x['title']; src=f'{C}/shot{n:02d}.mp4'; v=f'{T}/v{n:02d}.mp4'
@@ -41,6 +41,7 @@ if 'audio' not in sys.argv:
         # moments, then they stand and walk to the stones) with one change: nobody stirs the dead torches. (Joined versions showed their joins; a version
         # with everyone frozen and moving in unison looked strange and was dropped.)
         src=f'{C}/{TORCH9}.mp4'
+        vf='scale=1920:-2,crop=1920:1080,fps=24,setsar=1'     # this render is 1888x1072: fill the frame without stretching it (5 lines trimmed top and bottom)
     if ti=='Black shapes': vf='fps=24,scale=3840:2160,crop=2370:1334:820:455,scale=1920:1080,setsar=1'    # same fixed framing as before (tops of the stones out of frame); the render itself is locked off
     if ti=='His father': vf="setpts='if(lt(T,5.5),PTS/1.8,5.5/1.8/TB+(PTS-5.5/TB)*1.56)',minterpolate=fps=24:mi_mode=blend,"+base   # the smile starts about 3 s in and grows gently to the end
     if ti=='He takes it all in': vf='setpts=1.23*PTS,'+base      # stop before the arms start to come down: hands stay up to the cut
