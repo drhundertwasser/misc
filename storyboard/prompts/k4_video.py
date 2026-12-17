@@ -22,7 +22,22 @@ TORCH=("The people kneel in a row at the edge of the black water, holding their 
        "Then, in the last part of the shot, all together, in one single slow shared movement, everyone rises to their feet at the same moment and the same unhurried speed, "
        "leaving the dead torches lying in the water, their faces still lifted to the stars. They stand upright in their row, arms at their sides, perfectly still, looking up, until the end of the shot. "
        "Nobody walks, nobody steps away, nobody turns, nobody looks around, nobody looks toward the camera. Once the fire is out the picture stays dark, lit only by starlight.")
+# The torch shot as one take that ends the way the original shot did: they rise and walk away toward the stones.
+# The times are written into the words because this model places the in-between pictures where it likes (in the first take the faces lifted at 8 seconds, not halfway).
+TORCHWALK=("One unbroken 30-second take. "
+       "0 to 3 seconds: the people kneel in a row at the edge of the black water, holding their burning torches just above it, perfectly still; then, all together in one single shared movement, they lower the torches head-first into the water and hold them under. "
+       "3 to 6 seconds: the fire goes out the way real fire does in water: the flames shrink and vanish as they go under, with a burst of steam and grey smoke, and the orange light on the faces and the water dies away "
+       "until only faint cold blue starlight is left. Realistic, natural, physical. From then on there is no fire, no flame, no ember and no glow anywhere, and nothing relights. "
+       "6 to 13 seconds: nothing moves. For seven full seconds the people stay exactly as they are, kneeling, heads bowed over the dark water, hands resting on the dead torches, as still as people at prayer, "
+       "while the last smoke drifts away and the ripples die and the water goes smooth like black glass. Nobody stirs the water, nobody lifts or moves a torch, nobody raises their head, nobody sits back, nobody shifts or fidgets. "
+       "13 to 15 seconds: all together, in one single slow shared movement, every person lifts their face to the night sky, all at the same moment and the same slow speed. Their bodies, arms and hands do not move while their faces lift. "
+       "15 to 19 seconds: they hold perfectly still, kneeling, hands still on the torches, eyes on the stars, mouths closed, grave and solemn. No other movement at all. "
+       "19 to 23 seconds: all together, in one single slow shared movement, everyone rises to their feet at the same moment and the same unhurried speed, leaving the dead torches lying where they are with their heads in the water. "
+       "23 to 30 seconds: all together they turn away from the water and walk slowly and silently away from the camera toward the black standing stones, like a procession, their backs to us. "
+       "Nobody hurries, nobody looks back, nobody looks toward the camera, nobody picks up a torch. They are still walking away when the shot ends. Once the fire is out the picture stays dark, lit only by starlight.")
 J={
+# start: torches lit; in between: bowed in the dark, then every face lifted; end: the last frame of the original shot, everyone walking away toward the stones
+'torch30':dict(out='shot09_k4_walk',dur=30,start=B+'/stills/k/shot13.jpg',mid=[B+'/stills/r8/shot09_k0.jpg',B+'/stills/r8/k1a.jpg'],end=B+'/stills/r8/shot09_walk_end.jpg',p=TORCHWALK),
 # start: torches lit; in between: every face lifted (still kneeling); end: everyone standing, faces up
 'torch25':dict(out='shot09_k4',dur=25,start=B+'/stills/k/shot13.jpg',mid=[B+'/stills/r8/k1a.jpg'],end=B+'/stills/r8/k2c.jpg',p=TORCH),
 }
