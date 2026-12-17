@@ -11,15 +11,17 @@ def line(mask,t,f,y,sp):
     d=ImageDraw.Draw(mask); x=(W-width(t,f,sp))/2
     for c in t: d.text((x,y),c,font=f,fill=255); x+=f.getlength(c)+sp
 mask=Image.new('L',(W,H),0); dim=Image.new('L',(W,H),0)
-line(mask,'FIRST LIGHT',font('Cinzel',104,500),372,16)
-line(mask,'by',font('CormorantGaramond',50,500),520,2)
-line(mask,'PHILIP SHANE',font('Cinzel',62,500),608,12)
-line(dim,'Tools',font('CormorantGaramond',46,700),880,3)
-line(dim,'Claude Opus & Fable  \u2022  Seedream  \u2022  Kling  \u2022  ElevenLabs',font('CormorantGaramond',38,600),956,1.5)
+# Sized to be read on a phone: at 390 px wide the smallest line is still about 12 px tall.
+line(mask,'FIRST LIGHT',font('Cinzel',150,500),150,24)
+line(mask,'by',font('CormorantGaramond',64,500),352,2)
+line(mask,'PHILIP SHANE',font('Cinzel',88,500),448,17)
+line(dim,'Tools',font('CormorantGaramond',66,700),678,4)
+line(dim,'Claude Opus 5.5 & Fable 5.2  \u2022  Seedream 5.5',font('CormorantGaramond',60,600),778,2)
+line(dim,'Kling 3.0  \u2022  ElevenLabs Sound Effects v3',font('CormorantGaramond',60,600),862,2)
 # gold: a soft vertical gradient, lighter at the top of each line
 gold=Image.new('RGB',(W,H)); px=gold.load()
 for y in range(H):
-    k=(y%140)/140.0; c=(int(232-34*k),int(196-40*k),int(120-44*k))
+    k=(y%200)/200.0; c=(int(232-34*k),int(196-40*k),int(120-44*k))
     for x in range(W): px[x,y]=c
 img=Image.new('RGB',(W,H),(0,0,0)); img.paste(gold,(0,0),mask); img.paste(Image.new('RGB',(W,H),(176,146,88)),(0,0),dim)
 img.save(f'{B}/title_card.png'); print('ok')

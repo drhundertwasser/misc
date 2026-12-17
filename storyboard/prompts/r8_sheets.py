@@ -1,0 +1,22 @@
+# Round 8 option sheets (a 2x2 grid of labelled stills). Usage: python3 r8_sheets.py
+from PIL import Image,ImageDraw,ImageFont
+import glob
+B='/home/user/misc/storyboard'; R=B+'/stills/r8'
+ff=[p for p in glob.glob(B+'/fonts/*.ttf') if 'Cormorant' in p] or glob.glob(B+'/fonts/*.ttf'); F=ImageFont.truetype(ff[0],84)
+SHEETS={
+ 'sheet_points':[('Now','shot11_frame0'),('A','p1'),('B','p2'),('C','p3')],
+ 'sheet_sunrise':[('Now','shot13_frame0'),('A','s1'),('B','s2'),('C','s3')],
+ 'sheet_family':[('Now','shot14_frame0'),('A','f3'),('B','f2'),None],
+ 'sheet_hands':[('Now','shot15_frame_late'),('A','t3'),('B','t4'),('To-scale layout used for A','layout_hands')],
+ 'sheet_father':[('The father in the family shot','shot14_frame_end'),('A','l1'),('B','l2'),('C','l3')],
+}
+for name,tiles in SHEETS.items():
+    S=Image.new('RGB',(2560,1440),(0,0,0)); d=ImageDraw.Draw(S)
+    for i,t in enumerate(tiles):
+        if not t: continue
+        x,y=(i%2)*1280,(i//2)*720; lab,fn=t
+        import os
+        p=f'{R}/{fn}.jpg' if os.path.exists(f'{R}/{fn}.jpg') else f'{R}/{fn}.png'
+        S.paste(Image.open(p).convert('RGB').resize((1280,720),Image.LANCZOS),(x,y))
+        d.text((x+27,y+17),lab,font=F,fill=(0,0,0)); d.text((x+24,y+14),lab,font=F,fill=(246,222,150))
+    S.save(f'{R}/{name}.jpg',quality=90); print(name)

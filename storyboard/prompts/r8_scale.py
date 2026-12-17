@@ -1,0 +1,90 @@
+# A to-scale layout of Stonehenge as built (about 2500 BC), drawn in true perspective, so stills can be held to the real proportions.
+# Real sizes (English Heritage): sarsen circle uprights about 4.1 m above ground, 2.1 m wide, 1.1 m thick; lintels 0.8 m thick, so the ring tops out near 4.9 m.
+# Trilithons 6.1 to 7.3 m high in a horseshoe open to the north-east. Heel Stone about 4.7 m, 77 m from the centre. People: about 1.65 m.
+# Usage: python3 r8_scale.py <name> cx cy cz pitch_deg hfov_deg [arms]   -> stills/r8/layout_<name>.png      (y axis = the solstice axis, toward the sunrise)
+import math,random,sys
+from PIL import Image,ImageDraw,ImageFilter
+W,H=1920,1080
+def scene():
+    B=[]  # boxes: (cx,cy,angle,width,thick,z0,z1,taper,kind)
+    R=15.6
+    for k in range(30):
+        a=math.radians((k+0.5)*12); x,y=R*math.sin(a),R*math.cos(a)
+        B.append((x,y,-a,2.1,1.1,0,4.1,0.88,'stone'))
+        a2=math.radians(k*12)+math.radians(12); x2,y2=R*math.sin(a2),R*math.cos(a2)
+        B.append((x2,y2,-a2,3.25,1.0,4.1,4.9,1.0,'lintel'))
+    for ang,r,h in [(57,7.2,5.3),(-57,7.2,5.3),(118,7.0,5.8),(-118,7.0,5.8),(180,7.2,6.5)]:   # five trilithons, uprights then lintel
+        a=math.radians(ang); x,y=r*math.sin(a),r*math.cos(a); tx,ty=math.cos(a),-math.sin(a)
+        for s in (-1.5,1.5): B.append((x+s*tx,y+s*ty,-a,2.4,1.2,0,h,0.85,'stone'))
+        B.append((x,y,-a,5.0,1.2,h,h+0.8,1.0,'lintel'))
+    B.append((2.6,77.0,0.15,2.4,1.6,0,4.7,0.55,'stone'))    # Heel Stone, just right of the sunrise line
+    return B
+def corners(b):
+    x,y,a,w,t,z0,z1,tp,_=b; c,s=math.cos(a),math.sin(a); P=[]
+    for z,k in ((z0,1.0),(z1,tp)):
+        for dx,dy in ((-w/2,-t/2),(w/2,-t/2),(w/2,t/2),(-w/2,t/2)):
+            P.append((x+(dx*c-dy*s)*k,y+(dx*s+dy*c)*k,z))
+    return P
+FACES=[(0,1,2,3),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]
+def render(name,cx,cy,cz,pitch,hfov,arms=True,seed=4,people=None):
+    f=(W/2)/math.tan(math.radians(hfov)/2); ph=math.radians(pitch); cp,sp=math.cos(ph),math.sin(ph)
+    def proj(p):
+        dx,dy,dz=p[0]-cx,p[1]-cy,p[2]-cz; yy=dy*cp+dz*sp; zz=-dy*sp+dz*cp
+        if yy<0.3: return None
+        return (W/2+f*dx/yy,H/2-f*zz/yy,yy)
+    hy=H/2+f*math.tan(ph)        # horizon line
+    img=Image.new('RGB',(W,H)); d=ImageDraw.Draw(img)
+    for y in range(H):           # sky: deep blue falling to orange at the horizon; ground: dark grass
+        if y<hy:
+            k=max(0,min(1,(hy-y)/(H*0.55))); c=(int(235-205*k**0.6),int(120-80*k**0.5),int(60+40*k**0.4))
+        else:
+            k=min(1,(y-hy)/(H-hy+1)); c=(int(60-30*k),int(62-22*k),int(34-12*k))
+        d.line([(0,y),(W,y)],fill=c)
+    sx=W/2+f*math.tan(math.radians(-0.4)); sy=hy-f*math.tan(math.radians(0.9))
+    glow=Image.new('RGB',(W,H),(0,0,0)); g=ImageDraw.Draw(glow)
+    for r,c in ((260,(70,30,8)),(150,(120,55,14)),(80,(200,110,30))): g.ellipse([sx-r,sy-r*0.6,sx+r,sy+r*0.6],fill=c)
+    img=Image.blend(img,Image.composite(Image.new('RGB',(W,H),(255,170,60)),img,glow.convert('L').filter(ImageFilter.GaussianBlur(60))),1.0); d=ImageDraw.Draw(img)
+    d.ellipse([sx-16,sy-16,sx+16,sy+16],fill=(255,236,170))
+    items=[]
+    for b in scene():
+        P=corners(b)
+        for fc in FACES:
+            pts=[proj(P[i]) for i in fc]
+            if any(p is None for p in pts): continue
+            dist=sum(p[2] for p in pts)/4
+            n='top' if fc==(4,5,6,7) else 'side'
+            items.append((dist,'poly',[(p[0],p[1]) for p in pts],n,b[8]))
+    random.seed(seed); ppl=people or []
+    for (px,py,hh) in ppl:
+        a=proj((px,py,0)); t=proj((px,py,hh))
+        if a is None or t is None: continue
+        items.append((a[2],'man',(a,t,hh),None,None))
+    items.sort(key=lambda t:-t[0])
+    for dist,kind,dat,n,k in items:
+        if kind=='poly':
+            fog=min(1,dist/90); base=(44,46,58) if n=='side' else (70,66,66)
+            c=tuple(int(base[i]*(1-fog)+(150,90,60)[i]*fog*0.6) for i in range(3)); d.polygon(dat,fill=c,outline=(18,18,24))
+        else:
+            a,t,hh=dat; h=a[1]-t[1]; x=a[0]; w=h*0.26; col=(16,13,12)
+            d.rectangle([x-w*0.42,a[1]-h*0.47,x-w*0.06,a[1]],fill=col); d.rectangle([x+w*0.06,a[1]-h*0.47,x+w*0.42,a[1]],fill=col)   # legs
+            d.rounded_rectangle([x-w/2,t[1]+h*0.16,x+w/2,a[1]-h*0.42],radius=w*0.2,fill=col)                                          # body
+            d.ellipse([x-h*0.07,t[1],x+h*0.07,t[1]+h*0.15],fill=col)                                                                  # head
+            if arms:
+                for sgn in (-1,1): d.line([(x+sgn*w*0.42,t[1]+h*0.2),(x+sgn*w*0.75,t[1]-h*0.27)],fill=col,width=max(2,int(h*0.055)))
+            else:
+                for sgn in (-1,1): d.line([(x+sgn*w*0.5,t[1]+h*0.2),(x+sgn*w*0.6,t[1]+h*0.55)],fill=col,width=max(2,int(h*0.055)))
+    img.save(f'/home/user/misc/storyboard/stills/r8/layout_{name}.png'); return hy
+def crowd(cy,n,seed):
+    random.seed(seed); P=[]
+    while len(P)<n:
+        x=random.uniform(-7.5,7.5); y=random.uniform(cy+1.6,13.6)
+        if abs(x)>3.4 and 1.5<y<6.5: continue          # keep clear of the two front trilithons
+        if abs(x)<0.9 and y>cy+5: continue             # a clear lane to the sun
+        if math.hypot(x,y)>14.4: continue
+        if any(math.hypot(x-a,y-b)<0.75 for a,b,_ in P): continue
+        P.append((x,y,random.uniform(1.5,1.78)))
+    for x in (-5.6,-3.4,-2.2,2.2,3.5,5.8): P.append((x,math.sqrt(14.6**2-x*x),1.68))      # people right at the foot of the ring, for scale
+    return P
+if __name__=='__main__':
+    n=sys.argv[1]; a=[float(v) for v in sys.argv[2:7]]; arms=(len(sys.argv)>7 and sys.argv[7]=='arms')
+    print('horizon y',round(render(n,*a,arms=arms,people=crowd(a[1],int(sys.argv[8]) if len(sys.argv)>8 else 45,7))))
