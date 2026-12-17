@@ -7,7 +7,7 @@ import json,os,re,subprocess,sys
 B='/home/user/misc/storyboard'; C=B+'/clips/kling_l'; SND=B+'/sound'; T='/tmp/claude-0/s/493982551386/scratchpad/asm'; os.makedirs(T,exist_ok=True)
 L=json.load(open(B+'/stills/l/shotlist.json'))
 for x in L:
-    if x['title']=='The torches go out': x['seconds']=15     # was 20: the shot is now ONE render with no joins, and a render is 15 seconds at most
+    if x['title']=='The torches go out': x['seconds']=20     # ONE render with no joins, 20 seconds like the original shot (the newer video model makes takes this long)
 FADE_IN=1.5; FADE_OUT=3.0; PRE=3.0     # PRE: the torches are dunked this many seconds into their shot
 ONLY=[int(a) for a in sys.argv[1:] if a.isdigit()]     # rebuild the picture of these shots only
 def sh(a): subprocess.run(['ffmpeg','-y','-loglevel','error']+a,check=True)
@@ -18,7 +18,7 @@ def vol(f,ss=None,t=None):
 def dunk_time(v):
     e=subprocess.run(['ffmpeg','-hide_banner','-i',v,'-vf','fps=8,signalstats,metadata=print:key=lavfi.signalstats.YAVG','-f','null','-'],capture_output=True,text=True).stderr
     y=[float(x) for x in re.findall(r'YAVG=([\d.]+)',e)]; best=max(range(8,len(y)-4),key=lambda i:sum(y[i-4:i])-sum(y[i:i+4])); return best/8.0
-TORCH9='shot09_one'    # the torch shot's render
+TORCH9='shot09_k45_nat_draft_full'    # the torch shot's render (approved as a low-resolution draft, then finished at full quality)
 def env(p):
     e=str(p[-1][1])
     for (t0,v0),(t1,v1) in reversed(list(zip(p,p[1:]))): e=f"if(lt(t,{t1}),{v0}+({v1-v0})*(t-{t0})/({t1-t0}),{e})"
@@ -37,8 +37,9 @@ if 'audio' not in sys.argv:
     if ti=='His family in the sun': vf+=f",eq=eval=frame:brightness='-0.06+0.08*t/{d}'"      # very slow, slight brightening
     # (a lift of the father's hand and forearm in this shot was tried and dropped: the shot is graded exactly as in the earlier cut)
     if ti=='The torches go out':
-        # ONE render, start to finish, with no joins inside the shot: the torches go into the water together, the light dies, everyone stays bowed and motionless,
-        # then every face lifts to the sky together and holds. (Joined versions were tried and every join showed.)
+        # ONE render, start to finish, with no joins inside the shot: the shot as it was in the earlier cut (torches into the water, the light dies, a few quiet
+        # moments, then they stand and walk to the stones) with one change: nobody stirs the dead torches. (Joined versions showed their joins; a version
+        # with everyone frozen and moving in unison looked strange and was dropped.)
         src=f'{C}/{TORCH9}.mp4'
     if ti=='Black shapes': vf='fps=24,scale=3840:2160,crop=2370:1334:820:455,scale=1920:1080,setsar=1'    # same fixed framing as before (tops of the stones out of frame); the render itself is locked off
     if ti=='His father': vf="setpts='if(lt(T,5.5),PTS/1.8,5.5/1.8/TB+(PTS-5.5/TB)*1.56)',minterpolate=fps=24:mi_mode=blend,"+base   # the smile starts about 3 s in and grows gently to the end
@@ -60,7 +61,7 @@ s=lambda ti: ST[ti]
 W,O,V,BW,MS,SH,SE,BS,TQ,CS,FP,LE,SR,FA,TA,HF=[ST[x['title']] for x in L]
 LAY={  # file: (target mean dB, extra filter, envelope over film time)
  'wind3':(-36,'',[(0,.6),(O,.6),(O+2,1),(TA,1),(TOTAL,1.5)]),
- 'crickets2':(-36,'highpass=f=800,',[(0,0),(O-1,0),(O+2,.6),(BW-1,.6),(BW+1,1.7),(MS-1,1.7),(MS+1,.5),(DUNK-1,.5),(DUNK+0.5,.08),(DUNK+4.5,.08),(DUNK+10,1.1),(FP,1.0),(LE+3,0)]),     # a hush after the torches hiss out, then the night comes back as the faces lift to the stars
+ 'crickets2':(-36,'highpass=f=800,',[(0,0),(O-1,0),(O+2,.6),(BW-1,.6),(BW+1,1.7),(MS-1,1.7),(MS+1,.5),(DUNK-1,.5),(DUNK+0.5,.08),(DUNK+4.5,.08),(DUNK+10,1.1),(FP,1.0),(LE+3,0)]),     # a hush after the torches hiss out, then the night comes back as they stand and walk to the stones
  'torches2':(-32,'',[(0,.9),(DUNK-0.1,1),(DUNK+0.1,0)]),
  'march':(-35,'lowpass=f=3500,',[(0,0),(BW-0.5,0),(BW+1.5,1),(MS-1.5,1),(MS+0.5,0)]),     # soft footsteps under the boy walking (the earlier ones)
  'walk_opt_C':(-42.4,'',[(0,0),(SH-1.5,0),(SH+1.5,1.2),(SE-1,1.2),(SE+1.5,0)]),     # the big walk: many separate walkers layered, mostly the brush of grass, no beat and no single walker. Kept very low (9 dB under the level it was auditioned at)
