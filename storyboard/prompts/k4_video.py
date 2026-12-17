@@ -3,7 +3,8 @@
 # Usage: python3 k4_video.py <job> [<job> ...]
 #        python3 k4_video.py finish <draft job>     (turns an approved cheap draft into the full-quality clip)
 # A job marked draft=True runs on Kling 4.5 Preview in its cheap low-resolution Draft Mode (start and end picture only, no pictures in between).
-# The draft comes back with a draft id, kept in clips/kling_l/<out>.draft.txt; 'finish' sends that id back within 14 days and gets the same take at full quality.
+# The draft comes back with a draft id, kept in the session scratch folder (not in the project); 'finish' sends that id back and gets the same take at full quality.
+# The documentation says a draft can be finished within 14 days, but the first draft came back stamped to expire ONE HOUR after it was made, so finish promptly.
 # Each job writes clips/kling_l/<out>.mp4 (and the words used as <out>.txt). It never touches a clip that is in the film.
 # This model has no "negative prompt" and no sound switch, so everything it must not do is written into the words.
 import json,os,sys,time,base64,subprocess,urllib.request
@@ -56,7 +57,7 @@ def uri(p,tag):
 sf=S+'/k4_video_state.json'; st=json.load(open(sf)) if os.path.exists(sf) else {}
 if sys.argv[1:2]==['finish']:
     # full-quality version of an approved draft: the same take, finished at 1080p. Writes clips/kling_l/<out>_full.mp4
-    k=sys.argv[2]; o=J[k]['out']; did=json.load(open(f"{B}/clips/kling_l/{o}.draft.txt"))['draft_id']; fk=k+'_full'
+    k=sys.argv[2]; o=J[k]['out']; did=json.load(open(f"{S}/{o}.draft.json"))['draft_id']; fk=k+'_full'
     if fk not in st or st[fk]['done']=='error':
         r=req('https://queue.fal.run/'+FIN,{'draft_id':did}); st[fk]={'status_url':r['status_url'],'response_url':r['response_url'],'done':False}; json.dump(st,open(sf,'w')); print('submitted',fk,flush=True)
     J[fk]=dict(out=o+'_full'); sys.argv[1:]=[fk]
@@ -77,7 +78,7 @@ while any(st[k]['done'] is False for k in sys.argv[1:]):
                 r=req(st[k]['response_url'])
                 if 'video' not in r: print('failed',k,json.dumps(r)[:600],flush=True); st[k]['done']='error'; json.dump(st,open(sf,'w')); continue
                 urllib.request.urlretrieve(r['video']['url'],f"{B}/clips/kling_l/{J[k]['out']}.mp4")
-                if r.get('draft_id'): open(f"{B}/clips/kling_l/{J[k]['out']}.draft.txt",'w').write(json.dumps({'draft_id':r['draft_id'],'draft_expires_at':r.get('draft_expires_at')}))
+                if r.get('draft_id'): open(f"{S}/{J[k]['out']}.draft.json",'w').write(json.dumps({'draft_id':r['draft_id'],'draft_expires_at':r.get('draft_expires_at')}))
                 st[k]['done']=True; json.dump(st,open(sf,'w')); print('done',k,flush=True)
         except Exception as e:
             m=str(e)[:300]; print('err',k,m,flush=True)
