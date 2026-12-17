@@ -22,6 +22,13 @@ DARK=("Deep night, the moment after the torches were drowned in the water. There
       "until every face in the row is turned up to the stars: eyes wide, lips parted, awed and a little afraid, seeing the full night sky for the first time. Their breath steams faintly in the cold. A child leans closer to the adult beside her. ")
 DARKEND="The gigantic standing stones behind them stay pure flat black silhouettes against the starry sky, unchanged and motionless. The faces and clothes stay exactly as in the first frame. The picture stays as dark as the first frame."
 DARKNEG=', stirring, swirling, splashing, moving torches, lifting torches, new flames, glowing embers, relighting, fire, sparks, brightening, daylight, people changing places'
+TAIL=("Deep night. There is no fire, no flame, no ember and no glow anywhere; the only light is faint cold blue starlight. The people sit in a row at the water's edge with their faces turned up to the stars, awed and silent, their breath steaming in the cold. "
+      "For the first three seconds nobody moves except to breathe: every face stays turned up to the sky. "
+      "Then the man in the pale tunic slowly gets to his feet, still looking up at the stars. The others rise after him, one by one, unhurried, leaving the dead torches lying at the water's edge. "
+      "They turn away from the water and walk slowly and silently away from the camera toward the black standing stones, their backs to us. "
+      "At no time does anyone turn their face toward the camera. Nobody hurries. The dead torches stay where they lie. "
+      "The gigantic standing stones stay pure flat black silhouettes against the starry sky, unchanged and motionless. The faces and clothes stay exactly as in the first frame. The picture stays as dark as the first frame.")
+TAILNEG=', looking at the camera, eye contact, facing the camera, running, hurrying, picking up torches'
 J={
 # hair test on "Black shapes": same locked-off frame, the wind that bends the flames now also moves the hair
 'hair08':dict(out='shot08_r8_hair',dur='11',start=B+'/stills/l/shot08.jpg',end=B+'/stills/l/shot08.jpg',neg=NEG+', frozen hair, stiff hair, helmet hair',
@@ -46,6 +53,9 @@ J={
      "and begin to walk silently away from the camera toward the black stones. "+DARKEND),
 'dark09a':dict(out='shot09_dark_a',dur='10',start=B+'/stills/r8/shot09_dark_start.jpg',neg=NEG+DARKNEG+', standing up, walking',p=DARK+
      "They stay like that, each one alone with the dark, to the end of the shot. Nobody stands up, nobody walks, nobody leaves. "+DARKEND),
+# the end of the shot, starting on the exact frame of shot09_dark at 8.5 s (every face turned up): they hold, then rise and walk in among the stones
+'tail09':dict(out='shot09_tail',dur='7',start=B+'/stills/r8/shot09_tail_start.jpg',audio=False,neg=NEG+DARKNEG+TAILNEG,p=TAIL),
+'tail09b':dict(out='shot09_tail_b',dur='7',start=B+'/stills/r8/shot09_tail_start.jpg',audio=False,cfg=0.7,neg=NEG+DARKNEG+TAILNEG,p=TAIL),
 # hair test, second try: the first one left the hair rock steady because the start picture showed still hair. This one starts from a picture where the wind is already in the hair.
 'hair08b':dict(out='shot08_r8_hair2',dur='11',start=B+'/stills/r8/h1.jpg',end=B+'/stills/r8/h1.jpg',neg=NEG+', frozen hair, stiff hair, still hair, helmet hair',
   p=("The camera does not move at all. The crowd, backs to us, stands still, heads tipped back, looking up. "

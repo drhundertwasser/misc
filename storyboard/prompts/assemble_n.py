@@ -16,6 +16,10 @@ def vol(f,ss=None,t=None):
 def dunk_time(v):
     e=subprocess.run(['ffmpeg','-hide_banner','-i',v,'-vf','fps=8,signalstats,metadata=print:key=lavfi.signalstats.YAVG','-f','null','-'],capture_output=True,text=True).stderr
     y=[float(x) for x in re.findall(r'YAVG=([\d.]+)',e)]; best=max(range(8,len(y)-4),key=lambda i:sum(y[i-4:i])-sum(y[i:i+4])); return best/8.0
+def rgb(p,n):   # average red, green and blue of frame n of a clip
+    raw=subprocess.run(['ffmpeg','-v','error','-i',p,'-vf',f"select=eq(n\\,{n}),scale=480:270",'-vsync','0','-frames:v','1','-pix_fmt','rgb24','-f','rawvideo','-'],capture_output=True).stdout
+    return [sum(raw[k::3])/(len(raw)/3) for k in range(3)]
+TAIL9='shot09_tail'    # which render ends the torch shot
 def env(p):
     e=str(p[-1][1])
     for (t0,v0),(t1,v1) in reversed(list(zip(p,p[1:]))): e=f"if(lt(t,{t1}),{v0}+({v1-v0})*(t-{t0})/({t1-t0}),{e})"
@@ -34,11 +38,15 @@ if 'audio' not in sys.argv:
     if ti=='His family in the sun': vf+=f",eq=eval=frame:brightness='-0.06+0.08*t/{d}'"      # very slow, slight brightening
     # (a lift of the father's hand and forearm in this shot was tried and dropped: the shot is graded exactly as in the earlier cut)
     if ti=='The torches go out':
-        # three natural renders. A: torches into the water, the light dies (used to A_OUT). M: they sit still in the dark, nobody stirs the water (starts on A's frame at A_OUT, ends on B's frame at B_IN).
-        # B: they rise and walk in among the stones (from B_IN). Short dissolves hide the joins. No grading tricks.
-        A=f'{C}/shot09a.mp4'; Mc=f'{C}/shot09m.mp4'; Bc=f'{C}/shot09b.mp4'; A_OUT=5.0; B_IN=4.6; X=0.3; lm=dur(Mc)-0.08
-        sh(['-t',f'{A_OUT:.3f}','-i',A,'-t',f'{lm:.3f}','-i',Mc,'-ss',f'{B_IN:.3f}','-i',Bc,'-filter_complex',
-            f"[0:v]{base}[a];[1:v]{base}[m];[2:v]{base}[b];[a][m]xfade=transition=fade:duration={X}:offset={A_OUT-X:.3f}[am];[am][b]xfade=transition=fade:duration={X}:offset={A_OUT+lm-2*X:.3f},tpad=stop_mode=clone:stop_duration=6,format=yuv420p[o]",
+        # One continuous piece of action from three renders. Each one starts on the exact frame where the one before it is left, so nothing changes at a join.
+        # A: torches into the water, the light dies (used to A_OUT). D: the dark: they stay still, then lift their faces to the stars one by one (starts on A's frame at A_OUT, used to D_OUT).
+        # E: they hold, then rise and walk in among the stones (starts on D's frame at D_OUT). Each join is a quarter-second blend of two near-identical pictures,
+        # and D and E are matched in level to the frame they start on (a render comes back a touch darker than the picture it was started from).
+        A=f'{C}/shot09a.mp4'; Dc=f'{C}/shot09_dark.mp4'; Ec=f'{C}/{TAIL9}.mp4'; A_OUT=5.0; D_OUT=8.5; X=0.25
+        a=rgb(A,round(A_OUT*24)); d0=rgb(Dc,0); gd=[a[k]/d0[k] for k in range(3)]; dn=rgb(Dc,round(D_OUT*24)); e0=rgb(Ec,0); ge=[gd[k]*dn[k]/e0[k] for k in range(3)]
+        cm=lambda g: f"colorchannelmixer=rr={g[0]:.4f}:gg={g[1]:.4f}:bb={g[2]:.4f}"; print('torch shot level match',[round(x,3) for x in gd],[round(x,3) for x in ge])
+        sh(['-t',f'{A_OUT+X:.3f}','-i',A,'-t',f'{D_OUT+X:.3f}','-i',Dc,'-i',Ec,'-filter_complex',
+            f"[0:v]{base}[a];[1:v]{base},{cm(gd)}[d];[2:v]{base},{cm(ge)}[e];[a][d]xfade=transition=fade:duration={X}:offset={A_OUT:.3f}[ad];[ad][e]xfade=transition=fade:duration={X}:offset={A_OUT+D_OUT:.3f},tpad=stop_mode=clone:stop_duration=2,format=yuv420p[o]",
             '-map','[o]','-t',str(d),'-an','-c:v','libx264','-crf','18','-preset','medium',v]); continue
     if ti=='Black shapes': vf='fps=24,scale=3840:2160,crop=2370:1334:820:455,scale=1920:1080,setsar=1'    # same fixed framing as before (tops of the stones out of frame); the render itself is locked off
     if ti=='His father': vf="setpts='if(lt(T,5.5),PTS/1.8,5.5/1.8/TB+(PTS-5.5/TB)*1.56)',minterpolate=fps=24:mi_mode=blend,"+base   # the smile starts about 3 s in and grows gently to the end
@@ -60,7 +68,7 @@ s=lambda ti: ST[ti]
 W,O,V,BW,MS,SH,SE,BS,TQ,CS,FP,LE,SR,FA,TA,HF=[ST[x['title']] for x in L]
 LAY={  # file: (target mean dB, extra filter, envelope over film time)
  'wind3':(-36,'',[(0,.6),(O,.6),(O+2,1),(TA,1),(TOTAL,1.5)]),
- 'crickets2':(-36,'highpass=f=800,',[(0,0),(O-1,0),(O+2,.6),(BW-1,.6),(BW+1,1.7),(MS-1,1.7),(MS+1,.5),(DUNK-1,.5),(DUNK+2,1.1),(FP,1.0),(LE+3,0)]),
+ 'crickets2':(-36,'highpass=f=800,',[(0,0),(O-1,0),(O+2,.6),(BW-1,.6),(BW+1,1.7),(MS-1,1.7),(MS+1,.5),(DUNK-1,.5),(DUNK+0.5,.08),(DUNK+4.5,.08),(DUNK+10,1.1),(FP,1.0),(LE+3,0)]),     # a hush after the torches hiss out, then the night comes back as the faces lift to the stars
  'torches2':(-32,'',[(0,.9),(DUNK-0.1,1),(DUNK+0.1,0)]),
  'march':(-35,'lowpass=f=3500,',[(0,0),(BW-0.5,0),(BW+1.5,1),(MS-1.5,1),(MS+0.5,0)]),     # soft footsteps under the boy walking (the earlier ones)
  'walk_a':(-29,'highpass=f=120,',[(0,0),(SH-1.5,0),(SH+1.5,1.2),(SE-1,1.2),(SE+1.5,0)]),     # the big walk: thousands of feet brushing through grass, out of step, no marching beat
