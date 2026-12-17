@@ -32,7 +32,7 @@ if 'audio' not in sys.argv:
     if ONLY and n not in ONLY: continue
     base='scale=1920:1080,fps=24,setsar=1'; vf=base; pre_in=[]
     if ti=='His family in the sun': vf+=f",eq=eval=frame:brightness='-0.06+0.08*t/{d}'"      # very slow, slight brightening
-    if ti=='His family in the sun': vf+=f",split[h0][h1];[h0]format=gbrp[h0r];[h1]format=gbrp,lutrgb=r='gammaval(0.84)':g='gammaval(0.84)':b='gammaval(0.84)'[h2];movie={B}/prompts/hand_mask.png,format=gbrp[hm];[h0r][h2][hm]maskedmerge"    # the father's hand and forearm: shadows lifted a touch, in colour, inside a soft mask
+    # (a lift of the father's hand and forearm in this shot was tried and dropped: the shot is graded exactly as in the earlier cut)
     if ti=='The torches go out':
         # three natural renders. A: torches into the water, the light dies (used to A_OUT). M: they sit still in the dark, nobody stirs the water (starts on A's frame at A_OUT, ends on B's frame at B_IN).
         # B: they rise and walk in among the stones (from B_IN). Short dissolves hide the joins. No grading tricks.

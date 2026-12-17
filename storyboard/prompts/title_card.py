@@ -11,13 +11,13 @@ def line(mask,t,f,y,sp):
     d=ImageDraw.Draw(mask); x=(W-width(t,f,sp))/2
     for c in t: d.text((x,y),c,font=f,fill=255); x+=f.getlength(c)+sp
 mask=Image.new('L',(W,H),0); dim=Image.new('L',(W,H),0)
-# Sized to be read on a phone: at 390 px wide the smallest line is still about 12 px tall.
-line(mask,'FIRST LIGHT',font('Cinzel',150,500),150,24)
-line(mask,'by',font('CormorantGaramond',64,500),352,2)
-line(mask,'PHILIP SHANE',font('Cinzel',88,500),448,17)
-line(dim,'Tools',font('CormorantGaramond',66,700),678,4)
-line(dim,'Claude Opus 5.5 & Fable 5.2  \u2022  Seedream 5.5',font('CormorantGaramond',60,600),778,2)
-line(dim,'Kling 3.0  \u2022  ElevenLabs Sound Effects v3',font('CormorantGaramond',60,600),862,2)
+# Letter spacing kept tight (wide tracking looked too loose at this size). Sized to be read on a phone: at 390 px wide the smallest line is still about 12 px tall.
+line(mask,'FIRST LIGHT',font('Cinzel',150,500),150,9)
+line(mask,'by',font('CormorantGaramond',64,500),352,0)
+line(mask,'PHILIP SHANE',font('Cinzel',88,500),448,6)
+line(dim,'Tools',font('CormorantGaramond',66,700),678,1)
+line(dim,'Claude Opus 5.5 & Fable 5.2  \u2022  Seedream 5.5',font('CormorantGaramond',60,600),778,0.5)
+line(dim,'Kling 3.0  \u2022  ElevenLabs Sound Effects v3',font('CormorantGaramond',60,600),862,0.5)
 # gold: a soft vertical gradient, lighter at the top of each line
 gold=Image.new('RGB',(W,H)); px=gold.load()
 for y in range(H):
