@@ -15,6 +15,13 @@ WIND=("A strong, steady night wind blows across the crowd from left to right wit
 NEGWIND=', frozen hair, stiff hair, still hair, helmet hair, static hair, hair hanging down, hair at rest, hair blowing left, freeze frame, still photograph, huge flames, people walking'
 EASE="In this moment the gust eases a little: the streaming hair sinks slightly while it keeps rippling and fluttering to the right. "
 RISE="In this moment a stronger gust arrives from the left: the hair lifts and streams further out to the right, rippling and whipping. "
+DARK=("Deep night, the moment after the torches were drowned in the water. There is no fire, no flame, no ember and no glow anywhere, and nothing relights; the only light is faint cold blue starlight. "
+      "The people are crouched in a row at the water's edge in the sudden dark, perfectly still, as if holding their breath. The dead torches lie still in the water where they were dipped: nobody stirs, lifts or moves them, and nothing splashes. "
+      "The last ripples die away and the water goes smooth and still like black glass; the last thin smoke drifts off. "
+      "Then, very slowly, one person lifts their head from the water and looks up into the darkness. A moment later another does, then another, each in their own time, "
+      "until every face in the row is turned up to the stars: eyes wide, lips parted, awed and a little afraid, seeing the full night sky for the first time. Their breath steams faintly in the cold. A child leans closer to the adult beside her. ")
+DARKEND="The gigantic standing stones behind them stay pure flat black silhouettes against the starry sky, unchanged and motionless. The faces and clothes stay exactly as in the first frame. The picture stays as dark as the first frame."
+DARKNEG=', stirring, swirling, splashing, moving torches, lifting torches, new flames, glowing embers, relighting, fire, sparks, brightening, daylight, people changing places'
 J={
 # hair test on "Black shapes": same locked-off frame, the wind that bends the flames now also moves the hair
 'hair08':dict(out='shot08_r8_hair',dur='11',start=B+'/stills/l/shot08.jpg',end=B+'/stills/l/shot08.jpg',neg=NEG+', frozen hair, stiff hair, helmet hair',
@@ -32,6 +39,13 @@ J={
      "The people stay crouched at the water's edge, still and silent, only breathing. One by one, slowly, each of them lifts their eyes from the water and looks out into the darkness and up at the stars, "
      "each one alone with it, feeling the dark for the first time. Nobody stands up, nobody walks. "
      "The last thin grey smoke drifts away and thins. The gigantic standing stones behind them stay pure flat black silhouettes against the starry sky, unchanged and motionless.")),
+# the dark after the torches, rebuilt as continuous footage that starts on the exact frame where the first clip is cut (no dissolve into older footage)
+# dark09: the whole rest of the shot in one take. dark09a: the stillness only (a rise-and-walk take can follow from its last frame).
+'dark09':dict(out='shot09_dark',dur='15',start=B+'/stills/r8/shot09_dark_start.jpg',neg=NEG+DARKNEG,p=DARK+
+     "They stay like that for a long time, each one alone with the dark. Only at the very end of the shot do they slowly rise to their feet, one after another, leaving the dead torches in the water, "
+     "and begin to walk silently away from the camera toward the black stones. "+DARKEND),
+'dark09a':dict(out='shot09_dark_a',dur='10',start=B+'/stills/r8/shot09_dark_start.jpg',neg=NEG+DARKNEG+', standing up, walking',p=DARK+
+     "They stay like that, each one alone with the dark, to the end of the shot. Nobody stands up, nobody walks, nobody leaves. "+DARKEND),
 # hair test, second try: the first one left the hair rock steady because the start picture showed still hair. This one starts from a picture where the wind is already in the hair.
 'hair08b':dict(out='shot08_r8_hair2',dur='11',start=B+'/stills/r8/h1.jpg',end=B+'/stills/r8/h1.jpg',neg=NEG+', frozen hair, stiff hair, still hair, helmet hair',
   p=("The camera does not move at all. The crowd, backs to us, stands still, heads tipped back, looking up. "
