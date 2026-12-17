@@ -8,6 +8,7 @@ SHEETS={
  'sheet_sunrise':[('Now','shot13_frame0'),('A','s1'),('B','s2'),('C','s3')],
  'sheet_family':[('Now','shot14_frame0'),('A','f3'),('B','f2'),None],
  'sheet_hands':[('Now','shot15_frame_late'),('A','t3'),('B','t4'),('To-scale layout used for A','layout_hands')],
+ 'sheet_mother':[('Now','shot05_frame'),('A','m1'),('B','m2'),None],
  'sheet_father':[('The father in the family shot','shot14_frame_end'),('A','l1'),('B','l2'),('C','l3')],
 }
 for name,tiles in SHEETS.items():

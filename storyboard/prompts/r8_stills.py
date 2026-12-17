@@ -24,6 +24,12 @@ LAYOUT=("Reference image 1 is an exact, to-scale layout drawing of a real place.
         "Make it look like reference image 2: the same weathered grey sarsen stone with rough texture, the same magic-hour sunrise with deep contrast, the shadow sides of the stones dark with a thin gold rim, deep orange sky at the horizon rising to dark blue, long shadows across the grass toward the camera, a little thin smoke. "
         "The black figures become real Neolithic villagers seen from behind, in rough hide coats and leggings with matted hair, every one of them holding both arms raised high toward the sun with open hands, dark shapes with gold rim light on hair, shoulders and arms. "
         "Raw documentary photograph, grainy 16mm film, no text, no drawing lines, nothing flat or graphic.")
+MOTHER=("The same night, the same place and the same harsh torch-only light as reference image 1: a raw documentary frame on grainy 16mm, deep night, most of the frame black, stars, sparks and woodsmoke blowing sideways in the wind. "
+        "The MOTHER is exactly the woman in reference image 2: the same broad weathered face, the same eyes, nose and mouth, the same lank brown hair, the same scar on her neck, in the same hide and fur coat as in reference image 1. "
+        "On her back, tied in a hide sling exactly as in reference image 1, sleeps her small blond daughter, the child from reference image 3, her head resting on her mother's shoulder. ")
+MLOOK=("HER LOOK: serious, steady and proud. She is encouraging her son, who is nervous: her eyes are warm and sure, her chin slightly lifted, her mouth closed. She is not smiling, not sad, not worried, not speaking. ")
+MREST=("One hand-held torch, a plain bundle of bound sticks, burns just out of frame to the right and lights her face from that side with hard orange light; the flame is blown sideways by the wind and her hair blows the same way. "
+       "There is NO pole torch, no torch stuck in the ground, no glass, no metal, nothing modern anywhere. Two or three other villagers walk in the darkness beyond her, small and dim, carrying torches. Slight motion blur, imperfect off-centre framing, no text.")
 J={
 # father points: the glow moves to where he is pointing
 'p1':([R+'/shot11_frame0.jpg'],KEEP11+"the glow is now on the RIGHT side of the picture. It lies low along the horizon between the boy's head and the right-hand stone, straight beyond the man's pointing finger, brightest just to the left of the right-hand stone. The horizon on the left, behind the man's back and arm, is plain dark blue with no red at all."),
@@ -72,6 +78,11 @@ J={
 'h1':([B+'/stills/l/shot08.jpg'],"Keep this image exactly: the same crowd seen from behind, the same people in the same places, the same torches with their flames leaning to the right, the same pure black standing stones against the same starry sky, the same framing and darkness. "
       "Change ONLY the hair and fur: a firm, steady wind is blowing from the left. On every head the hair is caught by it: locks and loose strands lift off the shoulders and stream sideways to the RIGHT, the same way the flames lean, with thin flyaway strands catching the orange torchlight; the fur on collars and the loose edges of the hide coats ruffle to the right. "
       "It is a natural, moderate wind on an open plain, clearly visible but not a storm: nobody's hair stands straight out."),
+# his mother: she stays close to the boy and looks back at him, serious but proud, encouraging (the idea from the notes; the film still has her walking on ahead)
+'m1':([B+'/stills/l/shot05.jpg',B+'/stills/casting/LOCKED/mother.jpg',B+'/stills/casting/LOCKED/sister.jpg'],MOTHER+
+      "FRAMING: a medium close-up from the eye height of a ten-year-old boy walking right behind her, looking slightly up at her. She is only one step ahead of us, close enough to touch, filling the left and centre of the frame from the waist up, caught in mid-stride walking away from us through wet grass, and she has turned her head back over her shoulder to look down at us. "+MLOOK+MREST),
+'m2':([B+'/stills/l/shot05.jpg',B+'/stills/casting/LOCKED/mother.jpg',B+'/stills/casting/LOCKED/sister.jpg'],MOTHER+
+      "FRAMING: a close shot from the eye height of a ten-year-old boy walking at her side, half a step behind her, looking up at her. She walks beside us, very close, her head and shoulders large in the right half of the frame, turned three-quarters toward us as she looks down at us while she keeps walking. Her free hand reaches a little way back toward us, low in the frame, as if to keep us close. "+MLOOK+MREST),
 }
 def run(n):
     imgs,p=J[n]; open(f'{R}/{n}.txt','w').write(p)
