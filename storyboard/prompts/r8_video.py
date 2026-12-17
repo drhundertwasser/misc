@@ -44,6 +44,12 @@ RISE9=("Deep night. There is no fire, no flame, no ember and no glow anywhere; t
        "Nobody looks around, nobody turns, nobody steps away, nobody looks toward the camera. Real-time natural motion. "
        "The gigantic standing stones behind them stay pure flat black silhouettes against the starry sky, unchanged and motionless. The picture stays as dark as the first frame.")
 RISENEG=', walking, stepping, turning around, looking around, looking at the camera, fidgeting, picking up torches, open mouths, people rising one at a time, running'
+ONE9=("For the first moments the people hold their burning torches just above the black water. Then, all together in one single shared movement, they lower the torches head-first into the water and hold them under. "
+      "The fire goes out the way real fire does in water: the flames shrink and vanish as they go under, with a burst of steam and grey smoke, and the orange light on the faces and the water dies away until only faint blue starlight is left. Realistic, natural, physical. "
+      "Then nothing moves for a long time: the people stay exactly as they are, kneeling, heads bowed over the dark water, hands on the dead torches, as still as people at prayer, while the smoke drifts and the ripples die away. Nobody stirs the water and nothing relights. "
+      "Only near the end of the shot, all together, in one single slow shared movement, like a congregation, every person lifts their face to the night sky and holds it there perfectly still: eyes on the stars, mouths closed, grave and solemn. "
+      "Their bodies, arms and hands never move: nobody sits back, nobody looks around, nobody stands up. The gigantic standing stones behind them stay pure flat black silhouettes against the starry sky, unchanged and motionless.")
+ONENEG="slow motion, moving stones, warping architecture, camera move, zoom, tilt, pan, relighting, new flames, glowing embers, smiling, talking, speech, music, text, modern objects, electric light, stirring, swirling, splashing, sitting back, standing up, walking, looking around, fidgeting, open mouths, face morphing"
 J={
 # hair test on "Black shapes": same locked-off frame, the wind that bends the flames now also moves the hair
 'hair08':dict(out='shot08_r8_hair',dur='11',start=B+'/stills/l/shot08.jpg',end=B+'/stills/l/shot08.jpg',neg=NEG+', frozen hair, stiff hair, helmet hair',
@@ -77,6 +83,9 @@ J={
 # the end of the reverent version: starts on the last frame of shot09_rite and ends on the key picture k2c (everyone standing, faces still lifted)
 'rise09':dict(out='shot09_rise',dur='5',start=B+'/stills/r8/shot09_rite_end.jpg',end=B+'/stills/r8/k2c.jpg',audio=False,neg=NEG+DARKNEG+RISENEG,p=RISE9),
 'rise09b':dict(out='shot09_rise_b',dur='5',start=B+'/stills/r8/shot09_rite_end.jpg',end=B+'/stills/r8/k2c.jpg',audio=False,cfg=0.7,neg=NEG+DARKNEG+RISENEG,p=RISE9),
+# the whole torch shot as ONE render with no joins: starts on the lit still the dunk clip was made from and ends on the key picture k1a (dark, every face lifted)
+'one09':dict(out='shot09_one',dur='15',start=B+'/stills/k/shot13.jpg',end=B+'/stills/r8/k1a.jpg',audio=False,neg=ONENEG,p=ONE9),
+'one09b':dict(out='shot09_one_b',dur='15',start=B+'/stills/k/shot13.jpg',end=B+'/stills/r8/k1a.jpg',audio=False,cfg=0.7,neg=ONENEG,p=ONE9),
 # hair test, second try: the first one left the hair rock steady because the start picture showed still hair. This one starts from a picture where the wind is already in the hair.
 'hair08b':dict(out='shot08_r8_hair2',dur='11',start=B+'/stills/r8/h1.jpg',end=B+'/stills/r8/h1.jpg',neg=NEG+', frozen hair, stiff hair, still hair, helmet hair',
   p=("The camera does not move at all. The crowd, backs to us, stands still, heads tipped back, looking up. "
