@@ -1,0 +1,60 @@
+# Renders on the newer video model (Kling 4.0 image-to-video), which makes ONE take of up to 30 seconds
+# and accepts a start picture, an end picture and pictures in between.
+# Usage: python3 k4_video.py <job> [<job> ...]
+# Each job writes clips/kling_l/<out>.mp4 (and the words used as <out>.txt). It never touches a clip that is in the film.
+# This model has no "negative prompt" and no sound switch, so everything it must not do is written into the words.
+import json,os,sys,time,base64,subprocess,urllib.request
+K=os.environ['FAL_KEY']; B='/home/user/misc/storyboard'; S='/tmp/claude-0/s/493982551386/scratchpad'; EP='kling/v4/image-to-video'
+STYLE=(" STYLE: documentary footage on grainy 16mm film. One single continuous unbroken take with no cut. The camera is on a heavy tripod, completely static and locked off for the whole shot: "
+       "no pan, no tilt, no zoom, no push in, no pull back, no drift, no shake. Real-time natural motion, never slow motion and never sped up. Neolithic Britain 2500 BC, deep night. "
+       "The people are weathered, grave and unsmiling, hushed and reverent, like a congregation at a rite. Nobody speaks, nobody smiles, nobody looks at the camera. "
+       "The gigantic standing stones behind them stay pure flat black silhouettes against the starry sky, unlit, unchanged and motionless from the first frame to the last. "
+       "Faces, hair and hide clothes stay the same people throughout. No music, no voices, no text.")
+# The torch shot as one take: the dunk, the darkness, the shared lift of the faces, the shared rise.
+TORCH=("The people kneel in a row at the edge of the black water, holding their burning torches just above it. For the first moments they hold perfectly still. "
+       "Then, all together in one single shared movement, they lower the torches head-first into the water and hold them under. "
+       "The fire goes out the way real fire does in water: the flames shrink and vanish as they go under, with a burst of steam and grey smoke, and the orange light on the faces and the water dies away "
+       "until only faint cold blue starlight is left. Realistic, natural, physical. After that there is no fire, no flame, no ember and no glow anywhere, and nothing relights. "
+       "Then nothing moves for a long time: the people stay exactly as they are, kneeling, heads bowed over the dark water, hands on the dead torches, as still as people at prayer, "
+       "while the last smoke drifts away and the ripples die and the water goes smooth like black glass. Nobody stirs the water, nobody lifts or moves a torch, nobody sits back, nobody shifts or fidgets. "
+       "About halfway through the shot, all together, in one single slow shared movement, every person lifts their face to the night sky, all at the same moment and the same slow speed, "
+       "and holds it there perfectly still: eyes on the stars, mouths closed, grave and solemn. Their bodies, arms and hands do not move while their faces lift. They stay like that, motionless, for several seconds. "
+       "Then, in the last part of the shot, all together, in one single slow shared movement, everyone rises to their feet at the same moment and the same unhurried speed, "
+       "leaving the dead torches lying in the water, their faces still lifted to the stars. They stand upright in their row, arms at their sides, perfectly still, looking up, until the end of the shot. "
+       "Nobody walks, nobody steps away, nobody turns, nobody looks around, nobody looks toward the camera. Once the fire is out the picture stays dark, lit only by starlight.")
+J={
+# start: torches lit; in between: every face lifted (still kneeling); end: everyone standing, faces up
+'torch25':dict(out='shot09_k4',dur=25,start=B+'/stills/k/shot13.jpg',mid=[B+'/stills/r8/k1a.jpg'],end=B+'/stills/r8/k2c.jpg',p=TORCH),
+}
+def req(url,d=None):
+    r=urllib.request.Request(url,data=json.dumps(d).encode() if d is not None else None,headers={'Authorization':'Key '+K,'Content-Type':'application/json'})
+    return json.load(urllib.request.urlopen(r,timeout=120))
+def uri(p,tag):
+    t=f'{S}/k4v_{tag}.jpg'; subprocess.run(['ffmpeg','-y','-loglevel','error','-i',p,'-vf','scale=1920:1080','-q:v','2',t],check=True)
+    return 'data:image/jpeg;base64,'+base64.b64encode(open(t,'rb').read()).decode()
+sf=S+'/k4_video_state.json'; st=json.load(open(sf)) if os.path.exists(sf) else {}
+for k in sys.argv[1:]:
+    j=J[k]
+    if k in st and st[k]['done'] in (False,True): continue      # never pay for the same job twice
+    p=j['p']+j.get('style',STYLE); assert len(p)<26000,(k,len(p)); open(f"{B}/clips/kling_l/{j['out']}.txt",'w').write(p)
+    d={'prompt':p,'start_image_url':uri(j['start'],k+'s'),'duration':j['dur'],'resolution':'1080p'}
+    if j.get('mid'): d['middle_image_urls']=[uri(m,f'{k}m{i}') for i,m in enumerate(j['mid'])]
+    if j.get('end'): d['end_image_url']=uri(j['end'],k+'e')
+    r=req('https://queue.fal.run/'+EP,d); st[k]={'status_url':r['status_url'],'response_url':r['response_url'],'done':False}; json.dump(st,open(sf,'w')); print('submitted',k,flush=True)
+while any(st[k]['done'] is False for k in sys.argv[1:]):
+    for k in sys.argv[1:]:
+        if st[k]['done'] is not False: continue
+        try:
+            s=req(st[k]['status_url'])['status']
+            if s=='COMPLETED':
+                r=req(st[k]['response_url'])
+                if 'video' not in r: print('failed',k,json.dumps(r)[:600],flush=True); st[k]['done']='error'; json.dump(st,open(sf,'w')); continue
+                urllib.request.urlretrieve(r['video']['url'],f"{B}/clips/kling_l/{J[k]['out']}.mp4"); st[k]['done']=True; json.dump(st,open(sf,'w')); print('done',k,flush=True)
+        except Exception as e:
+            m=str(e)[:300]; print('err',k,m,flush=True)
+            if '422' in m or '400' in m:
+                try: print(e.read().decode()[:600],flush=True)
+                except Exception: pass
+                st[k]['done']='error'; json.dump(st,open(sf,'w'))
+    time.sleep(20)
+print('ALL DONE',{k:st[k]['done'] for k in sys.argv[1:]},flush=True)
