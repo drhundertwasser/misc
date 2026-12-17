@@ -40,13 +40,13 @@ if 'audio' not in sys.argv:
     if ti=='The torches go out':
         # One continuous piece of action from three renders. Each one starts on the exact frame where the one before it is left, so nothing changes at a join.
         # A: torches into the water, the light dies (used to A_OUT). D: the dark: they stay still, then lift their faces to the stars one by one (starts on A's frame at A_OUT, used to D_OUT).
-        # E: they hold, then rise and walk in among the stones (starts on D's frame at D_OUT). Each join is a quarter-second blend of two near-identical pictures,
+        # E: they hold, then rise and walk in among the stones (starts on D's frame at D_OUT). Each join is a very short blend (6 frames, then 3) of two near-identical pictures,
         # and D and E are matched in level to the frame they start on (a render comes back a touch darker than the picture it was started from).
-        A=f'{C}/shot09a.mp4'; Dc=f'{C}/shot09_dark.mp4'; Ec=f'{C}/{TAIL9}.mp4'; A_OUT=5.0; D_OUT=8.5; X=0.25
+        A=f'{C}/shot09a.mp4'; Dc=f'{C}/shot09_dark.mp4'; Ec=f'{C}/{TAIL9}.mp4'; A_OUT=5.0; D_OUT=8.5; X=0.25; X2=0.125
         a=rgb(A,round(A_OUT*24)); d0=rgb(Dc,0); gd=[a[k]/d0[k] for k in range(3)]; dn=rgb(Dc,round(D_OUT*24)); e0=rgb(Ec,0); ge=[gd[k]*dn[k]/e0[k] for k in range(3)]
         cm=lambda g: f"colorchannelmixer=rr={g[0]:.4f}:gg={g[1]:.4f}:bb={g[2]:.4f}"; print('torch shot level match',[round(x,3) for x in gd],[round(x,3) for x in ge])
-        sh(['-t',f'{A_OUT+X:.3f}','-i',A,'-t',f'{D_OUT+X:.3f}','-i',Dc,'-i',Ec,'-filter_complex',
-            f"[0:v]{base}[a];[1:v]{base},{cm(gd)}[d];[2:v]{base},{cm(ge)}[e];[a][d]xfade=transition=fade:duration={X}:offset={A_OUT:.3f}[ad];[ad][e]xfade=transition=fade:duration={X}:offset={A_OUT+D_OUT:.3f},tpad=stop_mode=clone:stop_duration=2,format=yuv420p[o]",
+        sh(['-t',f'{A_OUT+X:.3f}','-i',A,'-t',f'{D_OUT+X2:.3f}','-i',Dc,'-i',Ec,'-filter_complex',
+            f"[0:v]{base}[a];[1:v]{base},{cm(gd)}[d];[2:v]{base},{cm(ge)}[e];[a][d]xfade=transition=fade:duration={X}:offset={A_OUT:.3f}[ad];[ad][e]xfade=transition=fade:duration={X2}:offset={A_OUT+D_OUT:.3f},tpad=stop_mode=clone:stop_duration=2,format=yuv420p[o]",
             '-map','[o]','-t',str(d),'-an','-c:v','libx264','-crf','18','-preset','medium',v]); continue
     if ti=='Black shapes': vf='fps=24,scale=3840:2160,crop=2370:1334:820:455,scale=1920:1080,setsar=1'    # same fixed framing as before (tops of the stones out of frame); the render itself is locked off
     if ti=='His father': vf="setpts='if(lt(T,5.5),PTS/1.8,5.5/1.8/TB+(PTS-5.5/TB)*1.56)',minterpolate=fps=24:mi_mode=blend,"+base   # the smile starts about 3 s in and grows gently to the end
@@ -71,8 +71,8 @@ LAY={  # file: (target mean dB, extra filter, envelope over film time)
  'crickets2':(-36,'highpass=f=800,',[(0,0),(O-1,0),(O+2,.6),(BW-1,.6),(BW+1,1.7),(MS-1,1.7),(MS+1,.5),(DUNK-1,.5),(DUNK+0.5,.08),(DUNK+4.5,.08),(DUNK+10,1.1),(FP,1.0),(LE+3,0)]),     # a hush after the torches hiss out, then the night comes back as the faces lift to the stars
  'torches2':(-32,'',[(0,.9),(DUNK-0.1,1),(DUNK+0.1,0)]),
  'march':(-35,'lowpass=f=3500,',[(0,0),(BW-0.5,0),(BW+1.5,1),(MS-1.5,1),(MS+0.5,0)]),     # soft footsteps under the boy walking (the earlier ones)
- 'walk_a':(-29,'highpass=f=120,',[(0,0),(SH-1.5,0),(SH+1.5,1.2),(SE-1,1.2),(SE+1.5,0)]),     # the big walk: thousands of feet brushing through grass, out of step, no marching beat
- 'field3':(-28,'',[(0,0),(SH-1.5,0),(SH+1.5,1.0),(SE-1,1.0),(SE+2,.3),(BS,.3),(BS+4,0)]),            # and their torches
+ 'walk_opt_C':(-42.4,'',[(0,0),(SH-1.5,0),(SH+1.5,1.2),(SE-1,1.2),(SE+1.5,0)]),     # the big walk: many separate walkers layered, mostly the brush of grass, no beat and no single walker. Kept very low (9 dB under the level it was auditioned at)
+ 'field3':(-28,'highpass=f=220,',[(0,0),(SH-1.5,0),(SH+1.5,.7),(SE-1,.7),(SE+2,.3),(BS,.3),(BS+4,0)]),            # and their torches (low rumble removed and 3 dB down: stacked on the near torches it made a roar)
  'birds2':(-38,'',[(0,0),(FP,0),(LE,.4),(SR,.8),(TA,1.0),(TOTAL,1.8)]),
 }
 ins=[]; fc=[]; mix=[]; k=0
