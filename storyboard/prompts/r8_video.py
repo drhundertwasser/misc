@@ -6,6 +6,15 @@ LOCK=(" STYLE: documentary footage on grainy 16mm. The camera is completely stat
 "Real-time natural motion, no slow motion. Neolithic Britain 2500 BC, night. People are weathered, grave and unsmiling, hushed and reverent; nobody looks at the camera; nobody speaks. "
 "SOUND: natural only: wind, breathing. No music, no voices, no speech.")
 NEG="speech, dialogue, voice, shouting, chatter, moving stones, warping architecture, camera move, zoom, tilt, pan, smiling, laughing, talking, music, text, subtitles, logo, slow motion, modern objects, metal, electric light, face morphing, extra limbs, cartoon"
+WIND=("A strong, steady night wind blows across the crowd from left to right without a pause for the whole shot. The long hair of every person streams out to the right like flags in that wind, all in the same direction as the torch flames, "
+      "from the first second of the shot to the last: every lock ripples, flutters and whips along its length, the tips flicking, never still for a moment. The hair never drops back to hang down, never rests, and never blows to the left or toward the camera. "
+      "The fur on collars and the loose edges of the hide coats flap to the right. The torch flames stream to the right in the same wind, staying about the size they are in the first frame, with sparks and thin smoke racing to the right. "
+      "The people stand rooted to the spot, backs to us, heads tipped back, looking up: nobody steps, turns or changes place. "
+      "The standing stones tower over the crowd and are completely unlit: flat pure black silhouettes like black cutouts, motionless, visible only because they block out the stars; no torchlight ever reaches them. "
+      "Stars glitter in the gaps between them. The camera is on a heavy tripod and never moves.")
+NEGWIND=', frozen hair, stiff hair, still hair, helmet hair, static hair, hair hanging down, hair at rest, hair blowing left, freeze frame, still photograph, huge flames, people walking'
+EASE="In this moment the gust eases a little: the streaming hair sinks slightly while it keeps rippling and fluttering to the right. "
+RISE="In this moment a stronger gust arrives from the left: the hair lifts and streams further out to the right, rippling and whipping. "
 J={
 # hair test on "Black shapes": same locked-off frame, the wind that bends the flames now also moves the hair
 'hair08':dict(out='shot08_r8_hair',dur='11',start=B+'/stills/l/shot08.jpg',end=B+'/stills/l/shot08.jpg',neg=NEG+', frozen hair, stiff hair, helmet hair',
@@ -44,6 +53,19 @@ J={
   p=("A fresh, steady night breeze blows across the crowd from left to right, with a soft gust now and then. Hair is the thing that moves in this shot: on every head the long loose hair keeps moving the whole time, lifting off the shoulders, drifting and fluttering out to the right, sinking back, then lifting again with the next soft gust; loose strands flick in the firelight. It never freezes and it never whips wildly: a firm breeze on an open plain, not a storm. The fur on collars stirs. The torch flames lean to the right and flicker steadily in the same breeze, with a few sparks and thin smoke drifting right; the flames stay the same modest size, they do not roar, flare up or get torn about. The people stand rooted to the spot, backs to us, heads tipped back, looking up: nobody steps, turns or changes place. The standing stones tower over the crowd and are completely unlit: flat pure black silhouettes like black cutouts, motionless, visible only because they block out the stars; no torchlight ever reaches them. Stars glitter in the gaps between them. The camera is on a heavy tripod and never moves.")),
 'hair08e':dict(out='shot08_r8_hair5',dur='11',start=B+'/stills/l/shot08.jpg',neg=NEG+', frozen hair, stiff hair, still hair, helmet hair, static hair, freeze frame, still photograph, huge flames, roaring fire, people walking',
   p=("A fresh, steady night breeze blows across the crowd from left to right, with a soft gust now and then. Hair is the thing that moves in this shot: on every head the long loose hair keeps moving the whole time, lifting off the shoulders, drifting and fluttering out to the right, sinking back, then lifting again with the next soft gust; loose strands flick in the firelight. It never freezes and it never whips wildly: a firm breeze on an open plain, not a storm. The fur on collars stirs. The torch flames lean to the right and flicker steadily in the same breeze, with a few sparks and thin smoke drifting right; the flames stay the same modest size, they do not roar, flare up or get torn about. The people stand rooted to the spot, backs to us, heads tipped back, looking up: nobody steps, turns or changes place. The standing stones tower over the crowd and are completely unlit: flat pure black silhouettes like black cutouts, motionless, visible only because they block out the stars; no torchlight ever reaches them. Stars glitter in the gaps between them. The camera is on a heavy tripod and never moves.")),
+# hair test, fifth try: tests 4 and 5 lost the wind after three seconds. Steady wind for the whole shot, all hair streaming the same way as the flames, stricter prompt following.
+# 'f' has no end frame; 'g' ends on a second wind-blown picture so the hair cannot sink back to rest.
+'hair08f':dict(out='shot08_r8_hair6',dur='11',start=B+'/stills/r8/h1.jpg',cfg=0.75,neg=NEG+NEGWIND,p=WIND),
+'hair08g':dict(out='shot08_r8_hair7',dur='11',start=B+'/stills/r8/h1.jpg',end=B+'/stills/r8/h1b.jpg',cfg=0.75,neg=NEG+NEGWIND,p=WIND),
+# hair test, sixth try: the shot built from four linked 3-second segments. Every segment starts and ends on a wind-blown picture (strong -> medium -> peak -> medium -> strong),
+# so the hair can never drop back to rest and always streams the same way as the flames. No sound from the model: the film has its own.
+'seg1':dict(out='shot08_r8_seg1',dur='3',start=B+'/stills/r8/h1.jpg',end=B+'/stills/r8/h1b.jpg',cfg=0.75,audio=False,neg=NEG+NEGWIND,p=EASE+WIND),
+'seg2':dict(out='shot08_r8_seg2',dur='3',start=B+'/stills/r8/h1b.jpg',end=B+'/stills/r8/h_peak.jpg',cfg=0.75,audio=False,neg=NEG+NEGWIND,p=RISE+WIND),
+'seg3':dict(out='shot08_r8_seg3',dur='3',start=B+'/stills/r8/h_peak.jpg',end=B+'/stills/r8/h1b.jpg',cfg=0.75,audio=False,neg=NEG+NEGWIND,p=EASE+WIND),
+'seg4':dict(out='shot08_r8_seg4',dur='3',start=B+'/stills/r8/h1b.jpg',end=B+'/stills/r8/h1.jpg',cfg=0.75,audio=False,neg=NEG+NEGWIND,p=RISE+WIND),
+# seg1 and seg4 came out almost frozen (their start and end pictures were too alike). Two replacements that go through a second, different gust peak:
+'seg5':dict(out='shot08_r8_seg5',dur='3',start=B+'/stills/r8/h1b.jpg',end=B+'/stills/r8/h_peak2.jpg',cfg=0.75,audio=False,neg=NEG+NEGWIND,p=RISE+WIND),
+'seg6':dict(out='shot08_r8_seg6',dur='3',start=B+'/stills/r8/h_peak2.jpg',end=B+'/stills/r8/h1b.jpg',cfg=0.75,audio=False,neg=NEG+NEGWIND,p=EASE+WIND),
 }
 def req(url,d=None):
     r=urllib.request.Request(url,data=json.dumps(d).encode() if d is not None else None,headers={'Authorization':'Key '+K,'Content-Type':'application/json'})
@@ -56,8 +78,9 @@ for k in sys.argv[1:]:
     j=J[k]
     if k in st and st[k]['done'] in (False,True): continue
     p=j['p']+j.get('style',LOCK); assert len(p)<2500,(k,len(p)); open(f"{B}/clips/kling_l/{j['out']}.txt",'w').write(p)
-    d={'prompt':p,'start_image_url':uri(j['start'],k+'s'),'negative_prompt':j.get('neg',NEG),'duration':j['dur'],'generate_audio':True}
+    d={'prompt':p,'start_image_url':uri(j['start'],k+'s'),'negative_prompt':j.get('neg',NEG),'duration':j['dur'],'generate_audio':j.get('audio',True)}
     if j.get('end'): d['end_image_url']=uri(j['end'],k+'e')
+    if j.get('cfg'): d['cfg_scale']=j['cfg']    # how strictly the model follows the words (default 0.5)
     r=req('https://queue.fal.run/'+EP,d); st[k]={'status_url':r['status_url'],'response_url':r['response_url'],'done':False}; json.dump(st,open(sf,'w')); print('submitted',k,flush=True)
 while any(st[k]['done'] is False for k in sys.argv[1:]):
     for k in sys.argv[1:]:
