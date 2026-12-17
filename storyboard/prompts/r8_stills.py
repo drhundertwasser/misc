@@ -106,6 +106,10 @@ J={
        "faces still lifted to the night sky, mouths closed, grave and solemn, like a congregation standing in silence. Nobody holds a torch: the dead torches lie where they were, their heads in the water. Nobody smiles. There is no fire, ember or glow anywhere."),
 'k2b':([R+'/k1a.jpg'],KKEEP2+"Change ONLY this: every person has stood up, all together, and turned to face the black standing stones. They now stand upright in a row along the water's edge exactly where they knelt, shoulder to shoulder, their backs to the camera, arms hanging at their sides, perfectly still, "
        "heads tilted back, looking up at the tops of the stones and the stars. Nobody holds a torch: the dead torches lie where they were, their heads in the water. There is no fire, ember or glow anywhere."),
+# the same, made from the real last frame of the lift render, and with the people nearest the camera standing too
+'k2c':([R+'/shot09_rite_end.jpg'],KKEEP2+"Change ONLY this: every single person has stood up, all together, including the people nearest the camera at the right edge of the frame. They now stand upright in a row along the water's edge exactly where they knelt, shoulder to shoulder, arms hanging at their sides, perfectly still, "
+       "faces still lifted to the night sky, mouths closed, grave and solemn, like a congregation standing in silence. Nobody is left kneeling, crouching or sitting. The nearest people are out of focus at the right edge of the frame, standing, cut off by the frame. "
+       "Nobody holds a torch: the dead torches lie where they were, their heads in the water. Nobody smiles. There is no fire, ember or glow anywhere."),
 }
 def run(n):
     imgs,p=J[n]; open(f'{R}/{n}.txt','w').write(p)
