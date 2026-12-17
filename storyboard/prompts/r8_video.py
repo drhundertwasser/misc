@@ -29,6 +29,14 @@ TAIL=("Deep night. There is no fire, no flame, no ember and no glow anywhere; th
       "At no time does anyone turn their face toward the camera. Nobody hurries. The dead torches stay where they lie. "
       "The gigantic standing stones stay pure flat black silhouettes against the starry sky, unchanged and motionless. The faces and clothes stay exactly as in the first frame. The picture stays as dark as the first frame.")
 TAILNEG=', looking at the camera, eye contact, facing the camera, running, hurrying, picking up torches'
+RITE=("Deep night, just after the torches were drowned in the water. There is no fire, no flame, no ember and no glow anywhere, and nothing relights; the only light is faint cold blue starlight. "
+      "The people kneel in a row at the water's edge with their heads bowed over the water and their hands on the dead torches, as still as people at prayer. "
+      "For the first half of the shot nobody moves at all: not a head, not a hand, not a shoulder. Only the thin smoke drifts and the ripples slowly die away. "
+      "Then, all together, in one single slow shared movement, like a congregation, every person lifts their face to the night sky, all at the same moment and the same slow speed, "
+      "and holds it there perfectly still: eyes on the stars, mouths closed, grave and solemn. "
+      "Their bodies, arms and hands never move: they stay kneeling, leaning forward, holding the torches in the water. Nobody sits back, nobody looks around, nobody shifts or fidgets. "
+      "The gigantic standing stones behind them stay pure flat black silhouettes against the starry sky, unchanged and motionless. The picture stays as dark as the first frame.")
+RITENEG=', sitting back, leaning back, standing up, walking, looking around, turning heads sideways, fidgeting, shifting, hands moving, letting go of the torches, open mouths, gaping, people moving one at a time'
 J={
 # hair test on "Black shapes": same locked-off frame, the wind that bends the flames now also moves the hair
 'hair08':dict(out='shot08_r8_hair',dur='11',start=B+'/stills/l/shot08.jpg',end=B+'/stills/l/shot08.jpg',neg=NEG+', frozen hair, stiff hair, helmet hair',
@@ -56,6 +64,9 @@ J={
 # the end of the shot, starting on the exact frame of shot09_dark at 8.5 s (every face turned up): they hold, then rise and walk in among the stones
 'tail09':dict(out='shot09_tail',dur='7',start=B+'/stills/r8/shot09_tail_start.jpg',audio=False,neg=NEG+DARKNEG+TAILNEG,p=TAIL),
 'tail09b':dict(out='shot09_tail_b',dur='7',start=B+'/stills/r8/shot09_tail_start.jpg',audio=False,cfg=0.7,neg=NEG+DARKNEG+TAILNEG,p=TAIL),
+# the reverent version: nobody moves after the plunge, then one shared movement. Starts on the dunk clip's frame at 7.0 s and ends on the key picture k1a (every face lifted, nothing else changed)
+'rite09':dict(out='shot09_rite',dur='8',start=B+'/stills/r8/shot09_k0.jpg',end=B+'/stills/r8/k1a.jpg',audio=False,neg=NEG+DARKNEG+RITENEG,p=RITE),
+'rite09b':dict(out='shot09_rite_b',dur='8',start=B+'/stills/r8/shot09_k0.jpg',end=B+'/stills/r8/k1a.jpg',audio=False,cfg=0.7,neg=NEG+DARKNEG+RITENEG,p=RITE),
 # hair test, second try: the first one left the hair rock steady because the start picture showed still hair. This one starts from a picture where the wind is already in the hair.
 'hair08b':dict(out='shot08_r8_hair2',dur='11',start=B+'/stills/r8/h1.jpg',end=B+'/stills/r8/h1.jpg',neg=NEG+', frozen hair, stiff hair, still hair, helmet hair',
   p=("The camera does not move at all. The crowd, backs to us, stands still, heads tipped back, looking up. "

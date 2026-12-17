@@ -30,6 +30,10 @@ MOTHER=("The same night, the same place and the same harsh torch-only light as r
 MLOOK=("HER LOOK: serious, steady and proud. She is encouraging her son, who is nervous: her eyes are warm and sure, her chin slightly lifted, her mouth closed. She is not smiling, not sad, not worried, not speaking. ")
 MREST=("One hand-held torch, a plain bundle of bound sticks, burns just out of frame to the right and lights her face from that side with hard orange light; the flame is blown sideways by the wind and her hair blows the same way. "
        "There is NO pole torch, no torch stuck in the ground, no glass, no metal, nothing modern anywhere. Two or three other villagers walk in the darkness beyond her, small and dim, carrying torches. Slight motion blur, imperfect off-centre framing, no text.")
+KKEEP=("Keep this very dark night image exactly: the same people kneeling in a row at the water's edge, every person in exactly the same place, the same clothes and hair, the same hands gripping the same dead torches that rest in the water, "
+       "the same thin smoke, the same ripples, the same pure black standing stones against the same starry sky, the same framing, the same deep darkness lit only by faint cold blue starlight, the same film grain. Do not brighten the image. ")
+KKEEP2=("Keep this very dark night image exactly: the same people in the same clothes with the same hair, in the same order along the same water's edge, the same dead torches resting with their heads in the water, "
+        "the same pure black standing stones against the same starry sky, the same water, the same camera position and framing, the same deep darkness lit only by faint cold blue starlight, the same film grain. Do not brighten the image. ")
 HKEEP=("Keep this image exactly: the same crowd seen from behind, every person in exactly the same place and pose, the same torches in the same places with their flames streaming to the right at the same size, the same pure black standing stones against the same starry sky, the same framing, light and darkness. ")
 J={
 # father points: the glow moves to where he is pointing
@@ -92,6 +96,16 @@ J={
 'h_peak':([R+'/h1.jpg'],HKEEP+"Change ONLY the shape of the wind-blown hair: a stronger gust has just hit from the left. On every head the hair streams out further to the RIGHT than before, the same way the flames lean, the long locks lifted almost level and pulled into loose streaming ribbons with flying strands at the tips; each lock is in a different position than before. No hair hangs down and no hair blows to the left. It is a strong gust on an open plain, not a storm."),
 # a second, different peak of the gust, so the shot does not have to repeat a segment
 'h_peak2':([R+'/h1b.jpg'],HKEEP+"Change ONLY the shape of the wind-blown hair: another strong gust has just hit from the left. On every head the hair is flung out to the RIGHT, the same way the flames lean, further than before: long locks lifted level and whipping, some curling upward at the tips, loose strands flying off to the right against the firelight. No hair hangs down and no hair blows to the left. It is a strong gust on an open plain, not a storm."),
+# the torch shot, reverent version: key picture for the one shared movement (every face lifted to the sky, nothing else changed)
+'k1a':([R+'/shot09_k0.jpg'],KKEEP+"Change ONLY the heads: every person in the row has lifted their face to the night sky. All the heads are tilted back at the same angle, all looking up at the same patch of stars, mouths closed, faces grave and solemn, like a congregation at prayer. "
+       "Their bodies, arms and hands have not moved at all: they are still kneeling, still leaning forward, still holding the dead torches in the water with the same hands. Nobody smiles. There is no fire, ember or glow anywhere."),
+'k1b':([R+'/shot09_k0.jpg'],KKEEP+"Change ONLY the heads: every person in the row has raised their head and looks up at the stars above the stones. The heads are raised together, to the same height, chins lifted, eyes on the sky, mouths closed, faces grave, still and solemn. "
+       "Their bodies, arms and hands have not moved at all: they are still kneeling, still leaning forward, still holding the dead torches in the water with the same hands. Nobody smiles. There is no fire, ember or glow anywhere."),
+# the end of the reverent version: everyone on their feet together (key picture for one shared rise)
+'k2a':([R+'/k1a.jpg'],KKEEP2+"Change ONLY this: every person has stood up, all together. They now stand upright in a row along the water's edge exactly where they knelt, shoulder to shoulder, arms hanging at their sides, perfectly still, "
+       "faces still lifted to the night sky, mouths closed, grave and solemn, like a congregation standing in silence. Nobody holds a torch: the dead torches lie where they were, their heads in the water. Nobody smiles. There is no fire, ember or glow anywhere."),
+'k2b':([R+'/k1a.jpg'],KKEEP2+"Change ONLY this: every person has stood up, all together, and turned to face the black standing stones. They now stand upright in a row along the water's edge exactly where they knelt, shoulder to shoulder, their backs to the camera, arms hanging at their sides, perfectly still, "
+       "heads tilted back, looking up at the tops of the stones and the stars. Nobody holds a torch: the dead torches lie where they were, their heads in the water. There is no fire, ember or glow anywhere."),
 }
 def run(n):
     imgs,p=J[n]; open(f'{R}/{n}.txt','w').write(p)
