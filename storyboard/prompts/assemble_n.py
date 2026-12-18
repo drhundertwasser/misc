@@ -42,7 +42,9 @@ if 'audio' not in sys.argv:
         # with everyone frozen and moving in unison looked strange and was dropped.)
         src=f'{C}/{TORCH9}.mp4'
         vf='scale=1920:-2,crop=1920:1080,fps=24,setsar=1'     # this render is 1888x1072: fill the frame without stretching it (5 lines trimmed top and bottom)
-    if ti=='Black shapes': vf='fps=24,scale=3840:2160,crop=2370:1334:820:455,scale=1920:1080,setsar=1'    # same fixed framing as before (tops of the stones out of frame); the render itself is locked off
+    if ti=='Black shapes':
+        src=f'{C}/shot08_r8_hair9.mp4'     # the approved wind-in-hair version (hair test D): the hair streams the same way as the flames for the whole shot
+        vf='fps=24,scale=3840:2160,crop=2370:1334:820:455,scale=1920:1080,setsar=1'    # same fixed framing as before (tops of the stones out of frame); the render itself is locked off
     if ti=='His father': vf="setpts='if(lt(T,5.5),PTS/1.8,5.5/1.8/TB+(PTS-5.5/TB)*1.56)',minterpolate=fps=24:mi_mode=blend,"+base   # the smile starts about 3 s in and grows gently to the end
     if ti=='He takes it all in': vf='setpts=1.23*PTS,'+base      # stop before the arms start to come down: hands stay up to the cut
     if ti=='Light in his eyes':
