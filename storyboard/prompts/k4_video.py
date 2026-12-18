@@ -5,10 +5,11 @@
 # A job marked draft=True runs on Kling 4.5 Preview in its cheap low-resolution Draft Mode (start and end picture only, no pictures in between).
 # The draft comes back with a draft id, kept in the session scratch folder (not in the project); 'finish' sends that id back and gets the same take at full quality.
 # The documentation says a draft can be finished within 14 days, but the first draft came back stamped to expire ONE HOUR after it was made, so finish promptly.
+# A job with edit=<clip> does not make a new take: it sends an existing clip to the video-editing model (Kling 4.0 Video Editing), which changes only what the words ask for.
 # Each job writes clips/kling_l/<out>.mp4 (and the words used as <out>.txt). It never touches a clip that is in the film.
 # This model has no "negative prompt" and no sound switch, so everything it must not do is written into the words.
 import json,os,sys,time,base64,subprocess,urllib.request
-K=os.environ['FAL_KEY']; B='/home/user/misc/storyboard'; S='/tmp/claude-0/s/493982551386/scratchpad'; EP='kling/v4/image-to-video'; EP45='kling/v4.5-preview/image-to-video'; FIN='kling/v4.5-preview/draft-to-video'
+K=os.environ['FAL_KEY']; B='/home/user/misc/storyboard'; S='/tmp/claude-0/s/493982551386/scratchpad'; EP='kling/v4/image-to-video'; EP45='kling/v4.5-preview/image-to-video'; FIN='kling/v4.5-preview/draft-to-video'; EPE='kling/v4/video-to-video/edit'
 STYLE=(" STYLE: documentary footage on grainy 16mm film. One single continuous unbroken take with no cut. The camera is on a heavy tripod, completely static and locked off for the whole shot: "
        "no pan, no tilt, no zoom, no push in, no pull back, no drift, no shake. Real-time natural motion, never slow motion and never sped up. Neolithic Britain 2500 BC, deep night. "
        "The people are weathered, grave and unsmiling, hushed and reverent, like a congregation at a rite. Nobody speaks, nobody smiles, nobody looks at the camera. "
@@ -57,7 +58,18 @@ STYLENAT=(" STYLE: documentary footage on grainy 16mm film. One single continuou
        "The gigantic standing stones behind them stay pure flat black silhouettes against the starry sky, unlit, unchanged and motionless from the first frame to the last. "
        "Faces, hair and hide clothes stay the same people throughout. No music, no voices, no text.")
 PINS=" The shot begins exactly as @image_1 and ends exactly as @image_2."
+# Father points: the shot in the film is KEPT (same performance, same camera move); the video-editing model changes only the light on the horizon,
+# so that the first light of dawn is where the father is pointing. The approved still (B3 fixed) is given as the first frame.
+POINTS=("Keep @Video1 exactly as it is: the same two huge dark standing stones, the same kneeling man in black silhouette holding his arm stretched out and pointing to the right for the whole shot, "
+       "the same small boy sitting beside him seen from behind, the same slow steady push-in of the camera, the same timing and the same movements, the same drifting ground mist, the same stars, the same darkness and the same film grain. "
+       "Change ONLY the light on the horizon. Remove the red line of light that runs along the horizon in front of the man and the boy: that part of the horizon is now dark, only the dark line of distant land under the dark blue night sky. "
+       "Instead, the first light of dawn is at the far right, exactly where the man is pointing: a small thin line of pale gold light lying directly ON the horizon, touching the dark land, "
+       "between the boy's head and the right-hand stone and partly hidden behind that stone, with a soft rose-pink haze just above it that fades into the dark blue sky, exactly as in the first frame picture. "
+       "It stays fixed to that spot on the horizon beside the right-hand stone for the whole shot as the camera moves in, and it grows only very slightly brighter. There is never a sun disc. "
+       "It is still night: the very first crack of dawn. Nothing else changes. No music, no voices, no text.")
 J={
+# the film's own shot, edited: only the horizon light changes (first frame = the approved still)
+'points_edit':dict(out='shot11_k4edit',edit=B+'/clips/kling_l/shot11.mp4',start=B+'/stills/r8/p2e.jpg',p=POINTS,style=''),
 # cheap draft of the natural version, 20 seconds like the original shot (start: torches lit; end: the frame the original shot ended on in the film, everyone walking to the stones)
 'torch20d':dict(out='shot09_k45_nat_draft',dur=20,draft=True,start=B+'/stills/k/shot13.jpg',end=B+'/stills/r8/shot09_walk_end20.jpg',p=TORCHNAT+PINS,style=STYLENAT),
 # cheap draft of the same 30-second take (start: torches lit; end: the last frame of the original shot, everyone walking away toward the stones)
@@ -84,10 +96,12 @@ for k in sys.argv[1:]:
     j=J[k]
     if k in st and st[k]['done'] in (False,True): continue      # never pay for the same job twice
     p=j['p']+j.get('style',STYLE); assert len(p)<26000,(k,len(p)); open(f"{B}/clips/kling_l/{j['out']}.txt",'w').write(p)
-    d={'prompt':p,'start_image_url':uri(j['start'],k+'s'),'duration':j['dur'],'resolution':'480p' if j.get('draft') else '1080p'}
+    d={'prompt':p,'start_image_url':uri(j['start'],k+'s'),'duration':j.get('dur'),'resolution':'480p' if j.get('draft') else '1080p'}
     if j.get('mid'): d['middle_image_urls']=[uri(m,f'{k}m{i}') for i,m in enumerate(j['mid'])]
     if j.get('end'): d['end_image_url']=uri(j['end'],k+'e')
-    r=req('https://queue.fal.run/'+(EP45 if j.get('draft') else EP),d); st[k]={'status_url':r['status_url'],'response_url':r['response_url'],'done':False}; json.dump(st,open(sf,'w')); print('submitted',k,flush=True)
+    if j.get('edit'):     # edit an existing clip: the clip itself is sent along, its own sound is kept, the length stays the clip's length
+        d={'prompt':p,'video_url':'data:video/mp4;base64,'+base64.b64encode(open(j['edit'],'rb').read()).decode(),'start_image_url':uri(j['start'],k+'s'),'keep_audio':True,'resolution':'1080p'}
+    r=req('https://queue.fal.run/'+(EPE if j.get('edit') else EP45 if j.get('draft') else EP),d); st[k]={'status_url':r['status_url'],'response_url':r['response_url'],'done':False}; json.dump(st,open(sf,'w')); print('submitted',k,flush=True)
 while any(st[k]['done'] is False for k in sys.argv[1:]):
     for k in sys.argv[1:]:
         if st[k]['done'] is not False: continue
