@@ -5,6 +5,7 @@ B='/home/user/misc/storyboard'; R=B+'/stills/r8'
 ff=[p for p in glob.glob(B+'/fonts/*.ttf') if 'Cormorant' in p] or glob.glob(B+'/fonts/*.ttf'); F=ImageFont.truetype(ff[0],84)
 SHEETS={
  'sheet_points':[('Now','shot11_frame0'),('A','p1'),('B','p2'),('C','p3')],
+ 'sheet_points_dawn':[('B (sunset-like)','p2'),('B1','p2a'),('B2','p2b'),('B3','p2c')],
  'sheet_sunrise':[('Now','shot13_frame0'),('A','s1'),('B','s2'),('C','s3')],
  'sheet_family':[('Now','shot14_frame0'),('A','f3'),('B','f2'),None],
  'sheet_hands':[('Now','shot15_frame_late'),('A','t3'),('B','t4'),('To-scale layout used for A','layout_hands')],
