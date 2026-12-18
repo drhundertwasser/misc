@@ -67,8 +67,15 @@ POINTS=("Keep @Video1 exactly as it is: the same two huge dark standing stones, 
        "between the boy's head and the right-hand stone and partly hidden behind that stone, with a soft rose-pink haze just above it that fades into the dark blue sky, exactly as in the first frame picture. "
        "It stays fixed to that spot on the horizon beside the right-hand stone for the whole shot as the camera moves in, and it grows only very slightly brighter. There is never a sun disc. "
        "It is still night: the very first crack of dawn. Nothing else changes. No music, no voices, no text.")
+# Second pass: in the first edit the light grew into a blazing sunrise by the end, so the last frame is pinned too and the words forbid any growth.
+POINTS2=(POINTS.replace("It stays fixed to that spot on the horizon beside the right-hand stone for the whole shot as the camera moves in, and it grows only very slightly brighter. There is never a sun disc. ",
+       "It stays fixed to that spot on the horizon beside the right-hand stone for the whole shot as the camera moves in. The light does NOT grow, spread, bloom or brighten: from the first frame to the last it stays exactly as small, "
+       "as thin and as dim as in the first frame picture, and the shot ends exactly as the last frame picture. The sun does not rise in this shot. There is never a sun disc, never a glare, never rays, never a halo. "
+       "The sky does not get lighter. The standing stones, the man and the boy stay black unlit silhouettes with no rim of light on them. "))
+assert POINTS2!=POINTS
 J={
 # the film's own shot, edited: only the horizon light changes (first frame = the approved still)
+'points_edit2':dict(out='shot11_k4edit2',edit=B+'/clips/kling_l/shot11.mp4',start=B+'/stills/r8/p2e.jpg',end=B+'/stills/r8/p2e_end3.jpg',p=POINTS2,style=''),
 'points_edit':dict(out='shot11_k4edit',edit=B+'/clips/kling_l/shot11.mp4',start=B+'/stills/r8/p2e.jpg',p=POINTS,style=''),
 # cheap draft of the natural version, 20 seconds like the original shot (start: torches lit; end: the frame the original shot ended on in the film, everyone walking to the stones)
 'torch20d':dict(out='shot09_k45_nat_draft',dur=20,draft=True,start=B+'/stills/k/shot13.jpg',end=B+'/stills/r8/shot09_walk_end20.jpg',p=TORCHNAT+PINS,style=STYLENAT),
@@ -101,6 +108,7 @@ for k in sys.argv[1:]:
     if j.get('end'): d['end_image_url']=uri(j['end'],k+'e')
     if j.get('edit'):     # edit an existing clip: the clip itself is sent along, its own sound is kept, the length stays the clip's length
         d={'prompt':p,'video_url':'data:video/mp4;base64,'+base64.b64encode(open(j['edit'],'rb').read()).decode(),'start_image_url':uri(j['start'],k+'s'),'keep_audio':True,'resolution':'1080p'}
+        if j.get('end'): d['end_image_url']=uri(j['end'],k+'e')
     r=req('https://queue.fal.run/'+(EPE if j.get('edit') else EP45 if j.get('draft') else EP),d); st[k]={'status_url':r['status_url'],'response_url':r['response_url'],'done':False}; json.dump(st,open(sf,'w')); print('submitted',k,flush=True)
 while any(st[k]['done'] is False for k in sys.argv[1:]):
     for k in sys.argv[1:]:
