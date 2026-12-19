@@ -1,0 +1,5 @@
+Sunrise wide shot, full quality, with the sun and flare added.
+Made by: python3 prompts/r8_sunfx.py clips/kling_l/shot13_k45_draft4_full.mp4 clips/kling_l/shot13_k45_fx.mp4 hasflare
+Picture underneath: shot13_k45_draft4_full.mp4 (the finish of draft 4, job sunrise15g in prompts/k4_video.py).
+Timing: sun breaks the horizon at 1.0 s, flare starts at 2.2 s (clear by 3 s), a little under half the disc by 15 s.
+Not yet in the film.
