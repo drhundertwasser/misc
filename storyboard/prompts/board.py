@@ -20,8 +20,7 @@ SHOTS = [
  (2, '0:15',  18, 'Out the door',               'done', '', []),
  (3, '0:26',  30, 'The village sets off',       'done', '', []),
  (4, '0:39',  43, 'The boy walks',              'done', '', []),
- (5, '0:51',  54, 'His mother and sister',      'ok', '', [('How each version starts', R+'/m10a.jpg'), ('Look 1: tender, eyes lowered', R+'/m10f.jpg'), ('Look 2: steady, eyes on him', R+'/m10h.jpg'),
-                                                             ('Look 3: warm, a small smile', R+'/m10i.jpg'), ('Look 4: back over her shoulder', R+'/m10j.jpg')]),
+ (5, '0:51',  54, 'His mother and sister',      'ok', '', [('How it starts', R+'/m10a.jpg'), ('How it ends: look 3, close up', R+'/m10i.jpg'), ('How it ends: the whole frame', R+'/m10i.jpg')]),
  (6, '1:01',  65, 'On his father\u2019s shoulders', 'done', 'Quiet walking sound is in.', []),
  (7, '1:14',  78, 'He senses it',               'done', '', []),
  (8, '1:25',  89, 'Black shapes',               'done', 'Wind in hair fixed.', []),
@@ -37,7 +36,7 @@ SHOTS = [
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 NEEDS = [
- (5,  'ok',   'His mother, from behind the boy: 4 looks to end the shot on. Say yes to the 4 drafts ($1.96), or tell me which looks to drop.'),
+ (5,  'ok',   'His mother: you chose look 3. Say yes to its 10-second draft ($0.49).'),
  (13, 'pick', 'Sunrise: play 5 and 9, now with the whole sky brightening together, and choose one for the film.'),
  (16, 'ok',   'His father, now lit from the front: check the two pictures, then say yes to the 10-second draft ($0.49).'),
 ]
@@ -47,8 +46,8 @@ COMING = [
 RECENT = ['Shot 14, his family in the sun, is in the film.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
- 5:  [('you', 'I was wrong: in the film the camera is behind him, a bit lower than his height. Show me 4 versions of the shot, to see which has a good supportive look from the mother as its climax.'),
-      ('claude', 'Here is the plan, framed as in the film. Every version starts the same: she walks ahead of him, facing away. Then she turns to him, and the shot ends on her look. The 4 pictures are the 4 looks, close up (the full frame is the film\u2019s). Looks 3 and 4 have a small closed-mouth smile, which breaks our no-smiles rule: your call. The 4 drafts cost $0.49 each.')],
+ 5:  [('you', '3'),
+      ('claude', 'Look 3 it is: warm, with a small smile. The shot starts with her walking ahead of him, facing away; she turns to him and it ends on this look. One draft of it costs $0.49.')],
  13: [('you', 'Run 5 and 9. If the sky glow changes between the stones, it must change on the far left and far right too. In 9 the sky seems to change in the centre only.'),
       ('claude', 'Both are here at full quality. The whole sky now brightens together: every gap between the stones and both far sides, strongest near the sun, and steadily from the moment the sun shows. No light falls on the stones or the people. In the large player, Previous and Next swap versions at the same moment.')],
  16: [('you', 'The darkened face at the start looks terrible and fake. And the sun in "how it ends" comes from the side; it is really rising directly behind us.'),
@@ -58,7 +57,7 @@ POSTER = {5: 0.1, 13: 13.5, 14: 6.0}   # shot -> seconds into its clip for the s
 AFTER = {16: 14}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
- 5:  [('Yes, run the 4 drafts ($1.96)', 'Yes, run the 4 ten-second drafts of the mother shot (shot 5), one for each look, on Kling 4.5 Preview, $1.96 in all.')],
+ 5:  [('Yes, run the draft of look 3 ($0.49)', 'Yes, run the 10-second draft of the mother shot (shot 5), ending on look 3, on Kling 4.5 Preview, $0.49.')],
  16: [('Yes, run the draft ($0.49)', 'Yes, run the 10-second draft of the father shot (shot 16), lit from the front, on Kling 4.5 Preview, $0.49.')],
 }
 # the sunrise versions to choose from. Names come from the script that makes them.
@@ -67,16 +66,16 @@ def glow_names():
     ns = {}; exec(open(B+'/prompts/r8_sunglow.py').read().split("if __name__ != '__main__'")[0], ns); return {n: v[0] for n, v in ns['GLOWS'].items()}
 LABEL = {'done': 'Done', 'working': 'Claude is on it', 'pick': 'Your pick', 'ok': 'Needs your yes', 'check': 'Please check'}
 
-# pictures shown as a close-up on the board: path -> the part to show (the large view shows the same part)
+# pictures shown as a close-up on the board: the part to show (the large view shows the same part)
 LOOKBOX = (500, 160, 1700, 835)
-CROPS = {R+'/m10f.jpg': LOOKBOX, R+'/m10h.jpg': LOOKBOX, R+'/m10i.jpg': LOOKBOX, R+'/m10j.jpg': LOOKBOX}
-def thumb(src, name, t=None):
+CROPS = {'How it ends: look 3, close up': LOOKBOX}      # by the picture's label on the card
+def thumb(src, name, t=None, crop=None):
     dst = f'{OUT}/img/{name}.jpg'
     if t is not None:
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', str(t), '-i', src, '-frames:v', '1', '-vf', 'scale=1280:720', '-q:v', '5', dst], check=True)
     else:
         im = Image.open(src).convert('RGB')
-        if src in CROPS: im = im.crop(CROPS[src])
+        if crop: im = im.crop(crop)
         im.resize((1280, 720), Image.LANCZOS).save(dst, quality=82)
     return f'img/{name}.jpg'
 
@@ -97,7 +96,7 @@ for n, tc, sec, title, state, note, extra in SHOTS:
         if p.endswith('.mp4'):   # a clip: it plays on the board, with a frame from it as the poster
             pics.append((lab, thumb(p, f's{n:02d}_x{k}', POSTER.get(n, 1.0)), clip(p, f'shot{n:02d}'+('' if k == 0 else f'_{k}'))))
         else:
-            pics.append((lab, thumb(p, f's{n:02d}_x{k}'), None))
+            pics.append((lab, thumb(p, f's{n:02d}_x{k}', crop=CROPS.get(lab)), None))
     def fig(lab, src, vid):
         cap = "<figcaption>"+e(lab)+"</figcaption>" if lab else ""
         name = e(title)+(": "+e(lab) if lab else "")
