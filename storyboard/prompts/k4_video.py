@@ -1,0 +1,210 @@
+# Renders on the newer video model (Kling 4.0 image-to-video), which makes ONE take of up to 30 seconds
+# and accepts a start picture, an end picture and pictures in between.
+# Usage: python3 k4_video.py <job> [<job> ...]
+#        python3 k4_video.py finish <draft job>     (turns an approved cheap draft into the full-quality clip)
+# A job marked draft=True runs on Kling 4.5 Preview in its cheap low-resolution Draft Mode (start and end picture only, no pictures in between).
+# The draft comes back with a draft id, kept in the session scratch folder (not in the project); 'finish' sends that id back and gets the same take at full quality.
+# The documentation says a draft can be finished within 14 days, but the first draft came back stamped to expire ONE HOUR after it was made, so finish promptly.
+# A job with edit=<clip> does not make a new take: it sends an existing clip to the video-editing model (Kling 4.0 Video Editing), which changes only what the words ask for.
+# Each job writes clips/kling_l/<out>.mp4 (and the words used as <out>.txt). It never touches a clip that is in the film.
+# This model has no "negative prompt" and no sound switch, so everything it must not do is written into the words.
+import json,os,sys,time,base64,subprocess,urllib.request
+K=os.environ['FAL_KEY']; B='/home/user/misc/storyboard'; S='/tmp/claude-0/s/493982551386/scratchpad'; EP='kling/v4/image-to-video'; EP45='kling/v4.5-preview/image-to-video'; FIN='kling/v4.5-preview/draft-to-video'; EPE='kling/v4/video-to-video/edit'
+STYLE=(" STYLE: documentary footage on grainy 16mm film. One single continuous unbroken take with no cut. The camera is on a heavy tripod, completely static and locked off for the whole shot: "
+       "no pan, no tilt, no zoom, no push in, no pull back, no drift, no shake. Real-time natural motion, never slow motion and never sped up. Neolithic Britain 2500 BC, deep night. "
+       "The people are weathered, grave and unsmiling, hushed and reverent, like a congregation at a rite. Nobody speaks, nobody smiles, nobody looks at the camera. "
+       "The gigantic standing stones behind them stay pure flat black silhouettes against the starry sky, unlit, unchanged and motionless from the first frame to the last. "
+       "Faces, hair and hide clothes stay the same people throughout. No music, no voices, no text.")
+# The torch shot as one take: the dunk, the darkness, the shared lift of the faces, the shared rise.
+TORCH=("The people kneel in a row at the edge of the black water, holding their burning torches just above it. For the first moments they hold perfectly still. "
+       "Then, all together in one single shared movement, they lower the torches head-first into the water and hold them under. "
+       "The fire goes out the way real fire does in water: the flames shrink and vanish as they go under, with a burst of steam and grey smoke, and the orange light on the faces and the water dies away "
+       "until only faint cold blue starlight is left. Realistic, natural, physical. After that there is no fire, no flame, no ember and no glow anywhere, and nothing relights. "
+       "Then nothing moves for a long time: the people stay exactly as they are, kneeling, heads bowed over the dark water, hands on the dead torches, as still as people at prayer, "
+       "while the last smoke drifts away and the ripples die and the water goes smooth like black glass. Nobody stirs the water, nobody lifts or moves a torch, nobody sits back, nobody shifts or fidgets. "
+       "About halfway through the shot, all together, in one single slow shared movement, every person lifts their face to the night sky, all at the same moment and the same slow speed, "
+       "and holds it there perfectly still: eyes on the stars, mouths closed, grave and solemn. Their bodies, arms and hands do not move while their faces lift. They stay like that, motionless, for several seconds. "
+       "Then, in the last part of the shot, all together, in one single slow shared movement, everyone rises to their feet at the same moment and the same unhurried speed, "
+       "leaving the dead torches lying in the water, their faces still lifted to the stars. They stand upright in their row, arms at their sides, perfectly still, looking up, until the end of the shot. "
+       "Nobody walks, nobody steps away, nobody turns, nobody looks around, nobody looks toward the camera. Once the fire is out the picture stays dark, lit only by starlight.")
+# The torch shot as one take that ends the way the original shot did: they rise and walk away toward the stones.
+# The times are written into the words because this model places the in-between pictures where it likes (in the first take the faces lifted at 8 seconds, not halfway).
+TORCHWALK=("One unbroken 30-second take. "
+       "0 to 3 seconds: the people kneel in a row at the edge of the black water, holding their burning torches just above it, perfectly still; then, all together in one single shared movement, they lower the torches head-first into the water and hold them under. "
+       "3 to 6 seconds: the fire goes out the way real fire does in water: the flames shrink and vanish as they go under, with a burst of steam and grey smoke, and the orange light on the faces and the water dies away "
+       "until only faint cold blue starlight is left. Realistic, natural, physical. From then on there is no fire, no flame, no ember and no glow anywhere, and nothing relights. "
+       "6 to 13 seconds: nothing moves. For seven full seconds the people stay exactly as they are, kneeling, heads bowed over the dark water, hands resting on the dead torches, as still as people at prayer, "
+       "while the last smoke drifts away and the ripples die and the water goes smooth like black glass. Nobody stirs the water, nobody lifts or moves a torch, nobody raises their head, nobody sits back, nobody shifts or fidgets. "
+       "13 to 15 seconds: all together, in one single slow shared movement, every person lifts their face to the night sky, all at the same moment and the same slow speed. Their bodies, arms and hands do not move while their faces lift. "
+       "15 to 19 seconds: they hold perfectly still, kneeling, hands still on the torches, eyes on the stars, mouths closed, grave and solemn. No other movement at all. "
+       "19 to 23 seconds: all together, in one single slow shared movement, everyone rises to their feet at the same moment and the same unhurried speed, leaving the dead torches lying where they are with their heads in the water. "
+       "23 to 30 seconds: all together they turn away from the water and walk slowly and silently away from the camera toward the black standing stones, like a procession, their backs to us. "
+       "Nobody hurries, nobody looks back, nobody looks toward the camera, nobody picks up a torch. They are still walking away when the shot ends. Once the fire is out the picture stays dark, lit only by starlight.")
+# The torch shot "as it was", as one take: the same natural behaviour as the original two-part shot (dunk, a few quiet moments, they rise one after
+# another and walk to the stones), with one change only: the dead torches rest still in the water and nobody stirs them. No unison, no frozen stillness.
+TORCHNAT=("One unbroken 20-second take. "
+       "0 to 3 seconds: the people crouch in a row at the edge of the black water, holding their burning torches just above it. Then they lower the torches head-first into the water and hold them under. "
+       "3 to 7 seconds: the fire goes out the way real fire does in water: the flames shrink and vanish as they go under, with a burst of steam and grey smoke, and the orange light on the faces and the water dies away "
+       "until only faint blue starlight is left. Realistic, natural, physical. From then on there is no fire, no flame, no ember and no glow anywhere, and nothing relights. "
+       "7 to 12 seconds: the villagers are natural and alive, not frozen and not posed: for a few moments they stay crouched at the water, calm, breathing, watching the dark water, some of them looking up at the stars. "
+       "The dead torches rest completely still in the water exactly where they were dipped: nobody stirs, swirls, lifts, pushes or pulls a torch, and nothing splashes. The ripples die away. Thin grey smoke and steam drift up from the water and slowly thin. "
+       "12 to 20 seconds: then, one after another, unhurried, each in their own time, they let go of the dead torches and leave them lying with their heads in the water, rise to their feet, turn away from us "
+       "and walk slowly away from the camera toward the great black standing stones, dark figures moving in among the stones; a mother takes a child's hand as they go. "
+       "They are hushed and reverent: they have put out their fire on purpose, to meet the raw night unprotected. Nobody hurries, nobody looks back, nobody looks toward the camera, nobody picks up a torch. "
+       "They are still walking away when the shot ends. Once the fire is out the picture stays dark, lit only by starlight.")
+STYLENAT=(" STYLE: documentary footage on grainy 16mm film. One single continuous unbroken take with no cut. The camera is on a heavy tripod, completely static and locked off for the whole shot: "
+       "no pan, no tilt, no zoom, no push in, no pull back, no drift, no shake. Real-time natural motion, never slow motion and never sped up. Neolithic Britain 2500 BC, deep night. "
+       "The people are weathered, grave and unsmiling, hushed and reverent. They behave like real people, each a little different, never in step with each other. Nobody speaks, nobody smiles, nobody looks at the camera. "
+       "The gigantic standing stones behind them stay pure flat black silhouettes against the starry sky, unlit, unchanged and motionless from the first frame to the last. "
+       "Faces, hair and hide clothes stay the same people throughout. No music, no voices, no text.")
+PINS=" The shot begins exactly as @image_1 and ends exactly as @image_2."
+# The sunrise wide shot from the true-scale picture (real height, width and gaps; rugged stones): the sun does NOT rise during the shot, the breath is barely there,
+# and the camera edges forward a little (the end picture is the start picture 15 percent closer, so the sun is pinned to the same place at both ends).
+SUNRISE=("0 to 15 seconds, one continuous shot. Seen from a small boy's eye height among the villagers, who stand with their backs to us inside the ring of great standing stones, facing the sunrise. "
+       "Through the narrow middle gap between two uprights the sun sits on the horizon beside a lone distant stone. "
+       "The people stand utterly still, hushed and in awe, all looking at the sun: only tiny natural movements, a slight sway, breathing, hair stirring in a light breeze. Nobody raises their arms, nobody walks, nobody turns round, nobody speaks. "
+       "THE SUN DOES NOT MOVE: it stays exactly where it is in @image_1 for the whole shot, at the same height on the horizon and the same size. It does not rise, climb, grow or brighten, and the light and the colours do not change. "
+       "BREATH: it is a cool dawn. Now and then the faintest thin wisp of breath shows near someone's mouth and is gone at once, barely visible. There are no clouds or plumes of vapour, no smoke, no dust, and no mist rolling in. "
+       "CAMERA: the hand-held camera edges very slowly and steadily forward between the shoulders, a small move, so that by the end everything is slightly larger in the frame, exactly as in @image_2.")
+STYLESUN=(" STYLE: documentary footage on grainy 16mm film. One single continuous unbroken take with no cut. Hand-held camera with a very slight natural breathing drift, never locked off and never shaky. "
+       "Real-time natural motion, never slow motion and never sped up. Neolithic Britain 2500 BC, midsummer sunrise, magic hour, dark and rich with strong contrast. "
+       "The people are weathered, grave and unsmiling, hushed and reverent; nobody looks at the camera. "
+       "The standing stones are solid rock: they never move, bend, grow, shrink or change shape, and they keep exactly the height, the width and the narrow gaps they have in @image_1. "
+       "Hair and hide clothes stay the same people throughout. No music, no voices, no text.")
+# The sunrise wide shot, second version (the user's notes on the first draft): the sun is lower, half risen and sitting on the horizon, under a night-dark sky;
+# a thin level lens-flare streak through the sun grows slowly longer for the whole shot; and the people, who feared the sun might never come back,
+# show relief and awe in small ways, with a faint wisp of breath. The sun still does not rise during the shot.
+SUNRISE2=("0 to 15 seconds, one continuous shot. Seen from a small boy's eye height among the villagers, who stand with their backs to us inside the ring of great standing stones, facing the sunrise. "
+       "Through the narrow middle gap between two uprights the sun has just broken over the horizon beside a lone distant stone: half of its disc shows, sitting on the edge of the land. The sky is still night-dark, with a low band of deep red along the horizon. "
+       "THE PEOPLE: all through the long night they feared the sun might never come back. Now it has. They are flooded with relief, and with awe at the hidden gods who have made it rise. It shows only in small, unhurried, human things, each person in their own time and never together. "
+       "At about 2 seconds the man standing at the left lets out one long slow breath and his shoulders sink. At about 6 seconds the person at the far left edge slowly bows their head. At about 10 seconds the long-haired person at the right lifts their head a little higher toward the light. "
+       "Between these moments they stand rooted, watching the sun, with only a slight sway, breathing, and hair stirring in a light breeze. Nobody raises their arms, nobody kneels, nobody walks, nobody turns round, nobody speaks, nobody smiles. "
+       "BREATH: it is a cold dawn. With the man's long breath out, one thin faint wisp of breath shows in the air beyond his head, lit red by the sun, and is gone within a second. Once or twice more in the shot a wisp just as faint shows near someone else. They are small and thin, barely there. There are no clouds or plumes of vapour, no smoke, no dust, and no mist. "
+       "THE SUN DOES NOT MOVE: the half disc stays exactly where it is in @image_1 for the whole shot, sitting on the horizon, the same size. It does not rise, climb or grow, and the sky does not get lighter: it stays night-dark, with the same low red band. "
+       "THE LENS FLARE: one thin, level streak of warm orange light runs out from the sun to both sides, an effect of the camera lens, lying over the stones and the people. It stays perfectly straight, level, thin and centred on the sun. "
+       "Through the whole shot it grows slowly and steadily longer, from its length in @image_1 at 0 seconds to its length in @image_2 at 15 seconds, never jumping, flickering or pulsing, and never getting thicker. No other flare, star or ghost spots appear. "
+       "CAMERA: the hand-held camera edges very slowly and steadily forward between the shoulders, a small move, so that by the end everything is slightly larger in the frame, exactly as in @image_2.")
+STYLESUN2=STYLESUN.replace("midsummer sunrise, magic hour, dark and rich with strong contrast","the first moment of midsummer sunrise, the sky still night-dark, deep blacks and strong contrast")
+# The sunrise wide shot, third version (the user's note on the second draft): the shot is the moment the sun first cracks the horizon.
+# It starts with the sun still below the horizon, the first bead of sun appears with no flare, a little more rises and the flare grows.
+# Only a sliver of the sun is ever seen, and it never moves fast. The shot is about the glow of dawn, not the sun.
+SUNRISE3=("0 to 15 seconds, one continuous shot. Seen from a small boy's eye height among the villagers, who stand with their backs to us inside the ring of great standing stones, facing the place where the sun will rise. "
+       "0 TO 3 SECONDS: the sun has NOT risen. There is no sun in the picture, only the low red glow of dawn along the horizon, brightest in the narrow middle gap between two uprights, beside a lone distant stone. The sky overhead is night-dark. The stones and the people are dark shapes, nearly silhouettes. The people wait, tense and perfectly quiet. "
+       "AT ABOUT 3 SECONDS: the very top edge of the sun breaks the horizon in the middle gap, just left of the lone distant stone: a tiny bright sliver of its disc on the edge of the land. There is no lens flare yet. "
+       "3 TO 15 SECONDS: the sun creeps upward extremely slowly, at its true natural pace. It never slides, jumps or visibly races. By 15 seconds only a thin, low sliver of its top edge shows above the horizon, exactly as in @image_2. No more of the sun than that is ever seen in this shot. "
+       "THE GLOW: this shot is about the glow of dawn, not about the sun. As the sun cracks the horizon the light blooms slowly outward from that point. The red on the horizon warms to orange and gold around the sun; warm light finds the edges of the stones beside it; a thin gold rim grows on the people's hair and shoulders; "
+       "the long shadows of the stones slowly appear on the grass, reaching toward the camera, and a strip of warm light opens on the ground in the middle gap. All of this arrives gradually and evenly, with no flash and no flicker. The sky overhead stays dark night-blue. "
+       "THE LENS FLARE: from about 6 seconds a thin, level streak of warm orange light appears through the sun, an effect of the camera lens, at first very short. It grows slowly and steadily longer until at 15 seconds it is exactly as long as in @image_2. "
+       "It is always perfectly straight, level, thin and centred on the sun, running exactly through the middle of the sliver of sun, and it lies over the stones and the people. It never jumps, flickers or pulses and never gets thicker. No other flare, star or ghost spots appear. "
+       "THE SUN IS ALWAYS BRIGHTER THAN THE FLARE and is never hidden by it: from the moment it appears, the sun is a clear, sharp-edged, white-gold segment of a disc sitting on the horizon line, flat along the bottom where the land cuts it off, and the streak is a softer, dimmer orange line passing behind it. There is no white blob, no big glare and no starburst on the sun. "
+       "THE PEOPLE: all through the long night they feared the sun might never come back. When the first bead of sun appears they are flooded with relief, and with awe at the hidden gods who have made it rise. It shows only in small, unhurried, human things, each person in their own time and never together. "
+       "At about 4 seconds the man standing at the left lets out one long slow breath and his shoulders sink. At about 8 seconds the person at the far left edge slowly bows their head. At about 11 seconds the long-haired person at the right lifts their head a little higher toward the light. "
+       "Between these moments they stand rooted, watching, with only a slight sway, breathing, and hair stirring in a light breeze. Nobody raises their arms, nobody kneels, nobody walks, nobody turns round, nobody speaks, nobody smiles. "
+       "BREATH: it is a cold dawn. With the man's long breath out, one thin faint wisp of breath shows in the air beyond his head and is gone within a second or two. Once more, later in the shot, a wisp just as faint shows near someone else. They are small and thin, barely there. There are no clouds or plumes of vapour, no smoke, no dust, and no mist. "
+       "CAMERA: the hand-held camera edges very slowly and steadily forward between the shoulders, a small move, so that by the end everything is slightly larger in the frame, exactly as in @image_2.")
+# The sunrise wide shot, fourth version (the user's notes on the third draft): no exhaling and no visible breath at all (it was distracting);
+# the sun comes up a little faster (it breaks the horizon at about 1 second and a little more of it shows by the end); the flare starts at about 3 seconds.
+# It still starts with the sun below the horizon.
+SUNRISE4=("0 to 15 seconds, one continuous shot. Seen from a small boy's eye height among the villagers, who stand with their backs to us inside the ring of great standing stones, facing the place where the sun will rise. "
+       "0 TO 1 SECOND: the sun has NOT risen. There is no sun in the picture, only the low red glow of dawn along the horizon, brightest in the narrow middle gap between two uprights, beside a lone distant stone. The sky overhead is night-dark. The stones and the people are dark shapes, nearly silhouettes. The people wait, perfectly quiet. "
+       "AT ABOUT 1 SECOND: the very top edge of the sun breaks the horizon in the middle gap, just left of the lone distant stone: a tiny bright sliver of its disc on the edge of the land. There is no lens flare yet. By 3 seconds it is a small, clear, bright segment of a disc. "
+       "1 TO 15 SECONDS: the sun rises slowly and steadily the whole time, at a calm natural pace. It never slides, jumps or visibly races. By 15 seconds a low segment of its disc, a little less than half of it, shows above the horizon, exactly as in @image_2. No more of the sun than that is ever seen in this shot. "
+       "THE GLOW: this shot is about the glow of dawn, not about the sun. As the sun cracks the horizon the light blooms slowly outward from that point. The red on the horizon warms to orange and gold around the sun; warm light finds the edges of the stones beside it; a thin gold rim grows on the people's hair and shoulders; "
+       "the long shadows of the stones slowly appear on the grass, reaching toward the camera, and a strip of warm light opens on the ground in the middle gap. All of this arrives gradually and evenly, with no flash and no flicker. The sky overhead stays dark night-blue. "
+       "THE LENS FLARE: at about 3 seconds a thin, level streak of warm orange light appears through the sun, an effect of the camera lens, at first very short. It grows slowly and steadily longer for the rest of the shot until at 15 seconds it is exactly as long as in @image_2. "
+       "It is always perfectly straight, level, thin and centred on the sun, running exactly through the middle of the visible segment of sun, and it lies over the stones and the people. It never jumps, flickers or pulses and never gets thicker. No other flare, star or ghost spots appear. "
+       "THE SUN IS ALWAYS BRIGHTER THAN THE FLARE and is never hidden by it: from the moment it appears, the sun is a clear, sharp-edged, white-gold segment of a disc sitting on the horizon line, flat along the bottom where the land cuts it off, and the streak is a softer, dimmer orange line passing behind it. There is no white blob, no big glare and no starburst on the sun. "
+       "THE PEOPLE: all through the long night they feared the sun might never come back. Now they watch it return, in awe. They stand rooted and silent, with only a slight natural sway and hair stirring in a light breeze. At about 6 seconds the person at the far left edge slowly bows their head a little. At about 10 seconds the long-haired person at the right lifts their head a little higher toward the light. "
+       "Nobody sighs, heaves, or breathes out visibly; no shoulders rise or fall. Nobody raises their arms, nobody kneels, nobody walks, nobody turns round, nobody speaks, nobody smiles. "
+       "NO BREATH: there is no visible breath anywhere in the shot: no vapour, no wisps, no puffs or clouds from anyone's mouth, and no smoke, dust or mist. The air is perfectly clear. "
+       "CAMERA: the hand-held camera edges very slowly and steadily forward between the shoulders, a small move, so that by the end everything is slightly larger in the frame, exactly as in @image_2.")
+# The sunrise wide shot, fifth version: the fourth draft took out the breath but ignored the clock (sun at about 4 seconds, flare at about 6.5),
+# because the model fills in gradually between its two pictures. So this version has NO sun and NO flare of its own: only the people, the stones,
+# the camera move and the growing glow of dawn. The sun and the flare are added afterwards, with exact timing, by prompts/r8_sunfx.py.
+SUNRISE5=("0 to 15 seconds, one continuous shot. Seen from a small boy's eye height among the villagers, who stand with their backs to us inside the ring of great standing stones, facing the place where the sun is about to rise. "
+       "THE SUN IS NEVER SEEN IN THIS SHOT. It stays just below the horizon the whole time. There is no sun disc, no bright bead or sliver on the horizon, no glare, no rays, no starburst and no lens flare or streak of any kind, from the first frame to the last. "
+       "THE GLOW: this shot is about the glow of dawn. A low red glow lies along the horizon, brightest in the narrow middle gap between two uprights, just left of a lone distant stone. Through the shot the light blooms slowly outward from that point, as if the sun were about to break the horizon there. "
+       "The red on the horizon warms to orange and gold; warm light finds the edges of the stones beside it; a thin gold rim grows on the people's hair and shoulders; "
+       "the long shadows of the stones slowly appear on the grass, reaching toward the camera, and a strip of warm light opens on the ground in the middle gap, until at 15 seconds everything is exactly as in @image_2. "
+       "All of this arrives gradually and evenly from the first second to the last, with no flash and no flicker. The sky overhead stays dark night-blue. "
+       "THE PEOPLE: all through the long night they feared the sun might never come back. Now they watch the light return, in awe. They stand rooted and silent, with only a slight natural sway and hair stirring in a light breeze. At about 6 seconds the person at the far left edge slowly bows their head a little. At about 10 seconds the long-haired person at the right lifts their head a little higher toward the light. "
+       "Nobody sighs, heaves, or breathes out visibly; no shoulders rise or fall. Nobody raises their arms, nobody kneels, nobody walks, nobody turns round, nobody speaks, nobody smiles. "
+       "NO BREATH: there is no visible breath anywhere in the shot: no vapour, no wisps, no puffs or clouds from anyone's mouth, and no smoke, dust or mist. The air is perfectly clear. "
+       "CAMERA: the hand-held camera edges very slowly and steadily forward between the shoulders, a small move, so that by the end everything is slightly larger in the frame, exactly as in @image_2.")
+# Father points: the shot in the film is KEPT (same performance, same camera move); the video-editing model changes only the light on the horizon,
+# so that the first light of dawn is where the father is pointing. The approved still (B3 fixed) is given as the first frame.
+POINTS=("Keep @Video1 exactly as it is: the same two huge dark standing stones, the same kneeling man in black silhouette holding his arm stretched out and pointing to the right for the whole shot, "
+       "the same small boy sitting beside him seen from behind, the same slow steady push-in of the camera, the same timing and the same movements, the same drifting ground mist, the same stars, the same darkness and the same film grain. "
+       "Change ONLY the light on the horizon. Remove the red line of light that runs along the horizon in front of the man and the boy: that part of the horizon is now dark, only the dark line of distant land under the dark blue night sky. "
+       "Instead, the first light of dawn is at the far right, exactly where the man is pointing: a small thin line of pale gold light lying directly ON the horizon, touching the dark land, "
+       "between the boy's head and the right-hand stone and partly hidden behind that stone, with a soft rose-pink haze just above it that fades into the dark blue sky, exactly as in the first frame picture. "
+       "It stays fixed to that spot on the horizon beside the right-hand stone for the whole shot as the camera moves in, and it grows only very slightly brighter. There is never a sun disc. "
+       "It is still night: the very first crack of dawn. Nothing else changes. No music, no voices, no text.")
+# Second pass: in the first edit the light grew into a blazing sunrise by the end, so the last frame is pinned too and the words forbid any growth.
+POINTS2=(POINTS.replace("It stays fixed to that spot on the horizon beside the right-hand stone for the whole shot as the camera moves in, and it grows only very slightly brighter. There is never a sun disc. ",
+       "It stays fixed to that spot on the horizon beside the right-hand stone for the whole shot as the camera moves in. The light does NOT grow, spread, bloom or brighten: from the first frame to the last it stays exactly as small, "
+       "as thin and as dim as in the first frame picture, and the shot ends exactly as the last frame picture. The sun does not rise in this shot. There is never a sun disc, never a glare, never rays, never a halo. "
+       "The sky does not get lighter. The standing stones, the man and the boy stay black unlit silhouettes with no rim of light on them. "))
+assert POINTS2!=POINTS
+J={
+# cheap draft of the sunrise wide shot, 15 seconds like the shot in the film
+'sunrise15h':dict(out='shot13_k45_draft5',dur=15,draft=True,start=B+'/stills/r8/s2dawn_first.jpg',end=B+'/stills/r8/s2dawn_plate_last.jpg',p=SUNRISE5+PINS,style=STYLESUN2),
+'sunrise15g':dict(out='shot13_k45_draft4',dur=15,draft=True,start=B+'/stills/r8/s2dawn_first.jpg',end=B+'/stills/r8/s2dawn_last.jpg',p=SUNRISE4+PINS,style=STYLESUN2),
+'sunrise15f':dict(out='shot13_k45_draft3',dur=15,draft=True,start=B+'/stills/r8/s2dawn_first.jpg',end=B+'/stills/r8/s2dawn_last.jpg',p=SUNRISE3+PINS,style=STYLESUN2),
+'sunrise15e':dict(out='shot13_k45_draft2',dur=15,draft=True,start=B+'/stills/r8/s2Af2_level.jpg',end=B+'/stills/r8/s2Af2_level_end.jpg',p=SUNRISE2+PINS,style=STYLESUN2),
+'sunrise15d':dict(out='shot13_k45_draft',dur=15,draft=True,start=B+'/stills/r8/s2rdark.jpg',end=B+'/stills/r8/s2rdark_end.jpg',p=SUNRISE+PINS,style=STYLESUN),
+# the film's own shot, edited: only the horizon light changes (first frame = the approved still)
+'points_edit2':dict(out='shot11_k4edit2',edit=B+'/clips/kling_l/shot11.mp4',start=B+'/stills/r8/p2e.jpg',end=B+'/stills/r8/p2e_end3.jpg',p=POINTS2,style=''),
+'points_edit':dict(out='shot11_k4edit',edit=B+'/clips/kling_l/shot11.mp4',start=B+'/stills/r8/p2e.jpg',p=POINTS,style=''),
+# cheap draft of the natural version, 20 seconds like the original shot (start: torches lit; end: the frame the original shot ended on in the film, everyone walking to the stones)
+'torch20d':dict(out='shot09_k45_nat_draft',dur=20,draft=True,start=B+'/stills/k/shot13.jpg',end=B+'/stills/r8/shot09_walk_end20.jpg',p=TORCHNAT+PINS,style=STYLENAT),
+# cheap draft of the same 30-second take (start: torches lit; end: the last frame of the original shot, everyone walking away toward the stones)
+'torch30d':dict(out='shot09_k45_draft',dur=30,draft=True,start=B+'/stills/k/shot13.jpg',end=B+'/stills/r8/shot09_walk_end.jpg',p=TORCHWALK+PINS),
+# start: torches lit; in between: bowed in the dark, then every face lifted; end: the last frame of the original shot, everyone walking away toward the stones
+'torch30':dict(out='shot09_k4_walk',dur=30,start=B+'/stills/k/shot13.jpg',mid=[B+'/stills/r8/shot09_k0.jpg',B+'/stills/r8/k1a.jpg'],end=B+'/stills/r8/shot09_walk_end.jpg',p=TORCHWALK),
+# start: torches lit; in between: every face lifted (still kneeling); end: everyone standing, faces up
+'torch25':dict(out='shot09_k4',dur=25,start=B+'/stills/k/shot13.jpg',mid=[B+'/stills/r8/k1a.jpg'],end=B+'/stills/r8/k2c.jpg',p=TORCH),
+}
+def req(url,d=None):
+    r=urllib.request.Request(url,data=json.dumps(d).encode() if d is not None else None,headers={'Authorization':'Key '+K,'Content-Type':'application/json'})
+    return json.load(urllib.request.urlopen(r,timeout=120))
+def uri(p,tag):
+    t=f'{S}/k4v_{tag}.jpg'; subprocess.run(['ffmpeg','-y','-loglevel','error','-i',p,'-vf','scale=1920:1080','-q:v','2',t],check=True)
+    return 'data:image/jpeg;base64,'+base64.b64encode(open(t,'rb').read()).decode()
+sf=S+'/k4_video_state.json'; st=json.load(open(sf)) if os.path.exists(sf) else {}
+if sys.argv[1:2]==['finish']:
+    # full-quality version of an approved draft: the same take, finished at 1080p. Writes clips/kling_l/<out>_full.mp4
+    k=sys.argv[2]; o=J[k]['out']; did=json.load(open(f"{S}/{o}.draft.json"))['draft_id']; fk=k+'_full'
+    if fk not in st or st[fk]['done']=='error':
+        r=req('https://queue.fal.run/'+FIN,{'draft_id':did}); st[fk]={'status_url':r['status_url'],'response_url':r['response_url'],'done':False}; json.dump(st,open(sf,'w')); print('submitted',fk,flush=True)
+    J[fk]=dict(out=o+'_full'); sys.argv[1:]=[fk]
+for k in sys.argv[1:]:
+    j=J[k]
+    if k in st and st[k]['done'] in (False,True): continue      # never pay for the same job twice
+    p=j['p']+j.get('style',STYLE); assert len(p)<26000,(k,len(p)); open(f"{B}/clips/kling_l/{j['out']}.txt",'w').write(p)
+    d={'prompt':p,'start_image_url':uri(j['start'],k+'s'),'duration':j.get('dur'),'resolution':'480p' if j.get('draft') else '1080p'}
+    if j.get('mid'): d['middle_image_urls']=[uri(m,f'{k}m{i}') for i,m in enumerate(j['mid'])]
+    if j.get('end'): d['end_image_url']=uri(j['end'],k+'e')
+    if j.get('edit'):     # edit an existing clip: the clip itself is sent along, its own sound is kept, the length stays the clip's length
+        d={'prompt':p,'video_url':'data:video/mp4;base64,'+base64.b64encode(open(j['edit'],'rb').read()).decode(),'start_image_url':uri(j['start'],k+'s'),'keep_audio':True,'resolution':'1080p'}
+        if j.get('end'): d['end_image_url']=uri(j['end'],k+'e')
+    r=req('https://queue.fal.run/'+(EPE if j.get('edit') else EP45 if j.get('draft') else EP),d); st[k]={'status_url':r['status_url'],'response_url':r['response_url'],'done':False}; json.dump(st,open(sf,'w')); print('submitted',k,flush=True)
+while any(st[k]['done'] is False for k in sys.argv[1:]):
+    for k in sys.argv[1:]:
+        if st[k]['done'] is not False: continue
+        try:
+            s=req(st[k]['status_url'])['status']
+            if s=='COMPLETED':
+                r=req(st[k]['response_url'])
+                if 'video' not in r: print('failed',k,json.dumps(r)[:600],flush=True); st[k]['done']='error'; json.dump(st,open(sf,'w')); continue
+                urllib.request.urlretrieve(r['video']['url'],f"{B}/clips/kling_l/{J[k]['out']}.mp4")
+                if r.get('draft_id'): open(f"{S}/{J[k]['out']}.draft.json",'w').write(json.dumps({'draft_id':r['draft_id'],'draft_expires_at':r.get('draft_expires_at')}))
+                st[k]['done']=True; json.dump(st,open(sf,'w')); print('done',k,flush=True)
+        except Exception as e:
+            m=str(e)[:300]; print('err',k,m,flush=True)
+            if '422' in m or '400' in m:
+                try: print(e.read().decode()[:600],flush=True)
+                except Exception: pass
+                st[k]['done']='error'; json.dump(st,open(sf,'w'))
+    time.sleep(20)
+print('ALL DONE',{k:st[k]['done'] for k in sys.argv[1:]},flush=True)
