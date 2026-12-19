@@ -58,6 +58,19 @@ STYLENAT=(" STYLE: documentary footage on grainy 16mm film. One single continuou
        "The gigantic standing stones behind them stay pure flat black silhouettes against the starry sky, unlit, unchanged and motionless from the first frame to the last. "
        "Faces, hair and hide clothes stay the same people throughout. No music, no voices, no text.")
 PINS=" The shot begins exactly as @image_1 and ends exactly as @image_2."
+# The sunrise wide shot from the true-scale picture (real height, width and gaps; rugged stones): the sun does NOT rise during the shot, the breath is barely there,
+# and the camera edges forward a little (the end picture is the start picture 15 percent closer, so the sun is pinned to the same place at both ends).
+SUNRISE=("0 to 15 seconds, one continuous shot. Seen from a small boy's eye height among the villagers, who stand with their backs to us inside the ring of great standing stones, facing the sunrise. "
+       "Through the narrow middle gap between two uprights the sun sits on the horizon beside a lone distant stone. "
+       "The people stand utterly still, hushed and in awe, all looking at the sun: only tiny natural movements, a slight sway, breathing, hair stirring in a light breeze. Nobody raises their arms, nobody walks, nobody turns round, nobody speaks. "
+       "THE SUN DOES NOT MOVE: it stays exactly where it is in @image_1 for the whole shot, at the same height on the horizon and the same size. It does not rise, climb, grow or brighten, and the light and the colours do not change. "
+       "BREATH: it is a cool dawn. Now and then the faintest thin wisp of breath shows near someone's mouth and is gone at once, barely visible. There are no clouds or plumes of vapour, no smoke, no dust, and no mist rolling in. "
+       "CAMERA: the hand-held camera edges very slowly and steadily forward between the shoulders, a small move, so that by the end everything is slightly larger in the frame, exactly as in @image_2.")
+STYLESUN=(" STYLE: documentary footage on grainy 16mm film. One single continuous unbroken take with no cut. Hand-held camera with a very slight natural breathing drift, never locked off and never shaky. "
+       "Real-time natural motion, never slow motion and never sped up. Neolithic Britain 2500 BC, midsummer sunrise, magic hour, dark and rich with strong contrast. "
+       "The people are weathered, grave and unsmiling, hushed and reverent; nobody looks at the camera. "
+       "The standing stones are solid rock: they never move, bend, grow, shrink or change shape, and they keep exactly the height, the width and the narrow gaps they have in @image_1. "
+       "Hair and hide clothes stay the same people throughout. No music, no voices, no text.")
 # Father points: the shot in the film is KEPT (same performance, same camera move); the video-editing model changes only the light on the horizon,
 # so that the first light of dawn is where the father is pointing. The approved still (B3 fixed) is given as the first frame.
 POINTS=("Keep @Video1 exactly as it is: the same two huge dark standing stones, the same kneeling man in black silhouette holding his arm stretched out and pointing to the right for the whole shot, "
@@ -74,6 +87,8 @@ POINTS2=(POINTS.replace("It stays fixed to that spot on the horizon beside the r
        "The sky does not get lighter. The standing stones, the man and the boy stay black unlit silhouettes with no rim of light on them. "))
 assert POINTS2!=POINTS
 J={
+# cheap draft of the sunrise wide shot, 15 seconds like the shot in the film
+'sunrise15d':dict(out='shot13_k45_draft',dur=15,draft=True,start=B+'/stills/r8/s2rdark.jpg',end=B+'/stills/r8/s2rdark_end.jpg',p=SUNRISE+PINS,style=STYLESUN),
 # the film's own shot, edited: only the horizon light changes (first frame = the approved still)
 'points_edit2':dict(out='shot11_k4edit2',edit=B+'/clips/kling_l/shot11.mp4',start=B+'/stills/r8/p2e.jpg',end=B+'/stills/r8/p2e_end3.jpg',p=POINTS2,style=''),
 'points_edit':dict(out='shot11_k4edit',edit=B+'/clips/kling_l/shot11.mp4',start=B+'/stills/r8/p2e.jpg',p=POINTS,style=''),
