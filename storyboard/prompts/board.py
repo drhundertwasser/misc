@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The shot board: one page that shows where every shot of First Light stands and what, if anything, it needs from the user.
+"""The shot board: one page that shows the shots of First Light still in play and what each needs from the user (finished shots are only counted).
 
   python3 prompts/board.py          -> status/index.html and status/img/*.jpg   (then publish the folder as the artifact)
 
@@ -29,24 +29,25 @@ SHOTS = [
  (11,'2:06', 131, 'Father points',              'done', 'Dawn light now where he points.', []),
  (12,'2:19', 144, 'Light in his eyes',          'done', '', []),
  (13,'2:34', 160, 'Sunrise',                    'check', 'Full quality. The flare now starts at :10. Play the new clip here.', [('New', B+'/clips/kling_l/shot13_k45_fx.mp4')]),
- (14,'2:49', 173, 'His family in the sun',      'working', 'The 12-second draft is rendering. A few minutes.', [('New: B', R+'/f2.jpg')]),
+ (14,'2:49', 173, 'His family in the sun',      'ok',   'The draft is ready: play it here (low resolution). If it is right, finishing it at full quality costs $2.36. A draft can only be finished within an hour of being made.', [('Draft', B+'/clips/kling_l/shot14_k45_draft.mp4')]),
  (15,'3:01', 187, 'He takes it all in',         'pick', 'Hands raised. Both new pictures have the great trilithon at its true 7.3 m. A is from the real spot, 7 m away, where it still fills the frame. C steps the camera back so the height can be seen.', [('A: real spot', R+'/t5.jpg'), ('C: stepped back', R+'/t7.jpg')]),
  (16,'3:16', 200, 'His father',                 'pick', 'Pick A, B or C. Best settled after shot 14.', [('A', R+'/l1.jpg'), ('B', R+'/l2.jpg'), ('C', R+'/l3.jpg')]),
  (17,'3:26', 211, 'End card',                   'done', '', []),
 ]
 # what the user is asked for, most pressing first: (shot, state, the ask)
 NEEDS = [
+ (14, 'ok',   'Play the family draft. Say yes to finish it at full quality ($2.36).'),
  (5,  'ok',   'Say yes to a 10-second draft of the mother shot ($0.49).'),
  (13, 'check', 'Play the sunrise with the flare at :10. Say if it goes into the film.'),
  (15, 'pick', 'Pick the hands-raised picture: A or C.'),
  (16, 'pick', 'Pick the father picture: A, B or C.'),
 ]
 COMING = [
- (14, 'The family draft, to check.'),
 ]
-POSTER = {13: 13.5}   # shot -> seconds into its clip for the still shown before it plays
+POSTER = {13: 13.5, 14: 6.0}   # shot -> seconds into its clip for the still shown before it plays
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
+ 14: [('Yes, finish it at full quality ($2.36)', 'Yes, the family draft (shot 14) is right. Finish it at full quality, $2.36.')],
  5:  [('Yes, run the draft ($0.49)', 'Yes, run the 10-second draft of the mother shot (shot 5) on Kling 4.5 Preview, $0.49.')],
  13: [('Yes, put it in the film', 'Yes, the sunrise with the flare at :10 is right. Put it in the film.')],
  15: [('Pick A', 'Shot 15, hands raised: I pick A (real spot).'), ('Pick C', 'Shot 15, hands raised: I pick C (stepped back).')],
@@ -73,6 +74,7 @@ def clip(src, name):
 e = html.escape
 cards = []
 for n, tc, sec, title, state, note, extra in SHOTS:
+    if state == 'done': continue   # finished shots stay off the board; only their count is shown
     pics = [('In the film' if extra else '', thumb(FILM, f's{n:02d}', sec), None)]
     for k, (lab, p) in enumerate(extra):
         if p.endswith('.mp4'):   # a clip: it plays on the board, with a frame from it as the poster
@@ -91,16 +93,27 @@ for n, tc, sec, title, state, note, extra in SHOTS:
         kind = 'alt' if state == 'pick' else 'go'
         acts = '<div class="acts">'+''.join(f'<button class="act {kind}" type="button" data-say="{e(say)}">{e(lab)}</button>' for lab, say in ACTS[n])+'<p class="sent" role="status" aria-live="polite"></p></div>'
     num = 'End' if n == 17 else f'{n}'
+    # a box for a typed note to Claude: open on a card that is waiting on the user, behind a small button on the others
+    key = num.lower(); what = 'the end card' if n == 17 else f'shot {n}'; waiting = state in ('pick', 'ok', 'check')
+    ask = ('Or tell Claude something else about ' if n in ACTS else 'Your note to Claude about ')+what
+    more = '' if waiting else f'<button class="more" type="button" aria-expanded="false" aria-controls="sayform-{key}">Note to Claude</button>'
+    say = (f'<div class="say">{more}<form class="sayform" id="sayform-{key}" data-where="{e(what.capitalize())} ({e(title)})"{"" if waiting else " hidden"}>'
+           f'<label for="note-{key}">{e(ask)}</label><textarea id="note-{key}" rows="2" maxlength="3000"></textarea>'
+           f'<button class="act alt send" type="submit" disabled>Send to Claude</button><p class="sent" role="status" aria-live="polite"></p></form></div>')
     cards.append(f'''<article class="card {state}{' wide' if len(pics) > 1 else ''}" id="shot-{num.lower()}">
   <div class="pics n{len(pics)}">{figs}</div>
   <div class="meta"><span class="num">{num}</span><h3>{e(title)}</h3><span class="tc">{tc}</span><span class="chip {state}">{LABEL[state]}</span></div>
   {f'<p class="note">{e(note)}</p>' if note else ''}
   {acts}
+  {say}
 </article>''')
 count = {k: sum(1 for s in SHOTS if s[4] == k) for k in LABEL}
 needs = ''.join(f'<li><a href="#shot-{n}"><span class="num">{n}</span><span class="chip {st}">{LABEL[st]}</span><span class="ask">{e(a)}</span></a></li>' for n, st, a in NEEDS)
 coming = ''.join(f'<li><a href="#shot-{n}"><span class="num">{n}</span><span class="chip working">{LABEL["working"]}</span><span class="ask">{e(a)}</span></a></li>' for n, a in COMING)
 tally = ''.join(f'<span class="chip {k}">{count[k]} {LABEL[k].lower()}</span>' for k in ('done', 'working', 'pick', 'ok', 'check') if count[k])
+
+# Puts back what was typed in the note boxes when a new version of the board reloads the page (the platform's own snippet, unchanged).
+HOT = r"""<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>"""
 
 page = f'''<!DOCTYPE html>
 <html lang="en">
@@ -108,7 +121,7 @@ page = f'''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>First Light shot board</title>
-<meta name="claude:search" content="A status board for the short film First Light. It lists all sixteen shots and the end card in film order, each with a frame, its time in the film and a status chip: done, being worked on, waiting for a picture pick, or waiting for a yes to a render. Click a picture to see it large. A list at the top shows what is waiting on the director, and buttons on those cards send a yes or a pick to Claude. Dark page with picture cards, like a production tracker or shot list.">
+<meta name="claude:search" content="A status board for the short film First Light. It shows only the shots still being worked on, in film order, each with pictures or a clip to play, its time in the film and a status chip: being worked on, waiting for a picture pick, or waiting for a yes to a render. Finished shots appear only as a count. Click a picture to see it large. A list at the top shows what is waiting on the director, and buttons on those cards send a yes or a pick to Claude. Every card has a box for a typed note to Claude, and one more box takes a note about the whole film. Dark page with picture cards, like a production tracker or shot list.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -179,6 +192,20 @@ figcaption {{ position: absolute; left: 8px; top: 8px; background: rgba(15, 20, 
 .act:disabled {{ cursor: default; opacity: .4; }}
 .act.chosen:disabled {{ opacity: 1; background: var(--done); border-color: var(--done); color: var(--night); }}
 .sent {{ flex-basis: 100%; margin: 0; font-size: 14.5px; color: var(--done); }}
+.say {{ padding: 0 14px 14px; margin-top: auto; }}
+.more {{ font: 500 13.5px/1.2 var(--body); min-height: 32px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--dim); cursor: pointer; }}
+.more:hover, .more[aria-expanded="true"] {{ color: var(--ink); border-color: var(--dim); }}
+.more:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; }}
+.sayform {{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px 10px; align-items: end; }}
+.sayform[hidden] {{ display: none; }}
+.more + .sayform {{ margin-top: 10px; }}
+.card.wide .sayform, .lists .sayform {{ grid-template-columns: minmax(0, 1fr) auto; }}
+.sayform label {{ grid-column: 1 / -1; font-size: 14px; color: var(--dim); }}
+.sayform textarea {{ font: 400 15px/1.4 var(--body); color: var(--ink); background: var(--night); border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; width: 100%; min-height: 44px; resize: vertical; }}
+.sayform textarea:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 1px; }}
+.sayform .send {{ justify-self: start; }}
+.sayform .sent {{ grid-column: 1 / -1; }}
+.lists section.tell {{ padding-bottom: 18px; }}
 .sent:empty {{ display: none; }}
 .sent.copy {{ color: var(--ink); }}
 .sent .quote {{ display: block; margin-top: 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--night); user-select: all; -webkit-user-select: all; }}
@@ -196,9 +223,13 @@ a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-r
 <div class="lists">
   <section class="you"><h2>Waiting on you</h2><ul>{needs}</ul></section>
   {'<section><h2>Coming to you next</h2><ul>'+coming+'</ul></section>' if coming else ''}
+  <section class="tell"><h2>Anything else</h2>
+    <form class="sayform" id="sayform-all" data-where="About the whole film"><label for="note-all">A note to Claude about the whole film, or a finished shot</label><textarea id="note-all" rows="2" maxlength="3000"></textarea>
+    <button class="act alt send" type="submit" disabled>Send to Claude</button><p class="sent" role="status" aria-live="polite"></p></form>
+  </section>
 </div>
 <section>
-  <h2>Every shot, in film order</h2>
+  <h2>Still in play</h2>
   <div class="grid">
 {chr(10).join(cards)}
   </div>
@@ -219,26 +250,50 @@ const tell = (row, msg, quote) => {{
   const o = row.querySelector('.sent'); o.textContent = msg; o.classList.toggle('copy', !!quote);
   if (quote) {{ const q = document.createElement('span'); q.className = 'quote'; q.textContent = quote; o.append(q); }}
 }};
-document.querySelectorAll('.act').forEach(b => b.addEventListener('click', async () => {{
-  const row = b.closest('.acts'), all = [...row.querySelectorAll('.act')], text = b.dataset.say;
-  all.forEach(x => {{ x.disabled = true; }}); tell(row, 'Sending…');
-  let sent = false;
-  if (comments) {{
-    try {{
-      if ((await comments.canSendToClaude()) === 'available') {{
-        const anchor = await comments.anchorFor(b.closest('.card'));
-        await comments.sendToClaude({{ anchor, text }});
-        sent = true;
-      }}
-    }} catch (err) {{ sent = false; }}
-  }}
-  if (sent) {{ b.classList.add('chosen'); tell(row, 'Sent to Claude. The answer comes in the chat.'); return; }}
-  all.forEach(x => {{ x.disabled = false; }});
+const send = async (el, text) => {{   // true once the sentence has gone to Claude
+  if (!comments) return false;
+  try {{
+    if ((await comments.canSendToClaude()) !== 'available') return false;
+    const anchor = await comments.anchorFor(el);
+    await comments.sendToClaude({{ anchor, text }});
+    return true;
+  }} catch (err) {{ return false; }}
+}};
+const copyOut = async (row, text) => {{   // the way out when sending is not possible here
   let copied = false;
   try {{ await navigator.clipboard.writeText(text); copied = true; }} catch (err) {{ copied = false; }}
-  tell(row, copied ? 'Copied. Paste it in the chat:' : 'Could not send from here. Type this in the chat:', text);
+  tell(row, copied ? 'Copied. Paste it in the chat:' : 'Could not send from here. Copy this into the chat:', text);
+}};
+document.querySelectorAll('.acts .act').forEach(b => b.addEventListener('click', async () => {{
+  const row = b.closest('.acts'), all = [...row.querySelectorAll('.act')], text = b.dataset.say;
+  all.forEach(x => {{ x.disabled = true; }}); tell(row, 'Sending…');
+  if (await send(b.closest('.card'), text)) {{ b.classList.add('chosen'); tell(row, 'Sent to Claude.'); return; }}
+  all.forEach(x => {{ x.disabled = false; }});
+  copyOut(row, text);
 }}));
+
+// The note boxes: the user's own typed words, sent the same way.
+const openForm = f => {{ f.hidden = false; const m = document.querySelector('.more[aria-controls="' + f.id + '"]'); if (m) m.setAttribute('aria-expanded', 'true'); }};
+document.querySelectorAll('.more').forEach(m => m.addEventListener('click', () => {{
+  const f = document.getElementById(m.getAttribute('aria-controls'));
+  if (f.hidden) {{ openForm(f); f.querySelector('textarea').focus(); }} else {{ f.hidden = true; m.setAttribute('aria-expanded', 'false'); }}
+}}));
+document.querySelectorAll('.sayform').forEach(f => {{
+  const ta = f.querySelector('textarea'), go = f.querySelector('.send'); let busy = false;
+  const sync = () => {{ go.disabled = busy || !ta.value.trim(); if (ta.value && f.hidden) openForm(f); }};
+  ta.addEventListener('input', sync); ta.addEventListener('change', sync); sync();
+  ta.addEventListener('keydown', e => {{ if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {{ e.preventDefault(); f.requestSubmit(); }} }});
+  f.addEventListener('submit', async e => {{
+    e.preventDefault(); const text = ta.value.trim(); if (!text || busy) return;
+    busy = true; ta.readOnly = true; sync(); tell(f, 'Sending…');
+    const ok = await send(f.closest('.card') || f.closest('section'), text);
+    busy = false; ta.readOnly = false;
+    if (ok) {{ ta.value = ''; ta.dispatchEvent(new Event('input', {{ bubbles: true }})); tell(f, 'Sent to Claude.'); return; }}
+    sync(); copyOut(f, f.dataset.where + ': ' + text);
+  }});
+}});
 </script>
+{HOT}
 </body>
 </html>
 '''
