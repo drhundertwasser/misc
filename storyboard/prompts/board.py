@@ -28,19 +28,19 @@ SHOTS = [
  (10,'1:56', 120, 'Cold stone',                 'done', '', []),
  (11,'2:06', 131, 'Father points',              'done', 'Dawn light now where he points.', []),
  (12,'2:19', 144, 'Light in his eyes',          'done', '', []),
- (13,'2:34', 160, 'Sunrise',                    'pick', '', []),
+ (13,'2:34', 160, 'Sunrise',                    'working', '', [('Version 9, your pick', B+'/clips/kling_l/shot13_glow09.mp4')]),
  (14,'2:49', 173, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
  (15,'3:01', 187, 'He takes it all in',        'done', 'Left as it is in the film (the user, 19 Dec): true-size versions looked no different from this close.', []),
- (16,'3:16', 200, 'His father',                 'ok', '', [('His father in shot 14', B+'/stills/r8/shot14_k45_end.jpg'), ('New: how it starts', R+'/l7c.jpg'), ('New: how it ends', R+'/l8e.jpg')]),
+ (16,'3:16', 200, 'His father',                 'working', '', [('How it starts', R+'/l7c.jpg'), ('How it ends', R+'/l8e.jpg')]),
  (17,'3:26', 211, 'End card',                   'done', '', []),
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 NEEDS = [
  (5,  'ok',   'His mother: you chose look 3. Say yes to its 10-second draft ($0.49).'),
- (13, 'pick', 'Sunrise: play 5 and 9, now with the whole sky brightening together, and choose one for the film.'),
- (16, 'ok',   'His father, now lit from the front: check the two pictures, then say yes to the 10-second draft ($0.49).'),
 ]
 COMING = [
+ (13, 'Sunrise: version 9 is being cut into the film.'),
+ (16, 'His father: the draft, lit from the front, is rendering.'),
 ]
 # what was finished since the user last answered (one line each, shown under the title)
 RECENT = ['Shot 14, his family in the sun, is in the film.']
@@ -48,17 +48,16 @@ RECENT = ['Shot 14, his family in the sun, is in the film.']
 LOG = {
  5:  [('you', '3'),
       ('claude', 'Look 3 it is: warm, with a small smile. The shot starts with her walking ahead of him, facing away; she turns to him and it ends on this look. One draft of it costs $0.49.')],
- 13: [('you', 'Run 5 and 9. If the sky glow changes between the stones, it must change on the far left and far right too. In 9 the sky seems to change in the centre only.'),
-      ('claude', 'Both are here at full quality. The whole sky now brightens together: every gap between the stones and both far sides, strongest near the sun, and steadily from the moment the sun shows. No light falls on the stones or the people. In the large player, Previous and Next swap versions at the same moment.')],
- 16: [('you', 'The darkened face at the start looks terrible and fake. And the sun in "how it ends" comes from the side; it is really rising directly behind us.'),
-      ('claude', 'New pictures, both real, nothing darkened. The sun is behind the camera: its light is full on his face and in both eyes, and he looks into the lens. It starts in the first red light and ends brighter and golden, with the faintest trace of a smile. Click to compare. Next: a 10-second draft, $0.49.')],
+ 13: [('you', 'Put version 9 (very wide sky glow, strong) in the film.'),
+      ('claude', 'Cutting version 9 into the film now; it takes about five minutes. I will check the cuts on both sides of it and report here.')],
+ 16: [('you', 'Yes, run the 10-second draft, lit from the front ($0.49).'),
+      ('claude', 'The draft is rendering. It will play here when it is ready, with my notes on his eyes, the light and the smile.')],
 }
 POSTER = {5: 0.1, 13: 13.5, 14: 6.0}   # shot -> seconds into its clip for the still shown before it plays
 AFTER = {16: 14}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
  5:  [('Yes, run the draft of look 3 ($0.49)', 'Yes, run the 10-second draft of the mother shot (shot 5), ending on look 3, on Kling 4.5 Preview, $0.49.')],
- 16: [('Yes, run the draft ($0.49)', 'Yes, run the 10-second draft of the father shot (shot 16), lit from the front, on Kling 4.5 Preview, $0.49.')],
 }
 # the sunrise versions to choose from. Names come from the script that makes them.
 GLOWSHOW = [5, 9]; GLOWFULL = B+'/clips/kling_l/shot13_glow{:02d}.mp4'      # the versions on the card now, and where their full-quality clips are
@@ -112,7 +111,7 @@ for n, tc, sec, title, state, note, extra in SHOTS:
     log = ''
     if n in LOG:
         log = '<div class="log">'+''.join(f'<p class="{w}"><b>{"You" if w == "you" else "Claude"}</b>{e(t)}</p>' for w, t in LOG[n])+'</div>'
-    if n == 13:   # the sunrise versions still in the running: a tile each, with the full shot to play and a button that puts it in the film
+    if n == 13 and state == 'pick':   # the sunrise versions still in the running: a tile each, with the full shot to play and a button that puts it in the film
         os.makedirs(OUT+'/vid', exist_ok=True); tiles = ''; names = glow_names()
         for g in GLOWSHOW:
             name = names[g]; src = GLOWFULL.format(g); v = f'vid/s13_{g:02d}.mp4'; im = f'img/s13_o{g:02d}.jpg'
@@ -131,7 +130,7 @@ for n, tc, sec, title, state, note, extra in SHOTS:
     say = (f'<div class="say">{more}<form class="sayform" id="sayform-{key}" data-where="{e(what.capitalize())} ({e(title)})"{"" if waiting else " hidden"}>'
            f'<label for="note-{key}">{e(ask)}</label><textarea id="note-{key}" rows="2" maxlength="3000"></textarea>'
            f'<button class="act alt send" type="submit" disabled>Send to Claude</button><p class="sent" role="status" aria-live="polite"></p></form></div>')
-    grid = n == 13   # a card that is a grid of versions: full width, and no film frame above it
+    grid = n == 13 and state == 'pick'   # a card that is a grid of versions: full width, and no film frame above it
     cards[n] = (f'''<article class="card {state}{' wide' if len(pics) > 1 or grid else ''}" id="shot-{num.lower()}">
   {'' if grid else f'<div class="pics n{len(pics)}">{figs}</div>'}
   <div class="meta"><span class="num">{num}</span><h3>{e(title)}</h3><span class="tc">{tc}</span><span class="chip {state}">{LABEL[state]}</span></div>

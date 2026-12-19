@@ -34,6 +34,9 @@ if 'audio' not in sys.argv:
     n=x['n']; d=x['seconds']; ti=x['title']; src=f'{C}/shot{n:02d}.mp4'; v=f'{T}/v{n:02d}.mp4'
     if ONLY and n not in ONLY: continue
     base='scale=1920:1080,fps=24,setsar=1'; vf=base; pre_in=[]
+    if ti=='SUNRISE':
+        src=f'{C}/shot13_glow09.mp4'     # the picked sunrise (version 9): no lens flare; the sun on the horizon with a very wide glow, and the whole sky brightening with it
+        vf='scale=1920:-2,crop=1920:1080,fps=24,setsar=1'     # 1888x1072: fill the frame without stretching
     if ti=='His family in the sun':
         src=f'{C}/shot14_k45_draft_full.mp4'     # the new family shot (mother, sister, father and the boy together in the first sun), approved as a draft and finished at full quality
         vf='scale=1920:-2,crop=1920:1080,fps=24,setsar=1'     # 1888x1072 render: fill the frame without stretching. No grade: the light grows by itself in this take
