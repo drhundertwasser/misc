@@ -29,7 +29,7 @@ SHOTS = [
  (10,'1:56', 120, 'Cold stone',                 'done', '', []),
  (11,'2:06', 131, 'Father points',              'done', 'Dawn light now where he points.', []),
  (12,'2:19', 144, 'Light in his eyes',          'done', '', []),
- (13,'2:34', 160, 'Sunrise',                    'working', '', []),
+ (13,'2:34', 160, 'Sunrise',                    'pick', '', []),
  (14,'2:49', 173, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
  (15,'3:01', 187, 'He takes it all in',        'done', 'Left as it is in the film (the user, 19 Dec): true-size versions looked no different from this close.', []),
  (16,'3:16', 200, 'His father',                 'ok', '', [('His father in shot 14', B+'/stills/r8/shot14_k45_end.jpg'), ('New: how it starts', R+'/l7c.jpg'), ('New: how it ends', R+'/l8e.jpg')]),
@@ -38,10 +38,10 @@ SHOTS = [
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 NEEDS = [
  (5,  'ok',   'His mother, from behind the boy: 4 looks to end the shot on. Say yes to the 4 drafts ($1.96), or tell me which looks to drop.'),
+ (13, 'pick', 'Sunrise: play 5 and 9, now with the whole sky brightening together, and choose one for the film.'),
  (16, 'ok',   'His father, now lit from the front: check the two pictures, then say yes to the 10-second draft ($0.49).'),
 ]
 COMING = [
- (13, 'Sunrise: versions 5 and 9 at full quality, with the whole sky changing together.'),
 ]
 # what was finished since the user last answered (one line each, shown under the title)
 RECENT = ['Shot 14, his family in the sun, is in the film.']
@@ -50,7 +50,7 @@ LOG = {
  5:  [('you', 'I was wrong: in the film the camera is behind him, a bit lower than his height. Show me 4 versions of the shot, to see which has a good supportive look from the mother as its climax.'),
       ('claude', 'Here is the plan, framed as in the film. Every version starts the same: she walks ahead of him, facing away. Then she turns to him, and the shot ends on her look. The 4 pictures are the 4 looks, close up (the full frame is the film\u2019s). Looks 3 and 4 have a small closed-mouth smile, which breaks our no-smiles rule: your call. The 4 drafts cost $0.49 each.')],
  13: [('you', 'Run 5 and 9. If the sky glow changes between the stones, it must change on the far left and far right too. In 9 the sky seems to change in the centre only.'),
-      ('claude', 'You are right: the glow only reached the middle gap. I am remaking 5 and 9 at full quality so the whole sky brightens together, strongest near the sun. They will play here when ready.')],
+      ('claude', 'Both are here at full quality. The whole sky now brightens together: every gap between the stones and both far sides, strongest near the sun, and steadily from the moment the sun shows. No light falls on the stones or the people. In the large player, Previous and Next swap versions at the same moment.')],
  16: [('you', 'The darkened face at the start looks terrible and fake. And the sun in "how it ends" comes from the side; it is really rising directly behind us.'),
       ('claude', 'New pictures, both real, nothing darkened. The sun is behind the camera: its light is full on his face and in both eyes, and he looks into the lens. It starts in the first red light and ends brighter and golden, with the faintest trace of a smile. Click to compare. Next: a 10-second draft, $0.49.')],
 }
@@ -61,8 +61,8 @@ ACTS = {
  5:  [('Yes, run the 4 drafts ($1.96)', 'Yes, run the 4 ten-second drafts of the mother shot (shot 5), one for each look, on Kling 4.5 Preview, $1.96 in all.')],
  16: [('Yes, run the draft ($0.49)', 'Yes, run the 10-second draft of the father shot (shot 16), lit from the front, on Kling 4.5 Preview, $0.49.')],
 }
-# a grid of versions to choose from: shot -> (folder of review clips, folder of full-size last frames). Names come from the script that makes them.
-GLOWDIR = '/tmp/claude-0/s/493982551386/scratchpad/glow944'; GLOWSTILLS = '/tmp/claude-0/s/493982551386/scratchpad/glowf1888'
+# the sunrise versions to choose from. Names come from the script that makes them.
+GLOWSHOW = [5, 9]; GLOWFULL = B+'/clips/kling_l/shot13_glow{:02d}.mp4'      # the versions on the card now, and where their full-quality clips are
 def glow_names():
     ns = {}; exec(open(B+'/prompts/r8_sunglow.py').read().split("if __name__ != '__main__'")[0], ns); return {n: v[0] for n, v in ns['GLOWS'].items()}
 LABEL = {'done': 'Done', 'working': 'Claude is on it', 'pick': 'Your pick', 'ok': 'Needs your yes', 'check': 'Please check'}
@@ -113,19 +113,18 @@ for n, tc, sec, title, state, note, extra in SHOTS:
     log = ''
     if n in LOG:
         log = '<div class="log">'+''.join(f'<p class="{w}"><b>{"You" if w == "you" else "Claude"}</b>{e(t)}</p>' for w, t in LOG[n])+'</div>'
-    if n == 13:   # the sunrise versions: a tile each, with a clip to play and a pick button
-        import shutil, glob
-        os.makedirs(OUT+'/vid', exist_ok=True); tiles = ''
-        for g, name in sorted(glow_names().items()):
-            v = f'vid/s13_{g:02d}.mp4'; im = f'img/s13_o{g:02d}.jpg'
-            if os.path.exists(f'{GLOWDIR}/glow_{g:02d}.mp4'): shutil.copyfile(f'{GLOWDIR}/glow_{g:02d}.mp4', OUT+'/'+v)
-            st = sorted(glob.glob(f'{GLOWSTILLS}/glow_{g:02d}_*.png'))
-            if st: Image.open(st[-1]).convert('RGB').crop((550, 286, 1310, 714)).save(OUT+'/'+im, quality=86)
-            say = f'Shot 13, sunrise: I pick version {g} ({name}).'
-            tiles += (f'<div class="opt"><button class="zoom" type="button" data-cap="{g}: {e(name)}" aria-label="Enlarge: version {g}, close-up of the last frame"><img src="{im}" alt="Sunrise version {g}: {e(name)}. Close-up of the sun at the end of the shot." loading="lazy"></button>'
+    if n == 13:   # the sunrise versions still in the running: a tile each, with the full shot to play and a button that puts it in the film
+        os.makedirs(OUT+'/vid', exist_ok=True); tiles = ''; names = glow_names()
+        for g in GLOWSHOW:
+            name = names[g]; src = GLOWFULL.format(g); v = f'vid/s13_{g:02d}.mp4'; im = f'img/s13_o{g:02d}.jpg'
+            if not os.path.exists(OUT+'/'+v) or os.path.getmtime(OUT+'/'+v) < os.path.getmtime(src):
+                subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-an', '-vf', 'scale=1280:-2', '-c:v', 'libx264', '-crf', '18', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', OUT+'/'+v], check=True)
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-sseof', '-0.2', '-i', src, '-frames:v', '1', '-update', '1', '-vf', 'scale=1280:-2', '-q:v', '3', OUT+'/'+im], check=True)
+            say = f'Shot 13, sunrise: put version {g} ({name}) in the film.'
+            tiles += (f'<div class="opt"><button class="zoom" type="button" data-cap="{g}: {e(name)}, the last frame" aria-label="Enlarge: version {g}, the last frame"><img src="{im}" alt="Sunrise version {g}: {e(name)}. The last frame of the shot." loading="lazy"></button>'
                       f'<div class="row"><span class="name"><b>{g}</b>{e(name)}</span><button class="play" type="button" data-vid="{v}" data-name="{g}: {e(name)}" aria-label="Play version {g}: {e(name)}">&#9654; Play</button>'
-                      f'<button class="act alt mini" type="button" data-say="{e(say)}" aria-label="Pick version {g}: {e(name)}">Pick {g}</button></div></div>')
-        acts = f'<div class="acts opts">{tiles}<p class="sent" role="status" aria-live="polite"></p></div>'
+                      f'<button class="act alt mini" type="button" data-say="{e(say)}" aria-label="Put version {g} in the film: {e(name)}">Put {g} in the film</button></div></div>')
+        acts = f'<div class="acts opts{" few" if len(GLOWSHOW) < 4 else ""}">{tiles}<p class="sent" role="status" aria-live="polite"></p></div>'
     # a box for a typed note to Claude: open on a card that is waiting on the user, behind a small button on the others
     key = num.lower(); what = 'the end card' if n == 17 else f'shot {n}'; waiting = state in ('pick', 'ok', 'check')
     ask = ('Or tell Claude something else about ' if acts else 'Your note to Claude about ')+what
@@ -234,6 +233,7 @@ figcaption {{ position: absolute; left: 8px; top: 8px; background: rgba(15, 20, 
 .opt .name b {{ font: 600 22px/1 var(--display); color: var(--gold); margin-right: 8px; }}
 .act.mini {{ min-height: 36px; padding: 6px 12px; font-size: 14px; white-space: nowrap; }}
 .opts .sent {{ grid-column: 1 / -1; }}
+.acts.opts.few {{ grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }}
 .opt .row {{ flex-wrap: wrap; }}
 .play {{ font: 600 14px/1.2 var(--body); min-height: 36px; padding: 6px 12px; border-radius: 8px; border: 1.5px solid var(--line); background: none; color: var(--ink); cursor: pointer; white-space: nowrap; }}
 .play:hover {{ border-color: var(--dim); }}
@@ -304,7 +304,7 @@ a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-r
 <div id="bigv" hidden role="dialog" aria-modal="true" aria-label="A sunrise version, playing large">
   <video controls playsinline loop></video>
   <div class="vbar"><button type="button" class="play" id="vprev">&#9664; Previous</button><span id="vname" aria-live="polite"></span><button type="button" class="play" id="vnext">Next &#9654;</button>
-  <button type="button" class="act go mini" id="vpick">Pick this one</button><button type="button" class="play" id="vclose">Close</button></div>
+  <button type="button" class="act go mini" id="vpick">Put this one in the film</button><button type="button" class="play" id="vclose">Close</button></div>
 </div>
 <script>
 // A click on a picture shows it large. Left and right arrows (or Previous / Next) flip through the pictures of the same card.

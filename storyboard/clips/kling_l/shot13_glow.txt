@@ -1,0 +1,4 @@
+Sunrise versions 5 (Wide bloom, strong) and 9 (Very wide sky glow, strong), full quality, 1888x1072.
+Made from clips/kling_l/shot13_k45_draft4_full.mp4 with:
+  python3 prompts/r8_sunglow.py clips/kling_l/shot13_k45_draft4_full.mp4 <folder> 1888 5 9
+No flare. A white-gold sun segment on the horizon, the glow of each version, and a whole-sky layer (open sky only) that brightens steadily from the moment the sun shows.
