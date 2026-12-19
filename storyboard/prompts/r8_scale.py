@@ -5,6 +5,7 @@
 import math,random,sys
 from PIL import Image,ImageDraw,ImageFilter
 W,H=1920,1080
+GTS=1.5   # the Great Trilithon (the tallest, 7.3 m to the top of its lintel): half the distance between its uprights' centres (1.5 = a 0.6 m gap)
 RUG=0     # 0: plain boxes. 1: every stone a little different, as natural sarsen boulders are (same average height, width and gaps), with rough outlines. 2: rougher still
 def scene():
     B=[]  # boxes: (cx,cy,angle,width,thick,z0,z1,taper,kind)
@@ -19,8 +20,9 @@ def scene():
         B.append((x2,y2,-a2,ln,1.0,z0,z0+th,1.0,'lintel'))
     for ang,r,h in [(57,7.2,5.3),(-57,7.2,5.3),(118,7.0,5.8),(-118,7.0,5.8),(180,7.2,6.5)]:   # five trilithons, uprights then lintel
         a=math.radians(ang); x,y=r*math.sin(a),r*math.cos(a); tx,ty=math.cos(a),-math.sin(a)
-        for s in (-1.5,1.5): B.append((x+s*tx,y+s*ty,-a,2.4,1.2,0,h,0.85,'stone'))
-        B.append((x,y,-a,5.0,1.2,h,h+0.8,1.0,'lintel'))
+        hs=GTS if ang==180 else 1.5          # half the distance between the centres of the two uprights
+        for s in (-hs,hs): B.append((x+s*tx,y+s*ty,-a,2.4,1.2,0,h,0.85,'stone'))
+        B.append((x,y,-a,2*hs+2.0,1.2,h,h+0.8,1.0,'lintel'))
     B.append((2.6,77.0,0.15,2.4,1.6,0,4.7,0.55,'stone'))    # Heel Stone, just right of the sunrise line
     return B
 def corners(b):

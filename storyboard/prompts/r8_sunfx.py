@@ -16,7 +16,7 @@ import numpy as np
 
 T_PEEK  = 1.0     # second at which the top edge of the sun breaks the horizon
 H_END   = 11.0    # how much of the sun shows above the horizon at the end of the shot (a little under half its disc)
-T_FLARE = 2.2     # second at which the flare streak starts to show
+T_FLARE = 4.4     # second at which the flare streak starts to show (clear by about 5 s: a beat of bare sun first)
 SUN_A, SUN_B = 15.5, 12.5   # half-width and half-height of the sun's disc (it is slightly flattened near the horizon)
 LEN_END = 220.0   # how gently the streak fades along its length at the end of the shot (bigger = longer)
 A0      = 250.0   # the streak's strength

@@ -15,7 +15,7 @@ SHEETS={
  'sheet_sunrise_flare':[('A as it is','s2low2'),('Flare 1: faint spots','s2Af1'),('Flare 2: a streak','s2Af2'),('Flare 3: a star','s2Af3b')],
  'sheet_sunrise_grow':[('First frame','s2dawn_first'),('Last frame','s2dawn_last'),('First frame, close','s2dawn_first_zoom'),('Last frame, close','s2dawn_last_zoom')],
  'sheet_family':[('Now','shot14_frame0'),('A','f3'),('B','f2'),None],
- 'sheet_hands':[('Now','shot15_frame_late'),('A','t3'),('B','t4'),('To-scale layout used for A','layout_hands')],
+ 'sheet_hands':[('Now','shot15_frame_late'),('A','t5'),('B: narrow gap','t6'),('To-scale drawing for A','layout_hands15a')],     # third round: the arrangement of the film's shot, great trilithon at its real height (earlier rounds: t3, t4)
  'sheet_mother':[('Now','shot05_frame'),('A','m3b'),('B','m4c'),('C','m5c')],     # second round: closer and more comforting (first round: m1, m2)
  'sheet_father':[('The father in the family shot','shot14_frame_end'),('A','l1'),('B','l2'),('C','l3')],
 }
