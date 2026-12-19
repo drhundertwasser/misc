@@ -1,0 +1,247 @@
+#!/usr/bin/env python3
+"""The shot board: one page that shows where every shot of First Light stands and what, if anything, it needs from the user.
+
+  python3 prompts/board.py          -> status/index.html and status/img/*.jpg   (then publish the folder as the artifact)
+
+Edit SHOTS and NEEDS below whenever something changes, run this again, and republish.
+The board is the artifact with slug c9949bf4-705d-451d-bf36-cb22c5dd595f (republish everything in status/ to it).
+The artifact declares the 'comments' capability: a button on a card sends its sentence to Claude as a comment, which wakes the chat.
+"""
+import os, subprocess, html
+from PIL import Image
+B = '/home/user/misc/storyboard'; OUT = B+'/status'; os.makedirs(OUT+'/img', exist_ok=True)
+FILM = B+'/First_Light.mp4'; R = B+'/stills/r8'
+UPDATED = '19 Dec'
+
+# state: done | working (Claude is on it) | pick (the user chooses a picture) | ok (a paid render needs the user's yes) | check (the user looks at a result)
+# (number, time in the film, seconds into the film for the thumbnail, title, state, one line, [(label, picture)] shown beside the film frame)
+SHOTS = [
+ (1, '0:05',   8, 'The boy wakes',              'done', '', []),
+ (2, '0:15',  18, 'Out the door',               'done', '', []),
+ (3, '0:26',  30, 'The village sets off',       'done', '', []),
+ (4, '0:39',  43, 'The boy walks',              'done', '', []),
+ (5, '0:51',  54, 'His mother and sister',      'ok',   'Picture C picked. Next: a 10-second draft, $0.49.', [('New: C', R+'/m5c.jpg')]),
+ (6, '1:01',  65, 'On his father\u2019s shoulders', 'done', 'Quiet walking sound is in.', []),
+ (7, '1:14',  78, 'He senses it',               'done', '', []),
+ (8, '1:25',  89, 'Black shapes',               'done', 'Wind in hair fixed.', []),
+ (9, '1:36',  98, 'The torches go out',         'done', 'New torch dunk is in.', []),
+ (10,'1:56', 120, 'Cold stone',                 'done', '', []),
+ (11,'2:06', 131, 'Father points',              'done', 'Dawn light now where he points.', []),
+ (12,'2:19', 144, 'Light in his eyes',          'done', '', []),
+ (13,'2:34', 160, 'Sunrise',                    'check', 'Full quality. The flare now starts at :10. Play the new clip here.', [('New', 'CLIP13')]),
+ (14,'2:49', 173, 'His family in the sun',      'ok',   'Picture B picked. Next: a 12-second draft, $0.59.', [('New: B', R+'/f2.jpg')]),
+ (15,'3:01', 187, 'He takes it all in',         'pick', 'Hands raised. Both new pictures have the great trilithon at its true 7.3 m. A is from the real spot, 7 m away, where it still fills the frame. C steps the camera back so the height can be seen.', [('A: real spot', R+'/t5.jpg'), ('C: stepped back', R+'/t7.jpg')]),
+ (16,'3:16', 200, 'His father',                 'pick', 'Pick A, B or C. Best settled after shot 14.', [('A', R+'/l1.jpg'), ('B', R+'/l2.jpg'), ('C', R+'/l3.jpg')]),
+ (17,'3:26', 211, 'End card',                   'done', '', []),
+]
+# what the user is asked for, most pressing first: (shot, state, the ask)
+NEEDS = [
+ (14, 'ok',   'Say yes to a 12-second draft of the family shot ($0.59).'),
+ (5,  'ok',   'Say yes to a 10-second draft of the mother shot ($0.49).'),
+ (13, 'check', 'Play the sunrise with the flare at :10. Say if it goes into the film.'),
+ (15, 'pick', 'Pick the hands-raised picture: A or C.'),
+ (16, 'pick', 'Pick the father picture: A, B or C.'),
+]
+COMING = [
+]
+# the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
+ACTS = {
+ 14: [('Yes, run the draft ($0.59)', 'Yes, run the 12-second draft of the family shot (shot 14) on Kling 4.5 Preview, $0.59.')],
+ 5:  [('Yes, run the draft ($0.49)', 'Yes, run the 10-second draft of the mother shot (shot 5) on Kling 4.5 Preview, $0.49.')],
+ 13: [('Yes, put it in the film', 'Yes, the sunrise with the flare at :10 is right. Put it in the film.')],
+ 15: [('Pick A', 'Shot 15, hands raised: I pick A (real spot).'), ('Pick C', 'Shot 15, hands raised: I pick C (stepped back).')],
+ 16: [('Pick A', 'Shot 16, his father: I pick A.'), ('Pick B', 'Shot 16, his father: I pick B.'), ('Pick C', 'Shot 16, his father: I pick C.')],
+}
+LABEL = {'done': 'Done', 'working': 'Claude is on it', 'pick': 'Your pick', 'ok': 'Needs your yes', 'check': 'Please check'}
+
+def thumb(src, name, t=None):
+    dst = f'{OUT}/img/{name}.jpg'
+    if t is not None:
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', str(t), '-i', src, '-frames:v', '1', '-vf', 'scale=1280:720', '-q:v', '5', dst], check=True)
+    else:
+        Image.open(src).convert('RGB').resize((1280, 720), Image.LANCZOS).save(dst, quality=82)
+    return f'img/{name}.jpg'
+
+def clip(src, name):
+    # a small copy of a clip, to play on the board
+    os.makedirs(OUT+'/vid', exist_ok=True); dst = f'{OUT}/vid/{name}.mp4'
+    if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-an', '-vf', 'scale=960:-2,crop=960:540', '-c:v', 'libx264', '-crf', '19', '-preset', 'slow',
+                        '-pix_fmt', 'yuv420p', '-movflags', '+faststart', dst], check=True)
+    return f'vid/{name}.mp4'
+
+e = html.escape
+cards = []
+for n, tc, sec, title, state, note, extra in SHOTS:
+    pics = [('In the film' if extra else '', thumb(FILM, f's{n:02d}', sec), None)]
+    for k, (lab, p) in enumerate(extra):
+        if p == 'CLIP13':
+            c13 = B+'/clips/kling_l/shot13_k45_fx.mp4'
+            pics.append((lab, thumb(c13, f's{n:02d}_x{k}', 13.5), clip(c13, 'shot13')))
+        else:
+            pics.append((lab, thumb(p, f's{n:02d}_x{k}'), None))
+    def fig(lab, src, vid):
+        cap = "<figcaption>"+e(lab)+"</figcaption>" if lab else ""
+        name = e(title)+(": "+e(lab) if lab else "")
+        if vid:
+            return f'<figure><video controls playsinline preload="metadata" poster="{src}" src="{vid}" aria-label="{name}, the clip"></video>{cap}</figure>'
+        return f'<figure><button class="zoom" type="button" aria-label="Enlarge: {name}"><img src="{src}" alt="{name}" loading="lazy"></button>{cap}</figure>'
+    figs = ''.join(fig(*x) for x in pics)
+    acts = ''
+    if n in ACTS:
+        kind = 'alt' if state == 'pick' else 'go'
+        acts = '<div class="acts">'+''.join(f'<button class="act {kind}" type="button" data-say="{e(say)}">{e(lab)}</button>' for lab, say in ACTS[n])+'<p class="sent" role="status" aria-live="polite"></p></div>'
+    num = 'End' if n == 17 else f'{n}'
+    cards.append(f'''<article class="card {state}{' wide' if len(pics) > 1 else ''}" id="shot-{num.lower()}">
+  <div class="pics n{len(pics)}">{figs}</div>
+  <div class="meta"><span class="num">{num}</span><h3>{e(title)}</h3><span class="tc">{tc}</span><span class="chip {state}">{LABEL[state]}</span></div>
+  {f'<p class="note">{e(note)}</p>' if note else ''}
+  {acts}
+</article>''')
+count = {k: sum(1 for s in SHOTS if s[4] == k) for k in LABEL}
+needs = ''.join(f'<li><a href="#shot-{n}"><span class="num">{n}</span><span class="chip {st}">{LABEL[st]}</span><span class="ask">{e(a)}</span></a></li>' for n, st, a in NEEDS)
+coming = ''.join(f'<li><a href="#shot-{n}"><span class="num">{n}</span><span class="chip working">{LABEL["working"]}</span><span class="ask">{e(a)}</span></a></li>' for n, a in COMING)
+tally = ''.join(f'<span class="chip {k}">{count[k]} {LABEL[k].lower()}</span>' for k in ('done', 'working', 'pick', 'ok', 'check') if count[k])
+
+page = f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Light shot board</title>
+<meta name="claude:search" content="A status board for the short film First Light. It lists all sixteen shots and the end card in film order, each with a frame, its time in the film and a status chip: done, being worked on, waiting for a picture pick, or waiting for a yes to a render. Click a picture to see it large. A list at the top shows what is waiting on the director, and buttons on those cards send a yes or a pick to Claude. Dark page with picture cards, like a production tracker or shot list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {{
+  /* one visual world: the film's night sky, with status carried by colour and by words. Layout: what is waiting on you first, then every shot in film order as picture cards. */
+  --night: #0f141d; --panel: #171e2a; --line: #2a3446; --ink: #ece7dc; --dim: #98a2b3;
+  --gold: #d8b56c;                       /* accent: titles and numbers */
+  --done: #74b391; --working: #6ea8dc; --you: #f07f4f;   /* status only */
+  --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}}
+* {{ box-sizing: border-box; }}
+html {{ scroll-behavior: smooth; }}
+body {{ margin: 0; background: var(--night); color: var(--ink); font: 400 16px/1.45 var(--body); }}
+main {{ max-width: 1280px; margin: 0 auto; padding: 28px 20px 64px; display: flex; flex-direction: column; gap: 28px; }}
+header {{ display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; border-bottom: 1px solid var(--line); padding-bottom: 16px; }}
+h1 {{ font: 600 40px/1 var(--display); margin: 0; color: var(--gold); letter-spacing: .01em; }}
+header .sub {{ color: var(--dim); font-size: 15px; }}
+.tally {{ display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }}
+h2 {{ font: 600 13px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin: 0 0 12px; }}
+.chip {{ display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px 4px 9px; border-radius: 999px; font: 600 12.5px/1.2 var(--body); white-space: nowrap; border: 1px solid currentColor; }}
+.chip::before {{ content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }}
+.chip.done {{ color: var(--done); }} .chip.working {{ color: var(--working); }}
+.chip.pick, .chip.ok, .chip.check {{ color: var(--night); background: var(--you); border-color: var(--you); }}
+.chip.pick::before, .chip.ok::before, .chip.check::before {{ background: var(--night); }}
+.lists {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }}
+.lists section {{ background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 18px 10px; }}
+.lists section.you {{ border-color: var(--you); }}
+.lists section.you h2 {{ color: var(--you); }}
+.lists ul {{ list-style: none; margin: 0; padding: 0; }}
+.lists li a {{ display: grid; grid-template-columns: 34px auto 1fr; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); color: inherit; text-decoration: none; }}
+.lists li:first-child a {{ border-top: 0; }}
+.lists li a:hover .ask, .lists li a:focus-visible .ask {{ text-decoration: underline; }}
+.lists .ask {{ font-size: 16px; min-width: 0; }}
+.num {{ font: 600 26px/1 var(--display); color: var(--gold); font-variant-numeric: tabular-nums; }}
+.grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }}
+.card {{ background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; scroll-margin-top: 16px; }}
+.card.wide {{ grid-column: 1 / -1; }}
+.card.pick, .card.ok, .card.check {{ border-color: var(--you); }}
+.card.working {{ border-color: var(--working); }}
+.card:target {{ outline: 2px solid var(--gold); outline-offset: 2px; }}
+.pics {{ display: grid; gap: 2px; background: var(--night); }}
+.pics.n2 {{ grid-template-columns: repeat(2, 1fr); }} .pics.n3 {{ grid-template-columns: repeat(3, 1fr); }} .pics.n4 {{ grid-template-columns: repeat(4, 1fr); }}
+figure {{ margin: 0; position: relative; min-width: 0; }}
+img, video {{ display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }}
+video {{ background: #000; }}
+figure:has(video) figcaption {{ pointer-events: none; }}
+.zoom {{ display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }}
+.zoom:focus-visible {{ outline: 2px solid var(--gold); outline-offset: -2px; }}
+#big {{ position: fixed; inset: 0; background: rgba(8, 11, 16, .94); display: none; align-items: center; justify-content: center; padding: 16px; cursor: zoom-out; z-index: 10; border: 0; width: 100%; }}
+#big.on {{ display: flex; }}
+#big img {{ width: auto; max-width: 100%; max-height: 100%; aspect-ratio: auto; object-fit: contain; border-radius: 6px; }}
+figcaption {{ position: absolute; left: 8px; top: 8px; background: rgba(15, 20, 29, .82); color: var(--ink); font: 600 12px/1 var(--body); padding: 5px 8px; border-radius: 5px; }}
+.meta {{ display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 4px 12px; padding: 12px 14px 4px; }}
+.meta h3 {{ font: 500 17px/1.25 var(--body); margin: 0; text-wrap: balance; min-width: 0; }}
+.meta .tc {{ color: var(--dim); font-size: 13px; font-variant-numeric: tabular-nums; }}
+.meta .chip {{ grid-column: 2 / -1; justify-self: start; margin: 4px 0 8px; }}
+.note {{ margin: 0; padding: 0 14px 14px; color: var(--dim); font-size: 14.5px; }}
+.card.pick .note, .card.ok .note, .card.check .note, .card.working .note {{ color: var(--ink); }}
+.acts {{ display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 0 14px 14px; }}
+.act {{ font: 600 15px/1.2 var(--body); min-height: 44px; padding: 10px 18px; border-radius: 8px; border: 1.5px solid var(--you); cursor: pointer; }}
+.act.go {{ background: var(--you); color: var(--night); }}
+.act.alt {{ background: transparent; color: var(--you); }}
+.act:hover:not(:disabled) {{ filter: brightness(1.12); }}
+.act.alt:hover:not(:disabled) {{ background: rgba(240, 127, 79, .14); }}
+.act:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; }}
+.act:disabled {{ cursor: default; opacity: .4; }}
+.act.chosen:disabled {{ opacity: 1; background: var(--done); border-color: var(--done); color: var(--night); }}
+.sent {{ flex-basis: 100%; margin: 0; font-size: 14.5px; color: var(--done); }}
+.sent:empty {{ display: none; }}
+.sent.copy {{ color: var(--ink); }}
+.sent .quote {{ display: block; margin-top: 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--night); user-select: all; -webkit-user-select: all; }}
+a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }}
+@media (max-width: 620px) {{ h1 {{ font-size: 32px; }} .tally {{ margin-left: 0; }} .pics.n3, .pics.n4 {{ grid-template-columns: repeat(2, 1fr); }} }}
+@media (prefers-reduced-motion: reduce) {{ html {{ scroll-behavior: auto; }} }}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>First Light</h1><span class="sub">Shot board, updated {UPDATED}. Film runs 3:38.</span>
+  <div class="tally">{tally}</div>
+</header>
+<div class="lists">
+  <section class="you"><h2>Waiting on you</h2><ul>{needs}</ul></section>
+  {'<section><h2>Coming to you next</h2><ul>'+coming+'</ul></section>' if coming else ''}
+</div>
+<section>
+  <h2>Every shot, in film order</h2>
+  <div class="grid">
+{chr(10).join(cards)}
+  </div>
+</section>
+</main>
+<button id="big" type="button" aria-label="Close the large picture"><img alt=""></button>
+<script>
+const big = document.getElementById('big'); let from = null;
+document.querySelectorAll('.zoom').forEach(b => b.addEventListener('click', () => {{ const i = b.querySelector('img'); big.firstElementChild.src = i.src; big.firstElementChild.alt = i.alt; big.classList.add('on'); from = b; big.focus(); }}));
+const shut = () => {{ big.classList.remove('on'); if (from) from.focus(); }};
+big.addEventListener('click', shut); addEventListener('keydown', e => {{ if (e.key === 'Escape' && big.classList.contains('on')) shut(); }});
+
+// The answer buttons. A click sends the button's sentence to Claude as a comment on its card, which wakes the chat.
+// Where that is not possible in this view, the sentence is copied instead, to paste in the chat.
+let comments;   // undefined until we know; null where commenting from the page is not offered
+if (window.claude && typeof window.claude.use === 'function') window.claude.use('comments').then(c => {{ comments = c; }}, () => {{ comments = null; }});
+const tell = (row, msg, quote) => {{
+  const o = row.querySelector('.sent'); o.textContent = msg; o.classList.toggle('copy', !!quote);
+  if (quote) {{ const q = document.createElement('span'); q.className = 'quote'; q.textContent = quote; o.append(q); }}
+}};
+document.querySelectorAll('.act').forEach(b => b.addEventListener('click', async () => {{
+  const row = b.closest('.acts'), all = [...row.querySelectorAll('.act')], text = b.dataset.say;
+  all.forEach(x => {{ x.disabled = true; }}); tell(row, 'Sending…');
+  let sent = false;
+  if (comments) {{
+    try {{
+      if ((await comments.canSendToClaude()) === 'available') {{
+        const anchor = await comments.anchorFor(b.closest('.card'));
+        await comments.sendToClaude({{ anchor, text }});
+        sent = true;
+      }}
+    }} catch (err) {{ sent = false; }}
+  }}
+  if (sent) {{ b.classList.add('chosen'); tell(row, 'Sent to Claude. The answer comes in the chat.'); return; }}
+  all.forEach(x => {{ x.disabled = false; }});
+  let copied = false;
+  try {{ await navigator.clipboard.writeText(text); copied = true; }} catch (err) {{ copied = false; }}
+  tell(row, copied ? 'Copied. Paste it in the chat:' : 'Could not send from here. Type this in the chat:', text);
+}}));
+</script>
+</body>
+</html>
+'''
+open(OUT+'/index.html', 'w').write(page)
+print('wrote', OUT+'/index.html', len(page), 'bytes;', len(os.listdir(OUT+'/img')), 'pictures')

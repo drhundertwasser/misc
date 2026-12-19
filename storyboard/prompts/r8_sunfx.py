@@ -7,7 +7,8 @@ and grass) is Kling's. The sun is pinned to the world by following the horizon a
 
   python3 prompts/r8_sunfx.py <shot.mp4> <out.mp4> [hasflare]
 
-  hasflare : the shot already has Kling's own late sun and flare in it (the test drafts); only the missing part is added.
+  hasflare : the shot already has Kling's own late sun and flare in it. Kling's streak (from about 6.5 s) is taken out first,
+             so the flare can start whenever wanted; Kling's sun is simply covered by the new one.
 
 All sizes below are in the units of the 2560-wide design pictures (stills/r8/s2dawn_*.jpg).
 """
@@ -16,7 +17,8 @@ import numpy as np
 
 T_PEEK  = 1.0     # second at which the top edge of the sun breaks the horizon
 H_END   = 11.0    # how much of the sun shows above the horizon at the end of the shot (a little under half its disc)
-T_FLARE = 4.4     # second at which the flare streak starts to show (clear by about 5 s: a beat of bare sun first)
+T_FLARE = 9.6     # second at which the flare streak starts to show (the user: around :10, a long beat of bare sun first)
+T_ON    = 0.9     # seconds the streak takes to fade up once it starts
 SUN_A, SUN_B = 15.5, 12.5   # half-width and half-height of the sun's disc (it is slightly flattened near the horizon)
 LEN_END = 220.0   # how gently the streak fades along its length at the end of the shot (bigger = longer)
 A0      = 250.0   # the streak's strength
@@ -61,22 +63,48 @@ if HASFLARE:                                   # the shot has Kling's own sun la
     if abs(np.median(off)) < 6*U*2: SX = SX+np.median(off)
 print(f'{N} frames {W}x{H}; horizon {HZ[0]:.1f}->{HZ[-1]:.1f}, sun x {SX[0]:.1f}->{SX[-1]:.1f}, closer by {Z[-1]:.3f}', flush=True)
 
+# ---- taking Kling's own streak out. It is a thin level ridge of light around the sun's line. In a band of rows around that line, on the dark
+# stones and people only (not in the gaps, where sky sits over land), whatever stands out above a straight blend between the picture just above
+# and just below the band, and runs on smoothly sideways, is the streak: that is subtracted. The fine grain of the stone is left alone.
+from numpy.lib.stride_tricks import sliding_window_view as swv
+KB = max(6, int(round(18*H/1072.0)))           # half the height of the band
+def gx(v, sg):                                 # blur along x
+    r = int(3*sg); k = np.exp(-np.arange(-r, r+1)**2/(2*sg*sg)).astype(np.float32); k /= k.sum()
+    return np.tensordot(swv(np.pad(v, [(0,0),(r,r)]+[(0,0)]*(v.ndim-2), mode='edge'), 2*r+1, axis=1), k, axes=([-1],[0]))
+def ridge(a, i):
+    yc = int(round(HZ[i]-3.5*H/1072.0)); y0, y1 = yc-KB, yc+KB+1; q = max(3, KB//4)
+    top = a[y0-q:y0].mean(0); bot = a[y1:y1+q].mean(0); lt, lb = lum(top), lum(bot)
+    m = ((lt < 80) & (lb < 80) & (np.abs(lt-lb) < 22)).astype(np.float32)
+    m = np.minimum.reduce([np.roll(m, d) for d in range(-4, 5)])                    # stay a few pixels inside the edges of stones and people
+    fr = ((np.arange(y0, y1)-(y0-q/2.0))/((y1+q/2.0)-(y0-q/2.0)))[:, None, None].astype(np.float32)
+    d = a[y0:y1]-(top[None]+(bot-top)[None]*fr)
+    sg = 10.0*W/1888.0; mm = gx(m[None], sg)[0]
+    ds = gx(d*m[None, :, None], sg)/np.maximum(mm, 0.05)[None, :, None]
+    return y0, y1, np.clip(ds, 0, None)*np.clip(gx(m[None], 3.0)[0], 0, 1)[None, :, None]
+def unflare(a, i, t):
+    w = float(np.clip((t-5.3)/0.7, 0, 1))
+    if w > 0:
+        y0, y1, r = ridge(a, i); a[y0:y1] -= r*w
+    return a
+if HASFLARE:                                   # how much "streak" this finds where there is none yet (should be next to nothing) and where Kling's is
+    for tt in (3.0, 5.0, 8.0, 10.0, 14.9):
+        r = ridge(V[int(tt*FPS)].astype(np.float32), int(tt*FPS))[2][..., 0]; print(f'  streak found at {tt:>4} s: mean {r.mean():.2f}, strongest {r.max():.1f}', flush=True)
 enc = subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','24','-i','-',
                         '-c:v','libx264','-crf','12','-preset','slow','-pix_fmt','yuv420p','-movflags','+faststart',dst], stdin=subprocess.PIPE)
 yy, xx = np.mgrid[0:H,0:W].astype(np.float32); rng = np.random.default_rng(7)
 def streak(dxu, dyu, g):                       # the flare's light, for a growth of g (0 = none, 1 = as at the end of the shot)
     if g <= 0: return 0.0
     ln = 70.0+(LEN_END-70.0)*g              # it is born long enough to show on the stones either side of the gap
-    amp = A0*min(1.0, 0.35+0.65*g)*min(1.0, g*12.0)*np.exp(-np.abs(dxu)/ln)*(1-0.7*np.exp(-(dxu/40.0)**2))
+    amp = A0*min(1.0, 0.35+0.65*g)*np.exp(-np.abs(dxu)/ln)*(1-0.7*np.exp(-(dxu/40.0)**2))
     sig = 3.0+2.5*(1-np.exp(-(dxu/60.0)**2))
     return amp*(np.exp(-dyu**2/(2*sig**2))+0.2*np.exp(-dyu**2/(2*16.0**2)))
 for i in range(N):
-    t = i/FPS; a = V[i].astype(np.float32); s = U*Z[i]                       # s: screen pixels per design unit in this frame
+    t = i/FPS; a = V[i].astype(np.float32); s = U*Z[i]
+    if HASFLARE: a = unflare(a, i, t)                       # s: screen pixels per design unit in this frame
     h = H_END*np.clip((t-T_PEEK)/(DUR-T_PEEK), 0, 1)**0.85                   # how much of the sun shows now
     g = np.clip((t-T_FLARE)/(DUR-T_FLARE), 0, 1)**0.8                        # how far the flare has grown
     dxu = (xx-SX[i])/s; yl = HZ[i]-h*s/2.0; dyu = (yy-yl)/s                  # the streak runs through the middle of the visible sun
-    e = streak(dxu, dyu, g)
-    if HASFLARE: e = np.clip(e-np.clip((t-6.0)/9.0, 0, 1)**1.6*streak(dxu, (yy-(HZ[i]-H_END*s/2.0))/s, 1.0), 0, None)
+    on = float(np.clip((t-T_FLARE)/T_ON, 0, 1)); e = streak(dxu, dyu, g)*on*on*(3-2*on)
     if np.ndim(e): a = 255-(255-a)*(255-np.clip(e[...,None]*ORANGE, 0, 255))/255
     if h > 0:                                                                # the sun: a sharp white-gold segment of a disc, cut off flat by the land
         cy = HZ[i]+(SUN_B-h)*s; q = np.sqrt(((xx-SX[i])/(SUN_A*s))**2+((yy-cy)/(SUN_B*s))**2)

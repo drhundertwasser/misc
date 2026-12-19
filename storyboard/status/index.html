@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Light shot board</title>
+<meta name="claude:search" content="A status board for the short film First Light. It lists all sixteen shots and the end card in film order, each with a frame, its time in the film and a status chip: done, being worked on, waiting for a picture pick, or waiting for a yes to a render. Click a picture to see it large. A list at the top shows what is waiting on the director, and buttons on those cards send a yes or a pick to Claude. Dark page with picture cards, like a production tracker or shot list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* one visual world: the film's night sky, with status carried by colour and by words. Layout: what is waiting on you first, then every shot in film order as picture cards. */
+  --night: #0f141d; --panel: #171e2a; --line: #2a3446; --ink: #ece7dc; --dim: #98a2b3;
+  --gold: #d8b56c;                       /* accent: titles and numbers */
+  --done: #74b391; --working: #6ea8dc; --you: #f07f4f;   /* status only */
+  --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--night); color: var(--ink); font: 400 16px/1.45 var(--body); }
+main { max-width: 1280px; margin: 0 auto; padding: 28px 20px 64px; display: flex; flex-direction: column; gap: 28px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+h1 { font: 600 40px/1 var(--display); margin: 0; color: var(--gold); letter-spacing: .01em; }
+header .sub { color: var(--dim); font-size: 15px; }
+.tally { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+h2 { font: 600 13px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin: 0 0 12px; }
+.chip { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px 4px 9px; border-radius: 999px; font: 600 12.5px/1.2 var(--body); white-space: nowrap; border: 1px solid currentColor; }
+.chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.chip.done { color: var(--done); } .chip.working { color: var(--working); }
+.chip.pick, .chip.ok, .chip.check { color: var(--night); background: var(--you); border-color: var(--you); }
+.chip.pick::before, .chip.ok::before, .chip.check::before { background: var(--night); }
+.lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.lists section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 18px 10px; }
+.lists section.you { border-color: var(--you); }
+.lists section.you h2 { color: var(--you); }
+.lists ul { list-style: none; margin: 0; padding: 0; }
+.lists li a { display: grid; grid-template-columns: 34px auto 1fr; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); color: inherit; text-decoration: none; }
+.lists li:first-child a { border-top: 0; }
+.lists li a:hover .ask, .lists li a:focus-visible .ask { text-decoration: underline; }
+.lists .ask { font-size: 16px; min-width: 0; }
+.num { font: 600 26px/1 var(--display); color: var(--gold); font-variant-numeric: tabular-nums; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; scroll-margin-top: 16px; }
+.card.wide { grid-column: 1 / -1; }
+.card.pick, .card.ok, .card.check { border-color: var(--you); }
+.card.working { border-color: var(--working); }
+.card:target { outline: 2px solid var(--gold); outline-offset: 2px; }
+.pics { display: grid; gap: 2px; background: var(--night); }
+.pics.n2 { grid-template-columns: repeat(2, 1fr); } .pics.n3 { grid-template-columns: repeat(3, 1fr); } .pics.n4 { grid-template-columns: repeat(4, 1fr); }
+figure { margin: 0; position: relative; min-width: 0; }
+img, video { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+video { background: #000; }
+figure:has(video) figcaption { pointer-events: none; }
+.zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.zoom:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+#big { position: fixed; inset: 0; background: rgba(8, 11, 16, .94); display: none; align-items: center; justify-content: center; padding: 16px; cursor: zoom-out; z-index: 10; border: 0; width: 100%; }
+#big.on { display: flex; }
+#big img { width: auto; max-width: 100%; max-height: 100%; aspect-ratio: auto; object-fit: contain; border-radius: 6px; }
+figcaption { position: absolute; left: 8px; top: 8px; background: rgba(15, 20, 29, .82); color: var(--ink); font: 600 12px/1 var(--body); padding: 5px 8px; border-radius: 5px; }
+.meta { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 4px 12px; padding: 12px 14px 4px; }
+.meta h3 { font: 500 17px/1.25 var(--body); margin: 0; text-wrap: balance; min-width: 0; }
+.meta .tc { color: var(--dim); font-size: 13px; font-variant-numeric: tabular-nums; }
+.meta .chip { grid-column: 2 / -1; justify-self: start; margin: 4px 0 8px; }
+.note { margin: 0; padding: 0 14px 14px; color: var(--dim); font-size: 14.5px; }
+.card.pick .note, .card.ok .note, .card.check .note, .card.working .note { color: var(--ink); }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 0 14px 14px; }
+.act { font: 600 15px/1.2 var(--body); min-height: 44px; padding: 10px 18px; border-radius: 8px; border: 1.5px solid var(--you); cursor: pointer; }
+.act.go { background: var(--you); color: var(--night); }
+.act.alt { background: transparent; color: var(--you); }
+.act:hover:not(:disabled) { filter: brightness(1.12); }
+.act.alt:hover:not(:disabled) { background: rgba(240, 127, 79, .14); }
+.act:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.act:disabled { cursor: default; opacity: .4; }
+.act.chosen:disabled { opacity: 1; background: var(--done); border-color: var(--done); color: var(--night); }
+.sent { flex-basis: 100%; margin: 0; font-size: 14.5px; color: var(--done); }
+.sent:empty { display: none; }
+.sent.copy { color: var(--ink); }
+.sent .quote { display: block; margin-top: 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--night); user-select: all; -webkit-user-select: all; }
+a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+@media (max-width: 620px) { h1 { font-size: 32px; } .tally { margin-left: 0; } .pics.n3, .pics.n4 { grid-template-columns: repeat(2, 1fr); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>First Light</h1><span class="sub">Shot board, updated 19 Dec. Film runs 3:38.</span>
+  <div class="tally"><span class="chip done">12 done</span><span class="chip pick">2 your pick</span><span class="chip ok">2 needs your yes</span><span class="chip check">1 please check</span></div>
+</header>
+<div class="lists">
+  <section class="you"><h2>Waiting on you</h2><ul><li><a href="#shot-14"><span class="num">14</span><span class="chip ok">Needs your yes</span><span class="ask">Say yes to a 12-second draft of the family shot ($0.59).</span></a></li><li><a href="#shot-5"><span class="num">5</span><span class="chip ok">Needs your yes</span><span class="ask">Say yes to a 10-second draft of the mother shot ($0.49).</span></a></li><li><a href="#shot-13"><span class="num">13</span><span class="chip check">Please check</span><span class="ask">Play the sunrise with the flare at :10. Say if it goes into the film.</span></a></li><li><a href="#shot-15"><span class="num">15</span><span class="chip pick">Your pick</span><span class="ask">Pick the hands-raised picture: A or C.</span></a></li><li><a href="#shot-16"><span class="num">16</span><span class="chip pick">Your pick</span><span class="ask">Pick the father picture: A, B or C.</span></a></li></ul></section>
+  
+</div>
+<section>
+  <h2>Every shot, in film order</h2>
+  <div class="grid">
+<article class="card done" id="shot-1">
+  <div class="pics n1"><figure><button class="zoom" type="button" aria-label="Enlarge: The boy wakes"><img src="img/s01.jpg" alt="The boy wakes" loading="lazy"></button></figure></div>
+  <div class="meta"><span class="num">1</span><h3>The boy wakes</h3><span class="tc">0:05</span><span class="chip done">Done</span></div>
+  
+  
+</article>
+<article class="card done" id="shot-2">
+  <div class="pics n1"><figure><button class="zoom" type="button" aria-label="Enlarge: Out the door"><img src="img/s02.jpg" alt="Out the door" loading="lazy"></button></figure></div>
+  <div class="meta"><span class="num">2</span><h3>Out the door</h3><span class="tc">0:15</span><span class="chip done">Done</span></div>
+  
+  
+</article>
+<article class="card done" id="shot-3">
+  <div class="pics n1"><figure><button class="zoom" type="button" aria-label="Enlarge: The village sets off"><img src="img/s03.jpg" alt="The village sets off" loading="lazy"></button></figure></div>
+  <div class="meta"><span class="num">3</span><h3>The village sets off</h3><span class="tc">0:26</span><span class="chip done">Done</span></div>
+  
+  
+</article>
+<article class="card done" id="shot-4">
+  <div class="pics n1"><figure><button class="zoom" type="button" aria-label="Enlarge: The boy walks"><img src="img/s04.jpg" alt="The boy walks" loading="lazy"></button></figure></div>
+  <div class="meta"><span class="num">4</span><h3>The boy walks</h3><span class="tc">0:39</span><span class="chip done">Done</span></div>
+  
+  
+</article>
+<article class="card ok wide" id="shot-5">
+  <div class="pics n2"><figure><button class="zoom" type="button" aria-label="Enlarge: His mother and sister: In the film"><img src="img/s05.jpg" alt="His mother and sister: In the film" loading="lazy"></button><figcaption>In the film</figcaption></figure><figure><button class="zoom" type="button" aria-label="Enlarge: His mother and sister: New: C"><img src="img/s05_x0.jpg" alt="His mother and sister: New: C" loading="lazy"></button><figcaption>New: C</figcaption></figure></div>
+  <div class="meta"><span class="num">5</span><h3>His mother and sister</h3><span class="tc">0:51</span><span class="chip ok">Needs your yes</span></div>
+  <p class="note">Picture C picked. Next: a 10-second draft, $0.49.</p>
+  <div class="acts"><button class="act go" type="button" data-say="Yes, run the 10-second draft of the mother shot (shot 5) on Kling 4.5 Preview, $0.49.">Yes, run the draft ($0.49)</button><p class="sent" role="status" aria-live="polite"></p></div>
+</article>
+<article class="card done" id="shot-6">
+  <div class="pics n1"><figure><button class="zoom" type="button" aria-label="Enlarge: On his father’s shoulders"><img src="img/s06.jpg" alt="On his father’s shoulders" loading="lazy"></button></figure></div>
+  <div class="meta"><span class="num">6</span><h3>On his father’s shoulders</h3><span class="tc">1:01</span><span class="chip done">Done</span></div>
+  <p class="note">Quiet walking sound is in.</p>
+  
+</article>
+<article class="card done" id="shot-7">
+  <div class="pics n1"><figure><button class="zoom" type="button" aria-label="Enlarge: He senses it"><img src="img/s07.jpg" alt="He senses it" loading="lazy"></button></figure></div>
+  <div class="meta"><span class="num">7</span><h3>He senses it</h3><span class="tc">1:14</span><span class="chip done">Done</span></div>
+  
+  
+</article>
+<article class="card done" id="shot-8">
+  <div class="pics n1"><figure><button class="zoom" type="button" aria-label="Enlarge: Black shapes"><img src="img/s08.jpg" alt="Black shapes" loading="lazy"></button></figure></div>
+  <div class="meta"><span class="num">8</span><h3>Black shapes</h3><span class="tc">1:25</span><span class="chip done">Done</span></div>
+  <p class="note">Wind in hair fixed.</p>
+  
+</article>
+<article class="card done" id="shot-9">
+  <div class="pics n1"><figure><button class="zoom" type="button" aria-label="Enlarge: The torches go out"><img src="img/s09.jpg" alt="The torches go out" loading="lazy"></button></figure></div>
+  <div class="meta"><span class="num">9</span><h3>The torches go out</h3><span class="tc">1:36</span><span class="chip done">Done</span></div>
+  <p class="note">New torch dunk is in.</p>
+  
+</article>
+<article class="card done" id="shot-10">
+  <div class="pics n1"><figure><button class="zoom" type="button" aria-label="Enlarge: Cold stone"><img src="img/s10.jpg" alt="Cold stone" loading="lazy"></button></figure></div>
+  <div class="meta"><span class="num">10</span><h3>Cold stone</h3><span class="tc">1:56</span><span class="chip done">Done</span></div>
+  
+  
+</article>
+<article class="card done" id="shot-11">
+  <div class="pics n1"><figure><button class="zoom" type="button" aria-label="Enlarge: Father points"><img src="img/s11.jpg" alt="Father points" loading="lazy"></button></figure></div>
+  <div class="meta"><span class="num">11</span><h3>Father points</h3><span class="tc">2:06</span><span class="chip done">Done</span></div>
+  <p class="note">Dawn light now where he points.</p>
+  
+</article>
+<article class="card done" id="shot-12">
+  <div class="pics n1"><figure><button class="zoom" type="button" aria-label="Enlarge: Light in his eyes"><img src="img/s12.jpg" alt="Light in his eyes" loading="lazy"></button></figure></div>
+  <div class="meta"><span class="num">12</span><h3>Light in his eyes</h3><span class="tc">2:19</span><span class="chip done">Done</span></div>
+  
+  
+</article>
+<article class="card check wide" id="shot-13">
+  <div class="pics n2"><figure><button class="zoom" type="button" aria-label="Enlarge: Sunrise: In the film"><img src="img/s13.jpg" alt="Sunrise: In the film" loading="lazy"></button><figcaption>In the film</figcaption></figure><figure><video controls playsinline preload="metadata" poster="img/s13_x0.jpg" src="vid/shot13.mp4" aria-label="Sunrise: New, the clip"></video><figcaption>New</figcaption></figure></div>
+  <div class="meta"><span class="num">13</span><h3>Sunrise</h3><span class="tc">2:34</span><span class="chip check">Please check</span></div>
+  <p class="note">Full quality. The flare now starts at :10. Play the new clip here.</p>
+  <div class="acts"><button class="act go" type="button" data-say="Yes, the sunrise with the flare at :10 is right. Put it in the film.">Yes, put it in the film</button><p class="sent" role="status" aria-live="polite"></p></div>
+</article>
+<article class="card ok wide" id="shot-14">
+  <div class="pics n2"><figure><button class="zoom" type="button" aria-label="Enlarge: His family in the sun: In the film"><img src="img/s14.jpg" alt="His family in the sun: In the film" loading="lazy"></button><figcaption>In the film</figcaption></figure><figure><button class="zoom" type="button" aria-label="Enlarge: His family in the sun: New: B"><img src="img/s14_x0.jpg" alt="His family in the sun: New: B" loading="lazy"></button><figcaption>New: B</figcaption></figure></div>
+  <div class="meta"><span class="num">14</span><h3>His family in the sun</h3><span class="tc">2:49</span><span class="chip ok">Needs your yes</span></div>
+  <p class="note">Picture B picked. Next: a 12-second draft, $0.59.</p>
+  <div class="acts"><button class="act go" type="button" data-say="Yes, run the 12-second draft of the family shot (shot 14) on Kling 4.5 Preview, $0.59.">Yes, run the draft ($0.59)</button><p class="sent" role="status" aria-live="polite"></p></div>
+</article>
+<article class="card pick wide" id="shot-15">
+  <div class="pics n3"><figure><button class="zoom" type="button" aria-label="Enlarge: He takes it all in: In the film"><img src="img/s15.jpg" alt="He takes it all in: In the film" loading="lazy"></button><figcaption>In the film</figcaption></figure><figure><button class="zoom" type="button" aria-label="Enlarge: He takes it all in: A: real spot"><img src="img/s15_x0.jpg" alt="He takes it all in: A: real spot" loading="lazy"></button><figcaption>A: real spot</figcaption></figure><figure><button class="zoom" type="button" aria-label="Enlarge: He takes it all in: C: stepped back"><img src="img/s15_x1.jpg" alt="He takes it all in: C: stepped back" loading="lazy"></button><figcaption>C: stepped back</figcaption></figure></div>
+  <div class="meta"><span class="num">15</span><h3>He takes it all in</h3><span class="tc">3:01</span><span class="chip pick">Your pick</span></div>
+  <p class="note">Hands raised. Both new pictures have the great trilithon at its true 7.3 m. A is from the real spot, 7 m away, where it still fills the frame. C steps the camera back so the height can be seen.</p>
+  <div class="acts"><button class="act alt" type="button" data-say="Shot 15, hands raised: I pick A (real spot).">Pick A</button><button class="act alt" type="button" data-say="Shot 15, hands raised: I pick C (stepped back).">Pick C</button><p class="sent" role="status" aria-live="polite"></p></div>
+</article>
+<article class="card pick wide" id="shot-16">
+  <div class="pics n4"><figure><button class="zoom" type="button" aria-label="Enlarge: His father: In the film"><img src="img/s16.jpg" alt="His father: In the film" loading="lazy"></button><figcaption>In the film</figcaption></figure><figure><button class="zoom" type="button" aria-label="Enlarge: His father: A"><img src="img/s16_x0.jpg" alt="His father: A" loading="lazy"></button><figcaption>A</figcaption></figure><figure><button class="zoom" type="button" aria-label="Enlarge: His father: B"><img src="img/s16_x1.jpg" alt="His father: B" loading="lazy"></button><figcaption>B</figcaption></figure><figure><button class="zoom" type="button" aria-label="Enlarge: His father: C"><img src="img/s16_x2.jpg" alt="His father: C" loading="lazy"></button><figcaption>C</figcaption></figure></div>
+  <div class="meta"><span class="num">16</span><h3>His father</h3><span class="tc">3:16</span><span class="chip pick">Your pick</span></div>
+  <p class="note">Pick A, B or C. Best settled after shot 14.</p>
+  <div class="acts"><button class="act alt" type="button" data-say="Shot 16, his father: I pick A.">Pick A</button><button class="act alt" type="button" data-say="Shot 16, his father: I pick B.">Pick B</button><button class="act alt" type="button" data-say="Shot 16, his father: I pick C.">Pick C</button><p class="sent" role="status" aria-live="polite"></p></div>
+</article>
+<article class="card done" id="shot-end">
+  <div class="pics n1"><figure><button class="zoom" type="button" aria-label="Enlarge: End card"><img src="img/s17.jpg" alt="End card" loading="lazy"></button></figure></div>
+  <div class="meta"><span class="num">End</span><h3>End card</h3><span class="tc">3:26</span><span class="chip done">Done</span></div>
+  
+  
+</article>
+  </div>
+</section>
+</main>
+<button id="big" type="button" aria-label="Close the large picture"><img alt=""></button>
+<script>
+const big = document.getElementById('big'); let from = null;
+document.querySelectorAll('.zoom').forEach(b => b.addEventListener('click', () => { const i = b.querySelector('img'); big.firstElementChild.src = i.src; big.firstElementChild.alt = i.alt; big.classList.add('on'); from = b; big.focus(); }));
+const shut = () => { big.classList.remove('on'); if (from) from.focus(); };
+big.addEventListener('click', shut); addEventListener('keydown', e => { if (e.key === 'Escape' && big.classList.contains('on')) shut(); });
+
+// The answer buttons. A click sends the button's sentence to Claude as a comment on its card, which wakes the chat.
+// Where that is not possible in this view, the sentence is copied instead, to paste in the chat.
+let comments;   // undefined until we know; null where commenting from the page is not offered
+if (window.claude && typeof window.claude.use === 'function') window.claude.use('comments').then(c => { comments = c; }, () => { comments = null; });
+const tell = (row, msg, quote) => {
+  const o = row.querySelector('.sent'); o.textContent = msg; o.classList.toggle('copy', !!quote);
+  if (quote) { const q = document.createElement('span'); q.className = 'quote'; q.textContent = quote; o.append(q); }
+};
+document.querySelectorAll('.act').forEach(b => b.addEventListener('click', async () => {
+  const row = b.closest('.acts'), all = [...row.querySelectorAll('.act')], text = b.dataset.say;
+  all.forEach(x => { x.disabled = true; }); tell(row, 'Sending…');
+  let sent = false;
+  if (comments) {
+    try {
+      if ((await comments.canSendToClaude()) === 'available') {
+        const anchor = await comments.anchorFor(b.closest('.card'));
+        await comments.sendToClaude({ anchor, text });
+        sent = true;
+      }
+    } catch (err) { sent = false; }
+  }
+  if (sent) { b.classList.add('chosen'); tell(row, 'Sent to Claude. The answer comes in the chat.'); return; }
+  all.forEach(x => { x.disabled = false; });
+  let copied = false;
+  try { await navigator.clipboard.writeText(text); copied = true; } catch (err) { copied = false; }
+  tell(row, copied ? 'Copied. Paste it in the chat:' : 'Could not send from here. Type this in the chat:', text);
+}));
+</script>
+</body>
+</html>

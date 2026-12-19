@@ -154,7 +154,20 @@ FAMILY=("0 to 12 seconds, one continuous shot, exactly the people and the framin
        "CAMERA: hand-held, with a slight natural breathing drift; it pushes in very slowly and only a little.")
 STYLEFAM=(" STYLE: raw hand-held documentary footage on grainy 16mm film, one single continuous unbroken take with no cut. Real-time natural motion, no slow motion. Neolithic Britain 2500 BC, just after midsummer sunrise: low warm sunlight from the left, deep blue sky. "
           "People are weathered, grave and unsmiling, in awe of their gods. No visible breath, no vapour. Nothing modern. SOUND: natural only: a light wind, distant birds, quiet breathing. No music, no voices, no speech, no text.")
+# His mother and sister, from the approved picture (5C: the boy's own view, she leans down to him as they walk). The user: she is close and comforting and gives him
+# courage; she is afraid the sun may not rise and hides it from him with an effort; she is enduring the weight of her daughter too.
+MOTHERPOV=("0 to 10 seconds, one continuous shot, seen through the eyes of her ten-year-old son, exactly as @image_1. It is night. We walk at our mother's side through wet grass, looking up at her. She walks the whole time, leaning down toward us, her face close, "
+       "her small daughter asleep on her back in a hide sling, her forearm reaching down to us where her hand rests on our shoulder below the frame. Her body rises and falls with every step. Beside us a hand-held torch burns, its flame blown sideways by the wind, and her hair blows the same way. Other villagers with torches walk in the dark beyond her. "
+       "0 TO 4 SECONDS: she looks down into our eyes, warm and steady, giving her son courage. She gives one slow, small nod. "
+       "4 TO 7 SECONDS: still walking, she lifts her eyes away from us and looks ahead into the dark where everyone is going. With her face turned from her son, the fear she is hiding shows for a moment: her brow draws together, she swallows, her lips press tight. With a small heave of her shoulder she shifts the heavy sleeping child higher on her back. "
+       "7 TO 10 SECONDS: she masters herself, looks back down into our eyes, calm and tender again, and holds our gaze as she walks on. "
+       "She never smiles and never speaks; her mouth stays closed. The child sleeps the whole time and never wakes. Her face stays exactly the face in @image_1 from the first frame to the last. "
+       "CAMERA: hand-held at a child's eye height, walking beside her and keeping pace, with the slight natural bob of walking. She stays the same size in the frame.")
+STYLENIGHT=(" STYLE: raw hand-held documentary footage on grainy 16mm film, one single continuous unbroken take with no cut. Real-time natural motion, no slow motion. Neolithic Britain 2500 BC, deep night, lit only by torches: hard warm orange light, black shadows, stars, sparks and thin woodsmoke blown sideways. "
+            "People are weathered, grave and unsmiling. No visible breath or vapour. Nothing modern. SOUND: natural only: wind, a crackling torch, soft footsteps in wet grass. No music, no voices, no speech, no text.")
 J={
+# cheap draft of the mother shot, 10 seconds like the shot in the film
+'mother10d':dict(out='shot05_k45_draft',dur=10,draft=True,start=B+'/stills/r8/m5c.jpg',p=MOTHERPOV,style=STYLENIGHT),
 # cheap draft of the family shot, 12 seconds like the shot in the film
 'family12d':dict(out='shot14_k45_draft',dur=12,draft=True,start=B+'/stills/r8/f2.jpg',p=FAMILY,style=STYLEFAM),
 # cheap draft of the sunrise wide shot, 15 seconds like the shot in the film
