@@ -15,7 +15,7 @@ R='/home/user/misc/storyboard/stills/r8'
 load=lambda n: np.asarray(Image.open(f'{R}/{n}.jpg').convert('RGB')).astype(float)
 save=lambda a,n: Image.fromarray(np.clip(a,0,255).round().astype(np.uint8)).save(f'{R}/{n}.jpg',quality=96)
 XS=1262.0          # the sun's left-right position
-DROP=5.0           # how many lines the sun is lowered in the last frame, so that only its top shows
+DROP=4.0           # how many lines the sun is lowered in the last frame, so that only its top shows
 A0,LEN=250.0,220.0 # the streak's strength at the sun and how fast it fades along its length
 # ---- first frame: darker, the light gathered in the glowing band on the horizon
 pre=load('s2pre2'); lum=pre.mean(2); t=np.clip((lum-50)/110.0,0,1); s=t*t*(3-2*t)
@@ -31,15 +31,19 @@ for x in range(int(XS)-75,int(XS)+76):                     # lower the sky (with
     h=hz[x]; w=np.clip((75-abs(x-XS))/25.0,0,1)             # full effect near the sun, fading out to the sides
     yy=rows[:h]; src=yy-DROP*w*np.clip((yy-(h-140))/140.0,0,1)   # move the sky down a little, most at the horizon, nothing higher up
     for c in range(3): out[:h,x,c]=np.interp(src,yy,a[:h,x,c])
-g=out.mean(2); sub=g[690:730,int(XS)-40:int(XS)+41]; ys,xs=np.where(sub>235)
-top,bot=ys.min()+690,ys.max()+690; YN=(top+bot)/2.0        # the middle of the sliver of sun that still shows: the streak goes through it
-print('sun sliver: lines',top,'to',bot,'width',xs.max()-xs.min()+1,'| streak line at',YN,'| horizon at',hz[int(XS)])
+sunonly=out.copy()                                          # the picture with the lowered sun and no flare: the sun is kept from here
+g=out.mean(2); box=g[690:hz[int(XS)],int(XS)-40:int(XS)+41]; ys,xs=np.where(box>200)
+top,bot=ys.min()+690,ys.max()+690; YN=(top+bot)/2.0        # the middle of the segment of sun that still shows: the streak goes through it
+print('sun segment: lines',top,'to',bot,'width',xs.max()-xs.min()+1,'| streak line at',YN,'| horizon at',hz[int(XS)])
 cols=np.arange(W)[None,:].astype(float); rr=rows[:,None]; dx=cols-XS
-amp=A0*np.exp(-np.abs(dx)/LEN)
-prof=np.exp(-(rr-YN)**2/(2*5.5**2))+0.2*np.exp(-(rr-YN)**2/(2*16.0**2))
+# The streak must never outshine or hide the sun: it is dimmer and thinner close to the sun, and the sun's own disc is laid back on top.
+amp=A0*np.exp(-np.abs(dx)/LEN)*(1-0.7*np.exp(-(dx/40.0)**2))
+sig=3.0+2.5*(1-np.exp(-(dx/60.0)**2))
+prof=np.exp(-(rr-YN)**2/(2*sig**2))+0.2*np.exp(-(rr-YN)**2/(2*16.0**2))
 ex=np.clip((amp*prof)[...,None]*np.array([1.0,0.42,0.07]),0,255)
-bloom=np.clip(110*np.exp(-((dx)**2+(rr-YN)**2)/(2*13.0**2))[...,None]*np.array([1.0,0.62,0.25]),0,255)   # a little glare round the sun
-out=255-(255-out)*(255-ex)/255; out=255-(255-out)*(255-bloom)/255
+out=255-(255-out)*(255-ex)/255
+m=np.clip((sunonly.mean(2)-170)/50.0,0,1)*(np.abs(dx)<30)*((rr>=690)&(rr<=hz[int(XS)]))   # the sun's disc, soft-edged
+out=out*(1-m[...,None])+sunonly*m[...,None]
 save(out,'s2dawn_last_wide')
 im=Image.open(f'{R}/s2dawn_last_wide.jpg'); cw,ch=W/1.15,H/1.15
 im.crop((round((W-cw)/2),round((H-ch)/2),round((W+cw)/2),round((H+ch)/2))).resize((W,H),Image.LANCZOS).save(f'{R}/s2dawn_last.jpg',quality=96)
