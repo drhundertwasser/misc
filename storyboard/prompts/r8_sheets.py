@@ -11,6 +11,8 @@ SHEETS={
  'sheet_sunrise_true':[('B: real height, gaps as before','s2'),('Real height and real gaps','s2true2'),('The to-scale plan it follows','layout_sunrise_b'),('The ring alone, built from the plan','s2ring')],
  'sheet_sunrise_rugged':[('Uniform (the one you saw)','s2true2'),('Rugged 1','s2rdark'),('Rugged 2: more uneven','s2xtruec'),('Before: wide gaps, for comparison','s2')],
  'sheet_sunrise_low':[('Before: the picture the draft used','s2rdark'),('A: sun half up, red sky','s2low2'),('B: sun half up, clear dawn sky','s2low4'),('C: whole sun, clear dawn sky','s2low5')],
+ 'sheet_sunrise_rays':[('A as it is','s2low2'),('Rays 1: low over the grass','s2Ag1'),('Rays 2: strong, in haze','s2Ag2b'),('Rays 3: faint, up into the sky','s2Ag3b')],
+ 'sheet_sunrise_flare':[('A as it is','s2low2'),('Flare 1: faint spots','s2Af1'),('Flare 2: a streak','s2Af2'),('Flare 3: a star','s2Af3b')],
  'sheet_family':[('Now','shot14_frame0'),('A','f3'),('B','f2'),None],
  'sheet_hands':[('Now','shot15_frame_late'),('A','t3'),('B','t4'),('To-scale layout used for A','layout_hands')],
  'sheet_mother':[('Now','shot05_frame'),('A','m1'),('B','m2'),None],
