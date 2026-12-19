@@ -96,7 +96,7 @@ for n, tc, sec, title, state, note, extra in SHOTS:
         name = e(title)+(": "+e(lab) if lab else "")
         if vid:
             return f'<figure><video controls playsinline preload="metadata" poster="{src}" src="{vid}" aria-label="{name}, the clip"></video>{cap}</figure>'
-        return f'<figure><button class="zoom" type="button" aria-label="Enlarge: {name}"><img src="{src}" alt="{name}" loading="lazy"></button>{cap}</figure>'
+        return f'<figure><button class="zoom" type="button" data-cap="{e(lab) if lab else "In the film"}" aria-label="Enlarge: {name}"><img src="{src}" alt="{name}" loading="lazy"></button>{cap}</figure>'
     figs = ''.join(fig(*x) for x in pics)
     acts = ''
     if n in ACTS:
@@ -115,7 +115,7 @@ for n, tc, sec, title, state, note, extra in SHOTS:
             st = sorted(glob.glob(f'{GLOWSTILLS}/glow_{g:02d}_*.png'))
             if st: Image.open(st[-1]).convert('RGB').crop((550, 286, 1310, 714)).save(OUT+'/'+im, quality=86)
             say = f'Shot 13, sunrise: I pick version {g} ({name}).'
-            tiles += (f'<div class="opt"><button class="zoom" type="button" aria-label="Enlarge: version {g}, close-up of the last frame"><img src="{im}" alt="Sunrise version {g}: {e(name)}. Close-up of the sun at the end of the shot." loading="lazy"></button>'
+            tiles += (f'<div class="opt"><button class="zoom" type="button" data-cap="{g}: {e(name)}" aria-label="Enlarge: version {g}, close-up of the last frame"><img src="{im}" alt="Sunrise version {g}: {e(name)}. Close-up of the sun at the end of the shot." loading="lazy"></button>'
                       f'<div class="row"><span class="name"><b>{g}</b>{e(name)}</span><button class="play" type="button" data-vid="{v}" data-name="{g}: {e(name)}" aria-label="Play version {g}: {e(name)}">&#9654; Play</button>'
                       f'<button class="act alt mini" type="button" data-say="{e(say)}" aria-label="Pick version {g}: {e(name)}">Pick {g}</button></div></div>')
         acts = f'<div class="acts opts">{tiles}<p class="sent" role="status" aria-live="polite"></p></div>'
@@ -153,7 +153,7 @@ page = f'''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>First Light shot board</title>
-<meta name="claude:search" content="A status board for the short film First Light. It shows only the shots still being worked on, in film order, each with pictures or a clip to play, its time in the film and a status chip: being worked on, waiting for a picture pick, or waiting for a yes to a render. Finished shots appear only as a count. Click a picture to see it large. A list at the top shows what is waiting on the director, and buttons on those cards send a yes or a pick to Claude. Every card has a box for a typed note to Claude, and one more box takes a note about the whole film. Dark page with picture cards, like a production tracker or shot list.">
+<meta name="claude:search" content="A status board for the short film First Light. It shows only the shots still being worked on, in film order, each with pictures or a clip to play, its time in the film and a status chip: being worked on, waiting for a picture pick, or waiting for a yes to a render. Finished shots appear only as a count. Click a picture to see it large, and use the left and right arrow keys to flip through the pictures of that shot. A list at the top shows what is waiting on the director, and buttons on those cards send a yes or a pick to Claude. Every card has a box for a typed note to Claude, and one more box takes a note about the whole film. Dark page with picture cards, like a production tracker or shot list.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -204,9 +204,10 @@ video {{ background: #000; }}
 figure:has(video) figcaption {{ pointer-events: none; }}
 .zoom {{ display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }}
 .zoom:focus-visible {{ outline: 2px solid var(--gold); outline-offset: -2px; }}
-#big {{ position: fixed; inset: 0; background: rgba(8, 11, 16, .94); display: none; align-items: center; justify-content: center; padding: 16px; cursor: zoom-out; z-index: 10; border: 0; width: 100%; }}
+#big {{ position: fixed; inset: 0; background: rgba(8, 11, 16, .96); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; z-index: 10; }}
 #big.on {{ display: flex; }}
-#big img {{ width: auto; max-width: 100%; max-height: 100%; aspect-ratio: auto; object-fit: contain; border-radius: 6px; }}
+#big img {{ width: auto; max-width: 100%; max-height: calc(100% - 60px); aspect-ratio: auto; object-fit: contain; border-radius: 6px; cursor: zoom-out; }}
+#bname {{ min-width: 18ch; text-align: center; font-size: 16px; }}
 figcaption {{ position: absolute; left: 8px; top: 8px; background: rgba(15, 20, 29, .82); color: var(--ink); font: 600 12px/1 var(--body); padding: 5px 8px; border-radius: 5px; }}
 .meta {{ display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 4px 12px; padding: 12px 14px 4px; }}
 .meta h3 {{ font: 500 17px/1.25 var(--body); margin: 0; text-wrap: balance; min-width: 0; }}
@@ -289,17 +290,33 @@ a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-r
   </div>
 </section>
 </main>
-<button id="big" type="button" aria-label="Close the large picture"><img alt=""></button>
+<div id="big" role="dialog" aria-modal="true" aria-label="A picture, shown large">
+  <img alt="">
+  <div class="vbar"><button type="button" class="play" id="bprev">&#9664; Previous</button><span id="bname" aria-live="polite"></span><button type="button" class="play" id="bnext">Next &#9654;</button><button type="button" class="play" id="bclose">Close</button></div>
+</div>
 <div id="bigv" hidden role="dialog" aria-modal="true" aria-label="A sunrise version, playing large">
   <video controls playsinline loop></video>
   <div class="vbar"><button type="button" class="play" id="vprev">&#9664; Previous</button><span id="vname" aria-live="polite"></span><button type="button" class="play" id="vnext">Next &#9654;</button>
   <button type="button" class="act go mini" id="vpick">Pick this one</button><button type="button" class="play" id="vclose">Close</button></div>
 </div>
 <script>
-const big = document.getElementById('big'); let from = null;
-document.querySelectorAll('.zoom').forEach(b => b.addEventListener('click', () => {{ const i = b.querySelector('img'); big.firstElementChild.src = i.src; big.firstElementChild.alt = i.alt; big.classList.add('on'); from = b; big.focus(); }}));
+// A click on a picture shows it large. Left and right arrows (or Previous / Next) flip through the pictures of the same card.
+const big = document.getElementById('big'), bimg = big.querySelector('img'), $b = i => document.getElementById(i); let from = null, pics = [], bi = 0;
+const showPic = i => {{
+  bi = (i + pics.length) % pics.length; const im = pics[bi].querySelector('img'); bimg.src = im.src; bimg.alt = im.alt;
+  $b('bname').textContent = (pics[bi].dataset.cap || '') + (pics.length > 1 ? ' (' + (bi + 1) + ' of ' + pics.length + ')' : '');
+  $b('bprev').hidden = $b('bnext').hidden = pics.length < 2;
+}};
+document.querySelectorAll('.zoom').forEach(b => b.addEventListener('click', () => {{
+  from = b; pics = [...(b.closest('.card') || document).querySelectorAll('.zoom')]; big.classList.add('on'); showPic(pics.indexOf(b)); $b('bclose').focus();
+}}));
 const shut = () => {{ big.classList.remove('on'); if (from) from.focus(); }};
-big.addEventListener('click', shut); addEventListener('keydown', e => {{ if (e.key === 'Escape' && big.classList.contains('on')) shut(); }});
+$b('bprev').addEventListener('click', () => showPic(bi - 1)); $b('bnext').addEventListener('click', () => showPic(bi + 1)); $b('bclose').addEventListener('click', shut);
+big.addEventListener('click', e => {{ if (e.target === big || e.target === bimg) shut(); }});
+addEventListener('keydown', e => {{
+  if (!big.classList.contains('on')) return;
+  if (e.key === 'Escape') shut(); else if (e.key === 'ArrowLeft') {{ e.preventDefault(); showPic(bi - 1); }} else if (e.key === 'ArrowRight') {{ e.preventDefault(); showPic(bi + 1); }}
+}});
 
 // The versions of a shot play large, one at a time. Previous and Next (or the arrow keys) swap versions at the same moment in the shot, to compare them.
 const bigv = document.getElementById('bigv'), vv = bigv.querySelector('video'), plays = [...document.querySelectorAll('.play[data-vid]')], $v = i => document.getElementById(i); let vi = -1, vfrom = null;
