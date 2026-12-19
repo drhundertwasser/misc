@@ -45,6 +45,8 @@ if 'audio' not in sys.argv:
     if ti=='Black shapes':
         src=f'{C}/shot08_r8_hair9.mp4'     # the approved wind-in-hair version (hair test D): the hair streams the same way as the flames for the whole shot
         vf='fps=24,scale=3840:2160,crop=2370:1334:820:455,scale=1920:1080,setsar=1'    # same fixed framing as before (tops of the stones out of frame); the render itself is locked off
+    if ti=='Father points':
+        src=f'{C}/shot11_k4edit2.mp4'     # the same shot, same performance and camera move, with only the horizon light changed: the first light of dawn is small, on the horizon, where he points (the shot's sound is unchanged)
     if ti=='His father': vf="setpts='if(lt(T,5.5),PTS/1.8,5.5/1.8/TB+(PTS-5.5/TB)*1.56)',minterpolate=fps=24:mi_mode=blend,"+base   # the smile starts about 3 s in and grows gently to the end
     if ti=='He takes it all in': vf='setpts=1.23*PTS,'+base      # stop before the arms start to come down: hands stay up to the cut
     if ti=='Light in his eyes':
