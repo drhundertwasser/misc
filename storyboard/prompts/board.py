@@ -14,7 +14,7 @@ FILM = B+'/First_Light.mp4'; R = B+'/stills/r8'
 UPDATED = '19 Dec'
 
 # state: done | working (Claude is on it) | pick (the user chooses a picture) | ok (a paid render needs the user's yes) | check (the user looks at a result)
-# (number, time in the film, seconds into the film for the thumbnail, title, state, one line, [(label, picture)] shown beside the film frame)
+# (number, time in the film, seconds into the film for the thumbnail, title, state, one line, [(label, picture or .mp4 clip)] shown beside the film frame)
 SHOTS = [
  (1, '0:05',   8, 'The boy wakes',              'done', '', []),
  (2, '0:15',  18, 'Out the door',               'done', '', []),
@@ -28,25 +28,25 @@ SHOTS = [
  (10,'1:56', 120, 'Cold stone',                 'done', '', []),
  (11,'2:06', 131, 'Father points',              'done', 'Dawn light now where he points.', []),
  (12,'2:19', 144, 'Light in his eyes',          'done', '', []),
- (13,'2:34', 160, 'Sunrise',                    'check', 'Full quality. The flare now starts at :10. Play the new clip here.', [('New', 'CLIP13')]),
- (14,'2:49', 173, 'His family in the sun',      'ok',   'Picture B picked. Next: a 12-second draft, $0.59.', [('New: B', R+'/f2.jpg')]),
+ (13,'2:34', 160, 'Sunrise',                    'check', 'Full quality. The flare now starts at :10. Play the new clip here.', [('New', B+'/clips/kling_l/shot13_k45_fx.mp4')]),
+ (14,'2:49', 173, 'His family in the sun',      'working', 'The 12-second draft is rendering. A few minutes.', [('New: B', R+'/f2.jpg')]),
  (15,'3:01', 187, 'He takes it all in',         'pick', 'Hands raised. Both new pictures have the great trilithon at its true 7.3 m. A is from the real spot, 7 m away, where it still fills the frame. C steps the camera back so the height can be seen.', [('A: real spot', R+'/t5.jpg'), ('C: stepped back', R+'/t7.jpg')]),
  (16,'3:16', 200, 'His father',                 'pick', 'Pick A, B or C. Best settled after shot 14.', [('A', R+'/l1.jpg'), ('B', R+'/l2.jpg'), ('C', R+'/l3.jpg')]),
  (17,'3:26', 211, 'End card',                   'done', '', []),
 ]
 # what the user is asked for, most pressing first: (shot, state, the ask)
 NEEDS = [
- (14, 'ok',   'Say yes to a 12-second draft of the family shot ($0.59).'),
  (5,  'ok',   'Say yes to a 10-second draft of the mother shot ($0.49).'),
  (13, 'check', 'Play the sunrise with the flare at :10. Say if it goes into the film.'),
  (15, 'pick', 'Pick the hands-raised picture: A or C.'),
  (16, 'pick', 'Pick the father picture: A, B or C.'),
 ]
 COMING = [
+ (14, 'The family draft, to check.'),
 ]
+POSTER = {13: 13.5}   # shot -> seconds into its clip for the still shown before it plays
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
- 14: [('Yes, run the draft ($0.59)', 'Yes, run the 12-second draft of the family shot (shot 14) on Kling 4.5 Preview, $0.59.')],
  5:  [('Yes, run the draft ($0.49)', 'Yes, run the 10-second draft of the mother shot (shot 5) on Kling 4.5 Preview, $0.49.')],
  13: [('Yes, put it in the film', 'Yes, the sunrise with the flare at :10 is right. Put it in the film.')],
  15: [('Pick A', 'Shot 15, hands raised: I pick A (real spot).'), ('Pick C', 'Shot 15, hands raised: I pick C (stepped back).')],
@@ -75,9 +75,8 @@ cards = []
 for n, tc, sec, title, state, note, extra in SHOTS:
     pics = [('In the film' if extra else '', thumb(FILM, f's{n:02d}', sec), None)]
     for k, (lab, p) in enumerate(extra):
-        if p == 'CLIP13':
-            c13 = B+'/clips/kling_l/shot13_k45_fx.mp4'
-            pics.append((lab, thumb(c13, f's{n:02d}_x{k}', 13.5), clip(c13, 'shot13')))
+        if p.endswith('.mp4'):   # a clip: it plays on the board, with a frame from it as the poster
+            pics.append((lab, thumb(p, f's{n:02d}_x{k}', POSTER.get(n, 1.0)), clip(p, f'shot{n:02d}'+('' if k == 0 else f'_{k}'))))
         else:
             pics.append((lab, thumb(p, f's{n:02d}_x{k}'), None))
     def fig(lab, src, vid):
