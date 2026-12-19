@@ -28,30 +28,28 @@ SHOTS = [
  (10,'1:56', 120, 'Cold stone',                 'done', '', []),
  (11,'2:06', 131, 'Father points',              'done', 'Dawn light now where he points.', []),
  (12,'2:19', 144, 'Light in his eyes',          'done', '', []),
- (13,'2:34', 160, 'Sunrise',                    'check', 'Full quality. The flare now starts at :10. Play the new clip here.', [('New', B+'/clips/kling_l/shot13_k45_fx.mp4')]),
- (14,'2:49', 173, 'His family in the sun',      'ok',   'The draft is ready: play it here (low resolution). If it is right, finishing it at full quality costs $2.36. A draft can only be finished within an hour of being made.', [('Draft', B+'/clips/kling_l/shot14_k45_draft.mp4')]),
- (15,'3:01', 187, 'He takes it all in',         'pick', 'Hands raised. Both new pictures have the great trilithon at its true 7.3 m. A is from the real spot, 7 m away, where it still fills the frame. C steps the camera back so the height can be seen.', [('A: real spot', R+'/t5.jpg'), ('C: stepped back', R+'/t7.jpg')]),
- (16,'3:16', 200, 'His father',                 'pick', 'Pick A, B or C. Best settled after shot 14.', [('A', R+'/l1.jpg'), ('B', R+'/l2.jpg'), ('C', R+'/l3.jpg')]),
+ (13,'2:34', 160, 'Sunrise',                    'working', 'The flare is coming out. 21 versions are on the way: 1 with a bare sun, 20 with different glows.', []),
+ (14,'2:49', 173, 'His family in the sun',      'check', 'Finished at full quality. Play it here. If it is right, I cut it into the film.', [('New, full quality', B+'/clips/kling_l/shot14_k45_draft_full.mp4')]),
+ (15,'3:01', 187, 'He takes it all in',        'done', 'Left as it is in the film (the user, 19 Dec): true-size versions looked no different from this close.', []),
+ (16,'3:16', 200, 'His father',                 'ok',   'Picture B picked. Against shot 14 above: the same coat, hair and beard; his face is a touch broader here. Next: a 10-second draft, $0.49.', [('New: B', R+'/l2.jpg')]),
  (17,'3:26', 211, 'End card',                   'done', '', []),
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 NEEDS = [
- (14, 'ok',   'Play the family draft. Say yes to finish it at full quality ($2.36).'),
  (5,  'pick', 'Pick the new mother picture: D, E or F. The pick also runs its draft ($0.49).'),
- (13, 'check', 'Play the sunrise with the flare at :10. Say if it goes into the film.'),
- (15, 'pick', 'Pick the hands-raised picture: A or C.'),
- (16, 'pick', 'Pick the father picture: A, B or C.'),
+ (14, 'check', 'Play the family shot at full quality. Say if it goes into the film.'),
+ (16, 'ok',   'Say yes to a 10-second draft of the father shot ($0.49).'),
 ]
 COMING = [
+ (13, 'Sunrise: 21 versions without the flare, to pick from.'),
 ]
 POSTER = {13: 13.5, 14: 6.0}   # shot -> seconds into its clip for the still shown before it plays
+AFTER = {16: 14}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
- 14: [('Yes, finish it at full quality ($2.36)', 'Yes, the family draft (shot 14) is right. Finish it at full quality, $2.36.')],
  5:  [(f'Pick {k}, run the draft ($0.49)', f'Shot 5, his mother: I pick {k} ({w}). Yes, run its 10-second draft on Kling 4.5 Preview, $0.49.') for k, w in (('D', 'the boy\u2019s view'), ('E', 'the boy\u2019s view, warmer'), ('F', 'both of them from the front'))],
- 13: [('Yes, put it in the film', 'Yes, the sunrise with the flare at :10 is right. Put it in the film.')],
- 15: [('Pick A', 'Shot 15, hands raised: I pick A (real spot).'), ('Pick C', 'Shot 15, hands raised: I pick C (stepped back).')],
- 16: [('Pick A', 'Shot 16, his father: I pick A.'), ('Pick B', 'Shot 16, his father: I pick B.'), ('Pick C', 'Shot 16, his father: I pick C.')],
+ 14: [('Yes, put it in the film', 'Yes, the family shot (shot 14) at full quality is right. Put it in the film.')],
+ 16: [('Yes, run the draft ($0.49)', 'Yes, run the 10-second draft of the father shot (shot 16) on Kling 4.5 Preview, $0.49.')],
 }
 LABEL = {'done': 'Done', 'working': 'Claude is on it', 'pick': 'Your pick', 'ok': 'Needs your yes', 'check': 'Please check'}
 
@@ -72,7 +70,7 @@ def clip(src, name):
     return f'vid/{name}.mp4'
 
 e = html.escape
-cards = []
+cards = {}
 for n, tc, sec, title, state, note, extra in SHOTS:
     if state == 'done': continue   # finished shots stay off the board; only their count is shown
     pics = [('In the film' if extra else '', thumb(FILM, f's{n:02d}', sec), None)]
@@ -100,13 +98,17 @@ for n, tc, sec, title, state, note, extra in SHOTS:
     say = (f'<div class="say">{more}<form class="sayform" id="sayform-{key}" data-where="{e(what.capitalize())} ({e(title)})"{"" if waiting else " hidden"}>'
            f'<label for="note-{key}">{e(ask)}</label><textarea id="note-{key}" rows="2" maxlength="3000"></textarea>'
            f'<button class="act alt send" type="submit" disabled>Send to Claude</button><p class="sent" role="status" aria-live="polite"></p></form></div>')
-    cards.append(f'''<article class="card {state}{' wide' if len(pics) > 1 else ''}" id="shot-{num.lower()}">
+    cards[n] = (f'''<article class="card {state}{' wide' if len(pics) > 1 else ''}" id="shot-{num.lower()}">
   <div class="pics n{len(pics)}">{figs}</div>
   <div class="meta"><span class="num">{num}</span><h3>{e(title)}</h3><span class="tc">{tc}</span><span class="chip {state}">{LABEL[state]}</span></div>
   {f'<p class="note">{e(note)}</p>' if note else ''}
   {acts}
   {say}
 </article>''')
+ordered = []
+for n in cards:
+    if AFTER.get(n) in cards: continue
+    ordered.append(cards[n]); ordered += [cards[m] for m in cards if AFTER.get(m) == n]
 count = {k: sum(1 for s in SHOTS if s[4] == k) for k in LABEL}
 needs = ''.join(f'<li><a href="#shot-{n}"><span class="num">{n}</span><span class="chip {st}">{LABEL[st]}</span><span class="ask">{e(a)}</span></a></li>' for n, st, a in sorted(NEEDS))
 coming = ''.join(f'<li><a href="#shot-{n}"><span class="num">{n}</span><span class="chip working">{LABEL["working"]}</span><span class="ask">{e(a)}</span></a></li>' for n, a in COMING)
@@ -231,7 +233,7 @@ a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-r
 <section>
   <h2>Still in play</h2>
   <div class="grid">
-{chr(10).join(cards)}
+{chr(10).join(ordered)}
   </div>
 </section>
 </main>

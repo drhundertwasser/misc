@@ -179,6 +179,13 @@ MOTHERTWO=("0 to 10 seconds, one continuous shot, exactly the people and the fra
        "The boy looks up at his mother, unsure. "
        +MBEATS.replace("still walking, she lifts her eyes away from him","the boy, reassured, turns his face forward to the dark ahead; still walking, she lifts her eyes away from him")+
        "CAMERA: hand-held at a child's chest height, moving backward just ahead of them and keeping pace, with the slight natural bob of walking. They stay the same size in the frame; the dark grass slides past.")
+# the last shot, from the picked picture B (stills/r8/l2.jpg): the father from the front, his son's head soft in the corner. The same slow turn as the shot it replaces.
+FATHERB=("0 to 10 seconds, one continuous shot, exactly the people and the framing of @image_1: a big close-up of the father from the front, lit by the low warm sunlight from the left, looking just past the camera into the sun. "
+         "At the bottom right corner, close to the camera and soft, is the top of his young son's head, rim-lit by the same sun; the boy barely moves. Behind them, out of focus, the villagers keep both arms raised high toward the sun for the entire shot; their raised arms sway very slightly and never come down. The father does not raise his arms. "
+         "His mouth stays closed for the entire shot: he never opens his lips, never speaks, never shows teeth. "
+         "0 TO 5 SECONDS: he stares into the light, grave and moved, breathing slowly; his eyes shine. "
+         "5 TO 10 SECONDS: very slowly and evenly the lines around his eyes soften and the corners of his mouth lift into a faint, closed-mouth smile of quiet relief and hope, which grows gently until the last frame. "
+         "A light breeze stirs his hair. His face stays exactly the face in @image_1 from the first frame to the last. CAMERA: hand-held and almost still, with a slight natural breathing drift.")
 STYLENIGHT=(" STYLE: raw hand-held documentary footage on grainy 16mm film, one single continuous unbroken take with no cut. Real-time natural motion, no slow motion. Neolithic Britain 2500 BC, deep night, lit only by torches: hard warm orange light, black shadows, stars, sparks and thin woodsmoke blown sideways. "
             "People are weathered, grave and unsmiling. No visible breath or vapour. Nothing modern. SOUND: natural only: wind, a crackling torch, soft footsteps in wet grass. No music, no voices, no speech, no text.")
 J={
@@ -187,6 +194,7 @@ J={
 'motherE10d':dict(out='shot05_k45_draftE',dur=10,draft=True,start=B+'/stills/r8/m6a.jpg',p=MOTHERPOV2,style=STYLENIGHT),
 'motherF10d':dict(out='shot05_k45_draftF',dur=10,draft=True,start=B+'/stills/r8/m6c.jpg',p=MOTHERTWO,style=STYLENIGHT),
 # cheap draft of the family shot, 12 seconds like the shot in the film
+'father10d':dict(out='shot16_k45_draft',dur=10,draft=True,start=B+'/stills/r8/l2.jpg',p=FATHERB,style=STYLEFAM.replace('Everyone','The father').replace('People are weathered, grave and unsmiling, in awe of their gods.','People are weathered and grave, in awe of their gods.')),
 'family12d':dict(out='shot14_k45_draft',dur=12,draft=True,start=B+'/stills/r8/f2.jpg',p=FAMILY,style=STYLEFAM),
 # cheap draft of the sunrise wide shot, 15 seconds like the shot in the film
 'sunrise15h':dict(out='shot13_k45_draft5',dur=15,draft=True,start=B+'/stills/r8/s2dawn_first.jpg',end=B+'/stills/r8/s2dawn_plate_last.jpg',p=SUNRISE5+PINS,style=STYLESUN2),
