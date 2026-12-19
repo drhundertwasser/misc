@@ -1,7 +1,7 @@
 # A to-scale layout of Stonehenge as built (about 2500 BC), drawn in true perspective, so stills can be held to the real proportions.
 # Real sizes (English Heritage): sarsen circle uprights about 4.1 m above ground, 2.1 m wide, 1.1 m thick; lintels 0.8 m thick, so the ring tops out near 4.9 m.
 # Trilithons 6.1 to 7.3 m high in a horseshoe open to the north-east. Heel Stone about 4.7 m, 77 m from the centre. People: about 1.65 m.
-# Usage: python3 r8_scale.py <name> cx cy cz pitch_deg hfov_deg [arms]   -> stills/r8/layout_<name>.png      (y axis = the solstice axis, toward the sunrise)
+# Usage: python3 r8_scale.py <name> cx cy cz pitch_deg hfov_deg [arms] [number of people] [nopeople]   -> stills/r8/layout_<name>.png      (y axis = the solstice axis, toward the sunrise)
 import math,random,sys
 from PIL import Image,ImageDraw,ImageFilter
 W,H=1920,1080
@@ -87,4 +87,5 @@ def crowd(cy,n,seed):
     return P
 if __name__=='__main__':
     n=sys.argv[1]; a=[float(v) for v in sys.argv[2:7]]; arms=(len(sys.argv)>7 and sys.argv[7]=='arms')
-    print('horizon y',round(render(n,*a,arms=arms,people=crowd(a[1],int(sys.argv[8]) if len(sys.argv)>8 else 45,7))))
+    ppl=[] if 'nopeople' in sys.argv else crowd(a[1],int(sys.argv[8]) if len(sys.argv)>8 else 45,7)      # 'nopeople': stones only
+    print('horizon y',round(render(n,*a,arms=arms,people=ppl)))

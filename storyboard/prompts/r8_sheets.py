@@ -8,6 +8,7 @@ SHEETS={
  'sheet_points_dawn':[('B (sunset-like)','p2'),('B1','p2a'),('B2','p2b'),('B3','p2c')],
  'sheet_points_fix':[('B3 before','p2c'),('B3 fixed: light on the horizon','p2e'),('before, close up','p2c_close'),('fixed, close up','p2e_close')],
  'sheet_sunrise':[('Now','shot13_frame0'),('A','s1'),('B','s2'),('C','s3')],
+ 'sheet_sunrise_true':[('B: real height, gaps as before','s2'),('Real height and real gaps','s2true2'),('The to-scale plan it follows','layout_sunrise_b'),('The ring alone, built from the plan','s2ring')],
  'sheet_family':[('Now','shot14_frame0'),('A','f3'),('B','f2'),None],
  'sheet_hands':[('Now','shot15_frame_late'),('A','t3'),('B','t4'),('To-scale layout used for A','layout_hands')],
  'sheet_mother':[('Now','shot05_frame'),('A','m1'),('B','m2'),None],
