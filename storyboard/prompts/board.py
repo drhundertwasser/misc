@@ -20,7 +20,7 @@ SHOTS = [
  (2, '0:15',  18, 'Out the door',               'done', '', []),
  (3, '0:26',  30, 'The village sets off',       'done', '', []),
  (4, '0:39',  43, 'The boy walks',              'done', '', []),
- (5, '0:51',  54, 'His mother and sister',      'ok',   'Picture C picked. Next: a 10-second draft, $0.49.', [('New: C', R+'/m5c.jpg')]),
+ (5, '0:51',  54, 'His mother and sister',      'pick', 'New after your note: she is mid-stride in the column, the father beside her, torches following. D: the boy\u2019s view. E: the same but warmer, with a trace of a smile. F: both of them from the front. A pick button also runs that picture\u2019s 10-second draft ($0.49).', [('D', R+'/m6d.jpg'), ('E', R+'/m6a.jpg'), ('F', R+'/m6c.jpg')]),
  (6, '1:01',  65, 'On his father\u2019s shoulders', 'done', 'Quiet walking sound is in.', []),
  (7, '1:14',  78, 'He senses it',               'done', '', []),
  (8, '1:25',  89, 'Black shapes',               'done', 'Wind in hair fixed.', []),
@@ -37,7 +37,7 @@ SHOTS = [
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 NEEDS = [
  (14, 'ok',   'Play the family draft. Say yes to finish it at full quality ($2.36).'),
- (5,  'ok',   'Say yes to a 10-second draft of the mother shot ($0.49).'),
+ (5,  'pick', 'Pick the new mother picture: D, E or F. The pick also runs its draft ($0.49).'),
  (13, 'check', 'Play the sunrise with the flare at :10. Say if it goes into the film.'),
  (15, 'pick', 'Pick the hands-raised picture: A or C.'),
  (16, 'pick', 'Pick the father picture: A, B or C.'),
@@ -48,7 +48,7 @@ POSTER = {13: 13.5, 14: 6.0}   # shot -> seconds into its clip for the still sho
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
  14: [('Yes, finish it at full quality ($2.36)', 'Yes, the family draft (shot 14) is right. Finish it at full quality, $2.36.')],
- 5:  [('Yes, run the draft ($0.49)', 'Yes, run the 10-second draft of the mother shot (shot 5) on Kling 4.5 Preview, $0.49.')],
+ 5:  [(f'Pick {k}, run the draft ($0.49)', f'Shot 5, his mother: I pick {k} ({w}). Yes, run its 10-second draft on Kling 4.5 Preview, $0.49.') for k, w in (('D', 'the boy\u2019s view'), ('E', 'the boy\u2019s view, warmer'), ('F', 'both of them from the front'))],
  13: [('Yes, put it in the film', 'Yes, the sunrise with the flare at :10 is right. Put it in the film.')],
  15: [('Pick A', 'Shot 15, hands raised: I pick A (real spot).'), ('Pick C', 'Shot 15, hands raised: I pick C (stepped back).')],
  16: [('Pick A', 'Shot 16, his father: I pick A.'), ('Pick B', 'Shot 16, his father: I pick B.'), ('Pick C', 'Shot 16, his father: I pick C.')],

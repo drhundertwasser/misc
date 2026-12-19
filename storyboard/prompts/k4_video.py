@@ -163,11 +163,29 @@ MOTHERPOV=("0 to 10 seconds, one continuous shot, seen through the eyes of her t
        "7 TO 10 SECONDS: she masters herself, looks back down into our eyes, calm and tender again, and holds our gaze as she walks on. "
        "She never smiles and never speaks; her mouth stays closed. The child sleeps the whole time and never wakes. Her face stays exactly the face in @image_1 from the first frame to the last. "
        "CAMERA: hand-held at a child's eye height, walking beside her and keeping pace, with the slight natural bob of walking. She stays the same size in the frame.")
+# the mother shot again, now plainly a walk in the torch-lit column (the user: "she is walking beside the boy and father and everyone else")
+MBEATS=("0 TO 4 SECONDS: she looks down into her son's eyes, warm and steady, giving him courage. She gives one slow, small nod. "
+        "4 TO 7 SECONDS: still walking, she lifts her eyes away from him and looks ahead into the dark where everyone is going. With her face turned from her son, the fear she is hiding shows for a moment: her brow draws together, she swallows, her lips press tight. With a small heave of her shoulder she shifts the heavy sleeping child higher on her back. "
+        "7 TO 10 SECONDS: she masters herself, looks back down into his eyes, calm and tender again, and holds his gaze as she walks on. "
+        "She never smiles and never speaks; her mouth stays closed. The child on her back sleeps the whole time and never wakes. Her face stays exactly the face in @image_1 from the first frame to the last. ")
+MWALK=("It is night and the whole village is walking across open grassland in a long torch-lit column. EVERYONE walks, the whole time, at the same steady pace: nobody stops, nobody stands still. The torches bob with their carriers' steps, the flames blown sideways by the wind. ")
+MOTHERPOV2=("0 to 10 seconds, one continuous shot, seen through the eyes of her ten-year-old son, exactly as @image_1. "+MWALK+
+       "We walk at our mother's side, looking up at her. She strides along upright, in step with her husband, the bearded man carrying a torch on her far side; close behind them the column of villagers follows. "
+       "Her small daughter is asleep on her back in a hide sling; her near arm reaches down to us, her hand resting on our shoulder below the frame. Her body rises and falls with every step and her hair blows in the wind. Our own torch burns just below the frame. "
+       +MBEATS+
+       "CAMERA: hand-held at a child's eye height, walking beside her and keeping pace, with the clear natural bob of a child's steps. She stays the same size in the frame; the walkers behind her keep their distance; the dark grass slides past.")
+MOTHERTWO=("0 to 10 seconds, one continuous shot, exactly the people and the framing of @image_1. "+MWALK+
+       "The mother and her ten-year-old son walk toward us side by side, her arm around his shoulders, her small daughter asleep on her back in a hide sling; the boy carries a small burning torch. His father walks at his other side, a torch held up in his fist; close behind them the column of villagers follows. "
+       "The boy looks up at his mother, unsure. "
+       +MBEATS.replace("still walking, she lifts her eyes away from him","the boy, reassured, turns his face forward to the dark ahead; still walking, she lifts her eyes away from him")+
+       "CAMERA: hand-held at a child's chest height, moving backward just ahead of them and keeping pace, with the slight natural bob of walking. They stay the same size in the frame; the dark grass slides past.")
 STYLENIGHT=(" STYLE: raw hand-held documentary footage on grainy 16mm film, one single continuous unbroken take with no cut. Real-time natural motion, no slow motion. Neolithic Britain 2500 BC, deep night, lit only by torches: hard warm orange light, black shadows, stars, sparks and thin woodsmoke blown sideways. "
             "People are weathered, grave and unsmiling. No visible breath or vapour. Nothing modern. SOUND: natural only: wind, a crackling torch, soft footsteps in wet grass. No music, no voices, no speech, no text.")
 J={
 # cheap draft of the mother shot, 10 seconds like the shot in the film
-'mother10d':dict(out='shot05_k45_draft',dur=10,draft=True,start=B+'/stills/r8/m5c.jpg',p=MOTHERPOV,style=STYLENIGHT),
+'motherD10d':dict(out='shot05_k45_draftD',dur=10,draft=True,start=B+'/stills/r8/m6d.jpg',p=MOTHERPOV2,style=STYLENIGHT),
+'motherE10d':dict(out='shot05_k45_draftE',dur=10,draft=True,start=B+'/stills/r8/m6a.jpg',p=MOTHERPOV2,style=STYLENIGHT),
+'motherF10d':dict(out='shot05_k45_draftF',dur=10,draft=True,start=B+'/stills/r8/m6c.jpg',p=MOTHERTWO,style=STYLENIGHT),
 # cheap draft of the family shot, 12 seconds like the shot in the film
 'family12d':dict(out='shot14_k45_draft',dur=12,draft=True,start=B+'/stills/r8/f2.jpg',p=FAMILY,style=STYLEFAM),
 # cheap draft of the sunrise wide shot, 15 seconds like the shot in the film

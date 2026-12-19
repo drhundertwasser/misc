@@ -16,7 +16,7 @@ SHEETS={
  'sheet_sunrise_grow':[('First frame','s2dawn_first'),('Last frame','s2dawn_last'),('First frame, close','s2dawn_first_zoom'),('Last frame, close','s2dawn_last_zoom')],
  'sheet_family':[('Now','shot14_frame0'),('A','f3'),('B','f2'),None],
  'sheet_hands':[('Now','shot15_frame_late'),('A: real spot','t5'),('C: stepped back','t7'),('To-scale drawing for C','layout_hands15d')],     # third round: the arrangement of the film's shot, great trilithon at its real height (earlier rounds: t3, t4)
- 'sheet_mother':[('Now','shot05_frame'),('A','m3b'),('B','m4c'),('C','m5c')],     # second round: closer and more comforting (first round: m1, m2)
+ 'sheet_mother':[('Now','shot05_frame'),('D','m6d'),('E','m6a'),('F','m6c')],     # third round: C's feeling, but plainly walking in the column (second round: m3b, m4c, m5c; first: m1, m2)
  'sheet_father':[('The father in the family shot','shot14_frame_end'),('A','l1'),('B','l2'),('C','l3')],
 }
 for name,tiles in SHEETS.items():
