@@ -30,25 +30,25 @@ GOLD, WHITE, AMBER, RED = (1.0, 0.80, 0.45), (1.0, 0.93, 0.78), (1.0, 0.56, 0.18
 #   pulse=(seconds, depth)  it slowly swells and sinks; shimmer=depth  it flickers finely like heat haze
 GLOWS = {
  0:  ('Bare sun, no glow', []),
- 1:  ('Tiny halo, faint',                      [dict(kind='g', sig=14, amp=70, col=GOLD)]),
+ 1:  ('Tiny halo, faint',                      [dict(kind='g', sig=14, amp=90, col=GOLD)]),
  2:  ('Small halo, soft',                      [dict(kind='g', sig=22, amp=110, col=GOLD)]),
  3:  ('Medium bloom, soft',                    [dict(kind='soft', sig=30, amp=110, col=GOLD)]),
- 4:  ('Wide bloom, faint',                     [dict(kind='soft', sig=70, amp=60, col=AMBER)]),
+ 4:  ('Wide bloom, faint',                     [dict(kind='soft', sig=70, amp=80, col=AMBER)]),
  5:  ('Wide bloom, strong',                    [dict(kind='soft', sig=70, amp=140, col=AMBER), dict(kind='g', sig=20, amp=120, col=GOLD)]),
- 6:  ('Glow in the sky behind the stones, faint',  [dict(kind='g', sig=60, amp=90, col=AMBER, behind=True)]),
+ 6:  ('Glow in the sky behind the stones, faint',  [dict(kind='g', sig=60, amp=110, col=AMBER, behind=True)]),
  7:  ('Glow in the sky behind the stones, strong', [dict(kind='g', sig=60, amp=190, col=AMBER, behind=True)]),
- 8:  ('Very wide sky glow, faint',             [dict(kind='soft', sig=140, amp=70, col=AMBER, behind=True)]),
+ 8:  ('Very wide sky glow, faint',             [dict(kind='soft', sig=140, amp=95, col=AMBER, behind=True)]),
  9:  ('Very wide sky glow, strong',            [dict(kind='soft', sig=140, amp=150, col=AMBER, behind=True)]),
  10: ('Low glow along the horizon, amber',     [dict(kind='g', sig=26, ax=3.2, amp=130, col=AMBER, behind=True)]),
  11: ('Low glow along the horizon, deep red',  [dict(kind='g', sig=34, ax=3.0, amp=170, col=RED, behind=True)]),
  12: ('White-hot core',                        [dict(kind='g', sig=8, amp=220, col=WHITE), dict(kind='g', sig=20, amp=60, col=GOLD)]),
- 13: ('Hot core in a wide amber glow, soft',   [dict(kind='g', sig=9, amp=200, col=WHITE), dict(kind='soft', sig=90, amp=55, col=AMBER)]),
+ 13: ('Hot core in a wide amber glow, soft',   [dict(kind='g', sig=9, amp=200, col=WHITE), dict(kind='soft', sig=90, amp=75, col=AMBER)]),
  14: ('Hot core in a wide amber glow, strong', [dict(kind='g', sig=10, amp=230, col=WHITE), dict(kind='soft', sig=90, amp=120, col=AMBER), dict(kind='g', sig=30, amp=80, col=GOLD)]),
  15: ('Light spilling round the stone edges',  [dict(kind='g', sig=45, amp=170, col=GOLD, behind=True, wrap=True)]),
- 16: ('Warm veil over the whole gap',          [dict(kind='soft', sig=200, amp=45, col=AMBER)]),
+ 16: ('Warm veil over the whole gap',          [dict(kind='soft', sig=200, amp=60, col=AMBER)]),
  17: ('Breathing glow',                        [dict(kind='soft', sig=32, amp=120, col=GOLD, pulse=(3.5, 0.30))]),
  18: ('Shimmering core',                       [dict(kind='g', sig=10, amp=200, col=WHITE, shimmer=0.15), dict(kind='g', sig=26, amp=70, col=GOLD)]),
- 19: ('Soft rays behind the stones',           [dict(kind='rays', sig=160, amp=110, col=GOLD, behind=True, wrap=True), dict(kind='g', sig=18, amp=80, col=GOLD)]),
+ 19: ('Soft rays behind the stones',           [dict(kind='rays', sig=120, amp=75, col=GOLD, behind=True, wrap=True), dict(kind='g', sig=22, amp=90, col=GOLD)]),
  20: ('Soft star',                             [dict(kind='star', sig=28, amp=120, col=WHITE), dict(kind='g', sig=14, amp=80, col=GOLD)]),
 }
 
@@ -105,8 +105,16 @@ def ridge(a, i):
     fr = ((np.arange(y0, y1)-(y0-q/2.0))/((y1+q/2.0)-(y0-q/2.0)))[:, None, None].astype(np.float32)
     d = a[y0:y1]-(top[None]+(bot-top)[None]*fr)
     sg = 10.0*K; mm = gx(m[None], sg)[0]
-    ds = gx(d*m[None, :, None], sg)/np.maximum(mm, 0.05)[None, :, None]
-    return y0, y1, np.clip(ds, 0, None)*np.clip(gx(m[None], max(1.0, 3.0*K))[0], 0, 1)[None, :, None]
+    ds = np.clip(gx(d*m[None, :, None], sg)/np.maximum(mm, 0.05)[None, :, None], 0, None)
+    # It is measured well inside the stones (m), but taken out right up to their edges: with no flare laid over it any more,
+    # what was left at the edges showed as small bright dots. At an edge the streak can be stronger than further in, so there
+    # the picture's own excess over the blend (lightly smoothed) is used where it is the larger.
+    soft = np.clip((95.0-np.maximum(lt, lb))/40.0, 0, 1).astype(np.float32); soft = np.clip(gx(soft[None], max(0.8, 1.5*K))[0], 0, 1)
+    inner = np.clip(gx(m[None], max(1.0, 3.0*K))[0], 0, 1)
+    near = np.clip(gx(np.clip(d, 0, None).transpose(1, 0, 2), max(0.8, 1.5*K)).transpose(1, 0, 2) if False else np.clip(d, 0, None), 0, None)
+    near = (near[:-2]+near[1:-1]+near[2:])/3.0; near = np.concatenate([near[:1], near, near[-1:]], 0)          # a light smoothing up and down
+    edgez = (soft*(1-inner))[None, :, None]
+    return y0, y1, ds*soft[None, :, None]*(1-edgez)+np.maximum(ds, near)*edgez*soft[None, :, None]
 def unflare(a, i, t):
     w = float(np.clip((t-5.3)/0.7, 0, 1))
     if w > 0:
@@ -123,14 +131,14 @@ def blur(a, r):
     return a
 
 yy, xx = np.mgrid[0:H,0:W].astype(np.float32); rng = np.random.default_rng(7)
-RAYF = [(5, 0.3, 0.05), (9, 1.9, -0.035), (14, 4.1, 0.06), (23, 0.7, -0.05)]      # the ray fan: (how many, turn, drift per second)
+RAYF = [(3, 0.3, 0.04), (7, 1.9, -0.03), (11, 4.1, 0.05)]      # the ray fan: (how many, turn, drift per second)
 def layer_light(L, dxu, dyu, r2, t):
     k, sig, ax = L['kind'], float(L['sig']), float(L.get('ax', 1.0))
     if k == 'g':      e = np.exp(-((dxu/ax)**2+dyu**2)/(2*sig*sig))
     elif k == 'soft': e = (1.0+((dxu/ax)**2+dyu**2)/(sig*sig))**-1.5
     elif k == 'rays':
         th = np.arctan2(-dyu, dxu); p = sum(np.cos(n*th+ph+w*t) for n, ph, w in RAYF)/len(RAYF)
-        r = np.sqrt(r2); e = np.clip(0.5+0.9*p, 0, 1)**2*np.exp(-r/sig)*(1-np.exp(-(r/14.0)**2))*np.clip(-dyu/3.0+0.3, 0, 1)
+        r = np.sqrt(r2); e = np.clip(0.55+0.6*p, 0, 1)*np.exp(-r/sig)*(1-np.exp(-(r/20.0)**2))*np.clip(-dyu/6.0+0.2, 0, 1)      # broad and soft, never hard-edged
     elif k == 'star':
         e = 0
         for deg in (30, 90, 150):

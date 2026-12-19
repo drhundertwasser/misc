@@ -20,7 +20,7 @@ SHOTS = [
  (2, '0:15',  18, 'Out the door',               'done', '', []),
  (3, '0:26',  30, 'The village sets off',       'done', '', []),
  (4, '0:39',  43, 'The boy walks',              'done', '', []),
- (5, '0:51',  54, 'His mother and sister',      'pick', 'New after your note: she is mid-stride in the column, the father beside her, torches following. D: the boy\u2019s view. E: the same but warmer, with a trace of a smile. F: both of them from the front. A pick button also runs that picture\u2019s 10-second draft ($0.49).', [('D', R+'/m6d.jpg'), ('E', R+'/m6a.jpg'), ('F', R+'/m6c.jpg')]),
+ (5, '0:51',  54, 'His mother and sister',      'pick', '', [('G', R+'/m8a.jpg'), ('H', R+'/m8d.jpg')]),
  (6, '1:01',  65, 'On his father\u2019s shoulders', 'done', 'Quiet walking sound is in.', []),
  (7, '1:14',  78, 'He senses it',               'done', '', []),
  (8, '1:25',  89, 'Black shapes',               'done', 'Wind in hair fixed.', []),
@@ -28,29 +28,41 @@ SHOTS = [
  (10,'1:56', 120, 'Cold stone',                 'done', '', []),
  (11,'2:06', 131, 'Father points',              'done', 'Dawn light now where he points.', []),
  (12,'2:19', 144, 'Light in his eyes',          'done', '', []),
- (13,'2:34', 160, 'Sunrise',                    'working', 'The flare is coming out. 21 versions are on the way: 1 with a bare sun, 20 with different glows.', []),
- (14,'2:49', 173, 'His family in the sun',      'check', 'Finished at full quality. Play it here. If it is right, I cut it into the film.', [('New, full quality', B+'/clips/kling_l/shot14_k45_draft_full.mp4')]),
+ (13,'2:34', 160, 'Sunrise',                    'pick', '', []),
+ (14,'2:49', 173, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
  (15,'3:01', 187, 'He takes it all in',        'done', 'Left as it is in the film (the user, 19 Dec): true-size versions looked no different from this close.', []),
- (16,'3:16', 200, 'His father',                 'ok',   'Picture B picked. Against shot 14 above: the same coat, hair and beard; his face is a touch broader here. Next: a 10-second draft, $0.49.', [('New: B', R+'/l2.jpg')]),
+ (16,'3:16', 200, 'His father',                 'working', '', [('His father in shot 14', B+'/stills/r8/shot14_k45_end.jpg'), ('B, as picked', R+'/l2.jpg')]),
  (17,'3:26', 211, 'End card',                   'done', '', []),
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 NEEDS = [
- (5,  'pick', 'Pick the new mother picture: D, E or F. The pick also runs its draft ($0.49).'),
- (14, 'check', 'Play the family shot at full quality. Say if it goes into the film.'),
- (16, 'ok',   'Say yes to a 10-second draft of the father shot ($0.49).'),
+ (5,  'pick', 'Pick the mother picture, G or H. The pick also runs its 10-second draft ($0.49).'),
+ (13, 'pick', 'Pick a sunrise: 0 is the bare sun, 1 to 20 are glows.'),
 ]
 COMING = [
- (13, 'Sunrise: 21 versions without the flare, to pick from.'),
+ (16, 'His father: eyes into the lens, then a shaded start picture and a sunlit end picture.'),
 ]
+# what was finished since the user last answered (one line each, shown under the title)
+RECENT = ['Shot 14, his family in the sun, is in the film.']
+# the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
+LOG = {
+ 5:  [('you', 'F is not his view, but its heights are right. In D and E she looks straight at us, as if we were her height. It must be through the boy\u2019s eyes.'),
+      ('claude', 'Redone from his eye height: we look up at her and she looks down at us. G is D from lower down. H adds his own torch, and everyone walks the same way.')],
+ 13: [('you', 'Remove the flare. Show 1 version with no glow and 20 with different glows.'),
+      ('claude', 'Here they are. The flare is gone; each glow grows from nothing as the sun rises. Each still is a close-up of the last frame. Play shows the whole shot large; Previous and Next swap versions at the same moment.')],
+ 16: [('you', 'In B he is still not looking into the camera; he looks slightly left of frame.'),
+      ('claude', 'You are right; I measured it. Automatic fixes did not move his eyes, so I am correcting them by hand. Then come two pictures of B, in shade and in sun, so the light grows on his face.')],
+}
 POSTER = {13: 13.5, 14: 6.0}   # shot -> seconds into its clip for the still shown before it plays
 AFTER = {16: 14}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
- 5:  [(f'Pick {k}, run the draft ($0.49)', f'Shot 5, his mother: I pick {k} ({w}). Yes, run its 10-second draft on Kling 4.5 Preview, $0.49.') for k, w in (('D', 'the boy\u2019s view'), ('E', 'the boy\u2019s view, warmer'), ('F', 'both of them from the front'))],
- 14: [('Yes, put it in the film', 'Yes, the family shot (shot 14) at full quality is right. Put it in the film.')],
- 16: [('Yes, run the draft ($0.49)', 'Yes, run the 10-second draft of the father shot (shot 16) on Kling 4.5 Preview, $0.49.')],
+ 5:  [(f'Pick {k}, run the draft ($0.49)', f'Shot 5, his mother: I pick {k} ({w}). Yes, run its 10-second draft on Kling 4.5 Preview, $0.49.') for k, w in (('G', 'the boy\u2019s view, looking up at her'), ('H', 'the boy\u2019s view, with his torch, everyone walking the same way'))],
 }
+# a grid of versions to choose from: shot -> (folder of review clips, folder of full-size last frames). Names come from the script that makes them.
+GLOWDIR = '/tmp/claude-0/s/493982551386/scratchpad/glow944'; GLOWSTILLS = '/tmp/claude-0/s/493982551386/scratchpad/glowf1888'
+def glow_names():
+    ns = {}; exec(open(B+'/prompts/r8_sunglow.py').read().split("if __name__ != '__main__'")[0], ns); return {n: v[0] for n, v in ns['GLOWS'].items()}
 LABEL = {'done': 'Done', 'working': 'Claude is on it', 'pick': 'Your pick', 'ok': 'Needs your yes', 'check': 'Please check'}
 
 def thumb(src, name, t=None):
@@ -91,16 +103,34 @@ for n, tc, sec, title, state, note, extra in SHOTS:
         kind = 'alt' if state == 'pick' else 'go'
         acts = '<div class="acts">'+''.join(f'<button class="act {kind}" type="button" data-say="{e(say)}">{e(lab)}</button>' for lab, say in ACTS[n])+'<p class="sent" role="status" aria-live="polite"></p></div>'
     num = 'End' if n == 17 else f'{n}'
+    log = ''
+    if n in LOG:
+        log = '<div class="log">'+''.join(f'<p class="{w}"><b>{"You" if w == "you" else "Claude"}</b>{e(t)}</p>' for w, t in LOG[n])+'</div>'
+    if n == 13:   # the sunrise versions: a tile each, with a clip to play and a pick button
+        import shutil, glob
+        os.makedirs(OUT+'/vid', exist_ok=True); tiles = ''
+        for g, name in sorted(glow_names().items()):
+            v = f'vid/s13_{g:02d}.mp4'; im = f'img/s13_o{g:02d}.jpg'
+            if os.path.exists(f'{GLOWDIR}/glow_{g:02d}.mp4'): shutil.copyfile(f'{GLOWDIR}/glow_{g:02d}.mp4', OUT+'/'+v)
+            st = sorted(glob.glob(f'{GLOWSTILLS}/glow_{g:02d}_*.png'))
+            if st: Image.open(st[-1]).convert('RGB').crop((550, 286, 1310, 714)).save(OUT+'/'+im, quality=86)
+            say = f'Shot 13, sunrise: I pick version {g} ({name}).'
+            tiles += (f'<div class="opt"><button class="zoom" type="button" aria-label="Enlarge: version {g}, close-up of the last frame"><img src="{im}" alt="Sunrise version {g}: {e(name)}. Close-up of the sun at the end of the shot." loading="lazy"></button>'
+                      f'<div class="row"><span class="name"><b>{g}</b>{e(name)}</span><button class="play" type="button" data-vid="{v}" data-name="{g}: {e(name)}" aria-label="Play version {g}: {e(name)}">&#9654; Play</button>'
+                      f'<button class="act alt mini" type="button" data-say="{e(say)}" aria-label="Pick version {g}: {e(name)}">Pick {g}</button></div></div>')
+        acts = f'<div class="acts opts">{tiles}<p class="sent" role="status" aria-live="polite"></p></div>'
     # a box for a typed note to Claude: open on a card that is waiting on the user, behind a small button on the others
     key = num.lower(); what = 'the end card' if n == 17 else f'shot {n}'; waiting = state in ('pick', 'ok', 'check')
-    ask = ('Or tell Claude something else about ' if n in ACTS else 'Your note to Claude about ')+what
+    ask = ('Or tell Claude something else about ' if acts else 'Your note to Claude about ')+what
     more = '' if waiting else f'<button class="more" type="button" aria-expanded="false" aria-controls="sayform-{key}">Note to Claude</button>'
     say = (f'<div class="say">{more}<form class="sayform" id="sayform-{key}" data-where="{e(what.capitalize())} ({e(title)})"{"" if waiting else " hidden"}>'
            f'<label for="note-{key}">{e(ask)}</label><textarea id="note-{key}" rows="2" maxlength="3000"></textarea>'
            f'<button class="act alt send" type="submit" disabled>Send to Claude</button><p class="sent" role="status" aria-live="polite"></p></form></div>')
-    cards[n] = (f'''<article class="card {state}{' wide' if len(pics) > 1 else ''}" id="shot-{num.lower()}">
-  <div class="pics n{len(pics)}">{figs}</div>
+    grid = n == 13   # a card that is a grid of versions: full width, and no film frame above it
+    cards[n] = (f'''<article class="card {state}{' wide' if len(pics) > 1 or grid else ''}" id="shot-{num.lower()}">
+  {'' if grid else f'<div class="pics n{len(pics)}">{figs}</div>'}
   <div class="meta"><span class="num">{num}</span><h3>{e(title)}</h3><span class="tc">{tc}</span><span class="chip {state}">{LABEL[state]}</span></div>
+  {log}
   {f'<p class="note">{e(note)}</p>' if note else ''}
   {acts}
   {say}
@@ -184,6 +214,27 @@ figcaption {{ position: absolute; left: 8px; top: 8px; background: rgba(15, 20, 
 .meta .chip {{ grid-column: 2 / -1; justify-self: start; margin: 4px 0 8px; }}
 .note {{ margin: 0; padding: 0 14px 14px; color: var(--dim); font-size: 14.5px; }}
 .card.pick .note, .card.ok .note, .card.check .note, .card.working .note {{ color: var(--ink); }}
+.log {{ margin: 0 14px 14px; padding: 10px 12px; border-left: 3px solid var(--line); background: rgba(255, 255, 255, .035); border-radius: 0 6px 6px 0; display: grid; gap: 6px; font-size: 14.5px; }}
+.log p {{ margin: 0; }}
+.log b {{ font-weight: 600; margin-right: 8px; }}
+.log .you b {{ color: var(--you); }} .log .claude b {{ color: var(--working); }}
+.recent {{ flex-basis: 100%; margin: 0; color: var(--done); font-size: 15px; }}
+.acts.opts {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; align-items: start; }}
+.opt {{ border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--night); min-width: 0; }}
+.opt .row {{ display: flex; align-items: center; gap: 8px; padding: 8px 10px; }}
+.opt .name {{ flex: 1; min-width: 0; font-size: 14px; line-height: 1.3; }}
+.opt .name b {{ font: 600 22px/1 var(--display); color: var(--gold); margin-right: 8px; }}
+.act.mini {{ min-height: 36px; padding: 6px 12px; font-size: 14px; white-space: nowrap; }}
+.opts .sent {{ grid-column: 1 / -1; }}
+.opt .row {{ flex-wrap: wrap; }}
+.play {{ font: 600 14px/1.2 var(--body); min-height: 36px; padding: 6px 12px; border-radius: 8px; border: 1.5px solid var(--line); background: none; color: var(--ink); cursor: pointer; white-space: nowrap; }}
+.play:hover {{ border-color: var(--dim); }}
+.play:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; }}
+#bigv {{ position: fixed; inset: 0; z-index: 11; background: rgba(8, 11, 16, .97); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; }}
+#bigv[hidden] {{ display: none; }}
+#bigv video {{ width: min(100%, calc((100vh - 120px) * 16 / 9)); height: auto; border-radius: 6px; object-fit: contain; }}
+.vbar {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }}
+#vname {{ min-width: 18ch; text-align: center; font-size: 16px; }}
 .acts {{ display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 0 14px 14px; }}
 .act {{ font: 600 15px/1.2 var(--body); min-height: 44px; padding: 10px 18px; border-radius: 8px; border: 1.5px solid var(--you); cursor: pointer; }}
 .act.go {{ background: var(--you); color: var(--night); }}
@@ -221,6 +272,7 @@ a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-r
 <header>
   <h1>First Light</h1><span class="sub">Shot board, updated {UPDATED}. Film runs 3:38.</span>
   <div class="tally">{tally}</div>
+  {''.join(f'<p class="recent">Just done: {e(x)}</p>' for x in RECENT)}
 </header>
 <div class="lists">
   <section class="you"><h2>Waiting on you</h2><ul>{needs}</ul></section>
@@ -238,11 +290,31 @@ a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-r
 </section>
 </main>
 <button id="big" type="button" aria-label="Close the large picture"><img alt=""></button>
+<div id="bigv" hidden role="dialog" aria-modal="true" aria-label="A sunrise version, playing large">
+  <video controls playsinline loop></video>
+  <div class="vbar"><button type="button" class="play" id="vprev">&#9664; Previous</button><span id="vname" aria-live="polite"></span><button type="button" class="play" id="vnext">Next &#9654;</button>
+  <button type="button" class="act go mini" id="vpick">Pick this one</button><button type="button" class="play" id="vclose">Close</button></div>
+</div>
 <script>
 const big = document.getElementById('big'); let from = null;
 document.querySelectorAll('.zoom').forEach(b => b.addEventListener('click', () => {{ const i = b.querySelector('img'); big.firstElementChild.src = i.src; big.firstElementChild.alt = i.alt; big.classList.add('on'); from = b; big.focus(); }}));
 const shut = () => {{ big.classList.remove('on'); if (from) from.focus(); }};
 big.addEventListener('click', shut); addEventListener('keydown', e => {{ if (e.key === 'Escape' && big.classList.contains('on')) shut(); }});
+
+// The versions of a shot play large, one at a time. Previous and Next (or the arrow keys) swap versions at the same moment in the shot, to compare them.
+const bigv = document.getElementById('bigv'), vv = bigv.querySelector('video'), plays = [...document.querySelectorAll('.play[data-vid]')], $v = i => document.getElementById(i); let vi = -1, vfrom = null;
+const pickOf = b => b.parentElement.querySelector('.act');
+const show = (i, keep) => {{
+  const t = keep ? vv.currentTime : 0; vi = (i + plays.length) % plays.length; const b = plays[vi];
+  vv.src = b.dataset.vid; $v('vname').textContent = b.dataset.name; $v('vpick').disabled = pickOf(b).disabled;
+  vv.addEventListener('loadedmetadata', () => {{ if (t) vv.currentTime = Math.min(t, Math.max(0, vv.duration - .2)); vv.play().catch(() => {{}}); }}, {{ once: true }});
+}};
+const vshut = () => {{ vv.pause(); vv.removeAttribute('src'); vv.load(); bigv.hidden = true; if (vfrom) vfrom.focus(); }};
+plays.forEach((b, i) => b.addEventListener('click', () => {{ vfrom = b; bigv.hidden = false; show(i, false); $v('vclose').focus(); }}));
+$v('vprev').addEventListener('click', () => show(vi - 1, true)); $v('vnext').addEventListener('click', () => show(vi + 1, true)); $v('vclose').addEventListener('click', vshut);
+$v('vpick').addEventListener('click', () => {{ const b = pickOf(plays[vi]); vshut(); b.click(); b.scrollIntoView({{ block: 'center' }}); }});
+bigv.addEventListener('click', e => {{ if (e.target === bigv) vshut(); }});
+addEventListener('keydown', e => {{ if (bigv.hidden) return; if (e.key === 'Escape') vshut(); else if (e.key === 'ArrowLeft') show(vi - 1, true); else if (e.key === 'ArrowRight') show(vi + 1, true); }});
 
 // The answer buttons. A click sends the button's sentence to Claude as a comment on its card, which wakes the chat.
 // Where that is not possible in this view, the sentence is copied instead, to paste in the chat.
@@ -266,10 +338,21 @@ const copyOut = async (row, text) => {{   // the way out when sending is not pos
   try {{ await navigator.clipboard.writeText(text); copied = true; }} catch (err) {{ copied = false; }}
   tell(row, copied ? 'Copied. Paste it in the chat:' : 'Could not send from here. Copy this into the chat:', text);
 }};
+// Once an answer has gone, its card says so at once: the words appear on the card and its label changes. Claude then updates the card itself.
+const echo = (card, text) => {{
+  if (!card || !card.classList.contains('card')) return;
+  let log = card.querySelector('.log');
+  if (!log) {{ log = document.createElement('div'); log.className = 'log'; card.querySelector('.meta').after(log); }}
+  const line = (cls, who, words) => {{ const p = document.createElement('p'), b = document.createElement('b'); p.className = cls; b.textContent = who; p.append(b, words); log.append(p); }};
+  line('you', 'You, just now', text); line('claude', 'Claude', 'Got it. This card will update shortly.');
+  const set = c => {{ if (c) {{ c.className = 'chip working'; c.textContent = 'Sent to Claude'; }} }};
+  set(card.querySelector('.meta .chip')); card.classList.remove('pick', 'ok', 'check'); card.classList.add('working');
+  const row = document.querySelector('.lists a[href="#' + card.id + '"]'); if (row) set(row.querySelector('.chip'));
+}};
 document.querySelectorAll('.acts .act').forEach(b => b.addEventListener('click', async () => {{
   const row = b.closest('.acts'), all = [...row.querySelectorAll('.act')], text = b.dataset.say;
   all.forEach(x => {{ x.disabled = true; }}); tell(row, 'Sending…');
-  if (await send(b.closest('.card'), text)) {{ b.classList.add('chosen'); tell(row, 'Sent to Claude.'); return; }}
+  if (await send(b.closest('.card'), text)) {{ b.classList.add('chosen'); tell(row, 'Sent to Claude.'); echo(b.closest('.card'), text); return; }}
   all.forEach(x => {{ x.disabled = false; }});
   copyOut(row, text);
 }}));
@@ -290,7 +373,7 @@ document.querySelectorAll('.sayform').forEach(f => {{
     busy = true; ta.readOnly = true; sync(); tell(f, 'Sending…');
     const ok = await send(f.closest('.card') || f.closest('section'), text);
     busy = false; ta.readOnly = false;
-    if (ok) {{ ta.value = ''; ta.dispatchEvent(new Event('input', {{ bubbles: true }})); tell(f, 'Sent to Claude.'); return; }}
+    if (ok) {{ ta.value = ''; ta.dispatchEvent(new Event('input', {{ bubbles: true }})); tell(f, 'Sent to Claude.'); echo(f.closest('.card'), text); return; }}
     sync(); copyOut(f, f.dataset.where + ': ' + text);
   }});
 }});

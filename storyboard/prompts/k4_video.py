@@ -174,6 +174,10 @@ MOTHERPOV2=("0 to 10 seconds, one continuous shot, seen through the eyes of her 
        "Her small daughter is asleep on her back in a hide sling; her near arm reaches down to us, her hand resting on our shoulder below the frame. Her body rises and falls with every step and her hair blows in the wind. Our own torch burns just below the frame. "
        +MBEATS+
        "CAMERA: hand-held at a child's eye height, walking beside her and keeping pace, with the clear natural bob of a child's steps. She stays the same size in the frame; the walkers behind her keep their distance; the dark grass slides past.")
+# the same, for the pictures made from the boy's true eye height (m8a, m8d). The user: "The pov MUST BE OF THE BOY... THROUGH THE BOY'S EYES", and of the earlier pictures: "she is looking straight at us as if we are her height".
+MOTHERPOV3=(MOTHERPOV2.replace("We walk at our mother's side, looking up at her.","We are a small boy walking at our mother's side: our eyes are no higher than her shoulder, so for the whole shot we look UP at her from below and she looks DOWN at us. The camera never rises to her eye level.")
+            .replace("CAMERA: hand-held at a child's eye height,","CAMERA: hand-held at a small child's eye height, well below her face and tilted up at her,"))
+MOTHERPOV3H=MOTHERPOV3.replace("Our own torch burns just below the frame.","Our own small fist holds our burning torch up at the bottom right corner of the frame, close to the lens and out of focus; it bobs with our steps. The whole column, our mother included, walks toward frame right, and we walk with them.")
 MOTHERTWO=("0 to 10 seconds, one continuous shot, exactly the people and the framing of @image_1. "+MWALK+
        "The mother and her ten-year-old son walk toward us side by side, her arm around his shoulders, her small daughter asleep on her back in a hide sling; the boy carries a small burning torch. His father walks at his other side, a torch held up in his fist; close behind them the column of villagers follows. "
        "The boy looks up at his mother, unsure. "
@@ -193,6 +197,8 @@ J={
 'motherD10d':dict(out='shot05_k45_draftD',dur=10,draft=True,start=B+'/stills/r8/m6d.jpg',p=MOTHERPOV2,style=STYLENIGHT),
 'motherE10d':dict(out='shot05_k45_draftE',dur=10,draft=True,start=B+'/stills/r8/m6a.jpg',p=MOTHERPOV2,style=STYLENIGHT),
 'motherF10d':dict(out='shot05_k45_draftF',dur=10,draft=True,start=B+'/stills/r8/m6c.jpg',p=MOTHERTWO,style=STYLENIGHT),
+'motherG10d':dict(out='shot05_k45_draftG',dur=10,draft=True,start=B+'/stills/r8/m8a.jpg',p=MOTHERPOV3,style=STYLENIGHT),
+'motherH10d':dict(out='shot05_k45_draftH',dur=10,draft=True,start=B+'/stills/r8/m8d.jpg',p=MOTHERPOV3H,style=STYLENIGHT),
 # cheap draft of the family shot, 12 seconds like the shot in the film
 'father10d':dict(out='shot16_k45_draft',dur=10,draft=True,start=B+'/stills/r8/l2.jpg',p=FATHERB,style=STYLEFAM.replace('Everyone','The father').replace('People are weathered, grave and unsmiling, in awe of their gods.','People are weathered and grave, in awe of their gods.')),
 'family12d':dict(out='shot14_k45_draft',dur=12,draft=True,start=B+'/stills/r8/f2.jpg',p=FAMILY,style=STYLEFAM),

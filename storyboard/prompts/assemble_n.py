@@ -34,7 +34,9 @@ if 'audio' not in sys.argv:
     n=x['n']; d=x['seconds']; ti=x['title']; src=f'{C}/shot{n:02d}.mp4'; v=f'{T}/v{n:02d}.mp4'
     if ONLY and n not in ONLY: continue
     base='scale=1920:1080,fps=24,setsar=1'; vf=base; pre_in=[]
-    if ti=='His family in the sun': vf+=f",eq=eval=frame:brightness='-0.06+0.08*t/{d}'"      # very slow, slight brightening
+    if ti=='His family in the sun':
+        src=f'{C}/shot14_k45_draft_full.mp4'     # the new family shot (mother, sister, father and the boy together in the first sun), approved as a draft and finished at full quality
+        vf='scale=1920:-2,crop=1920:1080,fps=24,setsar=1'     # 1888x1072 render: fill the frame without stretching. No grade: the light grows by itself in this take
     # (a lift of the father's hand and forearm in this shot was tried and dropped: the shot is graded exactly as in the earlier cut)
     if ti=='The torches go out':
         # ONE render, start to finish, with no joins inside the shot: the shot as it was in the earlier cut (torches into the water, the light dies, a few quiet
