@@ -10,6 +10,7 @@ SHEETS={
  'sheet_sunrise':[('Now','shot13_frame0'),('A','s1'),('B','s2'),('C','s3')],
  'sheet_sunrise_true':[('B: real height, gaps as before','s2'),('Real height and real gaps','s2true2'),('The to-scale plan it follows','layout_sunrise_b'),('The ring alone, built from the plan','s2ring')],
  'sheet_sunrise_rugged':[('Uniform (the one you saw)','s2true2'),('Rugged 1','s2rdark'),('Rugged 2: more uneven','s2xtruec'),('Before: wide gaps, for comparison','s2')],
+ 'sheet_sunrise_low':[('Before: the picture the draft used','s2rdark'),('A: sun half up, red sky','s2low2'),('B: sun half up, clear dawn sky','s2low4'),('C: whole sun just clear of the horizon, clear dawn sky','s2low5')],
  'sheet_family':[('Now','shot14_frame0'),('A','f3'),('B','f2'),None],
  'sheet_hands':[('Now','shot15_frame_late'),('A','t3'),('B','t4'),('To-scale layout used for A','layout_hands')],
  'sheet_mother':[('Now','shot05_frame'),('A','m1'),('B','m2'),None],
