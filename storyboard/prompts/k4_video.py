@@ -71,6 +71,20 @@ STYLESUN=(" STYLE: documentary footage on grainy 16mm film. One single continuou
        "The people are weathered, grave and unsmiling, hushed and reverent; nobody looks at the camera. "
        "The standing stones are solid rock: they never move, bend, grow, shrink or change shape, and they keep exactly the height, the width and the narrow gaps they have in @image_1. "
        "Hair and hide clothes stay the same people throughout. No music, no voices, no text.")
+# The sunrise wide shot, second version (the user's notes on the first draft): the sun is lower, half risen and sitting on the horizon, under a night-dark sky;
+# a thin level lens-flare streak through the sun grows slowly longer for the whole shot; and the people, who feared the sun might never come back,
+# show relief and awe in small ways, with a faint wisp of breath. The sun still does not rise during the shot.
+SUNRISE2=("0 to 15 seconds, one continuous shot. Seen from a small boy's eye height among the villagers, who stand with their backs to us inside the ring of great standing stones, facing the sunrise. "
+       "Through the narrow middle gap between two uprights the sun has just broken over the horizon beside a lone distant stone: half of its disc shows, sitting on the edge of the land. The sky is still night-dark, with a low band of deep red along the horizon. "
+       "THE PEOPLE: all through the long night they feared the sun might never come back. Now it has. They are flooded with relief, and with awe at the hidden gods who have made it rise. It shows only in small, unhurried, human things, each person in their own time and never together. "
+       "At about 2 seconds the man standing at the left lets out one long slow breath and his shoulders sink. At about 6 seconds the person at the far left edge slowly bows their head. At about 10 seconds the long-haired person at the right lifts their head a little higher toward the light. "
+       "Between these moments they stand rooted, watching the sun, with only a slight sway, breathing, and hair stirring in a light breeze. Nobody raises their arms, nobody kneels, nobody walks, nobody turns round, nobody speaks, nobody smiles. "
+       "BREATH: it is a cold dawn. With the man's long breath out, one thin faint wisp of breath shows in the air beyond his head, lit red by the sun, and is gone within a second. Once or twice more in the shot a wisp just as faint shows near someone else. They are small and thin, barely there. There are no clouds or plumes of vapour, no smoke, no dust, and no mist. "
+       "THE SUN DOES NOT MOVE: the half disc stays exactly where it is in @image_1 for the whole shot, sitting on the horizon, the same size. It does not rise, climb or grow, and the sky does not get lighter: it stays night-dark, with the same low red band. "
+       "THE LENS FLARE: one thin, level streak of warm orange light runs out from the sun to both sides, an effect of the camera lens, lying over the stones and the people. It stays perfectly straight, level, thin and centred on the sun. "
+       "Through the whole shot it grows slowly and steadily longer, from its length in @image_1 at 0 seconds to its length in @image_2 at 15 seconds, never jumping, flickering or pulsing, and never getting thicker. No other flare, star or ghost spots appear. "
+       "CAMERA: the hand-held camera edges very slowly and steadily forward between the shoulders, a small move, so that by the end everything is slightly larger in the frame, exactly as in @image_2.")
+STYLESUN2=STYLESUN.replace("midsummer sunrise, magic hour, dark and rich with strong contrast","the first moment of midsummer sunrise, the sky still night-dark, deep blacks and strong contrast")
 # Father points: the shot in the film is KEPT (same performance, same camera move); the video-editing model changes only the light on the horizon,
 # so that the first light of dawn is where the father is pointing. The approved still (B3 fixed) is given as the first frame.
 POINTS=("Keep @Video1 exactly as it is: the same two huge dark standing stones, the same kneeling man in black silhouette holding his arm stretched out and pointing to the right for the whole shot, "
@@ -88,6 +102,7 @@ POINTS2=(POINTS.replace("It stays fixed to that spot on the horizon beside the r
 assert POINTS2!=POINTS
 J={
 # cheap draft of the sunrise wide shot, 15 seconds like the shot in the film
+'sunrise15e':dict(out='shot13_k45_draft2',dur=15,draft=True,start=B+'/stills/r8/s2Af2.jpg',end=B+'/stills/r8/s2Af2_end.jpg',p=SUNRISE2+PINS,style=STYLESUN2),
 'sunrise15d':dict(out='shot13_k45_draft',dur=15,draft=True,start=B+'/stills/r8/s2rdark.jpg',end=B+'/stills/r8/s2rdark_end.jpg',p=SUNRISE+PINS,style=STYLESUN),
 # the film's own shot, edited: only the horizon light changes (first frame = the approved still)
 'points_edit2':dict(out='shot11_k4edit2',edit=B+'/clips/kling_l/shot11.mp4',start=B+'/stills/r8/p2e.jpg',end=B+'/stills/r8/p2e_end3.jpg',p=POINTS2,style=''),

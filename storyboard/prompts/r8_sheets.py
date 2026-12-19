@@ -13,13 +13,14 @@ SHEETS={
  'sheet_sunrise_low':[('Before: the picture the draft used','s2rdark'),('A: sun half up, red sky','s2low2'),('B: sun half up, clear dawn sky','s2low4'),('C: whole sun, clear dawn sky','s2low5')],
  'sheet_sunrise_rays':[('A as it is','s2low2'),('Rays 1: low over the grass','s2Ag1'),('Rays 2: strong, in haze','s2Ag2b'),('Rays 3: faint, up into the sky','s2Ag3b')],
  'sheet_sunrise_flare':[('A as it is','s2low2'),('Flare 1: faint spots','s2Af1'),('Flare 2: a streak','s2Af2'),('Flare 3: a star','s2Af3b')],
+ 'sheet_sunrise_grow':[('First frame','s2Af2'),('Last frame: streak grown, camera a little closer','s2Af2_end')],
  'sheet_family':[('Now','shot14_frame0'),('A','f3'),('B','f2'),None],
  'sheet_hands':[('Now','shot15_frame_late'),('A','t3'),('B','t4'),('To-scale layout used for A','layout_hands')],
  'sheet_mother':[('Now','shot05_frame'),('A','m1'),('B','m2'),None],
  'sheet_father':[('The father in the family shot','shot14_frame_end'),('A','l1'),('B','l2'),('C','l3')],
 }
 for name,tiles in SHEETS.items():
-    S=Image.new('RGB',(2560,1440),(0,0,0)); d=ImageDraw.Draw(S)
+    S=Image.new('RGB',(2560,1440 if len(tiles)>2 else 720),(0,0,0)); d=ImageDraw.Draw(S)
     for i,t in enumerate(tiles):
         if not t: continue
         x,y=(i%2)*1280,(i//2)*720; lab,fn=t
