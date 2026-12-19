@@ -85,6 +85,22 @@ SUNRISE2=("0 to 15 seconds, one continuous shot. Seen from a small boy's eye hei
        "Through the whole shot it grows slowly and steadily longer, from its length in @image_1 at 0 seconds to its length in @image_2 at 15 seconds, never jumping, flickering or pulsing, and never getting thicker. No other flare, star or ghost spots appear. "
        "CAMERA: the hand-held camera edges very slowly and steadily forward between the shoulders, a small move, so that by the end everything is slightly larger in the frame, exactly as in @image_2.")
 STYLESUN2=STYLESUN.replace("midsummer sunrise, magic hour, dark and rich with strong contrast","the first moment of midsummer sunrise, the sky still night-dark, deep blacks and strong contrast")
+# The sunrise wide shot, third version (the user's note on the second draft): the shot is the moment the sun first cracks the horizon.
+# It starts with the sun still below the horizon, the first bead of sun appears with no flare, a little more rises and the flare grows.
+# Only a sliver of the sun is ever seen, and it never moves fast. The shot is about the glow of dawn, not the sun.
+SUNRISE3=("0 to 15 seconds, one continuous shot. Seen from a small boy's eye height among the villagers, who stand with their backs to us inside the ring of great standing stones, facing the place where the sun will rise. "
+       "0 TO 3 SECONDS: the sun has NOT risen. There is no sun in the picture, only the low red glow of dawn along the horizon, brightest in the narrow middle gap between two uprights, beside a lone distant stone. The sky overhead is night-dark. The stones and the people are dark shapes, nearly silhouettes. The people wait, tense and perfectly quiet. "
+       "AT ABOUT 3 SECONDS: the first tiny bead of the sun breaks the horizon in the middle gap, just left of the lone distant stone: a single point of fire on the edge of the land. There is no lens flare yet. "
+       "3 TO 15 SECONDS: the sun creeps upward extremely slowly, at its true natural pace. It never slides, jumps or visibly races. By 15 seconds only a thin, low sliver of its top edge shows above the horizon, exactly as in @image_2. No more of the sun than that is ever seen in this shot. "
+       "THE GLOW: this shot is about the glow of dawn, not about the sun. As the sun cracks the horizon the light blooms slowly outward from that point. The red on the horizon warms to orange and gold around the sun; warm light finds the edges of the stones beside it; a thin gold rim grows on the people's hair and shoulders; "
+       "the long shadows of the stones slowly appear on the grass, reaching toward the camera, and a strip of warm light opens on the ground in the middle gap. All of this arrives gradually and evenly, with no flash and no flicker. The sky overhead stays dark night-blue. "
+       "THE LENS FLARE: from about 6 seconds a thin, level streak of warm orange light appears through the sun, an effect of the camera lens, at first very short. It grows slowly and steadily longer until at 15 seconds it is exactly as long as in @image_2. "
+       "It is always perfectly straight, level, thin and centred on the sun, running exactly through the middle of the sliver of sun, and it lies over the stones and the people. It never jumps, flickers or pulses and never gets thicker. No other flare, star or ghost spots appear. "
+       "THE PEOPLE: all through the long night they feared the sun might never come back. When the first bead of sun appears they are flooded with relief, and with awe at the hidden gods who have made it rise. It shows only in small, unhurried, human things, each person in their own time and never together. "
+       "At about 4 seconds the man standing at the left lets out one long slow breath and his shoulders sink. At about 8 seconds the person at the far left edge slowly bows their head. At about 11 seconds the long-haired person at the right lifts their head a little higher toward the light. "
+       "Between these moments they stand rooted, watching, with only a slight sway, breathing, and hair stirring in a light breeze. Nobody raises their arms, nobody kneels, nobody walks, nobody turns round, nobody speaks, nobody smiles. "
+       "BREATH: it is a cold dawn. With the man's long breath out, one thin faint wisp of breath shows in the air beyond his head and is gone within a second or two. Once more, later in the shot, a wisp just as faint shows near someone else. They are small and thin, barely there. There are no clouds or plumes of vapour, no smoke, no dust, and no mist. "
+       "CAMERA: the hand-held camera edges very slowly and steadily forward between the shoulders, a small move, so that by the end everything is slightly larger in the frame, exactly as in @image_2.")
 # Father points: the shot in the film is KEPT (same performance, same camera move); the video-editing model changes only the light on the horizon,
 # so that the first light of dawn is where the father is pointing. The approved still (B3 fixed) is given as the first frame.
 POINTS=("Keep @Video1 exactly as it is: the same two huge dark standing stones, the same kneeling man in black silhouette holding his arm stretched out and pointing to the right for the whole shot, "
@@ -102,6 +118,7 @@ POINTS2=(POINTS.replace("It stays fixed to that spot on the horizon beside the r
 assert POINTS2!=POINTS
 J={
 # cheap draft of the sunrise wide shot, 15 seconds like the shot in the film
+'sunrise15f':dict(out='shot13_k45_draft3',dur=15,draft=True,start=B+'/stills/r8/s2dawn_first.jpg',end=B+'/stills/r8/s2dawn_last.jpg',p=SUNRISE3+PINS,style=STYLESUN2),
 'sunrise15e':dict(out='shot13_k45_draft2',dur=15,draft=True,start=B+'/stills/r8/s2Af2_level.jpg',end=B+'/stills/r8/s2Af2_level_end.jpg',p=SUNRISE2+PINS,style=STYLESUN2),
 'sunrise15d':dict(out='shot13_k45_draft',dur=15,draft=True,start=B+'/stills/r8/s2rdark.jpg',end=B+'/stills/r8/s2rdark_end.jpg',p=SUNRISE+PINS,style=STYLESUN),
 # the film's own shot, edited: only the horizon light changes (first frame = the approved still)

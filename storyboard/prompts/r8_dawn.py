@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""First and last frame of the sunrise shot as the moment the sun first cracks the horizon.
+
+  first frame: the sun is still below the horizon; only the low red glow of dawn; no direct light, no flare
+               (stills/r8/s2pre2.jpg, the chosen dark picture a few moments earlier, darkened to the last minute of night)
+  last frame : only a sliver of the sun shows; a thin, exactly level lens-flare streak runs through the middle of it;
+               the first light is on hair, shoulders and grass (the chosen dark picture, stills/r8/s2low2.jpg, with the sun
+               lowered so only its top shows), and the camera is 15 percent closer.
+
+  python3 prompts/r8_dawn.py   ->  stills/r8/s2dawn_first.jpg, s2dawn_last_wide.jpg, s2dawn_last.jpg
+"""
+import numpy as np
+from PIL import Image
+R='/home/user/misc/storyboard/stills/r8'
+load=lambda n: np.asarray(Image.open(f'{R}/{n}.jpg').convert('RGB')).astype(float)
+save=lambda a,n: Image.fromarray(np.clip(a,0,255).round().astype(np.uint8)).save(f'{R}/{n}.jpg',quality=96)
+XS=1262.0          # the sun's left-right position
+DROP=5.0           # how many lines the sun is lowered in the last frame, so that only its top shows
+A0,LEN=250.0,220.0 # the streak's strength at the sun and how fast it fades along its length
+# ---- first frame: darker, the light gathered in the glowing band on the horizon
+pre=load('s2pre2'); lum=pre.mean(2); t=np.clip((lum-50)/110.0,0,1); s=t*t*(3-2*t)
+save(pre*(0.62+0.38*s)[...,None],'s2dawn_first')
+# ---- last frame
+a=load('s2low2'); H,W,_=a.shape; out=a.copy()
+rows=np.arange(H).astype(float)
+def land(x):                                                # the line where the land begins in a column (steepest fall in brightness)
+    r=a[700:740,x,0]; return 700+int(np.argmax(r[:-2]-r[2:]))+1
+hl=float(np.median([land(x) for x in range(int(XS)-75,int(XS)-34)])); hr=float(np.median([land(x) for x in range(int(XS)+35,int(XS)+76)]))
+hz={x: int(round(hl+(hr-hl)*(x-(XS-55))/110.0)) for x in range(int(XS)-75,int(XS)+76)}   # under the sun itself the ground glows, so take the horizon from either side
+for x in range(int(XS)-75,int(XS)+76):                     # lower the sky (with the sun in it) behind the horizon, only around the sun
+    h=hz[x]; w=np.clip((75-abs(x-XS))/25.0,0,1)             # full effect near the sun, fading out to the sides
+    yy=rows[:h]; src=yy-DROP*w*np.clip((yy-(h-140))/140.0,0,1)   # move the sky down a little, most at the horizon, nothing higher up
+    for c in range(3): out[:h,x,c]=np.interp(src,yy,a[:h,x,c])
+g=out.mean(2); sub=g[690:730,int(XS)-40:int(XS)+41]; ys,xs=np.where(sub>235)
+top,bot=ys.min()+690,ys.max()+690; YN=(top+bot)/2.0        # the middle of the sliver of sun that still shows: the streak goes through it
+print('sun sliver: lines',top,'to',bot,'width',xs.max()-xs.min()+1,'| streak line at',YN,'| horizon at',hz[int(XS)])
+cols=np.arange(W)[None,:].astype(float); rr=rows[:,None]; dx=cols-XS
+amp=A0*np.exp(-np.abs(dx)/LEN)
+prof=np.exp(-(rr-YN)**2/(2*5.5**2))+0.2*np.exp(-(rr-YN)**2/(2*16.0**2))
+ex=np.clip((amp*prof)[...,None]*np.array([1.0,0.42,0.07]),0,255)
+bloom=np.clip(110*np.exp(-((dx)**2+(rr-YN)**2)/(2*13.0**2))[...,None]*np.array([1.0,0.62,0.25]),0,255)   # a little glare round the sun
+out=255-(255-out)*(255-ex)/255; out=255-(255-out)*(255-bloom)/255
+save(out,'s2dawn_last_wide')
+im=Image.open(f'{R}/s2dawn_last_wide.jpg'); cw,ch=W/1.15,H/1.15
+im.crop((round((W-cw)/2),round((H-ch)/2),round((W+cw)/2),round((H+ch)/2))).resize((W,H),Image.LANCZOS).save(f'{R}/s2dawn_last.jpg',quality=96)
+# close views round the sun, for checking the sliver and the streak line by eye
+for n,cx,cy in (('s2dawn_first',1262,720),('s2dawn_last',1259,719)):
+    Image.open(f'{R}/{n}.jpg').crop((cx-320,cy-180,cx+320,cy+180)).resize((W,H),Image.LANCZOS).save(f'{R}/{n}_zoom.jpg',quality=94)
