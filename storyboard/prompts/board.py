@@ -34,7 +34,7 @@ SHOTS = [
  (16,'3:16', 200, 'His father',                 'pick', 'Pick A, B or C. Best settled after shot 14.', [('A', R+'/l1.jpg'), ('B', R+'/l2.jpg'), ('C', R+'/l3.jpg')]),
  (17,'3:26', 211, 'End card',                   'done', '', []),
 ]
-# what the user is asked for, most pressing first: (shot, state, the ask)
+# what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 NEEDS = [
  (14, 'ok',   'Play the family draft. Say yes to finish it at full quality ($2.36).'),
  (5,  'ok',   'Say yes to a 10-second draft of the mother shot ($0.49).'),
@@ -108,7 +108,7 @@ for n, tc, sec, title, state, note, extra in SHOTS:
   {say}
 </article>''')
 count = {k: sum(1 for s in SHOTS if s[4] == k) for k in LABEL}
-needs = ''.join(f'<li><a href="#shot-{n}"><span class="num">{n}</span><span class="chip {st}">{LABEL[st]}</span><span class="ask">{e(a)}</span></a></li>' for n, st, a in NEEDS)
+needs = ''.join(f'<li><a href="#shot-{n}"><span class="num">{n}</span><span class="chip {st}">{LABEL[st]}</span><span class="ask">{e(a)}</span></a></li>' for n, st, a in sorted(NEEDS))
 coming = ''.join(f'<li><a href="#shot-{n}"><span class="num">{n}</span><span class="chip working">{LABEL["working"]}</span><span class="ask">{e(a)}</span></a></li>' for n, a in COMING)
 tally = ''.join(f'<span class="chip {k}">{count[k]} {LABEL[k].lower()}</span>' for k in ('done', 'working', 'pick', 'ok', 'check') if count[k])
 
