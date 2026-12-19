@@ -152,6 +152,15 @@ FAMILY=("0 to 12 seconds, one continuous shot, exactly the people and the framin
        "Everyone stands still, staring the same way into the light, breathing. The father's hand stays on the boy's shoulder the whole time and tightens gently once; his arm and body stay in frame. The little sister, awake in her mother's arms, looks toward the light too and barely moves. "
        "Nobody smiles, nobody speaks, nobody cries, nobody looks at the camera. A light breeze stirs their hair. Smoke drifts through the light and glows gold; a bird crosses the dark blue sky. The faces stay exactly as in @image_1 from the first frame to the last. "
        "CAMERA: hand-held, with a slight natural breathing drift; it pushes in very slowly and only a little.")
+# The last shot, from picture B with his eyes turned to the lens (stills/r8/l6.jpg). The user: "the father needs to be looking directly into the lens and he MUST HAVE sunshine subtly growing on his face,
+# that's the whole point. (and at the end he gives the most subtle of smiles, as illustrated currently in the film)". The render is made in full sun; the growing light is put on in the edit, as in shot 12.
+FATHERC=("0 to 10 seconds, one continuous shot, exactly the people and the framing of @image_1: a big close-up of the father from the front, lit by the low warm sunlight from the left. "
+         "He looks straight INTO THE CAMERA LENS, into the viewer's eyes, and holds that eye contact for the entire shot: his eyes never leave the lens, never glance aside, never look past the camera. He blinks once or twice, naturally. "
+         "At the bottom right corner, close to the camera and soft, is the top of his young son's head, rim-lit by the same sun; the boy barely moves. Behind them, out of focus, the villagers keep both arms raised high toward the sun for the entire shot; their raised arms sway very slightly and never come down. The father does not raise his arms. "
+         "His mouth stays closed for the entire shot: he never opens his lips, never speaks, never shows teeth. "
+         "0 TO 6 SECONDS: he looks into the lens, grave and deeply moved, breathing slowly; his eyes shine. "
+         "6 TO 10 SECONDS: very slowly the lines around his eyes soften and the corners of his closed mouth lift by the smallest amount: the faintest, most subtle trace of a smile, of quiet relief and hope, barely there, his eyes still on the lens. It never becomes a broad smile. "
+         "A light breeze stirs his hair. His face stays exactly the face in @image_1 from the first frame to the last. CAMERA: hand-held and almost still, with a slight natural breathing drift.")
 STYLEFAM=(" STYLE: raw hand-held documentary footage on grainy 16mm film, one single continuous unbroken take with no cut. Real-time natural motion, no slow motion. Neolithic Britain 2500 BC, just after midsummer sunrise: low warm sunlight from the left, deep blue sky. "
           "People are weathered, grave and unsmiling, in awe of their gods. No visible breath, no vapour. Nothing modern. SOUND: natural only: a light wind, distant birds, quiet breathing. No music, no voices, no speech, no text.")
 # His mother and sister, from the approved picture (5C: the boy's own view, she leans down to him as they walk). The user: she is close and comforting and gives him
@@ -177,7 +186,7 @@ MOTHERPOV2=("0 to 10 seconds, one continuous shot, seen through the eyes of her 
 # the same, for the pictures made from the boy's true eye height (m8a, m8d). The user: "The pov MUST BE OF THE BOY... THROUGH THE BOY'S EYES", and of the earlier pictures: "she is looking straight at us as if we are her height".
 MOTHERPOV3=(MOTHERPOV2.replace("We walk at our mother's side, looking up at her.","We are a small boy walking at our mother's side: our eyes are no higher than her shoulder, so for the whole shot we look UP at her from below and she looks DOWN at us. The camera never rises to her eye level.")
             .replace("CAMERA: hand-held at a child's eye height,","CAMERA: hand-held at a small child's eye height, well below her face and tilted up at her,"))
-MOTHERPOV3H=MOTHERPOV3.replace("Our own torch burns just below the frame.","Our own small fist holds our burning torch up at the bottom right corner of the frame, close to the lens and out of focus; it bobs with our steps. The whole column, our mother included, walks toward frame right, and we walk with them.")
+MOTHERPOV3H=MOTHERPOV3.replace("She strides along upright, in step with her husband, the bearded man carrying a torch on her far side; close behind them the column of villagers follows.","She strides along upright; close behind her the column of ordinary villagers follows with their torches.").replace("Our own torch burns just below the frame.","Our own small fist holds our burning torch up at the bottom right corner of the frame, close to the lens and out of focus; it bobs with our steps. The whole column, our mother included, walks toward frame right, and we walk with them.")
 MOTHERTWO=("0 to 10 seconds, one continuous shot, exactly the people and the framing of @image_1. "+MWALK+
        "The mother and her ten-year-old son walk toward us side by side, her arm around his shoulders, her small daughter asleep on her back in a hide sling; the boy carries a small burning torch. His father walks at his other side, a torch held up in his fist; close behind them the column of villagers follows. "
        "The boy looks up at his mother, unsure. "
@@ -198,9 +207,9 @@ J={
 'motherE10d':dict(out='shot05_k45_draftE',dur=10,draft=True,start=B+'/stills/r8/m6a.jpg',p=MOTHERPOV2,style=STYLENIGHT),
 'motherF10d':dict(out='shot05_k45_draftF',dur=10,draft=True,start=B+'/stills/r8/m6c.jpg',p=MOTHERTWO,style=STYLENIGHT),
 'motherG10d':dict(out='shot05_k45_draftG',dur=10,draft=True,start=B+'/stills/r8/m8a.jpg',p=MOTHERPOV3,style=STYLENIGHT),
-'motherH10d':dict(out='shot05_k45_draftH',dur=10,draft=True,start=B+'/stills/r8/m8d.jpg',p=MOTHERPOV3H,style=STYLENIGHT),
+'motherH10d':dict(out='shot05_k45_draftH',dur=10,draft=True,start=B+'/stills/r8/m9a.jpg',p=MOTHERPOV3H,style=STYLENIGHT),
 # cheap draft of the family shot, 12 seconds like the shot in the film
-'father10d':dict(out='shot16_k45_draft',dur=10,draft=True,start=B+'/stills/r8/l2.jpg',p=FATHERB,style=STYLEFAM.replace('Everyone','The father').replace('People are weathered, grave and unsmiling, in awe of their gods.','People are weathered and grave, in awe of their gods.')),
+'father10d':dict(out='shot16_k45_draft',dur=10,draft=True,start=B+'/stills/r8/l6.jpg',p=FATHERC,style=STYLEFAM.replace('Everyone','The father').replace('People are weathered, grave and unsmiling, in awe of their gods.','People are weathered and grave, in awe of their gods.')),
 'family12d':dict(out='shot14_k45_draft',dur=12,draft=True,start=B+'/stills/r8/f2.jpg',p=FAMILY,style=STYLEFAM),
 # cheap draft of the sunrise wide shot, 15 seconds like the shot in the film
 'sunrise15h':dict(out='shot13_k45_draft5',dur=15,draft=True,start=B+'/stills/r8/s2dawn_first.jpg',end=B+'/stills/r8/s2dawn_plate_last.jpg',p=SUNRISE5+PINS,style=STYLESUN2),

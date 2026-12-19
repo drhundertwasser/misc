@@ -20,7 +20,7 @@ SHOTS = [
  (2, '0:15',  18, 'Out the door',               'done', '', []),
  (3, '0:26',  30, 'The village sets off',       'done', '', []),
  (4, '0:39',  43, 'The boy walks',              'done', '', []),
- (5, '0:51',  54, 'His mother and sister',      'pick', '', [('G', R+'/m8a.jpg'), ('H', R+'/m8d.jpg')]),
+ (5, '0:51',  54, 'His mother and sister',      'ok', '', [('H, without the father', R+'/m9a.jpg')]),
  (6, '1:01',  65, 'On his father\u2019s shoulders', 'done', 'Quiet walking sound is in.', []),
  (7, '1:14',  78, 'He senses it',               'done', '', []),
  (8, '1:25',  89, 'Black shapes',               'done', 'Wind in hair fixed.', []),
@@ -31,33 +31,34 @@ SHOTS = [
  (13,'2:34', 160, 'Sunrise',                    'pick', '', []),
  (14,'2:49', 173, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
  (15,'3:01', 187, 'He takes it all in',        'done', 'Left as it is in the film (the user, 19 Dec): true-size versions looked no different from this close.', []),
- (16,'3:16', 200, 'His father',                 'working', '', [('His father in shot 14', B+'/stills/r8/shot14_k45_end.jpg'), ('B, as picked', R+'/l2.jpg')]),
+ (16,'3:16', 200, 'His father',                 'ok', '', [('His father in shot 14', B+'/stills/r8/shot14_k45_end.jpg'), ('New: how it starts', R+'/l6_start.jpg'), ('New: how it ends', R+'/l6.jpg')]),
  (17,'3:26', 211, 'End card',                   'done', '', []),
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 NEEDS = [
- (5,  'pick', 'Pick the mother picture, G or H. The pick also runs its 10-second draft ($0.49).'),
+ (5,  'ok',   'Say yes to the 10-second draft of the mother shot, from H without the father ($0.49).'),
  (13, 'pick', 'Pick a sunrise: 0 is the bare sun, 1 to 20 are glows.'),
+ (16, 'ok',   'Check his eyes, then say yes to the 10-second draft of the father shot ($0.49).'),
 ]
 COMING = [
- (16, 'His father: eyes into the lens, then a shaded start picture and a sunlit end picture.'),
 ]
 # what was finished since the user last answered (one line each, shown under the title)
 RECENT = ['Shot 14, his family in the sun, is in the film.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
- 5:  [('you', 'F is not his view, but its heights are right. In D and E she looks straight at us, as if we were her height. It must be through the boy\u2019s eyes.'),
-      ('claude', 'Redone from his eye height: we look up at her and she looks down at us. G is D from lower down. H adds his own torch, and everyone walks the same way.')],
+ 5:  [('you', 'H is great and good to go, except the father is in the background. He is out of frame to the right, holding the boy\u2019s hand.'),
+      ('claude', 'Done. The man behind her is now an ordinary villager; nothing else in H changed. Next: a 10-second draft, $0.49.')],
  13: [('you', 'Remove the flare. Show 1 version with no glow and 20 with different glows.'),
       ('claude', 'Here they are. The flare is gone; each glow grows from nothing as the sun rises. Each still is a close-up of the last frame. Play shows the whole shot large; Previous and Next swap versions at the same moment.')],
  16: [('you', 'In B he is still not looking into the camera; he looks slightly left of frame.'),
-      ('claude', 'You are right; I measured it. Automatic fixes did not move his eyes, so I am correcting them by hand. Then come two pictures of B, in shade and in sun, so the light grows on his face.')],
+      ('claude', 'You were right; I measured it. Fixed by hand: his sunlit eye now sits centred, like the other, so he meets the lens. Click the pictures to check. The light grows from the start picture to the end picture over the shot, and the faintest smile comes in the last seconds. Next: a 10-second draft, $0.49.')],
 }
 POSTER = {13: 13.5, 14: 6.0}   # shot -> seconds into its clip for the still shown before it plays
 AFTER = {16: 14}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
- 5:  [(f'Pick {k}, run the draft ($0.49)', f'Shot 5, his mother: I pick {k} ({w}). Yes, run its 10-second draft on Kling 4.5 Preview, $0.49.') for k, w in (('G', 'the boy\u2019s view, looking up at her'), ('H', 'the boy\u2019s view, with his torch, everyone walking the same way'))],
+ 5:  [('Yes, run the draft ($0.49)', 'Yes, run the 10-second draft of the mother shot (shot 5), from picture H without the father, on Kling 4.5 Preview, $0.49.')],
+ 16: [('Yes, run the draft ($0.49)', 'Yes, run the 10-second draft of the father shot (shot 16) on Kling 4.5 Preview, $0.49.')],
 }
 # a grid of versions to choose from: shot -> (folder of review clips, folder of full-size last frames). Names come from the script that makes them.
 GLOWDIR = '/tmp/claude-0/s/493982551386/scratchpad/glow944'; GLOWSTILLS = '/tmp/claude-0/s/493982551386/scratchpad/glowf1888'
