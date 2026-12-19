@@ -161,6 +161,15 @@ FATHERC=("0 to 10 seconds, one continuous shot, exactly the people and the frami
          "0 TO 6 SECONDS: he looks into the lens, grave and deeply moved, breathing slowly; his eyes shine. "
          "6 TO 10 SECONDS: very slowly the lines around his eyes soften and the corners of his closed mouth lift by the smallest amount: the faintest, most subtle trace of a smile, of quiet relief and hope, barely there, his eyes still on the lens. It never becomes a broad smile. "
          "A light breeze stirs his hair. His face stays exactly the face in @image_1 from the first frame to the last. CAMERA: hand-held and almost still, with a slight natural breathing drift.")
+# the last shot, lit from the front (the user: the sun "is really rising directly behind us"): from stills/r8/l7c.jpg (first red light) to l8e.jpg (brighter, golden, the trace of a smile)
+FATHERD=("0 to 10 seconds, one continuous shot, exactly the people and the framing of @image_1: a big close-up of the father from the front. The rising sun is directly BEHIND THE CAMERA, so its warm light falls flat and full on the front of his face, on both cheeks and in both eyes; there is never a dark side to his face. "
+         "THE LIGHT GROWS: at the start it is the first deep red-orange light of sunrise; slowly and steadily, over the whole shot, with no jump, it becomes brighter, clearer and more golden on his skin, his beard and his hair, as the sun climbs behind us. The villagers behind him brighten in the same way. "
+         "He looks straight INTO THE CAMERA LENS, into the viewer's eyes, and holds that eye contact for the entire shot: his eyes never leave the lens, never glance aside, never look past the camera. He blinks once or twice, naturally. "
+         "At the bottom right corner, close to the camera and soft, is the top of his young son's head; the boy barely moves. Behind them, out of focus, the villagers keep both arms raised high toward the sun for the entire shot; their raised arms sway very slightly and never come down. The father does not raise his arms. "
+         "His mouth stays closed for the entire shot: he never opens his lips, never speaks, never shows teeth. "
+         "0 TO 6 SECONDS: he looks into the lens, grave and deeply moved, breathing slowly; his eyes shine. "
+         "6 TO 10 SECONDS: very slowly the lines around his eyes soften and the corners of his closed mouth lift by the smallest amount: the faintest, most subtle trace of a smile, of quiet relief and hope, barely there, his eyes still on the lens. It never becomes a broad smile. "
+         "A light breeze stirs his hair. His face stays exactly the face in @image_1 from the first frame to the last. CAMERA: hand-held and almost still, with a slight natural breathing drift.")
 STYLEFAM=(" STYLE: raw hand-held documentary footage on grainy 16mm film, one single continuous unbroken take with no cut. Real-time natural motion, no slow motion. Neolithic Britain 2500 BC, just after midsummer sunrise: low warm sunlight from the left, deep blue sky. "
           "People are weathered, grave and unsmiling, in awe of their gods. No visible breath, no vapour. Nothing modern. SOUND: natural only: a light wind, distant birds, quiet breathing. No music, no voices, no speech, no text.")
 # His mother and sister, from the approved picture (5C: the boy's own view, she leans down to him as they walk). The user: she is close and comforting and gives him
@@ -199,6 +208,20 @@ FATHERB=("0 to 10 seconds, one continuous shot, exactly the people and the frami
          "0 TO 5 SECONDS: he stares into the light, grave and moved, breathing slowly; his eyes shine. "
          "5 TO 10 SECONDS: very slowly and evenly the lines around his eyes soften and the corners of his mouth lift into a faint, closed-mouth smile of quiet relief and hope, which grows gently until the last frame. "
          "A light breeze stirs his hair. His face stays exactly the face in @image_1 from the first frame to the last. CAMERA: hand-held and almost still, with a slight natural breathing drift.")
+# shot 5 as it is framed in the film (the user: "the camera is behind him a bit lower than his height"; "4 versions of the shot so we can see which one, if any, has a good
+# supportive look from the mother that is the climax of the shot"). All four begin on stills/r8/m10a.jpg (she walks facing ahead) and each ends on its own picture of the look.
+def MBACK(turn, look):
+    return ("0 to 10 seconds, one continuous shot, exactly the people and the framing of @image_1. "+MWALK+
+       "The camera walks close behind a ten-year-old boy, a little lower than his head, keeping pace with him: the dark, soft shape of his shoulder and hair stays at the right edge of the frame, close to the lens, for the whole shot; we never see his face. "
+       "The burning torch of bound sticks at the lower right is carried along with us and bobs with each step; it is never planted in the ground. "
+       "Just ahead of the boy walks his MOTHER, her small blond daughter asleep on her back in a hide sling. She walks the entire time, her body rising and falling with each step, and she stays close, about the same size in the frame: she never walks away from us. "
+       "0 TO 4 SECONDS: she walks facing ahead, away from us, into the dark where everyone is going; her hair blows in the wind; with a small heave of her shoulder she shifts the heavy sleeping child higher on her back. "
+       "4 TO 7 SECONDS: still walking, "+turn+" "
+       "7 TO 10 SECONDS, THE HEART OF THE SHOT: she finds her son's eyes and holds them, exactly as in @image_2: "+look+" She holds this look on him, still and sure, to the very last frame. "
+       "She never speaks: her mouth stays closed for the entire shot. The child on her back sleeps the whole time and never wakes. From the moment we see her face it is exactly the woman's face in @image_2. "
+       "CAMERA: hand-held behind the boy, below his head, moving forward with him, with the slight natural bob of walking.")
+MTURNROUND="she slows half a step and turns round toward her son, so that we see her face almost from the front."
+MTURNHEAD="she turns only her head, back over her shoulder, and looks down for her son."
 STYLENIGHT=(" STYLE: raw hand-held documentary footage on grainy 16mm film, one single continuous unbroken take with no cut. Real-time natural motion, no slow motion. Neolithic Britain 2500 BC, deep night, lit only by torches: hard warm orange light, black shadows, stars, sparks and thin woodsmoke blown sideways. "
             "People are weathered, grave and unsmiling. No visible breath or vapour. Nothing modern. SOUND: natural only: wind, a crackling torch, soft footsteps in wet grass. No music, no voices, no speech, no text.")
 J={
@@ -207,8 +230,13 @@ J={
 'motherE10d':dict(out='shot05_k45_draftE',dur=10,draft=True,start=B+'/stills/r8/m6a.jpg',p=MOTHERPOV2,style=STYLENIGHT),
 'motherF10d':dict(out='shot05_k45_draftF',dur=10,draft=True,start=B+'/stills/r8/m6c.jpg',p=MOTHERTWO,style=STYLENIGHT),
 'motherG10d':dict(out='shot05_k45_draftG',dur=10,draft=True,start=B+'/stills/r8/m8a.jpg',p=MOTHERPOV3,style=STYLENIGHT),
+'motherK1':dict(out='shot05_k45_draftK1',dur=10,draft=True,start=B+'/stills/r8/m10a.jpg',end=B+'/stills/r8/m10f.jpg',p=MBACK(MTURNROUND,"her eyes are lowered to him, her face full of quiet tenderness; grave, gentle, unsmiling.")+PINS,style=STYLENIGHT),
+'motherK2':dict(out='shot05_k45_draftK2',dur=10,draft=True,start=B+'/stills/r8/m10a.jpg',end=B+'/stills/r8/m10h.jpg',p=MBACK(MTURNROUND,"her eyes are open and steady on him, calm, sure and warm: 'you can do this; I am with you'. Her chin is a little lifted; she does not smile.")+PINS,style=STYLENIGHT),
+'motherK3':dict(out='shot05_k45_draftK3',dur=10,draft=True,start=B+'/stills/r8/m10a.jpg',end=B+'/stills/r8/m10i.jpg',p=MBACK(MTURNROUND,"her eyes are bright on him with deep, quiet encouragement and pride, and the corners of her closed mouth lift in a small, loving smile.")+PINS,style=STYLENIGHT),
+'motherK4':dict(out='shot05_k45_draftK4',dur=10,draft=True,start=B+'/stills/r8/m10a.jpg',end=B+'/stills/r8/m10j.jpg',p=MBACK(MTURNHEAD,"over her shoulder her eyes are warm and steady on him, her head a little inclined toward him, the corners of her closed mouth just lifted.")+PINS,style=STYLENIGHT),
 'motherH10d':dict(out='shot05_k45_draftH',dur=10,draft=True,start=B+'/stills/r8/m9a.jpg',p=MOTHERPOV3H,style=STYLENIGHT),
 # cheap draft of the family shot, 12 seconds like the shot in the film
+'fatherF10d':dict(out='shot16_k45_draftF',dur=10,draft=True,start=B+'/stills/r8/l7c.jpg',end=B+'/stills/r8/l8e.jpg',p=FATHERD,style=STYLEFAM.replace('low warm sunlight from the left','the low warm sun directly behind the camera').replace('Everyone','The father').replace('People are weathered, grave and unsmiling, in awe of their gods.','People are weathered and grave, in awe of their gods.')),
 'father10d':dict(out='shot16_k45_draft',dur=10,draft=True,start=B+'/stills/r8/l6.jpg',p=FATHERC,style=STYLEFAM.replace('Everyone','The father').replace('People are weathered, grave and unsmiling, in awe of their gods.','People are weathered and grave, in awe of their gods.')),
 'family12d':dict(out='shot14_k45_draft',dur=12,draft=True,start=B+'/stills/r8/f2.jpg',p=FAMILY,style=STYLEFAM),
 # cheap draft of the sunrise wide shot, 15 seconds like the shot in the film

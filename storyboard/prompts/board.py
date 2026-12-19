@@ -20,7 +20,8 @@ SHOTS = [
  (2, '0:15',  18, 'Out the door',               'done', '', []),
  (3, '0:26',  30, 'The village sets off',       'done', '', []),
  (4, '0:39',  43, 'The boy walks',              'done', '', []),
- (5, '0:51',  54, 'His mother and sister',      'check', '', [('New draft (low resolution)', B+'/clips/kling_l/shot05_k45_draftH.mp4')]),
+ (5, '0:51',  54, 'His mother and sister',      'ok', '', [('How each version starts', R+'/m10a.jpg'), ('Look 1: tender, eyes lowered', R+'/m10f.jpg'), ('Look 2: steady, eyes on him', R+'/m10h.jpg'),
+                                                             ('Look 3: warm, a small smile', R+'/m10i.jpg'), ('Look 4: back over her shoulder', R+'/m10j.jpg')]),
  (6, '1:01',  65, 'On his father\u2019s shoulders', 'done', 'Quiet walking sound is in.', []),
  (7, '1:14',  78, 'He senses it',               'done', '', []),
  (8, '1:25',  89, 'Black shapes',               'done', 'Wind in hair fixed.', []),
@@ -28,37 +29,37 @@ SHOTS = [
  (10,'1:56', 120, 'Cold stone',                 'done', '', []),
  (11,'2:06', 131, 'Father points',              'done', 'Dawn light now where he points.', []),
  (12,'2:19', 144, 'Light in his eyes',          'done', '', []),
- (13,'2:34', 160, 'Sunrise',                    'pick', '', []),
+ (13,'2:34', 160, 'Sunrise',                    'working', '', []),
  (14,'2:49', 173, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
  (15,'3:01', 187, 'He takes it all in',        'done', 'Left as it is in the film (the user, 19 Dec): true-size versions looked no different from this close.', []),
- (16,'3:16', 200, 'His father',                 'ok', '', [('His father in shot 14', B+'/stills/r8/shot14_k45_end.jpg'), ('New: how it starts', R+'/l6_start.jpg'), ('New: how it ends', R+'/l6.jpg')]),
+ (16,'3:16', 200, 'His father',                 'ok', '', [('His father in shot 14', B+'/stills/r8/shot14_k45_end.jpg'), ('New: how it starts', R+'/l7c.jpg'), ('New: how it ends', R+'/l8e.jpg')]),
  (17,'3:26', 211, 'End card',                   'done', '', []),
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 NEEDS = [
- (5,  'check', 'Play the mother draft. If it is right, say yes to full quality ($1.97).'),
- (13, 'pick', 'Pick a sunrise: 0 is the bare sun, 1 to 20 are glows.'),
- (16, 'ok',   'Check his eyes, then say yes to the 10-second draft of the father shot ($0.49).'),
+ (5,  'ok',   'His mother, from behind the boy: 4 looks to end the shot on. Say yes to the 4 drafts ($1.96), or tell me which looks to drop.'),
+ (16, 'ok',   'His father, now lit from the front: check the two pictures, then say yes to the 10-second draft ($0.49).'),
 ]
 COMING = [
+ (13, 'Sunrise: versions 5 and 9 at full quality, with the whole sky changing together.'),
 ]
 # what was finished since the user last answered (one line each, shown under the title)
 RECENT = ['Shot 14, his family in the sun, is in the film.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
- 5:  [('you', 'Yes, run the 10-second draft from H without the father ($0.49).'),
-      ('claude', 'The draft is here; press play. She looks down at us, looks ahead with worry, then back down to us. The father is not in it and nothing jumps. One thing to judge: a trace of a closed-mouth smile at 1 to 3 seconds. Full quality will be sharper. The draft can be finished for about an hour.')],
- 13: [('you', 'Remove the flare. Show 1 version with no glow and 20 with different glows.'),
-      ('claude', 'Here they are. The flare is gone; each glow grows from nothing as the sun rises. Each still is a close-up of the last frame. Play shows the whole shot large; Previous and Next swap versions at the same moment.')],
- 16: [('you', 'In B he is still not looking into the camera; he looks slightly left of frame.'),
-      ('claude', 'You were right; I measured it. Fixed by hand: his sunlit eye now sits centred, like the other, so he meets the lens. Click the pictures to check. The light grows from the start picture to the end picture over the shot, and the faintest smile comes in the last seconds. Next: a 10-second draft, $0.49.')],
+ 5:  [('you', 'I was wrong: in the film the camera is behind him, a bit lower than his height. Show me 4 versions of the shot, to see which has a good supportive look from the mother as its climax.'),
+      ('claude', 'Here is the plan, framed as in the film. Every version starts the same: she walks ahead of him, facing away. Then she turns to him, and the shot ends on her look. The 4 pictures are the 4 looks, close up (the full frame is the film\u2019s). Looks 3 and 4 have a small closed-mouth smile, which breaks our no-smiles rule: your call. The 4 drafts cost $0.49 each.')],
+ 13: [('you', 'Run 5 and 9. If the sky glow changes between the stones, it must change on the far left and far right too. In 9 the sky seems to change in the centre only.'),
+      ('claude', 'You are right: the glow only reached the middle gap. I am remaking 5 and 9 at full quality so the whole sky brightens together, strongest near the sun. They will play here when ready.')],
+ 16: [('you', 'The darkened face at the start looks terrible and fake. And the sun in "how it ends" comes from the side; it is really rising directly behind us.'),
+      ('claude', 'New pictures, both real, nothing darkened. The sun is behind the camera: its light is full on his face and in both eyes, and he looks into the lens. It starts in the first red light and ends brighter and golden, with the faintest trace of a smile. Click to compare. Next: a 10-second draft, $0.49.')],
 }
 POSTER = {5: 0.1, 13: 13.5, 14: 6.0}   # shot -> seconds into its clip for the still shown before it plays
 AFTER = {16: 14}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
- 5:  [('Yes, finish it at full quality ($1.97)', 'Yes, the mother draft (shot 5) is right. Finish it at full quality, $1.97.')],
- 16: [('Yes, run the draft ($0.49)', 'Yes, run the 10-second draft of the father shot (shot 16) on Kling 4.5 Preview, $0.49.')],
+ 5:  [('Yes, run the 4 drafts ($1.96)', 'Yes, run the 4 ten-second drafts of the mother shot (shot 5), one for each look, on Kling 4.5 Preview, $1.96 in all.')],
+ 16: [('Yes, run the draft ($0.49)', 'Yes, run the 10-second draft of the father shot (shot 16), lit from the front, on Kling 4.5 Preview, $0.49.')],
 }
 # a grid of versions to choose from: shot -> (folder of review clips, folder of full-size last frames). Names come from the script that makes them.
 GLOWDIR = '/tmp/claude-0/s/493982551386/scratchpad/glow944'; GLOWSTILLS = '/tmp/claude-0/s/493982551386/scratchpad/glowf1888'
@@ -66,12 +67,17 @@ def glow_names():
     ns = {}; exec(open(B+'/prompts/r8_sunglow.py').read().split("if __name__ != '__main__'")[0], ns); return {n: v[0] for n, v in ns['GLOWS'].items()}
 LABEL = {'done': 'Done', 'working': 'Claude is on it', 'pick': 'Your pick', 'ok': 'Needs your yes', 'check': 'Please check'}
 
+# pictures shown as a close-up on the board: path -> the part to show (the large view shows the same part)
+LOOKBOX = (500, 160, 1700, 835)
+CROPS = {R+'/m10f.jpg': LOOKBOX, R+'/m10h.jpg': LOOKBOX, R+'/m10i.jpg': LOOKBOX, R+'/m10j.jpg': LOOKBOX}
 def thumb(src, name, t=None):
     dst = f'{OUT}/img/{name}.jpg'
     if t is not None:
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', str(t), '-i', src, '-frames:v', '1', '-vf', 'scale=1280:720', '-q:v', '5', dst], check=True)
     else:
-        Image.open(src).convert('RGB').resize((1280, 720), Image.LANCZOS).save(dst, quality=82)
+        im = Image.open(src).convert('RGB')
+        if src in CROPS: im = im.crop(CROPS[src])
+        im.resize((1280, 720), Image.LANCZOS).save(dst, quality=82)
     return f'img/{name}.jpg'
 
 def clip(src, name):
@@ -198,7 +204,7 @@ h2 {{ font: 600 13px/1 var(--body); letter-spacing: .12em; text-transform: upper
 .card.working {{ border-color: var(--working); }}
 .card:target {{ outline: 2px solid var(--gold); outline-offset: 2px; }}
 .pics {{ display: grid; gap: 2px; background: var(--night); }}
-.pics.n2 {{ grid-template-columns: repeat(2, 1fr); }} .pics.n3 {{ grid-template-columns: repeat(3, 1fr); }} .pics.n4 {{ grid-template-columns: repeat(4, 1fr); }}
+.pics.n2 {{ grid-template-columns: repeat(2, 1fr); }} .pics.n3 {{ grid-template-columns: repeat(3, 1fr); }} .pics.n4 {{ grid-template-columns: repeat(4, 1fr); }} .pics.n5, .pics.n6 {{ grid-template-columns: repeat(3, 1fr); }}
 figure {{ margin: 0; position: relative; min-width: 0; }}
 img, video {{ display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }}
 video {{ background: #000; }}
@@ -265,7 +271,7 @@ figcaption {{ position: absolute; left: 8px; top: 8px; background: rgba(15, 20, 
 .sent.copy {{ color: var(--ink); }}
 .sent .quote {{ display: block; margin-top: 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--night); user-select: all; -webkit-user-select: all; }}
 a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }}
-@media (max-width: 620px) {{ h1 {{ font-size: 32px; }} .tally {{ margin-left: 0; }} .pics.n3, .pics.n4 {{ grid-template-columns: repeat(2, 1fr); }} }}
+@media (max-width: 620px) {{ h1 {{ font-size: 32px; }} .tally {{ margin-left: 0; }} .pics.n3, .pics.n4, .pics.n5, .pics.n6 {{ grid-template-columns: repeat(2, 1fr); }} }}
 @media (prefers-reduced-motion: reduce) {{ html {{ scroll-behavior: auto; }} }}
 </style>
 </head>

@@ -22,10 +22,15 @@ SUN_A, SUN_B = 15.5, 12.5   # half-width and half-height of the sun's disc (slig
 SUN_X0  = 1262.0  # the sun's left-right place in the first frame
 
 GOLD, WHITE, AMBER, RED = (1.0, 0.80, 0.45), (1.0, 0.93, 0.78), (1.0, 0.56, 0.18), (1.0, 0.36, 0.10)
+SKY5, SKY9 = float(os.environ.get('SKY5', 70)), float(os.environ.get('SKY9', 90))     # strength of the whole-sky glow in versions 5 and 9
 # A glow is one or more layers of light, each added over the picture the way light adds (a screen blend).
-#   kind  'g' a round soft-edged glow; 'soft' the same with a long gentle tail; 'rays' a fan of soft rays; 'star' six short soft points
+#   kind  'g' a round soft-edged glow; 'soft' the same with a long gentle tail; 'rays' a fan of soft rays; 'star' six short soft points;
+#         'sky' the dawn glow in the sky itself, across the WHOLE width of the frame: strongest low over the sun, fading slowly sideways along the
+#         horizon (sig) and faster upward (rise). It shows only in open sky, in every gap between the stones and outside them alike.
+#         (The user, of versions 5 and 9: "if the sky glow changes between the stones, then it also needs to change accordingly on the far left
+#         and far right of the frame, outside the stones." Before this, their glow only reached the middle gap.)
 #   sig   its size; ax stretches it sideways; amp its strength at the centre by the end of the shot (255 = white)
-#   behind=True  the light is in the air beyond the stones: stones and people block it
+#   behind=True  the light is in the air beyond the stones: stones and people block it (insky=True: blocked by everything that is not open sky)
 #   wrap=True    ... and it spills a little round the edges of the stones
 #   pulse=(seconds, depth)  it slowly swells and sinks; shimmer=depth  it flickers finely like heat haze
 GLOWS = {
@@ -34,11 +39,11 @@ GLOWS = {
  2:  ('Small halo, soft',                      [dict(kind='g', sig=22, amp=110, col=GOLD)]),
  3:  ('Medium bloom, soft',                    [dict(kind='soft', sig=30, amp=110, col=GOLD)]),
  4:  ('Wide bloom, faint',                     [dict(kind='soft', sig=70, amp=80, col=AMBER)]),
- 5:  ('Wide bloom, strong',                    [dict(kind='soft', sig=70, amp=140, col=AMBER), dict(kind='g', sig=20, amp=120, col=GOLD)]),
+ 5:  ('Wide bloom, strong',                    [dict(kind='soft', sig=70, amp=140, col=AMBER), dict(kind='g', sig=20, amp=120, col=GOLD), dict(kind='sky', sig=1100, rise=220, amp=SKY5, col=AMBER)]),
  6:  ('Glow in the sky behind the stones, faint',  [dict(kind='g', sig=60, amp=110, col=AMBER, behind=True)]),
  7:  ('Glow in the sky behind the stones, strong', [dict(kind='g', sig=60, amp=190, col=AMBER, behind=True)]),
  8:  ('Very wide sky glow, faint',             [dict(kind='soft', sig=140, amp=95, col=AMBER, behind=True)]),
- 9:  ('Very wide sky glow, strong',            [dict(kind='soft', sig=140, amp=150, col=AMBER, behind=True)]),
+ 9:  ('Very wide sky glow, strong',            [dict(kind='soft', sig=140, amp=150, col=AMBER, behind=True, insky=True), dict(kind='sky', sig=1100, rise=220, amp=SKY9, col=AMBER)]),
  10: ('Low glow along the horizon, amber',     [dict(kind='g', sig=26, ax=3.2, amp=130, col=AMBER, behind=True)]),
  11: ('Low glow along the horizon, deep red',  [dict(kind='g', sig=34, ax=3.0, amp=170, col=RED, behind=True)]),
  12: ('White-hot core',                        [dict(kind='g', sig=8, amp=220, col=WHITE), dict(kind='g', sig=20, amp=60, col=GOLD)]),
@@ -136,6 +141,7 @@ def layer_light(L, dxu, dyu, r2, t):
     k, sig, ax = L['kind'], float(L['sig']), float(L.get('ax', 1.0))
     if k == 'g':      e = np.exp(-((dxu/ax)**2+dyu**2)/(2*sig*sig))
     elif k == 'soft': e = (1.0+((dxu/ax)**2+dyu**2)/(sig*sig))**-1.5
+    elif k == 'sky':  e = np.exp(-np.clip(-dyu, 0, None)/float(L.get('rise', 220.0)))*(1.0+(dxu/sig)**2)**-0.75
     elif k == 'rays':
         th = np.arctan2(-dyu, dxu); p = sum(np.cos(n*th+ph+w*t) for n, ph, w in RAYF)/len(RAYF)
         r = np.sqrt(r2); e = np.clip(0.55+0.6*p, 0, 1)*np.exp(-r/sig)*(1-np.exp(-(r/20.0)**2))*np.clip(-dyu/6.0+0.2, 0, 1)      # broad and soft, never hard-edged
@@ -150,7 +156,19 @@ def layer_light(L, dxu, dyu, r2, t):
     if 'shimmer' in L: m *= 1.0+L['shimmer']*(0.6*np.sin(2*np.pi*5.3*t)+0.4*np.sin(2*np.pi*8.7*t+1.0))
     return e*L['amp']*m
 def reach(L):                                  # how far from the sun a layer needs working out, in units (sideways, up and down)
+    if L['kind'] == 'sky': return 1e5, 1e5      # the whole frame
     r = {'g': 3.6, 'soft': 7.0, 'rays': 4.5, 'star': 4.5}[L['kind']]*L['sig']; return r*L.get('ax', 1.0), r
+def skymask(a, i):
+    # Open sky (1) against stones, people and land (0), whatever its brightness. The sky has colour and is either bluish (blue to violet) or, where it is
+    # warm, clearly brighter than anything in front of it. Stones and people are grey or black; late in the shot the sun warms the stones beside the gap,
+    # but they stay much darker than warm sky (measured at the end: warm sky 47 and up, the warmest stone 36).
+    r = max(1, int(round(2*K))); R, G, B = blur(a[..., 0], r), blur(a[..., 1], r), blur(a[..., 2], r)
+    chroma = np.maximum(np.maximum(R, G), B)-np.minimum(np.minimum(R, G), B)
+    sky = np.clip((chroma-6.0)/3.0, 0, 1)*np.maximum(np.clip((B-R+4.0)/6.0, 0, 1), np.clip((0.299*R+0.587*G+0.114*B-38.0)/6.0, 0, 1))
+    # Drop slivers and specks that pass the colour test but are not sky (sunlit strands of hair, a bright patch of hide): keep only what lies in or
+    # right beside a broad area of sky.
+    r2 = max(1, int(round(12*K))); core = np.clip((blur(sky, r2)-0.85)/0.1, 0, 1); sky = sky*np.clip(blur(core, 2*r2)*20.0, 0, 1)
+    return (sky*np.clip((HZ[i]-yy)/max(0.5, 1.5*K)+0.5, 0, 1)).astype(np.float32)
 
 FR = [float(x) for x in os.environ.get('FRAMES', '').split(',') if x]
 enc = {}
@@ -163,10 +181,11 @@ for i in todo:
     t = i/FPS; base = unflare(V[i].astype(np.float32), i, t); s = U*Z[i]
     h = H_END*np.clip((t-T_PEEK)/(DUR-T_PEEK), 0, 1)**0.85                   # how much of the sun shows now
     grow = float(np.clip(h/H_END, 0, 1)**0.6)                                # the glow follows the sun
+    growsky = float(np.clip((t-T_PEEK)/(DUR-T_PEEK), 0, 1))                  # the whole sky brightens steadily, from nothing: no jump on the frame the sun first shows
     yc = HZ[i]-h*s/2.0                                                       # the middle of the part of the sun that shows
     # which parts of the picture are open sky and lit land (1) and which are stones and people in front (0)
     Rm = int(min(max(W, H), 1000*s)); bx0, bx1 = max(0, int(SX[i]-Rm)), min(W, int(SX[i]+Rm)); by0, by1 = max(0, int(yc-Rm)), min(H, int(yc+Rm*0.5))
-    mat = wrapm = None
+    mat = wrapm = skym = None
     if h > 0:                                                                # the sun itself: a sharp white-gold segment of a disc, cut off flat by the land
         cy = HZ[i]+(SUN_B-h)*s; q = np.sqrt(((xx-SX[i])/(SUN_A*s))**2+((yy-cy)/(SUN_B*s))**2)
         disc = np.clip((1-q)*SUN_A*s/1.2+0.5, 0, 1)*np.clip((HZ[i]-yy)/max(0.5, 0.9*K)+0.5, 0, 1)
@@ -178,8 +197,11 @@ for i in todo:
             for L in GLOWS[n][1]:
                 rx, ry = reach(L); x0, x1 = max(0, int(SX[i]-rx*s)), min(W, int(SX[i]+rx*s)+1); y0, y1 = max(0, int(yc-ry*s)), min(H, int(yc+ry*s)+1)
                 dxu = (xx[y0:y1, x0:x1]-SX[i])/s; dyu = (yy[y0:y1, x0:x1]-yc)/s; r2 = dxu*dxu+dyu*dyu
-                e = layer_light(L, dxu, dyu, r2, t)*grow*np.clip(1-(dxu/rx)**2, 0, 1)*np.clip(1-(dyu/ry)**2, 0, 1)      # fades to nothing at the edge of its patch
-                if L.get('behind'):
+                e = layer_light(L, dxu, dyu, r2, t)*(growsky if L['kind'] == 'sky' else grow)*np.clip(1-(dxu/rx)**2, 0, 1)*np.clip(1-(dyu/ry)**2, 0, 1)      # fades to nothing at the edge of its patch
+                if L['kind'] == 'sky' or L.get('insky'):
+                    if skym is None: skym = skymask(base, i)
+                    e = e*skym[y0:y1, x0:x1]
+                elif L.get('behind'):
                     if mat is None:
                         mat = np.zeros((H, W), np.float32); lb = blur(lum(base[by0:by1, bx0:bx1]), max(1, int(round(2*K))))
                         mat[by0:by1, bx0:bx1] = np.clip((lb-30.0)/45.0, 0, 1)
