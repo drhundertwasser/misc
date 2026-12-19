@@ -20,7 +20,7 @@ SHOTS = [
  (2, '0:15',  18, 'Out the door',               'done', '', []),
  (3, '0:26',  30, 'The village sets off',       'done', '', []),
  (4, '0:39',  43, 'The boy walks',              'done', '', []),
- (5, '0:51',  54, 'His mother and sister',      'ok', '', [('H, without the father', R+'/m9a.jpg')]),
+ (5, '0:51',  54, 'His mother and sister',      'working', '', [('H, without the father', R+'/m9a.jpg')]),
  (6, '1:01',  65, 'On his father\u2019s shoulders', 'done', 'Quiet walking sound is in.', []),
  (7, '1:14',  78, 'He senses it',               'done', '', []),
  (8, '1:25',  89, 'Black shapes',               'done', 'Wind in hair fixed.', []),
@@ -36,18 +36,18 @@ SHOTS = [
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 NEEDS = [
- (5,  'ok',   'Say yes to the 10-second draft of the mother shot, from H without the father ($0.49).'),
  (13, 'pick', 'Pick a sunrise: 0 is the bare sun, 1 to 20 are glows.'),
  (16, 'ok',   'Check his eyes, then say yes to the 10-second draft of the father shot ($0.49).'),
 ]
 COMING = [
+ (5,  'His mother: the 10-second draft is rendering.'),
 ]
 # what was finished since the user last answered (one line each, shown under the title)
 RECENT = ['Shot 14, his family in the sun, is in the film.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
- 5:  [('you', 'H is great and good to go, except the father is in the background. He is out of frame to the right, holding the boy\u2019s hand.'),
-      ('claude', 'Done. The man behind her is now an ordinary villager; nothing else in H changed. Next: a 10-second draft, $0.49.')],
+ 5:  [('you', 'Yes, run the 10-second draft from H without the father ($0.49).'),
+      ('claude', 'Running now. The draft will play here in a few minutes.')],
  13: [('you', 'Remove the flare. Show 1 version with no glow and 20 with different glows.'),
       ('claude', 'Here they are. The flare is gone; each glow grows from nothing as the sun rises. Each still is a close-up of the last frame. Play shows the whole shot large; Previous and Next swap versions at the same moment.')],
  16: [('you', 'In B he is still not looking into the camera; he looks slightly left of frame.'),
@@ -57,7 +57,6 @@ POSTER = {13: 13.5, 14: 6.0}   # shot -> seconds into its clip for the still sho
 AFTER = {16: 14}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
- 5:  [('Yes, run the draft ($0.49)', 'Yes, run the 10-second draft of the mother shot (shot 5), from picture H without the father, on Kling 4.5 Preview, $0.49.')],
  16: [('Yes, run the draft ($0.49)', 'Yes, run the 10-second draft of the father shot (shot 16) on Kling 4.5 Preview, $0.49.')],
 }
 # a grid of versions to choose from: shot -> (folder of review clips, folder of full-size last frames). Names come from the script that makes them.

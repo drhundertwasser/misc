@@ -122,12 +122,12 @@ a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-ra
 <main>
 <header>
   <h1>First Light</h1><span class="sub">Shot board, updated 19 Dec. Film runs 3:38.</span>
-  <div class="tally"><span class="chip done">14 done</span><span class="chip pick">1 your pick</span><span class="chip ok">2 needs your yes</span></div>
+  <div class="tally"><span class="chip done">14 done</span><span class="chip working">1 claude is on it</span><span class="chip pick">1 your pick</span><span class="chip ok">1 needs your yes</span></div>
   <p class="recent">Just done: Shot 14, his family in the sun, is in the film.</p>
 </header>
 <div class="lists">
-  <section class="you"><h2>Waiting on you</h2><ul><li><a href="#shot-5"><span class="num">5</span><span class="chip ok">Needs your yes</span><span class="ask">Say yes to the 10-second draft of the mother shot, from H without the father ($0.49).</span></a></li><li><a href="#shot-13"><span class="num">13</span><span class="chip pick">Your pick</span><span class="ask">Pick a sunrise: 0 is the bare sun, 1 to 20 are glows.</span></a></li><li><a href="#shot-16"><span class="num">16</span><span class="chip ok">Needs your yes</span><span class="ask">Check his eyes, then say yes to the 10-second draft of the father shot ($0.49).</span></a></li></ul></section>
-  
+  <section class="you"><h2>Waiting on you</h2><ul><li><a href="#shot-13"><span class="num">13</span><span class="chip pick">Your pick</span><span class="ask">Pick a sunrise: 0 is the bare sun, 1 to 20 are glows.</span></a></li><li><a href="#shot-16"><span class="num">16</span><span class="chip ok">Needs your yes</span><span class="ask">Check his eyes, then say yes to the 10-second draft of the father shot ($0.49).</span></a></li></ul></section>
+  <section><h2>Coming to you next</h2><ul><li><a href="#shot-5"><span class="num">5</span><span class="chip working">Claude is on it</span><span class="ask">His mother: the 10-second draft is rendering.</span></a></li></ul></section>
   <section class="tell"><h2>Anything else</h2>
     <form class="sayform" id="sayform-all" data-where="About the whole film"><label for="note-all">A note to Claude about the whole film, or a finished shot</label><textarea id="note-all" rows="2" maxlength="3000"></textarea>
     <button class="act alt send" type="submit" disabled>Send to Claude</button><p class="sent" role="status" aria-live="polite"></p></form>
@@ -136,13 +136,13 @@ a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-ra
 <section>
   <h2>Still in play</h2>
   <div class="grid">
-<article class="card ok wide" id="shot-5">
+<article class="card working wide" id="shot-5">
   <div class="pics n2"><figure><button class="zoom" type="button" aria-label="Enlarge: His mother and sister: In the film"><img src="img/s05.jpg" alt="His mother and sister: In the film" loading="lazy"></button><figcaption>In the film</figcaption></figure><figure><button class="zoom" type="button" aria-label="Enlarge: His mother and sister: H, without the father"><img src="img/s05_x0.jpg" alt="His mother and sister: H, without the father" loading="lazy"></button><figcaption>H, without the father</figcaption></figure></div>
-  <div class="meta"><span class="num">5</span><h3>His mother and sister</h3><span class="tc">0:51</span><span class="chip ok">Needs your yes</span></div>
-  <div class="log"><p class="you"><b>You</b>H is great and good to go, except the father is in the background. He is out of frame to the right, holding the boy’s hand.</p><p class="claude"><b>Claude</b>Done. The man behind her is now an ordinary villager; nothing else in H changed. Next: a 10-second draft, $0.49.</p></div>
+  <div class="meta"><span class="num">5</span><h3>His mother and sister</h3><span class="tc">0:51</span><span class="chip working">Claude is on it</span></div>
+  <div class="log"><p class="you"><b>You</b>Yes, run the 10-second draft from H without the father ($0.49).</p><p class="claude"><b>Claude</b>Running now. The draft will play here in a few minutes.</p></div>
   
-  <div class="acts"><button class="act go" type="button" data-say="Yes, run the 10-second draft of the mother shot (shot 5), from picture H without the father, on Kling 4.5 Preview, $0.49.">Yes, run the draft ($0.49)</button><p class="sent" role="status" aria-live="polite"></p></div>
-  <div class="say"><form class="sayform" id="sayform-5" data-where="Shot 5 (His mother and sister)"><label for="note-5">Or tell Claude something else about shot 5</label><textarea id="note-5" rows="2" maxlength="3000"></textarea><button class="act alt send" type="submit" disabled>Send to Claude</button><p class="sent" role="status" aria-live="polite"></p></form></div>
+  
+  <div class="say"><button class="more" type="button" aria-expanded="false" aria-controls="sayform-5">Note to Claude</button><form class="sayform" id="sayform-5" data-where="Shot 5 (His mother and sister)" hidden><label for="note-5">Your note to Claude about shot 5</label><textarea id="note-5" rows="2" maxlength="3000"></textarea><button class="act alt send" type="submit" disabled>Send to Claude</button><p class="sent" role="status" aria-live="polite"></p></form></div>
 </article>
 <article class="card pick wide" id="shot-13">
   
