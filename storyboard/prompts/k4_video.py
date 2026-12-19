@@ -118,6 +118,19 @@ SUNRISE4=("0 to 15 seconds, one continuous shot. Seen from a small boy's eye hei
        "Nobody sighs, heaves, or breathes out visibly; no shoulders rise or fall. Nobody raises their arms, nobody kneels, nobody walks, nobody turns round, nobody speaks, nobody smiles. "
        "NO BREATH: there is no visible breath anywhere in the shot: no vapour, no wisps, no puffs or clouds from anyone's mouth, and no smoke, dust or mist. The air is perfectly clear. "
        "CAMERA: the hand-held camera edges very slowly and steadily forward between the shoulders, a small move, so that by the end everything is slightly larger in the frame, exactly as in @image_2.")
+# The sunrise wide shot, fifth version: the fourth draft took out the breath but ignored the clock (sun at about 4 seconds, flare at about 6.5),
+# because the model fills in gradually between its two pictures. So this version has NO sun and NO flare of its own: only the people, the stones,
+# the camera move and the growing glow of dawn. The sun and the flare are added afterwards, with exact timing, by prompts/r8_sunfx.py.
+SUNRISE5=("0 to 15 seconds, one continuous shot. Seen from a small boy's eye height among the villagers, who stand with their backs to us inside the ring of great standing stones, facing the place where the sun is about to rise. "
+       "THE SUN IS NEVER SEEN IN THIS SHOT. It stays just below the horizon the whole time. There is no sun disc, no bright bead or sliver on the horizon, no glare, no rays, no starburst and no lens flare or streak of any kind, from the first frame to the last. "
+       "THE GLOW: this shot is about the glow of dawn. A low red glow lies along the horizon, brightest in the narrow middle gap between two uprights, just left of a lone distant stone. Through the shot the light blooms slowly outward from that point, as if the sun were about to break the horizon there. "
+       "The red on the horizon warms to orange and gold; warm light finds the edges of the stones beside it; a thin gold rim grows on the people's hair and shoulders; "
+       "the long shadows of the stones slowly appear on the grass, reaching toward the camera, and a strip of warm light opens on the ground in the middle gap, until at 15 seconds everything is exactly as in @image_2. "
+       "All of this arrives gradually and evenly from the first second to the last, with no flash and no flicker. The sky overhead stays dark night-blue. "
+       "THE PEOPLE: all through the long night they feared the sun might never come back. Now they watch the light return, in awe. They stand rooted and silent, with only a slight natural sway and hair stirring in a light breeze. At about 6 seconds the person at the far left edge slowly bows their head a little. At about 10 seconds the long-haired person at the right lifts their head a little higher toward the light. "
+       "Nobody sighs, heaves, or breathes out visibly; no shoulders rise or fall. Nobody raises their arms, nobody kneels, nobody walks, nobody turns round, nobody speaks, nobody smiles. "
+       "NO BREATH: there is no visible breath anywhere in the shot: no vapour, no wisps, no puffs or clouds from anyone's mouth, and no smoke, dust or mist. The air is perfectly clear. "
+       "CAMERA: the hand-held camera edges very slowly and steadily forward between the shoulders, a small move, so that by the end everything is slightly larger in the frame, exactly as in @image_2.")
 # Father points: the shot in the film is KEPT (same performance, same camera move); the video-editing model changes only the light on the horizon,
 # so that the first light of dawn is where the father is pointing. The approved still (B3 fixed) is given as the first frame.
 POINTS=("Keep @Video1 exactly as it is: the same two huge dark standing stones, the same kneeling man in black silhouette holding his arm stretched out and pointing to the right for the whole shot, "
@@ -135,6 +148,7 @@ POINTS2=(POINTS.replace("It stays fixed to that spot on the horizon beside the r
 assert POINTS2!=POINTS
 J={
 # cheap draft of the sunrise wide shot, 15 seconds like the shot in the film
+'sunrise15h':dict(out='shot13_k45_draft5',dur=15,draft=True,start=B+'/stills/r8/s2dawn_first.jpg',end=B+'/stills/r8/s2dawn_plate_last.jpg',p=SUNRISE5+PINS,style=STYLESUN2),
 'sunrise15g':dict(out='shot13_k45_draft4',dur=15,draft=True,start=B+'/stills/r8/s2dawn_first.jpg',end=B+'/stills/r8/s2dawn_last.jpg',p=SUNRISE4+PINS,style=STYLESUN2),
 'sunrise15f':dict(out='shot13_k45_draft3',dur=15,draft=True,start=B+'/stills/r8/s2dawn_first.jpg',end=B+'/stills/r8/s2dawn_last.jpg',p=SUNRISE3+PINS,style=STYLESUN2),
 'sunrise15e':dict(out='shot13_k45_draft2',dur=15,draft=True,start=B+'/stills/r8/s2Af2_level.jpg',end=B+'/stills/r8/s2Af2_level_end.jpg',p=SUNRISE2+PINS,style=STYLESUN2),

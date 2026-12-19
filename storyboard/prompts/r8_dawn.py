@@ -50,3 +50,12 @@ im.crop((round((W-cw)/2),round((H-ch)/2),round((W+cw)/2),round((H+ch)/2))).resiz
 # close views round the sun, for checking the sliver and the streak line by eye
 for n,cx,cy in (('s2dawn_first',1262,720),('s2dawn_last',1259,719)):
     Image.open(f'{R}/{n}.jpg').crop((cx-320,cy-180,cx+320,cy+180)).resize((W,H),Image.LANCZOS).save(f'{R}/{n}_zoom.jpg',quality=94)
+
+# ---- the same last frame with NO sun and NO flare, for the version of the shot that the sun and flare are added to afterwards (prompts/r8_sunfx.py)
+plate=a.copy()
+for x in range(int(XS)-75,int(XS)+76):
+    h=hz[x]; w=np.clip((75-abs(x-XS))/25.0,0,1); yy=rows[:h]; src=yy-15.0*w*np.clip((yy-(h-140))/140.0,0,1)
+    for c in range(3): plate[:h,x,c]=np.interp(src,yy,a[:h,x,c])
+save(plate,'s2dawn_plate_last_wide')
+im=Image.open(f'{R}/s2dawn_plate_last_wide.jpg')
+im.crop((round((W-cw)/2),round((H-ch)/2),round((W+cw)/2),round((H+ch)/2))).resize((W,H),Image.LANCZOS).save(f'{R}/s2dawn_plate_last.jpg',quality=96)
