@@ -15,7 +15,7 @@ R='/home/user/misc/storyboard/stills/r8'
 load=lambda n: np.asarray(Image.open(f'{R}/{n}.jpg').convert('RGB')).astype(float)
 save=lambda a,n: Image.fromarray(np.clip(a,0,255).round().astype(np.uint8)).save(f'{R}/{n}.jpg',quality=96)
 XS=1262.0          # the sun's left-right position
-DROP=4.0           # how many lines the sun is lowered in the last frame, so that only its top shows
+DROP=1.0           # how many lines the sun is lowered in the last frame, so that only its top shows
 A0,LEN=250.0,220.0 # the streak's strength at the sun and how fast it fades along its length
 # ---- first frame: darker, the light gathered in the glowing band on the horizon
 pre=load('s2pre2'); lum=pre.mean(2); t=np.clip((lum-50)/110.0,0,1); s=t*t*(3-2*t)
