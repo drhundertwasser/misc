@@ -102,7 +102,7 @@ POINTS2=(POINTS.replace("It stays fixed to that spot on the horizon beside the r
 assert POINTS2!=POINTS
 J={
 # cheap draft of the sunrise wide shot, 15 seconds like the shot in the film
-'sunrise15e':dict(out='shot13_k45_draft2',dur=15,draft=True,start=B+'/stills/r8/s2Af2.jpg',end=B+'/stills/r8/s2Af2_end.jpg',p=SUNRISE2+PINS,style=STYLESUN2),
+'sunrise15e':dict(out='shot13_k45_draft2',dur=15,draft=True,start=B+'/stills/r8/s2Af2_level.jpg',end=B+'/stills/r8/s2Af2_level_end.jpg',p=SUNRISE2+PINS,style=STYLESUN2),
 'sunrise15d':dict(out='shot13_k45_draft',dur=15,draft=True,start=B+'/stills/r8/s2rdark.jpg',end=B+'/stills/r8/s2rdark_end.jpg',p=SUNRISE+PINS,style=STYLESUN),
 # the film's own shot, edited: only the horizon light changes (first frame = the approved still)
 'points_edit2':dict(out='shot11_k4edit2',edit=B+'/clips/kling_l/shot11.mp4',start=B+'/stills/r8/p2e.jpg',end=B+'/stills/r8/p2e_end3.jpg',p=POINTS2,style=''),
