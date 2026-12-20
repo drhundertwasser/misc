@@ -31,12 +31,12 @@ SHOTS = [
  (13,'2:34', 160, 'Sunrise',                    'done', 'Version 9 is in (19 Dec): no flare, a very wide glow, the whole sky brightening.', []),
  (14,'2:49', 173, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
  (15,'3:01', 187, 'He takes it all in',        'done', 'Left as it is in the film (the user, 19 Dec): true-size versions looked no different from this close.', []),
- (16,'3:16', 200, 'His father',                 'ok', '', [('New start picture: sunlight on both sides of his face', B+'/stills/r8/n16_frontlit.jpg'), ('Relight test: the light did not move', B+'/clips/kling_l/shot16_front_480p.mp4'), ('B: the sunlight grows more (light from the side, as now)', B+'/clips/kling_l/shot16_sunB.mp4')]),
+ (16,'3:16', 200, 'His father',                 'ok', '', [('New start picture: the sun straight on his face', B+'/stills/r8/n16_frontlit.jpg'), ('B: the sunlight grows more (light from the side, as now)', B+'/clips/kling_l/shot16_sunB.mp4')]),
  (17,'3:26', 211, 'End card',                   'done', '', []),
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 NEEDS = [
- (16, 'ok', 'Father shot: a front-lit start picture is ready. Say yes to a draft from it ($0.49), or put B in the film.'),
+ (16, 'ok', 'Father shot: the new start picture has the sun straight on his face. Say yes to a draft from it ($0.49), or put B in the film.'),
 ]
 COMING = [
 ]
@@ -44,15 +44,15 @@ COMING = [
 RECENT = ['Shot 5, his mother: left as it is in the film, as you asked.', 'Shot 13, the sunrise (version 9), is in the film.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
- 16: [('you', 'Yes, run a low-resolution test of the father shot (shot 16) relit with the sun straight on his face, on H3 Max Relight, $0.50.'),
-      ('claude', 'The relight test did not work ($0.50 spent): his face and smile are untouched, but the light did not move. I will not ask you to pay for its sharp version. I then made a front-lit start picture another way (free): the same golden light, now on both sides of his face. It is a little softer than the approved one. A draft from it would be a new performance with the same directions, with the sunlight growing.')],
+ 16: [('you', 'his face would really look like with light shining straight on it. There would be no nose shadow, for instance. We\u2019d probably see the reflection of the sun subtly in his pupils etc.'),
+      ('claude', 'Agreed, and here is a truer one (free). The sun is straight on his face: both sides are lit, the hard shadow beside his nose is gone (a faint soft shade is all that is left), and the sun shows as a small glint in each pupil. A draft from it would be a new performance with the same directions as the take you approved, with the sunlight growing.')],
 }
 POSTER = {5: 8.5, 13: 13.5, 14: 6.0, 16: 9.0}   # shot -> seconds into its clip for the still shown before it plays
 FILMCLIP = {16: (196.0, 10.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
 AFTER = {16: 14}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
- 16: [('Yes, draft from the front-lit picture ($0.49)', 'Yes, run a new 10-second draft of the father shot (shot 16) from the front-lit start picture, on Kling 4.5 Preview, $0.49.'),
+ 16: [('Yes, draft from this picture ($0.49)', 'Yes, run a new 10-second draft of the father shot (shot 16) from the front-lit start picture, on Kling 4.5 Preview, $0.49.'),
       ('Put B in the film as it is', 'Shot 16, his father: put version B (the sunlight grows more) in the film.')],
 }
 # the sunrise versions to choose from. Names come from the script that makes them.
