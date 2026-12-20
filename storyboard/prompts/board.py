@@ -20,8 +20,8 @@ SHOTS = [
  (2, '0:15',  18, 'Out the door',               'done', '', []),
  (3, '0:26',  30, 'The village sets off',       'done', '', []),
  (4, '0:39',  43, 'The boy walks',              'done', '', []),
- (5, '0:51',  54, 'His mother and sister',      'pick', 'Four new moments, all close to her, the warmth in what she does. Pick one for a draft, or send a note to change a picture first.',
-     [('A: she pulls him close as they walk', R9+'/m5a.jpg'), ('B: she kneels and ties his tunic', R9+'/m5b.jpg'), ('C: her hand over his on the torch', R9+'/m5c.jpg'), ('D: she holds him; her fear shows where he can\u2019t see it', R9+'/m5d.jpg')]),
+ (5, '0:51',  54, 'His mother and sister',      'ok', 'B: she finishes tying his tunic, lays her hand on his cheek, a small nod. D: her fear shows over his head, she shuts her eyes, steadies, and looks down at him calm. Low-resolution drafts, 10 seconds each.',
+     [('B: she kneels and ties his tunic', R9+'/m5b.jpg'), ('D: she holds him; her fear shows where he can\u2019t see it', R9+'/m5d.jpg')]),
  (6, '1:01',  65, 'On his father\u2019s shoulders', 'done', 'Quiet walking sound is in.', []),
  (7, '1:14',  78, 'He senses it',               'done', '', []),
  (8, '1:25',  89, 'Black shapes',               'done', 'Wind in hair fixed.', []),
@@ -40,7 +40,7 @@ SHOTS = [
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 # The latest cut of the film always plays from the top of the board (the user: "if you could always provide a link to the latest version of the film"): republish after every rebuild of the film.
 NEEDS = [
- (5,  'pick',  'His mother: pick one of four new moments for a draft ($0.49).'),
+ (5,  'ok',    'His mother: one yes runs the drafts of B and D ($0.98 in all).'),
  (11, 'check', 'Father points: the dawn light at half brightness. Put it in the film?'),
  (12, 'check', 'Light in his eyes: the band of sun now keeps growing. Put it in the film?'),
  (13, 'check', 'Sunrise: people visible from the start, A or B. Put one in the film?'),
@@ -51,10 +51,10 @@ COMING = [
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
-RECENT = ['The latest film now plays from the top of this board.']
+RECENT = []
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
- 5:  [('you', 'She feels too cold and distant. I think we need to rethink the shot / moment.'), ('claude', 'Four different moments, as pictures. Each button runs a 10-second low-resolution draft from that picture.')],
+ 5:  [('you', 'Let\u2019s see B and D.'), ('claude', 'Both, as moving drafts. They cost $0.49 each, so one click below runs the two.')],
  11: [('you', 'The shot of the dad pointing is great but the sunlight needs to be half its brightness.'), ('claude', 'Done in code, free. Play both and compare.')],
  12: [('you', 'The band of sun on his face doesn\u2019t evolve enough. Just a touch more.'), ('claude', 'Done in code, free. The difference is in the last 6 seconds.')],
  13: [('you', 'The foreground people seem much much darker than before, practically invisible now, I miss seeing them.'), ('you', 'In this image you posted, the best version is the one in the bottom left.'),
@@ -66,8 +66,7 @@ FILMCLIP = {5: (51.0, 10.0), 11: (126.0, 13.0), 12: (139.0, 15.0), 13: (154.0, 1
 AFTER = {}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
- 5:  [('A: run a 10-second draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) from picture A (she pulls him close as they walk), on Kling 4.5 Preview, $0.49.'), ('B: run a 10-second draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) from picture B (she kneels and ties his tunic), on Kling 4.5 Preview, $0.49.'),
-      ('C: run a 10-second draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) from picture C (her hand over his on the torch), on Kling 4.5 Preview, $0.49.'), ('D: run a 10-second draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) from picture D (she holds him and her fear shows), on Kling 4.5 Preview, $0.49.')],
+ 5:  [('Yes, run both drafts, $0.98', 'Yes, run two 10-second drafts of the mother shot (shot 5), one from picture B (she kneels and ties his tunic) and one from picture D (she holds him and her fear shows), on Kling 4.5 Preview, $0.98 in all.')],
  11: [('Put it in the film', 'Shot 11, father points: put the version with the dawn light at half brightness in the film.'), ('Keep the film as it is', 'Shot 11, father points: keep the shot as it is in the film.')],
  12: [('Put it in the film', 'Shot 12, light in his eyes: put the version where the band of sun keeps growing in the film.'), ('Keep the film as it is', 'Shot 12, light in his eyes: keep the shot as it is in the film.')],
  13: [('Put A in the film', 'Shot 13, sunrise: put version A (people as visible from the start as at the end) in the film.'), ('Put B in the film', 'Shot 13, sunrise: put version B (people lifted half way) in the film.'),

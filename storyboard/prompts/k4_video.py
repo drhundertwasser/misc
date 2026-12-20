@@ -259,6 +259,27 @@ def MNEAR(shot):
        "6 TO 10 SECONDS: still walking, she holds his eyes. Her eyes are bright on him with deep, quiet encouragement and pride, and the corners of her closed mouth lift in a small, loving smile. She keeps looking at him until the end. The child sleeps on throughout. "
        "LIGHT: warm, flickering torchlight on her face from low on the right, from the boy's torch, which is BELOW THE FRAME and is never seen. There is NO torch, NO flame, NO hand and NO arm in the foreground at any time, and nothing ever passes between her and the camera. "
        "The other villagers' torches are far behind her, small and out of focus, each held up by a walking person; their number does not change.")
+# Round 9, the mother shot rethought (the user: "she feels too cold and distant. I think we need to rethink the shot / moment"; then, of four pictures, "Let's see B and D").
+# Both are close, and the warmth is in what she does. No torch is near the lens in either first frame (torches near the lens went wrong in every earlier draft of this shot).
+NOFIRE=(" There is NO torch, NO stick, NO flame and no extra hand or arm in the foreground at any time, and nothing passes between them and the camera. "
+        "The villagers' torches far behind are small and out of focus, each carried by a walking person; their number does not change.")
+MKNEEL=("0 to 10 seconds, one continuous shot, exactly the people and the framing of @image_1: a close two-shot in profile at night. A mother kneels on one knee in front of her ten-year-old son, her face level with his and close to it; "
+        "her small blond daughter sleeps on her back in a hide sling. Far behind them, small and out of focus, other villagers walk slowly past carrying torches. "
+        "0 TO 4 SECONDS: with both hands she finishes tying the cord of his hide tunic at his throat: she draws the knot tight, unhurried and sure, her eyes on her hands. The boy stands still and watches her face. "
+        "4 TO 7 SECONDS: the knot is done. She smooths the tunic flat on his chest with one palm and lifts her eyes to his. She is afraid for this night and hides it from him: her brow smooths, and her eyes are warm, steady and sure. She lays her hand along the side of his face. "
+        "7 TO 10 SECONDS: her hand still on his cheek, she gives one small, slow nod: you are ready. The boy, grave, gives the smallest nod back. They hold each other's eyes until the end. At most the corners of her closed mouth soften. The child sleeps on throughout. "
+        "CAMERA: the same close two-shot for the whole shot; the camera does not zoom, does not move closer and does not turn; both faces stay the same size and in the same place. "
+        "LIGHT: warm, flickering torchlight on both faces from below and from the right, from the boy's torch, which is BELOW THE FRAME and is never seen."+NOFIRE)
+MHOLD=("0 to 10 seconds, one continuous shot, exactly the people and the framing of @image_1: a close-up at night. A mother stands holding her ten-year-old son tight against her with both arms: his face is pressed into the fur of her coat, "
+       "so we see only the top and back of his tousled head, and he cannot see her face. Her hand is spread on the back of his head. Her small blond daughter sleeps on her back, her head at the left edge of the frame. "
+       "Far behind, small and out of focus, other villagers walk on with torches. "
+       "0 TO 4 SECONDS: over her son's head she stares out at the black horizon ahead. Here, where he cannot see it, her fear shows: the sun may not come back. Her brows are drawn together, her eyes wide and wet, her lips pressed tight; she swallows. "
+       "Her arms tighten round him, and her thumb strokes his hair once. "
+       "4 TO 7 SECONDS: she closes her eyes and lowers her cheek onto the top of his head. She breathes in slowly, and out. Her face stills. "
+       "7 TO 10 SECONDS: she opens her eyes, and they are calm and steady now: the fear is put away. She loosens her arms a little and bows her head to look down at him, warm and sure, as his head begins to lift toward her. We still do not see his face. "
+       "She does not cry and she does not smile. The child sleeps on throughout. "
+       "CAMERA: the same close-up for the whole shot; no zoom, no move closer; her face stays the same size and in the same place. "
+       "LIGHT: warm, flickering torchlight on her face from the right, from a torch that is OUT OF FRAME and is never seen."+NOFIRE)
 J={
 # cheap draft of the mother shot, 10 seconds like the shot in the film
 'motherD10d':dict(out='shot05_k45_draftD',dur=10,draft=True,start=B+'/stills/r8/m6d.jpg',p=MOTHERPOV2,style=STYLENIGHT),
@@ -346,6 +367,9 @@ J={
 'torch30':dict(out='shot09_k4_walk',dur=30,start=B+'/stills/k/shot13.jpg',mid=[B+'/stills/r8/shot09_k0.jpg',B+'/stills/r8/k1a.jpg'],end=B+'/stills/r8/shot09_walk_end.jpg',p=TORCHWALK),
 # start: torches lit; in between: every face lifted (still kneeling); end: everyone standing, faces up
 'torch25':dict(out='shot09_k4',dur=25,start=B+'/stills/k/shot13.jpg',mid=[B+'/stills/r8/k1a.jpg'],end=B+'/stills/r8/k2c.jpg',p=TORCH),
+# round 9: two new moments for the mother, cheap drafts (10 seconds, 480p, $0.49 each)
+'motherR9b':dict(out='shot05_r9_draftB',dur=10,draft=True,start=B+'/stills/r9/m5b2.jpg',p=MKNEEL,style=STYLENIGHT),
+'motherR9d':dict(out='shot05_r9_draftD',dur=10,draft=True,start=B+'/stills/r9/m5d.jpg',p=MHOLD,style=STYLENIGHT),
 }
 def req(url,d=None):
     r=urllib.request.Request(url,data=json.dumps(d).encode() if d is not None else None,headers={'Authorization':'Key '+K,'Content-Type':'application/json'})

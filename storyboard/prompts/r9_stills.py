@@ -36,6 +36,11 @@ def L15(times,way):
             .replace("reach a quarter of the way up it",way)
             +" The crowd is the subject of the picture as much as the stones: the people are big in the frame, many of them close to the camera, and the people standing right at the foot of the great arch are as large as drawn.")
 J={**{k:(MREFS,MWHO+v+MEND) for k,v in M5.items()},
+ # picture B as the first frame of a draft: the bundle of sticks and the flame at the bottom edge taken out, so no torch is near the lens (torches near the lens went wrong in every earlier draft of this shot)
+ 'm5b2':([R+'/m5b.jpg'],"Keep this photograph exactly: the same woman on the left in profile with the same face and expression, the same sleeping blond child on her back, the same boy on the right in profile with the same face, her two hands tying the cord at his throat in exactly the same place, "
+         "the same out-of-focus villagers with two torches far behind, the same night, the same warm light from below on both faces, the same framing, colours and film grain. "
+         "Change ONLY the bottom edge of the picture, between and below them: remove the bundle of thin sticks under her forearm and remove the bright flame and its glare at the very bottom edge. In their place there is only the dark lower part of her sleeve, the front of his tunic and the dark grass behind. "
+         "There is no torch, no stick, no flame and no fire anywhere in the foreground. Nothing else changes."),
  't15a':([R8+'/layout_hands15p14.jpg',R8+'/shot15_frame_late.jpg'],L15("only about three times","reach a third of the way up it")),
  't15b':([R8+'/layout_hands15p17.jpg',R8+'/shot15_frame_late.jpg'],L15("only about two and a half times","reach nearly half way up it")),
 }
