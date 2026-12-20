@@ -31,30 +31,27 @@ SHOTS = [
  (13,'2:34', 160, 'Sunrise',                    'done', 'Version 9 is in (19 Dec): no flare, a very wide glow, the whole sky brightening.', []),
  (14,'2:49', 173, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
  (15,'3:01', 187, 'He takes it all in',        'done', 'Left as it is in the film (the user, 19 Dec): true-size versions looked no different from this close.', []),
- (16,'3:16', 200, 'His father',                 'ok', '', [('New draft: the sun straight on his face (low resolution)', B+'/clips/kling_l/shot16_k45_draftG.mp4'), ('B: the sunlight grows more (light from the side, as now)', B+'/clips/kling_l/shot16_sunB.mp4')]),
+ (16,'3:16', 200, 'His father',                 'working', '', []),
  (17,'3:26', 211, 'End card',                   'done', '', []),
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 NEEDS = [
- (16, 'ok', 'His father: the front-lit draft is ready. Finish it at full quality ($1.97)?'),
 ]
 COMING = [
+ (16, 'His father: four front-lit drafts with different smiles are rendering.'),
 ]
 # what was finished since the user last answered (one line each, shown under the title)
-RECENT = ['Shot 5, his mother: left as it is in the film, as you asked.', 'Shot 13, the sunrise (version 9), is in the film.']
+RECENT = ['Shot 16, his father: version B (the sunlight grows) is in the film.', 'Shot 5, his mother: left as it is in the film, as you asked.', 'Shot 13, the sunrise (version 9), is in the film.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
- 16: [('you', 'Yes, run a new 10-second draft of the father shot (shot 16) from the front-lit start picture, on Kling 4.5 Preview, $0.49.'),
-      ('claude', 'The draft is above ($0.49). The sun is straight on his face from start to end: both cheeks equally bright, no nose shadow, and the light grows a little. He looks into the lens, no marks on his face. One thing: his smile at the end is broader than in the take you approved. A draft can only be finished within an hour of being made.')],
+ 16: [('you', 'So is \u201cversion B\u201d draft quality while the rest of the film is full quality? Also show me 4 more draft runs, let\u2019s see what variations we can get in the smile.'),
+      ('claude', 'No: B is full quality, the finished take you approved with a colour grade on top. It is in the film now (the clip above). Four front-lit drafts with four different smiles are rendering ($1.96) and will appear here.')],
 }
 POSTER = {5: 8.5, 13: 13.5, 14: 6.0, 16: 9.0}   # shot -> seconds into its clip for the still shown before it plays
 FILMCLIP = {16: (196.0, 10.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
 AFTER = {16: 14}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
- 16: [('Yes, finish it at full quality ($1.97)', 'Yes, the front-lit father draft (shot 16) is right. Finish it at full quality, $1.97.'),
-      ('New draft, fainter smile ($0.49)', 'Yes, run a new 10-second draft of the father shot (shot 16), front-lit, with a fainter smile at the end, on Kling 4.5 Preview, $0.49.'),
-      ('Put B in the film as it is', 'Shot 16, his father: put version B (the sunlight grows more) in the film.')],
 }
 # the sunrise versions to choose from. Names come from the script that makes them.
 GLOWSHOW = [5, 9]; GLOWFULL = B+'/clips/kling_l/shot13_glow{:02d}.mp4'      # the versions on the card now, and where their full-quality clips are
@@ -283,7 +280,7 @@ figcaption {{ position: absolute; left: 8px; top: 8px; background: rgba(15, 20, 
 .sent.copy {{ color: var(--ink); }}
 .sent .quote {{ display: block; margin-top: 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--night); user-select: all; -webkit-user-select: all; }}
 a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }}
-@media (max-width: 620px) {{ h1 {{ font-size: 32px; }} .tally {{ margin-left: 0; }} .pics.n3, .pics.n4, .pics.n5, .pics.n6 {{ grid-template-columns: repeat(2, 1fr); }} }}
+@media (max-width: 620px) {{ h1 {{ font-size: 32px; }} .tally {{ margin-left: 0; }} .pics.n2, .pics.n3, .pics.n4, .pics.n5, .pics.n6 {{ grid-template-columns: 1fr; }} }}   /* phones: one picture or clip per row */
 @media (prefers-reduced-motion: reduce) {{ html {{ scroll-behavior: auto; }} }}
 </style>
 </head>
@@ -337,6 +334,13 @@ big.addEventListener('click', e => {{ if (e.target === big || e.target === bimg)
 addEventListener('keydown', e => {{
   if (!big.classList.contains('on')) return;
   if (e.key === 'Escape') shut(); else if (e.key === 'ArrowLeft') {{ e.preventDefault(); showPic(bi - 1); }} else if (e.key === 'ArrowRight') {{ e.preventDefault(); showPic(bi + 1); }}
+}});
+
+let tx = null, ty = 0;   // phones: swipe left or right in the large view to flip through the pictures
+big.addEventListener('touchstart', e => {{ tx = e.touches.length === 1 ? e.touches[0].clientX : null; ty = e.touches[0].clientY; }}, {{ passive: true }});
+big.addEventListener('touchend', e => {{
+  if (tx === null || pics.length < 2) return; const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > 1.5 * Math.abs(dy)) {{ e.preventDefault(); showPic(bi + (dx < 0 ? 1 : -1)); }}
 }});
 
 // The versions of a shot play large, one at a time. Previous and Next (or the arrow keys) swap versions at the same moment in the shot, to compare them.

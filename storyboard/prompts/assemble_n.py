@@ -52,7 +52,9 @@ if 'audio' not in sys.argv:
         vf='fps=24,scale=3840:2160,crop=2370:1334:820:455,scale=1920:1080,setsar=1'    # same fixed framing as before (tops of the stones out of frame); the render itself is locked off
     if ti=='Father points':
         src=f'{C}/shot11_k4edit2.mp4'     # the same shot, same performance and camera move, with only the horizon light changed: the first light of dawn is small, on the horizon, where he points (the shot's sound is unchanged)
-    if ti=='His father': vf="setpts='if(lt(T,5.5),PTS/1.8,5.5/1.8/TB+(PTS-5.5/TB)*1.56)',minterpolate=fps=24:mi_mode=blend,"+base   # the smile starts about 3 s in and grows gently to the end
+    if ti=='His father':
+        src=f'{C}/shot16_sunB.mp4'     # the approved new take (narrower face, greyer hair, eyes into the lens, a faint smile at the end) with the sunlight on his face growing through the shot (version B, the user's pick)
+        vf='scale=1920:-2,crop=1920:1080,fps=24,setsar=1'     # 1888x1072 render: fill the frame without stretching. No retime: this take already has the right length and pace. The shot's sound is unchanged
     if ti=='He takes it all in': vf='setpts=1.23*PTS,'+base      # stop before the arms start to come down: hands stay up to the cut
     if ti=='Light in his eyes':
         # only the sunlit skin is held back at first and then released: the light is there on every face at once, very dim, and slowly brightens. Nothing else is graded.

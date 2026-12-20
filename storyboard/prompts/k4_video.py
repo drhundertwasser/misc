@@ -286,13 +286,22 @@ J={
   p=FATHERG.replace("lit by the first low sunlight","lit from straight in front by the first low sunlight: the sun is directly behind the camera, so both sides of his face are lit, with no dark side and no shadow beside his nose at any time")
     +" The sunlight on his face grows very slowly a little brighter and warmer during the shot, as the sun climbs. His skin is unbroken: there is no blood, no cut, no scratch and no wound anywhere on his face or lips at any time.",
   style=STYLEFATHER.replace('low warm sunlight from the left','the low warm sun directly behind the camera')),
-# fatherG10d came out front-lit as asked, but the smile at the end is broader than "the most subtle of smiles": the same job with the smile held back (NOT run until the user says yes)
-'fatherG2_10d':dict(out='shot16_k45_draftG2',dur=10,draft=True,start=B+'/stills/r8/n16_front3d.jpg',
+# fatherG10d came out front-lit as asked, but the smile at the end is broader than "the most subtle of smiles". The user: "show me 4 more draft runs,
+# let's see what variations we can get in the smile." Four drafts, the same front-lit start picture and directions, only the smile differs.
+**{f'fatherS{i}':dict(out=f'shot16_k45_draftS{i}',dur=10,draft=True,start=B+'/stills/r8/n16_front3d.jpg',
   p=FATHERG.replace("lit by the first low sunlight","lit from straight in front by the first low sunlight: the sun is directly behind the camera, so both sides of his face are lit, with no dark side and no shadow beside his nose at any time")
-    .replace("3 TO 10 SECONDS: very slowly and evenly, the corners of his mouth lift and the lines around his eyes soften into a faint, closed-mouth smile of quiet joy and hope that grows gently until the last frame. ",
-             "3 TO 7 SECONDS: he stays grave and still, his eyes alive and shining. 7 TO 10 SECONDS: only the very corners of his closed mouth lift, barely, into the faintest hint of a smile, so slight that it could be missed; his cheeks do not rise, his eyes do not narrow or crinkle, and he does not grin. ")
+    .replace("3 TO 10 SECONDS: very slowly and evenly, the corners of his mouth lift and the lines around his eyes soften into a faint, closed-mouth smile of quiet joy and hope that grows gently until the last frame. ",sm)
     +" The sunlight on his face grows very slowly a little brighter and warmer during the shot, as the sun climbs. His skin is unbroken: there is no blood, no cut, no scratch and no wound anywhere on his face or lips at any time.",
-  style=STYLEFATHER.replace('low warm sunlight from the left','the low warm sun directly behind the camera')),
+  style=STYLEFATHER.replace('low warm sunlight from the left','the low warm sun directly behind the camera')) for i,sm in enumerate((
+    # 1 barely there
+    "3 TO 7 SECONDS: he stays grave and still, his eyes alive and shining. 7 TO 10 SECONDS: only the very corners of his closed mouth lift, barely, into the faintest hint of a smile, so slight that it could be missed; his cheeks do not rise, his eyes do not narrow or crinkle, and he does not grin. ",
+    # 2 in his eyes only
+    "3 TO 10 SECONDS: his mouth does not move at all: it stays closed, level and grave to the last frame. The smile is only in his eyes: very slowly they soften and warm, the tension between his brows eases, and the small lines at the outer corners of his eyes deepen a little, as when a man smiles inwardly. His cheeks do not rise and he does not grin. ",
+    # 3 gentle, held back
+    "3 TO 6 SECONDS: he stays grave. 6 TO 10 SECONDS: slowly, the corners of his closed mouth lift a little and his eyes soften: a small, restrained, closed-mouth smile of quiet relief, half-formed, the smile of a reserved man who rarely smiles. It stays small: his cheeks barely rise, his eyes do not crinkle shut, and he never grins or beams. ",
+    # 4 after a breath
+    "3 TO 6 SECONDS: he stays grave. At 6 seconds he draws one slow, deep breath in through his nose, his chest and shoulders rising; as he lets it out, the tension leaves his brow and jaw, and by 8 seconds a small, tired, grateful closed-mouth smile has come to his lips. He holds it, small and still, to the last frame; he never grins. ",
+  ),1)},
 'motherN1':dict(out='shot05_k45_draftN1',dur=10,draft=True,start=B+'/stills/r8/m15a.jpg',end=B+'/stills/r8/m14c.jpg',p=MNEAR("seen from the waist up")+NOZOOM+PINS,style=STYLENIGHT.replace('People are weathered, grave and unsmiling.','People are weathered and grave.')),
 'motherN2':dict(out='shot05_k45_draftN2',dur=10,draft=True,start=B+'/stills/r8/m15d.jpg',end=B+'/stills/r8/m14d.jpg',p=MNEAR("in a close-up of her head and shoulders")+NOZOOM+PINS,style=STYLENIGHT.replace('People are weathered, grave and unsmiling.','People are weathered and grave.')),
 'motherL4':dict(out='shot05_k45_draftL4',dur=10,draft=True,start=B+'/stills/r8/m12a.jpg',end=B+'/stills/r8/m13a.jpg',p=MBACK(MTURNBACK,"her eyes are bright on him with deep, quiet encouragement and pride, and the corners of her closed mouth lift in a small, loving smile.").replace(STEADY0,STEADY2)+NOZOOM+ONETORCH2+PINS,style=STYLENIGHT.replace('People are weathered, grave and unsmiling.','People are weathered and grave.')),
