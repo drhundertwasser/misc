@@ -47,10 +47,11 @@ RECENT = ['Shot 13, the sunrise (version 9), is in the film.']
 LOG = {
  5:  [('you', 'New draft with a steadier torch ($0.49).'),
       ('claude', 'Running now: the same shot with the torch held low and still. No zoom, her turn and the look as before.')],
- 16: [('you', 'New draft without the marks ($0.49).'),
-      ('claude', 'The new draft is here; press play. No cut on his lip and no scratch on his nose, from the first frame to the last. Otherwise as before: him in the centre, eyes on the lens, the narrow face and greyer hair, grave at first, the smile growing from about 5 seconds in. The villagers keep their arms up; no jumps. This draft can be finished for about an hour.')],
+ 16: [('you', 'Can you show me the whole shot that\u2019s in the film'),
+      ('claude', 'It is the first clip on this card now: shot 16 as it plays in the film, all 10 seconds. The second clip is the new draft, with no cut on his lip and no scratch on his nose; it can be finished for about 50 minutes.')],
 }
 POSTER = {5: 8.5, 13: 13.5, 14: 6.0, 16: 9.0}   # shot -> seconds into its clip for the still shown before it plays
+FILMCLIP = {5: (51.0, 10.0), 16: (196.0, 10.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
 AFTER = {16: 14}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
@@ -88,11 +89,21 @@ def clip(src, name):
                         '-pix_fmt', 'yuv420p', '-movflags', '+faststart', dst], check=True)
     return f'vid/{name}.mp4'
 
+def filmclip(n, start, secs):
+    # a small copy of one shot cut out of the film, to play on the board
+    os.makedirs(OUT+'/vid', exist_ok=True); dst = f'{OUT}/vid/film{n:02d}.mp4'
+    if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(FILM):
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', str(start), '-t', str(secs), '-i', FILM, '-an', '-vf', 'scale=640:-2,crop=640:360', '-c:v', 'libx264', '-crf', '26', '-preset', 'slow',
+                        '-pix_fmt', 'yuv420p', '-movflags', '+faststart', dst], check=True)
+    return f'vid/film{n:02d}.mp4'
+
 e = html.escape
 cards = {}
 for n, tc, sec, title, state, note, extra in SHOTS:
     if state == 'done': continue   # finished shots stay off the board; only their count is shown
     pics = [('In the film' if extra else '', thumb(FILM, f's{n:02d}', sec), None)]
+    if n in FILMCLIP:   # the whole shot as it is in the film now, to play beside the new draft
+        pics = [('In the film now (the whole shot)', pics[0][1], filmclip(n, *FILMCLIP[n]))]
     for k, (lab, p) in enumerate(extra):
         if p.endswith('.mp4'):   # a clip: it plays on the board, with a frame from it as the poster
             pics.append((lab, thumb(p, f's{n:02d}_x{k}', POSTER.get(n, 1.0)), clip(p, f'shot{n:02d}'+('' if k == 0 else f'_{k}'))))
