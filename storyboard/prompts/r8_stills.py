@@ -92,6 +92,9 @@ N16GREY=("Keep this photograph (reference image 1) exactly: the same man with ex
          "the same low warm sunlight, the same out-of-focus villagers with both arms raised, the same sky, coat, framing and film grain. Do not make his face wider or rounder. "
          "Change ONLY the COLOUR of his hair and beard: they are greyer and duller: lank grey-brown hair with grey strands, and a grizzled grey beard and moustache, exactly the colour of the hair and beard of the man in reference image 2 (the same man). "
          "The shape, length and strands of his hair and beard stay as in reference image 1; only their colour changes. Nothing else in the photograph changes.")
+N16CLEAN=("Keep this photograph exactly: the same man, the same narrow face, the same eyes looking into the lens, the same expression, the same hair and beard, the same light and shadows, the same out-of-focus villagers with raised arms, the same sky, coat, framing and film grain. "
+          "Change ONLY two small details of his skin. FIRST: remove the small dark red cut on his upper lip, just under his moustache: his lips are whole, unbroken and unmarked, with no blood, no scab and no red line, and the moustache hair above them is clean. "
+          "SECOND: remove the thin red scratch that runs down the bridge of his nose: the skin of his nose is unbroken, weathered and plain. There is no blood, no wound, no scratch and no scar anywhere on his face. Nothing else changes.")
 KKEEP=("Keep this very dark night image exactly: the same people kneeling in a row at the water's edge, every person in exactly the same place, the same clothes and hair, the same hands gripping the same dead torches that rest in the water, "
        "the same thin smoke, the same ripples, the same pure black standing stones against the same starry sky, the same framing, the same deep darkness lit only by faint cold blue starlight, the same film grain. Do not brighten the image. ")
 KKEEP2=("Keep this very dark night image exactly: the same people in the same clothes with the same hair, in the same order along the same water's edge, the same dead torches resting with their heads in the water, "
@@ -381,6 +384,10 @@ J={
 'n16d':([R+'/n16b.jpg',R+'/n16a.jpg'],N16GREY),
 'n16e':([R+'/n16b.jpg',R+'/n16a.jpg'],N16GREY),
 'n16f':([R+'/n16b.jpg'],N16GREY.replace(", exactly the colour of the hair and beard of the man in reference image 2 (the same man)","")),
+# the user, of the draft: "Why does he have streaks of blood on his mustache and upper lip". The marks (a small cut on the upper lip, a scratch on the bridge of the nose) come from his casting picture
+# and are in the film's shot too. The same start picture without them:
+'n16h':([R+'/n16g.jpg'],N16CLEAN),
+'n16i':([R+'/n16g.jpg'],N16CLEAN),
 # the last frame of the film's shot, changed the same way, so that the first and the last frame of the new shot are the same man
 'n16ae':([R+'/shot16_film_end.jpg',R+'/n16a.jpg'],N16END),
 'n16be':([R+'/shot16_film_end.jpg',R+'/n16b.jpg'],N16END),

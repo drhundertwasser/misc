@@ -31,13 +31,13 @@ SHOTS = [
  (13,'2:34', 160, 'Sunrise',                    'done', 'Version 9 is in (19 Dec): no flare, a very wide glow, the whole sky brightening.', []),
  (14,'2:49', 173, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
  (15,'3:01', 187, 'He takes it all in',        'done', 'Left as it is in the film (the user, 19 Dec): true-size versions looked no different from this close.', []),
- (16,'3:16', 200, 'His father',                 'check', '', [('New draft (low resolution)', B+'/clips/kling_l/shot16_k45_draftC2.mp4')]),
+ (16,'3:16', 200, 'His father',                 'check', '', [('The draft (low resolution)', B+'/clips/kling_l/shot16_k45_draftC2.mp4'), ('New start picture: no cut on his lip, no scratch on his nose', R+'/n16h.jpg')]),
  (17,'3:26', 211, 'End card',                   'done', '', []),
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 NEEDS = [
  (5,  'check', 'Play the new mother draft. Finish it ($1.97), or one more draft with a steadier torch ($0.49)?'),
- (16, 'check', 'Play the father draft. If it is right, say yes to full quality ($1.97).'),
+ (16, 'check', 'His father: a new draft without the red marks ($0.49), or finish this one ($1.97)?'),
 ]
 COMING = [
 ]
@@ -47,8 +47,8 @@ RECENT = ['Shot 13, the sunrise (version 9), is in the film.']
 LOG = {
  5:  [('you', 'New draft with the torches fixed ($0.49).'),
       ('claude', 'The new draft is here; press play. The torches are right now: one beside us the whole time, none appearing or vanishing. No zoom, and her turn and the look work. One thing to judge: our torch lifts and dips about every two seconds as we walk. If that bothers you, one more draft with a steadier torch. This draft can be finished for about an hour.')],
- 16: [('you', 'Yes, run the draft with this face ($0.49).'),
-      ('claude', 'The draft is here; press play. The film\u2019s framing, him in the centre, eyes on the lens. The narrow face and greyer hair hold from start to end. He is grave at first; the smile starts about 5 seconds in and grows to the end. The villagers keep their arms up. No jumps. The light on his face eases off very slightly toward the end. This draft can be finished for about an hour.')],
+ 16: [('you', 'Why does he have streaks of blood on his mustache and upper lip'),
+      ('claude', 'They come from his casting picture: a small cut on his upper lip and a scratch down the bridge of his nose. They are in the film\u2019s shot 16 too; this draft did not add them. The last picture here is the same start frame without them; nothing else in it is changed. A new draft from it uses the same words, so it will be close to this one but not identical. This draft can be finished for about 40 minutes.')],
 }
 POSTER = {5: 8.5, 13: 13.5, 14: 6.0, 16: 9.0}   # shot -> seconds into its clip for the still shown before it plays
 AFTER = {16: 14}       # shot -> the shot whose card it follows on the board
@@ -56,7 +56,8 @@ AFTER = {16: 14}       # shot -> the shot whose card it follows on the board
 ACTS = {
  5:  [('Yes, finish it at full quality ($1.97)', 'Yes, the new mother draft (shot 5) is right. Finish it at full quality, $1.97.'),
       ('New draft with a steadier torch ($0.49)', 'Yes, run a new 10-second draft of the mother shot (shot 5) with a steadier torch, on Kling 4.5 Preview, $0.49.')],
- 16: [('Yes, finish it at full quality ($1.97)', 'Yes, the new father draft (shot 16), narrow face and greyer hair, is right. Finish it at full quality, $1.97.')],
+ 16: [('New draft without the marks ($0.49)', 'Yes, run a new 10-second draft of the father shot (shot 16) without the cut on his lip and the scratch on his nose, on Kling 4.5 Preview, $0.49.'),
+      ('Keep the marks: finish this draft ($1.97)', 'Yes, the new father draft (shot 16), narrow face and greyer hair, is right. Finish it at full quality, $1.97.')],
 }
 # the sunrise versions to choose from. Names come from the script that makes them.
 GLOWSHOW = [5, 9]; GLOWFULL = B+'/clips/kling_l/shot13_glow{:02d}.mp4'      # the versions on the card now, and where their full-quality clips are
