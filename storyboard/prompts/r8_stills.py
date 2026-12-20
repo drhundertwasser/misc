@@ -113,6 +113,23 @@ N16FRONT2=("Keep this photograph exactly: the same man, the same narrow face, th
            "The LEFT half and the RIGHT half of his face are EQUALLY BRIGHT, mirror images of each other in light: both cheeks, both temples, both sides of his nose, both eye sockets and both sides of his beard glow with the same warm light. "
            "The bridge and both sides of his nose are lit; the nose casts NO shadow to either side. Nothing on his face is in shade except a thin soft shadow directly under the tip of the nose and under the lower lip. "
            "Each eye has a small bright point of light in it. The light is warm and gentle, with no blown-out white patches; his skin keeps its texture and colour.")
+FRONTNEW=("A new photograph of the man in reference image 1, taken from the same place a moment later, with the sun in a different position. "
+          "THE MAN: exactly the man in reference image 1: the same narrow, weathered face, the same pale grey-green eyes looking straight into the camera lens, the same grave, closed-mouth expression, "
+          "the same long, greying brown hair, the same grey-streaked beard, the same hide coat. His skin is unbroken: no cut, scratch or blood anywhere. "
+          "FRAMING: exactly as reference image 1: a big close-up with his head in the centre of the frame, at the same size, the camera level with his eyes and facing him square on. "
+          +SUNFRONT+
+          "The light has the same warm golden colour and the same brightness as the sunlit side of his face in reference image 1; it is simply on the WHOLE of his face now. "
+          "BEHIND HIM, far out of focus, as in reference image 1: villagers in hide clothes with their arms raised high, lit from the front by the same warm light, against a deep dusky blue sky. The sun is never in the picture. "
+          "Photographic, 35mm film grain, shallow depth of field.")
+FRONTFIX=("Reference image 1 is a rough, damaged copy of a photograph: on the left half of the man's face the skin is grainy and blotchy, with bright streaks beside his nose and in his beard. Restore it into a clean, natural photograph. "
+          "KEEP its lighting exactly: the low warm sun is directly behind the camera, and BOTH halves of his face are equally bright. There is no dark side to his face and no shadow of his nose on his cheek. "
+          "KEEP his head at exactly the same size and in the same place, the same eyes looking straight into the lens, the same grave closed-mouth expression, the same hair, beard and coat, the same out-of-focus villagers with raised arms, the same sky, framing and film grain. "
+          "Make the skin, eye, brow, hair and beard on the left half as clean, sharp and natural as on the right half, with the same warm skin colour and fine detail: no streaks, blotches, coloured noise or hot spots anywhere.")
+FRONTNAT=("Keep reference image 1 exactly: the same man in the same big close-up, his head at exactly the same size and in the same place, his eyes looking straight into the lens, the same grave closed-mouth expression, the same hair, beard and coat, "
+          "the same out-of-focus villagers with raised arms, the same dusky blue sky, the same framing and film grain. KEEP ITS LIGHT EXACTLY: warm, low, golden sunlight from directly behind the camera, falling evenly on the whole front of his face; "
+          "his left cheek and his right cheek are equally bright, and there is no dark side and no shadow of his nose on either cheek. "
+          "Change ONLY two things. 1: there is a dark vertical band down the bridge of his nose: remove it. The bridge and tip of his nose are lit as brightly as his cheeks, with a soft highlight along the ridge. "
+          "2: the two halves of his face are unnaturally identical, like a mirror image. Make them naturally a little different, as in a real face: the eyebrows, eyelids, wrinkles and moustache are not mirror copies of each other. He is still the same man, with the same narrow face.")
 KKEEP=("Keep this very dark night image exactly: the same people kneeling in a row at the water's edge, every person in exactly the same place, the same clothes and hair, the same hands gripping the same dead torches that rest in the water, "
        "the same thin smoke, the same ripples, the same pure black standing stones against the same starry sky, the same framing, the same deep darkness lit only by faint cold blue starlight, the same film grain. Do not brighten the image. ")
 KKEEP2=("Keep this very dark night image exactly: the same people in the same clothes with the same hair, in the same order along the same water's edge, the same dead torches resting with their heads in the water, "
@@ -437,6 +454,19 @@ J={
 # second round, pushed further: the first three still kept some of the side light
 'n16m':([R+'/n16k.jpg'],N16FRONT2),
 'n16n':([R+'/n16h.jpg'],N16FRONT2),
+# third round: asking for the same photograph with the light changed kept the shadow every time, so ask for a NEW photograph of the same man in the same framing, lit from the front
+'n16p':([R+'/n16h.jpg',R+'/l7c.jpg'],FRONTNEW+" Reference image 2 shows only the DIRECTION of the light that is wanted (flat, from the front, no dark side to the face): do NOT copy its darkness, its redness, its sky, its man or the boy in its corner."),
+'n16q':([R+'/n16h.jpg'],FRONTNEW),
+'n16r':([R+'/n16h.jpg',R+'/l7c.jpg'],FRONTNEW+" Reference image 2 shows only the DIRECTION of the light that is wanted: the face lit evenly from the front. Take nothing else from it. The man, his hair and beard, the framing, the villagers and the blue sky all come from reference image 1."),
+# fourth round: the rough front-lit guide made by prompts/r8_frontlight.py (shadowed half lifted to match the lit half), cleaned up
+'n16s':([R+'/n16s_guide.jpg',R+'/n16h.jpg'],FRONTFIX+" Reference image 2 is the same man in the original photograph: use it ONLY for the true details of his face (the shape of his eye, brow, cheek and beard on the left half), NOT for its lighting."),
+'n16t':([R+'/n16s_guide.jpg'],FRONTFIX),
+# fifth round: the same again on n16t (python3 prompts/r8_frontlight.py n16t.jpg n16u_guide.jpg), to take out the last of the shadow beside his nose
+'n16u':([R+'/n16u_guide.jpg',R+'/n16t.jpg'],FRONTFIX+" Reference image 2 is the same man: use it ONLY for the true details of his face, NOT for its lighting."),
+'n16v':([R+'/n16u_guide.jpg'],FRONTFIX),
+# sixth round: the cleaned-up guides went dark again on the shadow side, so a cleaner guide: the lit half of his face reflected onto the dark half (prompts/r8_frontmirror.py), then made natural again
+'n16x':([R+'/n16w_guide.jpg'],FRONTNAT),
+'n16y':([R+'/n16w_guide.jpg',R+'/n16h.jpg'],FRONTNAT+" Reference image 2 is the same man in another light: take from it ONLY the true shapes of his left eye, left eyebrow and the left side of his beard and hair. Do NOT take its lighting: the left half of his face stays as bright as in reference image 1."),
 # a second wind-blown picture of the same moment, to use as the END frame of the hair test: the hair is still streaming right but every strand has moved
 'h1b':([R+'/h1.jpg'],"Keep this image exactly: the same crowd seen from behind, every person in exactly the same place and pose, the same torches in the same places with their flames streaming to the right, the same pure black standing stones against the same starry sky, the same framing, light and darkness. "
       "Change ONLY the shape of the wind-blown hair, as if this were the same shot a fraction of a second later in the same strong wind from the left: on every head the hair still streams out to the RIGHT, the same way the flames lean, but each lock has moved: locks that were high are now lower, locks that were low have lifted, the tips curl differently, a few new thin strands fly out to the right. No hair hangs straight down and no hair blows to the left."),
