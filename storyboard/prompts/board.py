@@ -10,7 +10,7 @@ The artifact declares the 'comments' capability: a button on a card sends its se
 import os, subprocess, html
 from PIL import Image
 B = '/home/user/misc/storyboard'; OUT = B+'/status'; os.makedirs(OUT+'/img', exist_ok=True)
-FILM = B+'/First_Light.mp4'; R = B+'/stills/r8'
+FILM = B+'/First_Light.mp4'; R = B+'/stills/r8'; R9 = B+'/stills/r9'; CL = B+'/clips/kling_l'
 UPDATED = '20 Dec'
 
 # state: done | working (Claude is on it) | pick (the user chooses a picture) | ok (a paid render needs the user's yes) | check (the user looks at a result)
@@ -20,37 +20,59 @@ SHOTS = [
  (2, '0:15',  18, 'Out the door',               'done', '', []),
  (3, '0:26',  30, 'The village sets off',       'done', '', []),
  (4, '0:39',  43, 'The boy walks',              'done', '', []),
- (5, '0:51',  54, 'His mother and sister',      'done', 'Left as it is in the film (the user, 20 Dec).', []),
+ (5, '0:51',  54, 'His mother and sister',      'pick', 'Four new moments, all close to her, the warmth in what she does. Pick one for a draft, or send a note to change a picture first.',
+     [('A: she pulls him close as they walk', R9+'/m5a.jpg'), ('B: she kneels and ties his tunic', R9+'/m5b.jpg'), ('C: her hand over his on the torch', R9+'/m5c.jpg'), ('D: she holds him; her fear shows where he can\u2019t see it', R9+'/m5d.jpg')]),
  (6, '1:01',  65, 'On his father\u2019s shoulders', 'done', 'Quiet walking sound is in.', []),
  (7, '1:14',  78, 'He senses it',               'done', '', []),
  (8, '1:25',  89, 'Black shapes',               'done', 'Wind in hair fixed.', []),
  (9, '1:36',  98, 'The torches go out',         'done', 'New torch dunk is in.', []),
  (10,'1:56', 120, 'Cold stone',                 'done', '', []),
- (11,'2:06', 131, 'Father points',              'done', 'Dawn light now where he points.', []),
- (12,'2:19', 144, 'Light in his eyes',          'done', '', []),
- (13,'2:34', 160, 'Sunrise',                    'done', 'Version 9 is in (19 Dec): no flare, a very wide glow, the whole sky brightening.', []),
+ (11,'2:06', 131, 'Father points',              'check', 'Only the dawn glow is changed. Everything else is the film\u2019s shot, frame for frame.', [('New: dawn light at half brightness', CL+'/shot11_k4edit2_dim50.mp4')]),
+ (12,'2:19', 153.5, 'Light in his eyes',        'check', 'Same as the film until 9 s. Then the light keeps growing to the end: a touch brighter, spreading a little onto his cheeks.', [('New: the light keeps growing', CL+'/shot12_band2.mp4')]),
+ (13,'2:34', 155, 'Sunrise',                    'check', 'Your pick (bottom left) is the film as it is at the end of the shot. So the start is lifted to match it. The sky, the sun and the end are untouched. No flare.',
+     [('A: people as visible all through as at the end', CL+'/shot13_glow09_people100.mp4'), ('B: half way to A', CL+'/shot13_glow09_people50.mp4')]),
  (14,'2:49', 173, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
- (15,'3:01', 187, 'He takes it all in',        'done', 'Left as it is in the film (the user, 19 Dec): true-size versions looked no different from this close.', []),
+ (15,'3:01', 187, 'Hands raised',              'pick', 'The people are drawn larger against the stones than the true sizes, so they stop looking tiny. Pick one for a draft.',
+     [('A: the great arch three times a person', R9+'/t15a.jpg'), ('B: two and a half times a person', R9+'/t15b.jpg')]),
  (16,'3:16', 200, 'His father',                 'done', 'New take is in (20 Dec): draft 4\u2019s movement and smile on the film\u2019s side-lit picture, steadied, the light growing.', []),
  (17,'3:26', 211, 'End card',                   'done', 'Credits updated (20 Dec): Kling 3.0, 4.0 & 4.5 Preview.', []),
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
+# The latest cut of the film always plays from the top of the board (the user: "if you could always provide a link to the latest version of the film"): republish after every rebuild of the film.
 NEEDS = [
+ (5,  'pick',  'His mother: pick one of four new moments for a draft ($0.49).'),
+ (11, 'check', 'Father points: the dawn light at half brightness. Put it in the film?'),
+ (12, 'check', 'Light in his eyes: the band of sun now keeps growing. Put it in the film?'),
+ (13, 'check', 'Sunrise: people visible from the start, A or B. Put one in the film?'),
+ (15, 'pick',  'Hands raised: pick A or B, people larger, for a draft ($0.74).'),
 ]
 COMING = [
 ]
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
-RECENT = ['End card: the credits now say \u201cKling 3.0, 4.0 & 4.5 Preview\u201d. Checked: only the end card changed; every shot and all the sound are the same.', 'Shot 16, his father: the new take (draft 4\u2019s movement, steadied, the light growing) is in the film.', 'Shot 5, his mother: left as it is in the film, as you asked.']
+RECENT = ['The latest film now plays from the top of this board.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
+ 5:  [('you', 'She feels too cold and distant. I think we need to rethink the shot / moment.'), ('claude', 'Four different moments, as pictures. Each button runs a 10-second low-resolution draft from that picture.')],
+ 11: [('you', 'The shot of the dad pointing is great but the sunlight needs to be half its brightness.'), ('claude', 'Done in code, free. Play both and compare.')],
+ 12: [('you', 'The band of sun on his face doesn\u2019t evolve enough. Just a touch more.'), ('claude', 'Done in code, free. The difference is in the last 6 seconds.')],
+ 13: [('you', 'The foreground people seem much much darker than before, practically invisible now, I miss seeing them.'), ('you', 'In this image you posted, the best version is the one in the bottom left.'),
+      ('claude', 'Done in code, free. The difference is biggest at the start of the shot.')],
+ 15: [('you', 'In the shot with the giant trilithon the people seem comically small, so I think in spite of our measurements it looks wrong.'), ('claude', 'Agreed. Two pictures with the people larger. Each button runs a 15-second low-resolution draft from that picture.')],
 }
-POSTER = {5: 8.5, 13: 13.5, 14: 6.0, 16: 9.0}   # shot -> seconds into its clip for the still shown before it plays
-FILMCLIP = {16: (196.0, 10.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
-AFTER = {16: 14}       # shot -> the shot whose card it follows on the board
+POSTER = {11: 5.0, 12: 14.5, 13: 1.0}   # shot -> seconds into its clip for the still shown before it plays
+FILMCLIP = {5: (51.0, 10.0), 11: (126.0, 13.0), 12: (139.0, 15.0), 13: (154.0, 15.0), 15: (181.0, 15.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
+AFTER = {}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
+ 5:  [('A: run a 10-second draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) from picture A (she pulls him close as they walk), on Kling 4.5 Preview, $0.49.'), ('B: run a 10-second draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) from picture B (she kneels and ties his tunic), on Kling 4.5 Preview, $0.49.'),
+      ('C: run a 10-second draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) from picture C (her hand over his on the torch), on Kling 4.5 Preview, $0.49.'), ('D: run a 10-second draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) from picture D (she holds him and her fear shows), on Kling 4.5 Preview, $0.49.')],
+ 11: [('Put it in the film', 'Shot 11, father points: put the version with the dawn light at half brightness in the film.'), ('Keep the film as it is', 'Shot 11, father points: keep the shot as it is in the film.')],
+ 12: [('Put it in the film', 'Shot 12, light in his eyes: put the version where the band of sun keeps growing in the film.'), ('Keep the film as it is', 'Shot 12, light in his eyes: keep the shot as it is in the film.')],
+ 13: [('Put A in the film', 'Shot 13, sunrise: put version A (people as visible from the start as at the end) in the film.'), ('Put B in the film', 'Shot 13, sunrise: put version B (people lifted half way) in the film.'),
+      ('Keep the film as it is', 'Shot 13, sunrise: keep the shot as it is in the film.')],
+ 15: [('A: run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the hands-raised shot (shot 15) from picture A (the great arch three times the height of a person), on Kling 4.5 Preview, $0.74.'), ('B: run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the hands-raised shot (shot 15) from picture B (the great arch two and a half times the height of a person), on Kling 4.5 Preview, $0.74.')],
 }
 # the sunrise versions to choose from. Names come from the script that makes them.
 GLOWSHOW = [5, 9]; GLOWFULL = B+'/clips/kling_l/shot13_glow{:02d}.mp4'      # the versions on the card now, and where their full-quality clips are
@@ -91,6 +113,17 @@ def filmclip(n, start, secs):
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', str(start), '-t', str(secs), '-i', FILM, '-an', '-vf', 'scale=640:-2,crop=640:360', '-c:v', 'libx264', '-crf', '26', '-preset', 'slow',
                         '-pix_fmt', 'yuv420p', '-movflags', '+faststart', dst], check=True)
     return f'vid/film{n:02d}.mp4'
+
+def filmcopy():
+    # the latest cut of the whole film, small (960x540, with sound), to play from the top of the board. Made again whenever the film is newer.
+    dst = OUT+'/film.mp4'
+    if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(FILM):
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', FILM, '-vf', 'scale=960:540', '-c:v', 'libx264', '-crf', '27', '-preset', 'slow', '-pix_fmt', 'yuv420p',
+                        '-c:a', 'aac', '-b:a', '112k', '-movflags', '+faststart', dst], check=True)
+    when = subprocess.run(['git', '-C', B, 'log', '-1', '--format=%cd', '--date=format-local:%-d %b, %-I:%M %p', '--', 'First_Light.mp4'], capture_output=True, text=True,
+                          env={**os.environ, 'TZ': 'America/New_York'}).stdout.strip()
+    return 'film.mp4', thumb(FILM, 'film', 167), when, os.path.getsize(dst)/1e6
+FILMSRC, FILMPOSTER, FILMWHEN, FILMMB = filmcopy()
 
 e = html.escape
 cards = {}
@@ -275,6 +308,7 @@ figcaption {{ position: absolute; left: 8px; top: 8px; background: rgba(15, 20, 
 .sayform .send {{ justify-self: start; }}
 .sayform .sent {{ grid-column: 1 / -1; }}
 .lists section.tell {{ padding-bottom: 18px; }}
+.lists section.film {{ padding-bottom: 14px; }} .lists section.film video {{ border-radius: 6px; }} .lists section.film p {{ margin: 10px 0 0; color: var(--dim); font-size: 14px; }}
 .sent:empty {{ display: none; }}
 .sent.copy {{ color: var(--ink); }}
 .sent .quote {{ display: block; margin-top: 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--night); user-select: all; -webkit-user-select: all; }}
@@ -291,6 +325,10 @@ a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-r
   {''.join(f'<p class="recent">Just done: {e(x)}</p>' for x in RECENT)}
 </header>
 <div class="lists">
+  <section class="film"><h2>The film, latest cut</h2>
+    <video controls playsinline preload="none" poster="{FILMPOSTER}" src="{FILMSRC}" width="640" height="360" aria-label="First Light, the latest cut of the whole film"></video>
+    <p>Cut of {e(FILMWHEN)} EST. 3:38, with sound. Small copy, {FILMMB:.0f} MB: nothing loads until you press Play.</p>
+  </section>
   <section class="you"><h2>Waiting on you</h2><ul>{needs or '<li><span class="ask">Nothing. Every shot is in the film.</span></li>'}</ul></section>
   {'<section><h2>Coming to you next</h2><ul>'+coming+'</ul></section>' if coming else ''}
   {'<section><h2>Saved for the end</h2><ul>'+''.join(f'<li><span class="ask">{e(x)}</span></li>' for x in LATER)+'</ul></section>' if LATER else ''}

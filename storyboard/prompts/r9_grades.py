@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Round 9: three changes made in code, free (no model is called). Each writes a new clip beside the one in the film.
+
+  python3 prompts/r9_grades.py dawn [0.5]     shot 11, father points: the dawn light on the horizon at half its brightness
+  python3 prompts/r9_grades.py people [1.0]   shot 13, sunrise: the people in front brought back out of the dark
+  python3 prompts/r9_grades.py band [1.0]     shot 12, light in his eyes: see assemble_n.py (the grade lives there); this makes a preview clip
+"""
+import subprocess, sys, numpy as np, cv2
+B='/home/user/misc/storyboard'; C=B+'/clips/kling_l'
+ACC='accurate_rnd+full_chroma_int+full_chroma_inp'    # exact colour conversion: without it ffmpeg's quick conversion darkens the whole picture by about 1.4 levels on the way in and out
+def probe(path): return [int(x) for x in subprocess.run(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height','-of','csv=p=0',path],capture_output=True,text=True).stdout.strip().split(',')[:2]]
+def reader(path,vf=''):     # frames one at a time, 8-bit BGR, colours read as bt709
+    w,h=probe(path); p=subprocess.Popen(['ffmpeg','-loglevel','error','-i',path,'-vf',(vf+',' if vf else '')+'scale=in_color_matrix=bt709:in_range=tv:flags='+ACC,'-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE)
+    while True:
+        raw=p.stdout.read(w*h*3)
+        if len(raw)<w*h*3: break
+        yield np.frombuffer(raw,np.uint8).reshape(h,w,3)
+def writer(path,w,h,fps=24):
+    return subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{w}x{h}','-r',str(fps),'-i','-',
+        '-vf','scale=out_color_matrix=bt709:out_range=tv:flags='+ACC,'-c:v','libx264','-crf','13','-pix_fmt','yuv420p',
+        '-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv','-movflags','+faststart',path],stdin=subprocess.PIPE)
+def lin(v): return np.where(v<=0.04045,v/12.92,((v+0.055)/1.055)**2.4)
+def srgb(v): v=np.clip(v,0,1); return np.where(v<=0.0031308,v*12.92,1.055*v**(1/2.4)-0.055)
+def step(x): x=np.clip(x,0,1); return x*x*(3-2*x)
+
+# ---------- shot 11: the dawn light at a fraction of its brightness ----------
+def dawn_parts(f):
+    v=f.astype(np.float32)/255.0; b,g,r=v[...,0],v[...,1],v[...,2]; mx=np.max(v,2)
+    warm=step((r-b)/0.14)*step((mx-0.10)/0.16)                             # the glow is the only warm thing in this blue night shot
+    q=cv2.resize((warm>0.5).astype(np.float32),(f.shape[1]//4,f.shape[0]//4),interpolation=cv2.INTER_AREA)
+    q=cv2.GaussianBlur(cv2.dilate(q,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(31,31))),(0,0),11)      # its wide neighbourhood, fading out softly
+    near=cv2.resize(q,(f.shape[1],f.shape[0]),interpolation=cv2.INTER_LINEAR)
+    lit=np.maximum(step((r-b+0.02)/0.10)*step((mx-0.10)/0.16),step((b-0.18)/0.12))   # sky, glow, and things the glow lights; not the dark stones and figures
+    return v,warm,(near*lit)[...,None],lin(v),near
+def dawn_measure(f):        # four numbers for a frame: the night sky's own share of red and of green, the blue of the sky by the glow, red-to-green in the glow
+    v,warm,gate,L,near=dawn_parts(f); b,g,r=v[...,0],v[...,1],v[...,2]
+    sky=(near<0.02)&(b>0.16)&(b>r+0.04)                             # plain night sky away from the glow
+    rr=float(np.median(L[...,2][sky]/L[...,0][sky])); rg=float(np.median(L[...,1][sky]/L[...,0][sky]))
+    halo=(warm>0.1)&(warm<0.5); cap=float(np.percentile(L[...,0][halo],80)) if halo.sum()>500 else 0.25
+    ring=(r>0.75)&(r<0.9)&(warm>0.9); a=float(np.median(L[...,2][ring]/np.maximum(L[...,1][ring],1e-3))) if ring.sum()>200 else 3.0
+    return [rr,rg,cap,a]
+def dawn_frame(f,k=0.5,q=None):
+    """Every point near the glow is split into the night sky that would be there anyway and the light the dawn adds to it.
+    Only the added light is multiplied by k, in real (linear) light, so the dawn is truly k times as bright: the pink in
+    the sky fades by that much, the halo shrinks and the white-hot core cools to orange. The sky itself is never darkened."""
+    rr,rg,cap,a=q if q is not None else dawn_measure(f)
+    v,warm,gate,L,near=dawn_parts(f); b,g,r=v[...,0],v[...,1],v[...,2]
+    # the red was clipped in the core (it was really brighter than the picture could hold). The green was not, so it shows how bright:
+    # red is rebuilt from the green, using the red-to-green share measured just outside the clipped part. No edge is made.
+    L[...,2]=L[...,2]+step((r-0.85)/0.14)*np.maximum(np.minimum(a*L[...,1],2.5)-L[...,2],0)
+    L[...,1]=L[...,1]*(1+0.35*step((g-0.80)/0.19))
+    bb=np.minimum(L[...,0],cap); base=np.stack([bb,rg*bb,rr*bb],-1)        # the night sky under the glow, from the blue the glow hardly touches
+    add=np.maximum(L-base,0); out=srgb(np.minimum(L,base)+k*add)
+    out=v+(out-v)*gate
+    return (np.clip(out,0,1)*255+0.5).astype(np.uint8)
+def smooth(a,sig):
+    a=np.asarray(a,np.float64); r=int(3*sig); kk=np.exp(-0.5*(np.arange(-r,r+1)/sig)**2); kk/=kk.sum()
+    return np.stack([np.convolve(np.pad(a[:,j],r,mode='edge'),kk,mode='valid') for j in range(a.shape[1])],1)
+def dawn(k=0.5,src=C+'/shot11_k4edit2.mp4',out=None):
+    out=out or C+f'/shot11_k4edit2_dim{int(k*100)}.mp4'; w,h=probe(src)
+    Q=smooth([dawn_measure(f) for f in reader(src)],8)                     # measured on every frame, then smoothed over time so nothing flickers
+    ff=writer(out,w,h); n=0
+    for f in reader(src): ff.stdin.write(dawn_frame(f,k,Q[n]).tobytes()); n+=1
+    ff.stdin.close(); ff.wait(); print('wrote',out,n,'frames; sky red share %.3f..%.3f, glow red-to-green %.2f..%.2f'%(Q[:,0].min(),Q[:,0].max(),Q[:,3].min(),Q[:,3].max()))
+
+# ---------- shot 13: the people in front brought back out of the dark ----------
+def horizon_of(f):
+    """The row of the horizon: beside the sun's place, the row where the bright glow stops and the dark land starts."""
+    l=0.114*f[...,0].astype(np.float32)+0.587*f[...,1]+0.299*f[...,2]; rb=f[...,2].astype(np.float32)-f[...,0]; h,w=l.shape
+    sx=int(np.argmax(cv2.GaussianBlur(rb[int(.28*h):int(.75*h),int(.3*w):int(.7*w)].sum(0)[None],(0,0),15)))+int(.3*w)
+    band=l[:,max(0,sx-70):sx-25].mean(1); d=cv2.GaussianBlur((band[:-1]-band[1:])[None],(0,0),2)[0]; y0=int(.33*h)
+    return y0+int(np.argmax(d[y0:int(.75*h)]))
+def sky_of(f,hz):
+    """Open sky (1) against everything in front of it and below it (0), at half size. Sky has colour (blue, or warm and bright), lies above
+    the horizon, and comes in big pieces: the band above the lintels and the gaps between the stones, which start right under the lintels.
+    A bluish patch on a stone is nearly grey and starts lower down; sunlit hair is small and low. Neither is sky."""
+    h,w=f.shape[:2]; v=cv2.resize(f,(w//2,h//2),interpolation=cv2.INTER_AREA).astype(np.float32); b=cv2.GaussianBlur(v,(0,0),1.2); B,Gc,R=b[...,0],b[...,1],b[...,2]
+    chroma=b.max(2)-b.min(2); lum=0.114*B+0.587*Gc+0.299*R
+    m=((chroma>6)&((B-R>-2)|(lum>40))).astype(np.uint8); m[int(hz/2):]=0
+    n,lab,st,_=cv2.connectedComponentsWithStats(m,connectivity=4); keep=np.zeros(n,bool)
+    for k in range(1,n):
+        if st[k,cv2.CC_STAT_AREA]>1500 and st[k,cv2.CC_STAT_TOP]<0.27*(h//2): keep[k]=np.median(chroma[lab==k])>=10.5
+    m=keep[lab].astype(np.uint8)
+    inv=(1-m).astype(np.uint8); inv[int(hz/2):]=0; n2,lab2,st2,_=cv2.connectedComponentsWithStats(inv,connectivity=4)   # small holes wholly inside the sky (a thin grey cloud) are sky
+    for k in range(1,n2):
+        if st2[k,cv2.CC_STAT_AREA]<1200 and st2[k,cv2.CC_STAT_TOP]>0 and st2[k,cv2.CC_STAT_LEFT]>0 and st2[k,cv2.CC_STAT_LEFT]+st2[k,cv2.CC_STAT_WIDTH]<w//2:
+            ring=cv2.dilate((lab2==k).astype(np.uint8),np.ones((5,5),np.uint8)).astype(bool)&(lab2!=k)
+            if m[ring].mean()>0.9: m[lab2==k]=1
+    return m
+def people_level(f,sky):
+    """How bright the people and the ground are: the mean of everything in the lower part of the frame that is not sky and not a sunlit rim."""
+    h=f.shape[0]; l=0.114*f[...,0].astype(np.float32)+0.587*f[...,1]+0.299*f[...,2]; low=l[int(.56*h):]; return float(low[low<90].mean())
+def people_frame(f,sky,gain=1.5,seed=0):
+    """Everything that is not open sky (the people, the stones, the grass) is exposed up, the way a camera would if it were set for the
+    shadows: dark parts are multiplied by gain, brighter parts (the sunlit rims of hair, the lit grass) by less, so nothing burns out.
+    The sky, the sun and its glow are returned exactly as they were."""
+    if gain<=1.001: return f
+    h,w=f.shape[:2]; sk=cv2.GaussianBlur(cv2.resize(sky.astype(np.float32),(w,h),interpolation=cv2.INTER_LINEAR),(0,0),2.0)
+    wt=np.clip(1-2.2*sk,0,1)[...,None]                                                                      # the lift stops short of the sky: it never spills into it
+    v=f.astype(np.float32)/255.0; mx=v.max(2,keepdims=True)
+    g=1+(gain-1)*(1-step((mx-0.16)/0.5))                                                                   # full lift in the dark, easing off by mid-grey
+    out=v*g
+    rng=np.random.default_rng(seed); out=out+rng.normal(0,0.0022*(g-1),out.shape).astype(np.float32)        # a breath of grain where it was lifted, so the dark does not band
+    out=v+(out-v)*wt
+    return (np.clip(out,0,1)*255+0.5).astype(np.uint8)
+def people(amount=1.0,src=C+'/shot13_glow09.mp4',out=None):
+    """The people get brighter through the shot as the day comes (about one and a half times from first frame to last). amount=1 holds them
+    all the way through at the brightness they reach at the end; amount=0.5 goes half way. The end of the shot is not changed at all."""
+    out=out or C+f'/shot13_glow09_people{int(round(amount*100))}.mp4'; w,h=probe(src)
+    S=[]; M=[]; HZ=[]
+    for f in reader(src): HZ.append(horizon_of(f)); S.append(sky_of(f,HZ[-1])); M.append(people_level(f,S[-1]))
+    S=np.array(S,np.float32); r=3; kk=np.exp(-0.5*(np.arange(-r,r+1)/1.2)**2); kk/=kk.sum(); P=np.pad(S,((r,r),(0,0),(0,0)),mode='edge')
+    S=sum(kk[d]*P[d:d+len(S)] for d in range(2*r+1))                                                        # the sky's edge steadied over neighbouring frames
+    M=smooth(np.array(M,np.float32)[:,None],8)[:,0]; gain=1+amount*np.maximum(M[-12:].mean()/M-1,0)
+    print('horizon %d..%d; people level %.1f -> %.1f; lift x%.2f -> x%.2f'%(min(HZ),max(HZ),M[0],M[-1],gain[0],gain[-1]),flush=True)
+    ff=writer(out,w,h); n=0
+    for f in reader(src): ff.stdin.write(people_frame(f,S[n],float(gain[n]),n).tobytes()); n+=1
+    ff.stdin.close(); ff.wait(); print('wrote',out,n,'frames')
+
+# ---------- shot 12: the band of sun on the boy's face keeps growing ----------
+def band_mask(f):
+    """The sunlit skin, found the same way as in the film's own grade (assemble_n.py): warm and bright, on a small copy, softened."""
+    s=cv2.resize(f,(480,270),interpolation=cv2.INTER_AREA).astype(np.float32); r,b=s[...,2],s[...,0]
+    m=np.clip((r-b-22)/40,0,1)*np.clip((r-80)/60,0,1); m=cv2.GaussianBlur(m,(0,0),5)
+    return m
+def band_frame(f,T,extra=0.22,spill=0.20):
+    """The film's grade holds the sunlit skin back at first and lets it come up to full by 9.5 s; after that nothing changed. Here the same
+    happens, and then the light goes on growing to the end of the shot: the band ends brighter by `extra`, and a little warm light spreads
+    onto the skin beside it (`spill`), as it would with the sun climbing. Nothing else in the picture is touched."""
+    ms=band_mask(f); h,w=f.shape[:2]; up=lambda a: cv2.resize(a,(w,h),interpolation=cv2.INTER_LINEAR)[...,None]
+    m=up(ms); wide=up(np.clip(cv2.GaussianBlur(ms,(0,0),16)*2.2,0,1))                                      # the band, and the skin around it
+    v=f.astype(np.float32)/255.0; f1=float(np.clip((T-0.5)/9,0,1))**1.5; f2=float(step(np.float32((T-7.0)/8.0)))
+    lit=v*(f1+(1-f1)*np.array([0.30,0.24,0.22],np.float32))*(1+extra*f2)                                   # as in the film, then on past it
+    k=0.80; lit=np.where(lit>k,k+(1-k)*np.tanh((lit-k)/(1-k)),lit)                                         # bright skin rolls off, it does not burn out
+    out=v+(lit-v)*m
+    warm=np.array([0.55,0.95,1.25],np.float32); skin=step((v[...,2:3]-v[...,0:1]+0.01)/0.06)               # the spill only warms what is skin-coloured, not the blue behind
+    out=out*(1+spill*f2*f1*wide*(1-m)*skin*warm)
+    return (np.clip(out,0,1)*255+0.5).astype(np.uint8)
+def band(extra=0.22,src=C+'/shot12.mp4',out=None):
+    out=out or C+'/shot12_band2.mp4'; w,h=probe(src); ff=writer(out,1920,1080); n=0
+    for f in reader(src,'scale=1920:1080,fps=24'):
+        if n>=360: break
+        ff.stdin.write(band_frame(f,n/24.0,extra).tobytes()); n+=1
+    ff.stdin.close(); ff.wait(); print('wrote',out,n,'frames')
+
+if __name__=='__main__':
+    a=sys.argv[1:]; k=float(a[1]) if len(a)>1 else None
+    if a and a[0]=='dawn': dawn(k if k is not None else 0.5)
+    if a and a[0]=='people': people(k if k is not None else 1.0)
+    if a and a[0]=='band': band(k if k is not None else 0.22)
