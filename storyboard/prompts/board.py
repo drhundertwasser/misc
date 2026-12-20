@@ -20,7 +20,7 @@ SHOTS = [
  (2, '0:15',  18, 'Out the door',               'done', '', []),
  (3, '0:26',  30, 'The village sets off',       'done', '', []),
  (4, '0:39',  43, 'The boy walks',              'done', '', []),
- (5, '0:51',  54, 'His mother and sister',      'ok', 'No zoom: the camera stays behind the boy at the same distance.', [('How it starts', R+'/m10a.jpg'), ('How it ends (same camera, no zoom)', R+'/m11a.jpg')]),
+ (5, '0:51',  54, 'His mother and sister',      'working', 'The 10-second draft is being made. It will play here in a few minutes.', [('How it starts', R+'/m10a.jpg'), ('How it ends (same camera, no zoom)', R+'/m11a.jpg')]),
  (6, '1:01',  65, 'On his father\u2019s shoulders', 'done', 'Quiet walking sound is in.', []),
  (7, '1:14',  78, 'He senses it',               'done', '', []),
  (8, '1:25',  89, 'Black shapes',               'done', 'Wind in hair fixed.', []),
@@ -36,17 +36,17 @@ SHOTS = [
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 NEEDS = [
- (5,  'ok', 'His mother: no zoom now. Say yes to the 10-second draft ($0.49).'),
  (16, 'ok', 'His father: choose face A or B for the 10-second draft ($0.49).'),
 ]
 COMING = [
+ (5, 'His mother: the 10-second draft is being made.'),
 ]
 # what was finished since the user last answered (one line each, shown under the title)
 RECENT = ['Shot 13, the sunrise (version 9), is in the film.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
- 5:  [('you', 'that doesn\u2019t make much sense, is there a zoom in the middle? we don\u2019t want a zoom'),
-      ('claude', 'No zoom. The middle picture was only an enlargement of the last frame, so you could read her face; it is gone. The last picture is now the first picture with only her head turned to him: same camera, same distance, same size. The draft is told never to zoom or move closer.')],
+ 5:  [('you', 'Yes, run the draft, no zoom ($0.49).'),
+      ('claude', 'Running now: one 10-second draft, same framing from start to end, ending on look 3.')],
  16: [('you', 'nah, he looks bored. let\u2019s go back to the original framing with him in the center. basically keep the \u2018in the film\u2019 shot exactly the same, but use the newer slightly more narrow face of the father which is more consistent with the rest of the film.'),
       ('claude', 'Draft dropped. These are the film\u2019s own first frame with only the man changed. A: just the narrower face. B: the narrower face with the greyer hair and beard he has in the newer shots. The draft uses the words of the shot in the film: eyes on the lens, grave at first, then the faint smile growing to the end.')],
 }
@@ -54,7 +54,6 @@ POSTER = {5: 0.1, 13: 13.5, 14: 6.0, 16: 5.0}   # shot -> seconds into its clip 
 AFTER = {16: 14}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
- 5:  [('Yes, run the draft, no zoom ($0.49)', 'Yes, run the 10-second draft of the mother shot (shot 5), same framing from start to end with no zoom, ending on look 3, on Kling 4.5 Preview, $0.49.')],
  16: [('Yes, run the draft with face A ($0.49)', 'Yes, run the 10-second draft of the father shot (shot 16), the film\u2019s framing with face A, on Kling 4.5 Preview, $0.49.'),
       ('Yes, run the draft with face B ($0.49)', 'Yes, run the 10-second draft of the father shot (shot 16), the film\u2019s framing with face B, on Kling 4.5 Preview, $0.49.')],
 }
