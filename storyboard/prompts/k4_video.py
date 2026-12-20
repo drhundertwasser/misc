@@ -224,6 +224,19 @@ MTURNROUND="she slows half a step and turns round toward her son, so that we see
 MTURNHEAD="she turns only her head, back over her shoulder, and looks down for her son."
 STYLENIGHT=(" STYLE: raw hand-held documentary footage on grainy 16mm film, one single continuous unbroken take with no cut. Real-time natural motion, no slow motion. Neolithic Britain 2500 BC, deep night, lit only by torches: hard warm orange light, black shadows, stars, sparks and thin woodsmoke blown sideways. "
             "People are weathered, grave and unsmiling. No visible breath or vapour. Nothing modern. SOUND: natural only: wind, a crackling torch, soft footsteps in wet grass. No music, no voices, no speech, no text.")
+# The last shot once more. The user: "he looks bored. let's go back to the original framing with him in the center. basically keep the 'in the film' shot exactly the same, but use the newer
+# slightly more narrow face of the father which is more consistent with the rest of the film". So: the recipe of the shot in the film (first frame + the same words), where the first frame is the
+# film's own first frame with only the face changed (stills/r8/n16a.jpg or n16b.jpg). The smile's timing, which the film gets by retiming its clip, is written into the words instead.
+FATHERG=("0 to 10 seconds, one continuous shot, exactly the framing of @image_1: a held close-up of the father's face in the centre of the frame, lit by the first low sunlight. He looks straight into the camera lens for the whole shot. "
+         "Behind him, out of focus, the people keep both arms raised high toward the sun for the entire shot; their raised arms sway very slightly and never come down. The father does not raise his arms. "
+         "His mouth stays closed for the entire shot: he never opens his lips, never speaks, never shows teeth. "
+         "0 TO 3 SECONDS: he is grave and deeply moved, his eyes alive and shining; he breathes; the wind stirs his hair. "
+         "3 TO 10 SECONDS: very slowly and evenly, the corners of his mouth lift and the lines around his eyes soften into a faint, closed-mouth smile of quiet joy and hope that grows gently until the last frame. "
+         "Smoke drifts behind him. His face stays exactly the face in @image_1 from the first frame to the last: the same lean, narrow face, the same eyes, nose, hair and beard. The camera is almost still: hand-held, breathing, never locked off, never moving closer.")
+STYLEFATHER=STYLEFAM.replace('People are weathered, grave and unsmiling, in awe of their gods.','People are weathered and grave, in awe of their gods; only the father looks at the camera.')
+# The mother shot with NO ZOOM (the user: "is there a zoom in the middle? we don't want a zoom"): the last picture (m11a) is the first picture (m10a) with only her head turned, so the camera, her size and the boy's shoulder are identical at both ends.
+MTURNBACK="without stopping, she turns her head and shoulders back toward her son, so that we see her face in three-quarter view over her shoulder."
+NOZOOM=" The camera NEVER zooms and NEVER moves closer to her: it keeps exactly the same distance behind the boy, and she is exactly the same size and in the same place in the frame in the last frame as in the first."
 J={
 # cheap draft of the mother shot, 10 seconds like the shot in the film
 'motherD10d':dict(out='shot05_k45_draftD',dur=10,draft=True,start=B+'/stills/r8/m6d.jpg',p=MOTHERPOV2,style=STYLENIGHT),
@@ -236,6 +249,11 @@ J={
 'motherK4':dict(out='shot05_k45_draftK4',dur=10,draft=True,start=B+'/stills/r8/m10a.jpg',end=B+'/stills/r8/m10j.jpg',p=MBACK(MTURNHEAD,"over her shoulder her eyes are warm and steady on him, her head a little inclined toward him, the corners of her closed mouth just lifted.")+PINS,style=STYLENIGHT),
 'motherH10d':dict(out='shot05_k45_draftH',dur=10,draft=True,start=B+'/stills/r8/m9a.jpg',p=MOTHERPOV3H,style=STYLENIGHT),
 # cheap draft of the family shot, 12 seconds like the shot in the film
+# the film's own framing with the narrower face: A = only the face changed (n16b); B = his greyer hair and beard of the newer shots too (n16a). First frame only, as the shot in the film was made.
+'fatherA10d':dict(out='shot16_k45_draftA2',dur=10,draft=True,start=B+'/stills/r8/n16b.jpg',p=FATHERG,style=STYLEFATHER),
+'fatherB10d':dict(out='shot16_k45_draftB2',dur=10,draft=True,start=B+'/stills/r8/n16a.jpg',p=FATHERG,style=STYLEFATHER),
+# the mother shot ending on look 3, with the same framing at both ends (no zoom)
+'motherL3':dict(out='shot05_k45_draftL3',dur=10,draft=True,start=B+'/stills/r8/m10a.jpg',end=B+'/stills/r8/m11a.jpg',p=MBACK(MTURNBACK,"her eyes are bright on him with deep, quiet encouragement and pride, and the corners of her closed mouth lift in a small, loving smile.")+NOZOOM+PINS,style=STYLENIGHT.replace('People are weathered, grave and unsmiling.','People are weathered and grave.')),
 'fatherF10d':dict(out='shot16_k45_draftF',dur=10,draft=True,start=B+'/stills/r8/l7c.jpg',end=B+'/stills/r8/l8e.jpg',p=FATHERD,style=STYLEFAM.replace('low warm sunlight from the left','the low warm sun directly behind the camera').replace('Everyone','The father').replace('People are weathered, grave and unsmiling, in awe of their gods.','People are weathered and grave, in awe of their gods.')),
 'father10d':dict(out='shot16_k45_draft',dur=10,draft=True,start=B+'/stills/r8/l6.jpg',p=FATHERC,style=STYLEFAM.replace('Everyone','The father').replace('People are weathered, grave and unsmiling, in awe of their gods.','People are weathered and grave, in awe of their gods.')),
 'family12d':dict(out='shot14_k45_draft',dur=12,draft=True,start=B+'/stills/r8/f2.jpg',p=FAMILY,style=STYLEFAM),
