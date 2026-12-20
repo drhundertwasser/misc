@@ -33,18 +33,32 @@ def sphere():
     col = (lam**0.8)[..., None]*sun*0.95+sky*0.22
     img = np.where(inside[..., None], col, np.array([0.10, 0.12, 0.17]))
     Image.fromarray((np.clip(img, 0, 1)**(1/2.2)*255).astype(np.uint8)).save(SPHERE); print('wrote', SPHERE)
+S = '/tmp/claude-0/s/493982551386/scratchpad'
+def prep(res):
+    # the take as it sits in the film (1920x1080, 24 fps), made smaller for a low-resolution test so that the upload is small
+    import subprocess
+    size = {'480P': '960:540', '768P': '1366:768'}.get(res, '1920:1080'); out = f'{S}/shot16_relight_in_{res.lower()}.mp4'
+    if not os.path.exists(out):
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', TAKE, '-vf', f'scale=1920:-2,crop=1920:1080,scale={size}:flags=lanczos,fps=24,setsar=1',
+                        '-c:v', 'libx264', '-crf', '15', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-c:a', 'copy', out], check=True)
+    return out
 def video(res):
-    # PAID. Run only after the user has said yes to this exact render and price.
-    out = f'{B}/clips/kling_l/shot16_front_{res.lower()}.mp4'
+    # PAID. Run only after the user has said yes to this exact render and price. Never pays twice: a job already sent is picked up again from its saved ticket.
+    out = f'{B}/clips/kling_l/shot16_front_{res.lower()}.mp4'; ticket = f'{S}/shot16_front_{res.lower()}.queue.json'
     if os.path.exists(out): print('already made', out); return
     if not os.path.exists(SPHERE): sphere()
-    q = call('https://queue.fal.run/minimax/h3-max/relight', {'video_url': data(TAKE, 'video/mp4'), 'reference_image_url': data(SPHERE, 'image/png'), 'resolution': res, 'aspect_ratio': '16:9'})
-    json.dump(q, open(f'/tmp/claude-0/s/493982551386/scratchpad/shot16_front_{res.lower()}.queue.json', 'w')); print('submitted', q.get('request_id'), flush=True)
+    if os.path.exists(ticket): q = json.load(open(ticket)); print('picking up', q.get('request_id'), flush=True)
+    else:
+        src = prep(res); print('sending', src, os.path.getsize(src), 'bytes', flush=True)
+        q = call('https://queue.fal.run/minimax/h3-max/relight', {'video_url': data(src, 'video/mp4'), 'reference_image_url': data(SPHERE, 'image/png'), 'resolution': res, 'aspect_ratio': '16:9'})
+        json.dump(q, open(ticket, 'w')); print('submitted', q.get('request_id'), flush=True)
     while True:
-        time.sleep(8); s = call(q['status_url'])
+        try: s = call(q['status_url'])
+        except Exception as e: print('status check failed, trying again:', str(e)[:120], flush=True); time.sleep(10); continue
         if s.get('status') == 'COMPLETED': break
         if s.get('status') not in ('IN_QUEUE', 'IN_PROGRESS'): raise SystemExit('failed: '+json.dumps(s)[:400])
-    r = call(q['response_url']); urllib.request.urlretrieve(r['video']['url'], out); print('done', out)
+        time.sleep(8)
+    r = call(q['response_url']); json.dump(r, open(ticket.replace('.queue.json', '.result.json'), 'w')); urllib.request.urlretrieve(r['video']['url'], out); print('done', out)
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['stills']: stills()
