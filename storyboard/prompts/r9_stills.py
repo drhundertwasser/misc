@@ -62,6 +62,9 @@ MOONSK={
  'j':"It comes from high behind the camera, on the right: it lies softly on the backs of the people (their hair, shoulders and the folds of their hide clothes) and on the faces of the standing stones that look toward the camera, a little more on the right side of each than on the left, so that each person and each stone looks round and solid.",
 }
 GAP15=" The gap between the two uprights of the great arch is a broad doorway of sky, about as wide as one of the uprights, exactly as drawn: keep the uprights exactly as wide as drawn and the gap exactly as wide as drawn. The sun is low in the gap."
+DOWN15=("Keep this photograph exactly, pixel for pixel: the same stones in the same places and at the same size, the same low sun in the same place, the same sky, smoke and light, the same crowd seen from behind, every person in the same place and at the same size, the same framing, colours and film grain. "
+        "Change ONLY the people's arms: every person now stands still with both arms hanging down at their sides, hands low by their hips. Nobody raises an arm or a hand; there is no hand or arm anywhere above shoulder height, including at the edges of the frame and in the foreground. "
+        "Their heads are tipped up toward the light. Where a raised arm used to hide the sky, the stones or the people beyond, show what was behind it. Nothing else changes.")
 J={**{k:(MREFS,MWHO+v+MEND) for k,v in M5.items()},
  # picture B as the first frame of a draft: the bundle of sticks and the flame at the bottom edge taken out, so no torch is near the lens (torches near the lens went wrong in every earlier draft of this shot)
  'm5b2':([R+'/m5b.jpg'],"Keep this photograph exactly: the same woman on the left in profile with the same face and expression, the same sleeping blond child on her back, the same boy on the right in profile with the same face, her two hands tying the cord at his throat in exactly the same place, "
@@ -87,6 +90,8 @@ J={**{k:(MREFS,MWHO+v+MEND) for k,v in M5.items()},
  # shot 13 (the user: "the people and stones in shadow feel so flat ... just a hint (very very subtle) [of moonlight] might help give some shape to the dark people? Show me a range of variations")
  **{'n13'+k:([R+'/ref_sunrise13_mid.jpg',R+'/ref_moon9.jpg'],MOON13.format(v)) for k,v in MOONS.items()},     # a to f: far too strong, and they redrew the picture (not shown)
  **{'n13'+k:([R+'/ref_sunrise13_mid.jpg'],MOON13K.format(v)) for k,v in MOONSK.items()},     # g to j: from the exact frame, kept pixel for pixel, only the light added
+ # shot 15, a first frame for a draft of each picture: the same picture with every arm down (in the film the arms rise during the first seconds and then stay up)
+ **{f't15{k}_down':([R+f'/t15{k}.jpg'],DOWN15) for k in 'abd'},
  't15a':([R8+'/layout_hands15p14.jpg',R8+'/shot15_frame_late.jpg'],L15("only about three times","reach a third of the way up it")),
  't15b':([R8+'/layout_hands15p17.jpg',R8+'/shot15_frame_late.jpg'],L15("only about two and a half times","reach nearly half way up it")),
 }
@@ -98,6 +103,13 @@ def run(n):
             urllib.request.urlretrieve(r['images'][0]['url'],f'{R}/{n}.jpg'); return n,'ok'
         except Exception as e: err=str(e)[:200]
     return n,'ERR '+err
+def starts15(zoom=1.06):
+    # first frames for the shot 15 drafts: each arms-down picture, 6 percent closer, so that the shot eases back a little as the arms rise (as it does in the film)
+    from PIL import Image
+    for k in 'abd':
+        im=Image.open(f'{R}/t15{k}_down.jpg').convert('RGB'); w,h=im.size; cw,ch=round(w/zoom/2)*2,round(h/zoom/2)*2
+        im.crop(((w-cw)//2,(h-ch)//2,(w+cw)//2,(h+ch)//2)).resize((w,h),Image.LANCZOS).save(f'{R}/t15{k}_start.jpg',quality=95); print(f't15{k}_start ok')
 if __name__=='__main__':
+    if sys.argv[1:]==['starts15']: starts15(); sys.exit()
     with ThreadPoolExecutor(8) as ex:
         for n,s in ex.map(run,sys.argv[1:] or list(J)): print(n,s,flush=True)

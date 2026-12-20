@@ -6,6 +6,7 @@
   python3 prompts/r9_grades.py band [0.22]    shot 12, light in his eyes: the band goes on brightening to the end (superseded by spread)
   python3 prompts/r9_grades.py spread [0.85]  shot 12, light in his eyes: the band of sun spreads across the whole face
   python3 prompts/r9_grades.py moon           shot 13, sunrise: nine stills with a hint of moonlight on the people and stones (to choose the look)
+  python3 prompts/r9_grades.py moonmove h16   shot 13, sunrise: the chosen moonlight on the whole moving shot (look g, h or i; strength 08, 16 or 30)
 """
 import subprocess, sys, numpy as np, cv2
 B='/home/user/misc/storyboard'; C=B+'/clips/kling_l'
@@ -229,10 +230,75 @@ def moon(t=7.0):
             o=(srgb(rl+k*D)*255+0.5).astype(np.uint8); cv2.imwrite(f'{R}/moon13_{look}{int(round(k*100)):02d}.jpg',o,[cv2.IMWRITE_JPEG_QUALITY,95])
             d=o.astype(np.float32)-ref; print(look,k,'change outside the sky %+.2f levels, in the sky %+.3f'%(d[sky<0.5].mean(),d[sky>=0.5].mean()))
 
+# ---- shot 13, the moonlight on the MOVING shot. The light from the 7-second still is carried onto every frame in two layers:
+# the stones and the grass follow the camera's slow push (one motion per frame); the people follow the camera and their own sway
+# (flow measured inside the people outline on a brightened view, smoothed in space and time). People hide the stone light behind them.
+MV_REF=168; MV_DATA=B+'/stills/r9/shot13_moon_data.npz'; MV_PEOPLE=B+'/stills/r9/moon13_people.png'      # the camera's motion on every frame; the people outline on the 7-second frame
+MV_CACHE='/tmp/claude-0/s/493982551386/scratchpad/r9c/fp.npy'                                              # the people's sway: worked out again when this file is missing (about two minutes)
+def mv_lift(f): return cv2.GaussianBlur(np.sqrt(cv2.cvtColor(f,cv2.COLOR_BGR2GRAY).astype(np.float32)/255.0),(0,0),2.0)
+def mv_camera(fr):
+    """One affine per frame, from the reference frame to that frame, measured on outlines and smoothed over time."""
+    import os
+    if os.path.exists(MV_DATA): return np.load(MV_DATA)['motion']
+    N=len(fr); re=moon_edges(fr[MV_REF]); Ms=[None]*N; Ms[MV_REF]=np.eye(2,3,dtype=np.float32)
+    for rng in (range(MV_REF+1,N),range(MV_REF-1,-1,-1)):
+        M=np.eye(2,3,dtype=np.float32)
+        for n in rng:
+            try: _,M=cv2.findTransformECC(re,moon_edges(fr[n]),M.copy(),cv2.MOTION_AFFINE,(cv2.TERM_CRITERIA_EPS|cv2.TERM_CRITERIA_COUNT,100,1e-6),None,5)
+            except cv2.error: pass
+            Ms[n]=M.copy()
+    Ms=smooth(np.stack(Ms).reshape(N,6),2.0).reshape(N,2,3).astype(np.float32); np.savez_compressed(MV_DATA,motion=Ms); return Ms
+def mv_sway(fr,Ms,Mb):
+    """The people's own movement on every frame (quarter size, in full-size pixels), after the camera's motion is taken out."""
+    import os
+    if os.path.exists(MV_CACHE): return np.load(MV_CACHE).astype(np.float32)
+    N=len(fr); ref=fr[MV_REF]; g=mv_lift(ref); la8=(g*255).astype(np.uint8); dis=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+    rel=np.clip(cv2.GaussianBlur(np.hypot(cv2.Sobel(g,cv2.CV_32F,1,0,ksize=3),cv2.Sobel(g,cv2.CV_32F,0,1,ksize=3)),(0,0),3)/0.02,0.02,1.0)     # trust the flow where the picture has something to hold on to
+    W=(Mb*rel).astype(np.float32); Wb=cv2.GaussianBlur(W,(0,0),30.0)+1e-6; FP=np.zeros((N,270,480,2),np.float32)
+    for n in range(N):
+        if n==MV_REF: continue
+        back=cv2.warpAffine(fr[n],Ms[n],(1920,1080),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE)
+        fl=dis.calc(la8,(mv_lift(back)*255).astype(np.uint8),None)
+        FP[n]=cv2.resize(cv2.GaussianBlur(fl*W[...,None],(0,0),30.0)/Wb[...,None],(480,270),interpolation=cv2.INTER_AREA)
+    kk=np.exp(-0.5*(np.arange(-6,7)/2.0)**2); kk/=kk.sum(); P=np.pad(FP,((6,6),(0,0),(0,0),(0,0)),mode='edge'); FP=sum(kk[i]*P[i:i+N] for i in range(13)).astype(np.float32)
+    os.makedirs(os.path.dirname(MV_CACHE),exist_ok=True); np.save(MV_CACHE,FP.astype(np.float16)); return FP
+def mv_fill(D,keep):
+    """Carry the stone and grass light in under the people, so that there is light where a person moves aside."""
+    out=D*keep[...,None]; have=keep.copy()
+    for sig in (6,15,40,100):
+        num=cv2.GaussianBlur(out,(0,0),sig); den=cv2.GaussianBlur(have,(0,0),sig); f=num/np.maximum(den,1e-4)[...,None]
+        need=(have<0.999)&(den>0.05); out[need]=f[need]; have=np.where(need,1.0,have).astype(np.float32)
+    return out
+def moonmove(picks,small=None):
+    """picks: names like 'h16' (look, then strength in hundredths). Full size -> clips/kling_l/shot13_moon_<pick>.mp4; with small=<folder>, 854x480 copies for the board go there instead."""
+    R=B+'/stills/r9'; fr=[moon_to_film(f) for f in reader(C+'/shot13_glow09.mp4')][:360]; N=len(fr); ref=fr[MV_REF]
+    sky0=cv2.resize(sky_of(ref,horizon_of(ref)).astype(np.float32),(1920,1080),interpolation=cv2.INTER_LINEAR)
+    Mb=(cv2.imread(MV_PEOPLE,cv2.IMREAD_GRAYSCALE)>127).astype(np.float32); Mp=cv2.GaussianBlur(Mb,(0,0),2.0)
+    Ms=mv_camera(fr); FP=mv_sway(fr,Ms,Mb); keep=(1-cv2.dilate(Mb,np.ones((5,5),np.uint8))).astype(np.float32); L={}
+    for look in sorted({p[0] for p in picks}):
+        D=moon_light(ref,cv2.imread(f'{R}/n13{look}.jpg'),sky0); L[look]=(D,mv_fill(D,keep))
+    def out(p):
+        if not small: return writer(f'{C}/shot13_moon_{p}.mp4',1920,1080)
+        return subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s','1920x1080','-r','24','-i','-','-vf','scale=854:480:out_color_matrix=bt709:out_range=tv:flags='+ACC,
+            '-c:v','libx264','-crf','24','-preset','slow','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv','-movflags','+faststart',f'{small}/moon_{p}.mp4'],stdin=subprocess.PIPE)
+    ws={p:out(p) for p in picks}; yy,xx=np.mgrid[0:1080,0:1920].astype(np.float32); BR=cv2.BORDER_REFLECT_101
+    for n in range(N):
+        Ai=cv2.invertAffineTransform(Ms[n]); rx=Ai[0,0]*xx+Ai[0,1]*yy+Ai[0,2]; ry=Ai[1,0]*xx+Ai[1,1]*yy+Ai[1,2]          # from frame n back to the reference frame, by the camera alone
+        f2=cv2.resize(FP[n],(1920,1080),interpolation=cv2.INTER_LINEAR)
+        px=rx-cv2.remap(f2[...,0],rx,ry,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); py=ry-cv2.remap(f2[...,1],rx,ry,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)   # the same, for a point on a person
+        mp_n=cv2.remap(Mp,px,py,cv2.INTER_LINEAR,borderMode=BR)[...,None]                                                  # where the people are on this frame
+        skyn=cv2.resize(sky_of(fr[n],horizon_of(fr[n])).astype(np.float32),(1920,1080),interpolation=cv2.INTER_LINEAR); wt=np.clip(1-2.2*cv2.GaussianBlur(skyn,(0,0),2.0),0,1)[...,None]
+        base=lin(fr[n].astype(np.float32)/255.0); light={look:(cv2.remap(D,px,py,cv2.INTER_LINEAR,borderMode=BR)*mp_n+cv2.remap(Dbg,rx,ry,cv2.INTER_LINEAR,borderMode=BR)*(1-mp_n))*wt for look,(D,Dbg) in L.items()}
+        for p,w in ws.items(): w.stdin.write((srgb(base+int(p[1:])/100.0*light[p[0]])*255+0.5).astype(np.uint8).tobytes())
+    for w in ws.values(): w.stdin.close(); w.wait()
+    print('wrote',list(ws))
+
 if __name__=='__main__':
-    a=sys.argv[1:]; k=float(a[1]) if len(a)>1 else None
+    a=sys.argv[1:]; k=float(a[1]) if len(a)>1 and a[0]!='moonmove' else None
     if a and a[0]=='dawn': dawn(k if k is not None else 0.5)
     if a and a[0]=='people': people(k if k is not None else 1.0)
     if a and a[0]=='band': band(k if k is not None else 0.22)
     if a and a[0]=='spread': spread(k if k is not None else 0.85)
     if a and a[0]=='moon': moon()
+    if a and a[0]=='moonmove':     # moonmove h16 g08 ...  (add small=<folder> for board-size copies)
+        sm=[x[6:] for x in a[1:] if x.startswith('small=')]; moonmove([x for x in a[1:] if not x.startswith('small=')],small=sm[0] if sm else None)

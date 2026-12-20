@@ -7,7 +7,7 @@ Edit SHOTS and NEEDS below whenever something changes, run this again, and repub
 The board is the artifact with slug c9949bf4-705d-451d-bf36-cb22c5dd595f (republish everything in status/ to it).
 The artifact declares the 'comments' capability: a button on a card sends its sentence to Claude as a comment, which wakes the chat.
 """
-import os, subprocess, html
+import shutil, os, subprocess, html
 from PIL import Image
 B = '/home/user/misc/storyboard'; OUT = B+'/status'; os.makedirs(OUT+'/img', exist_ok=True)
 FILM = B+'/First_Light.mp4'; R = B+'/stills/r8'; R9 = B+'/stills/r9'; CL = B+'/clips/kling_l'
@@ -29,10 +29,9 @@ SHOTS = [
  (10,'1:56', 120, 'Cold stone',                 'done', '', []),
  (11,'2:06', 131, 'Father points',              'done', 'Dawn light at half brightness is in.', []),
  (12,'2:19', 153.5, 'Light in his eyes',        'check', 'The band of sun now spreads across his whole face, temple to temple, and at the end the hair beside it catches the light. His eyes are the film\u2019s own. Nothing else in the picture changed.', [('New: the band spreads across his face', CL+'/shot12_spread.mp4')]),
- (13,'2:34', 155, 'Sunrise',                    'pick', 'Stills of one frame, 7 seconds in, to choose the look: three kinds of moonlight, each at three strengths. Only the people, the stones and the grass get the light; the sky and the dawn are untouched. Open one large and flip with the arrow keys. Once you pick, I put it on the moving shot and show you before it goes in the film.',
-     [('The film as it is', R9+'/moon13_now.jpg')]+[(f'{3*a+b+1}: {look}, {how}', R9+f'/moon13_{k}{s}.jpg') for a, (k, look) in enumerate([('g', 'edge light from the left'), ('h', 'soft, from behind us'), ('i', 'from above')]) for b, (s, how) in enumerate([('08', 'barely there'), ('16', 'a hint'), ('30', 'a little more')])]),
+ (13,'2:34', 155, 'Sunrise',                    'pick', 'Nine moonlight options, now on the moving shot: three kinds of light, each at three strengths. Press Play on any; Previous and Next (or the arrow keys) swap options at the same moment in the shot. The light is added in code and follows the camera and the people. Only the people, the stones and the grass get it; the sky and the dawn are untouched. Look hardest at the first seconds and at the man on the right, where it has the most to do.', []),
  (14,'2:49', 173, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
- (15,'3:01', 187, 'Hands raised',              'pick', 'C is B with the gap between the uprights as wide as it is in the film now. Pick one for a draft.',
+ (15,'3:01', 187, 'Hands raised',              'pick', 'C is B with the gap between the uprights as wide as it is in the film now. Pick one for a draft: the arms start down, rise in the first seconds and stay up, as in the film.',
      [('A: the great arch three times a person', R9+'/t15a.jpg'), ('B: two and a half times a person', R9+'/t15b.jpg'), ('C: B with the gap as wide as in the film', R9+'/t15d.jpg')]),
  (16,'3:16', 200, 'His father',                 'done', 'New take is in (20 Dec): draft 4\u2019s movement and smile on the film\u2019s side-lit picture, steadied, the light growing.', []),
  (17,'3:26', 211, 'End card',                   'done', 'Credits updated (20 Dec): Kling 3.0, 4.0 & 4.5 Preview.', []),
@@ -42,7 +41,7 @@ SHOTS = [
 NEEDS = [
  (5,  'pick',  'His mother: storyboards for B and D. Run a draft of one or both ($0.49 each)?'),
  (12, 'check', 'Light in his eyes: the band now spreads across his face. Put it in the film?'),
- (13, 'pick',  'Sunrise: nine moonlight stills, from barely there up. Pick one, or keep the film as it is.'),
+ (13, 'pick',  'Sunrise: nine moonlight options, now playing on the moving shot. Put one in the film, or keep the film as it is.'),
  (15, 'pick',  'Hands raised: A, B or C (B with the film\u2019s wide gap) for a draft ($0.74).'),
 ]
 COMING = [
@@ -55,23 +54,24 @@ RECENT = []
 LOG = {
  5:  [('you', 'Show me a storyboard that begins with the end of the shot before and ends with the start of the shot that follows, so we can see how this will work.'), ('claude', 'Below, for B and for D: one sheet each, and the same in time. My read: both ask us to accept that the walk stops. D carries her hidden fear; B is the warmer of the two.')],
  12: [('you', 'The band of light should spread to cover the width of their face.'), ('claude', 'Done. It opens outward from the middle and reaches both temples by the end. Play it below.')],
- 13: [('you', 'The people and stones in shadow feel so flat. Just a hint (very very subtle) of moonlight might help give some shape to the dark people? Show me a range of variations.'), ('claude', 'Nine stills below, 1 to 9. The first tries were far too strong, so these take only the added light and dial it down.')],
+ 13: [('you', 'The people and stones in shadow feel so flat. Just a hint (very very subtle) of moonlight might help give some shape to the dark people? Show me a range of variations.'), ('claude', 'Nine below, 1 to 9, each as a still and as the whole moving shot. No model re-rendered the shot: the film\u2019s own footage is underneath, with only the light added.')],
  15: [('you', 'Show me B but with the gap as wide as what is in the film now.'), ('claude', 'That is C below.')],
 }
 POSTER = {5: 4.5, 12: 14.5}   # shot -> seconds into its clip for the still shown before it plays
-FILMCLIP = {5: (51.0, 10.0), 12: (139.0, 15.0), 13: (154.0, 15.0), 15: (181.0, 15.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
+FILMCLIP = {5: (51.0, 10.0), 12: (139.0, 15.0), 15: (181.0, 15.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
 AFTER = {}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
  5:  [('Run both drafts, $0.98', 'Yes, run two 10-second drafts of the mother shot (shot 5), one from picture B (she kneels and ties his tunic) and one from picture D (she holds him and her fear shows), on Kling 4.5 Preview, $0.98 in all.'), ('Run B only, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) from picture B (she kneels and ties his tunic), on Kling 4.5 Preview, $0.49.'), ('Run D only, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) from picture D (she holds him and her fear shows), on Kling 4.5 Preview, $0.49.')],
  12: [('Put it in the film', 'Shot 12, light in his eyes: put the version with the band of sun spreading across his whole face in the film.'), ('Keep the film as it is', 'Shot 12, light in his eyes: keep the shot as it is in the film.')],
- 13: [('Pick 1', 'Shot 13, sunrise: I pick moonlight 1 (edge light from the left, barely there).'), ('Pick 2', 'Shot 13, sunrise: I pick moonlight 2 (edge light from the left, a hint).'), ('Pick 3', 'Shot 13, sunrise: I pick moonlight 3 (edge light from the left, a little more).'), ('Pick 4', 'Shot 13, sunrise: I pick moonlight 4 (soft from behind us, barely there).'), ('Pick 5', 'Shot 13, sunrise: I pick moonlight 5 (soft from behind us, a hint).'), ('Pick 6', 'Shot 13, sunrise: I pick moonlight 6 (soft from behind us, a little more).'), ('Pick 7', 'Shot 13, sunrise: I pick moonlight 7 (from above, barely there).'), ('Pick 8', 'Shot 13, sunrise: I pick moonlight 8 (from above, a hint).'), ('Pick 9', 'Shot 13, sunrise: I pick moonlight 9 (from above, a little more).'), ('Keep the film as it is', 'Shot 13, sunrise: no moonlight, keep the shot as it is in the film.')],
  15: [('A: run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the hands-raised shot (shot 15) from picture A (the great arch three times the height of a person), on Kling 4.5 Preview, $0.74.'), ('B: run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the hands-raised shot (shot 15) from picture B (the great arch two and a half times the height of a person), on Kling 4.5 Preview, $0.74.'), ('C: run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the hands-raised shot (shot 15) from picture C (picture B with the gap between the uprights as wide as in the film), on Kling 4.5 Preview, $0.74.')],
 }
-# the sunrise versions to choose from. Names come from the script that makes them.
-GLOWSHOW = []; GLOWFULL = B+'/clips/kling_l/shot13_glow{:02d}.mp4'      # the versions on the card now, and where their full-quality clips are
-def glow_names():
-    ns = {}; exec(open(B+'/prompts/r8_sunglow.py').read().split("if __name__ != '__main__'")[0], ns); return {n: v[0] for n, v in ns['GLOWS'].items()}
+# versions of a shot to choose from, each with a still, a small moving copy and a button: shot -> [(number or '', name, still, small clip, what the button says, the exact answer it sends)]
+# Shot 13: the moonlight laid on the whole moving shot in code (prompts/r9_grades.py moonmove). The small clips are made in the session scratch folder and copied to the board.
+MOONSMALL = '/tmp/claude-0/s/493982551386/scratchpad/r9c/small'
+TILES = {13: [('', 'The film as it is', R9+'/moon13_now.jpg', MOONSMALL+'/moon_h00.mp4', 'Keep the film as it is', 'Shot 13, sunrise: no moonlight, keep the shot as it is in the film.')]
+            +[(str(3*a+b+1), f'{look}, {how}', R9+f'/moon13_{k}{st}.jpg', MOONSMALL+f'/moon_{k}{st}.mp4', f'Put {3*a+b+1} in the film', f'Shot 13, sunrise: put moonlight {3*a+b+1} ({look}, {how}) in the film.')
+              for a, (k, look) in enumerate([('g', 'edge light from the left'), ('h', 'soft from behind us'), ('i', 'from above')]) for b, (st, how) in enumerate([('08', 'barely there'), ('16', 'a hint'), ('30', 'a little more')])]}
 LABEL = {'done': 'Done', 'working': 'Claude is on it', 'pick': 'Your pick', 'ok': 'Needs your yes', 'check': 'Please check'}
 
 # pictures shown as a close-up on the board: the part to show (the large view shows the same part)
@@ -151,20 +151,17 @@ for n, tc, sec, title, state, note, extra in SHOTS:
     log = ''
     if n in LOG:
         log = '<div class="log">'+''.join(f'<p class="{w}"><b>{"You" if w == "you" else "Claude"}</b>{e(t)}</p>' for w, t in LOG[n])+'</div>'
-    if n == 13 and state == 'pick' and GLOWSHOW:   # the sunrise versions still in the running: a tile each, with the full shot to play and a button that puts it in the film
-        os.makedirs(OUT+'/vid', exist_ok=True); tiles = ''; names = glow_names()
-        for g in GLOWSHOW:
-            name = names[g]; src = GLOWFULL.format(g); v = f'vid/s13_{g:02d}.mp4'; im = f'img/s13_o{g:02d}.jpg'
-            if not os.path.exists(OUT+'/'+v) or os.path.getmtime(OUT+'/'+v) < os.path.getmtime(src):
-                subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-an', '-vf', 'scale=854:-2', '-c:v', 'libx264', '-crf', '25', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', OUT+'/'+v], check=True)
-            os.makedirs(OUT+'/img/big', exist_ok=True)
-            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-sseof', '-0.2', '-i', src, '-frames:v', '1', '-update', '1', '-vf', 'scale=1280:720', '-q:v', '4', OUT+'/'+full(im)], check=True)
-            Image.open(OUT+'/'+full(im)).convert('RGB').resize(SMALL, Image.LANCZOS).save(OUT+'/'+im, quality=SMALLQ, optimize=True, progressive=True)
-            say = f'Shot 13, sunrise: put version {g} ({name}) in the film.'
-            tiles += (f'<div class="opt"><button class="zoom" type="button" data-cap="{g}: {e(name)}, the last frame" aria-label="Enlarge: version {g}, the last frame"><img src="{im}" data-full="{full(im)}" alt="Sunrise version {g}: {e(name)}. The last frame of the shot." width="640" height="360" loading="lazy" decoding="async"></button>'
-                      f'<div class="row"><span class="name"><b>{g}</b>{e(name)}</span><button class="play" type="button" data-vid="{v}" data-name="{g}: {e(name)}" aria-label="Play version {g}: {e(name)}">&#9654; Play</button>'
-                      f'<button class="act alt mini" type="button" data-say="{e(say)}" aria-label="Put version {g} in the film: {e(name)}">Put {g} in the film</button></div></div>')
-        acts = f'<div class="acts opts{" few" if len(GLOWSHOW) < 4 else ""}">{tiles}<p class="sent" role="status" aria-live="polite"></p></div>'
+    if n in TILES:   # versions of the shot to choose from: a tile each, with its still to open large, the moving version to play, and its button
+        os.makedirs(OUT+'/vid', exist_ok=True); tiles = ''
+        for k, (tn, tname, tstill, tsrc, tlab, tsay) in enumerate(TILES[n]):
+            v = f'vid/s{n:02d}_t{k}.mp4'; im = thumb(tstill, f's{n:02d}_t{k}')
+            if os.path.exists(tsrc) and (not os.path.exists(OUT+'/'+v) or os.path.getmtime(OUT+'/'+v) < os.path.getmtime(tsrc)): shutil.copyfile(tsrc, OUT+'/'+v)   # already board size
+            assert os.path.exists(OUT+'/'+v), v
+            tag = f'{tn}: {tname}' if tn else tname
+            tiles += (f'<div class="opt{"" if tn else " first"}"><button class="zoom" type="button" data-cap="{e(tag)}" aria-label="Enlarge: {e(tag)}"><img src="{im}" data-full="{full(im)}" alt="{e(title)}: {e(tag)}" width="640" height="360" loading="lazy" decoding="async"></button>'
+                      f'<div class="row"><span class="name">{f"<b>{tn}</b>" if tn else ""}{e(tname)}</span><button class="play" type="button" data-vid="{v}" data-name="{e(tag)}" aria-label="Play: {e(tag)}">&#9654; Play</button>'
+                      f'<button class="act alt mini" type="button" data-say="{e(tsay)}">{e(tlab)}</button></div></div>')
+        acts = f'<div class="acts opts three">{tiles}<p class="sent" role="status" aria-live="polite"></p></div>'
     # a box for a typed note to Claude: open on a card that is waiting on the user, behind a small button on the others
     key = num.lower(); what = 'the end card' if n == 17 else f'shot {n}'; waiting = state in ('pick', 'ok', 'check')
     ask = ('Or tell Claude something else about ' if acts else 'Your note to Claude about ')+what
@@ -172,7 +169,7 @@ for n, tc, sec, title, state, note, extra in SHOTS:
     say = (f'<div class="say">{more}<form class="sayform" id="sayform-{key}" data-where="{e(what.capitalize())} ({e(title)})"{"" if waiting else " hidden"}>'
            f'<label for="note-{key}">{e(ask)}</label><textarea id="note-{key}" rows="2" maxlength="3000"></textarea>'
            f'<button class="act alt send" type="submit" disabled>Send to Claude</button><p class="sent" role="status" aria-live="polite"></p></form></div>')
-    grid = n == 13 and state == 'pick' and bool(GLOWSHOW)   # a card that is a grid of versions: full width, and no film frame above it
+    grid = n in TILES   # a card that is a grid of versions: full width, and no film frame above it
     cards[n] = (f'''<article class="card {state}{' wide' if len(pics) > 1 or grid else ''}" id="shot-{num.lower()}">
   {'' if grid else f'<div class="pics n{len(pics)}">{figs}</div>'}
   <div class="meta"><span class="num">{num}</span><h3>{e(title)}</h3><span class="tc">{tc}</span><span class="chip {state}">{LABEL[state]}</span></div>
@@ -274,6 +271,8 @@ figcaption {{ position: absolute; left: 8px; top: 8px; background: rgba(15, 20, 
 .act.mini {{ min-height: 36px; padding: 6px 12px; font-size: 14px; white-space: nowrap; }}
 .opts .sent {{ grid-column: 1 / -1; }}
 .acts.opts.few {{ grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }}
+.acts.opts.three {{ grid-template-columns: repeat(3, 1fr); }} .opts.three .opt.first {{ grid-column: 2; }} .opts.three .opt.first + .opt {{ grid-column: 1; }}   /* the film as it is on top, then three rows of three */
+@media (max-width: 620px) {{ .acts.opts.three {{ grid-template-columns: 1fr; }} .opts.three .opt.first, .opts.three .opt.first + .opt {{ grid-column: auto; }} }}
 .opt .row {{ flex-wrap: wrap; }}
 .play {{ font: 600 14px/1.2 var(--body); min-height: 36px; padding: 6px 12px; border-radius: 8px; border: 1.5px solid var(--line); background: none; color: var(--ink); cursor: pointer; white-space: nowrap; }}
 .play:hover {{ border-color: var(--dim); }}
@@ -347,7 +346,7 @@ a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-r
   <img alt="">
   <div class="vbar"><button type="button" class="play" id="bprev">&#9664; Previous</button><span id="bname" aria-live="polite"></span><button type="button" class="play" id="bnext">Next &#9654;</button><button type="button" class="play" id="bclose">Close</button></div>
 </div>
-<div id="bigv" hidden role="dialog" aria-modal="true" aria-label="A sunrise version, playing large">
+<div id="bigv" hidden role="dialog" aria-modal="true" aria-label="A version of the shot, playing large">
   <video controls playsinline loop></video>
   <div class="vbar"><button type="button" class="play" id="vprev">&#9664; Previous</button><span id="vname" aria-live="polite"></span><button type="button" class="play" id="vnext">Next &#9654;</button>
   <button type="button" class="act go mini" id="vpick">Put this one in the film</button><button type="button" class="play" id="vclose">Close</button></div>
@@ -385,7 +384,7 @@ const bigv = document.getElementById('bigv'), vv = bigv.querySelector('video'), 
 const pickOf = b => b.parentElement.querySelector('.act');
 const show = (i, keep) => {{
   const t = keep ? vv.currentTime : 0; vi = (i + plays.length) % plays.length; const b = plays[vi];
-  vv.src = b.dataset.vid; $v('vname').textContent = b.dataset.name; $v('vpick').disabled = pickOf(b).disabled;
+  vv.src = b.dataset.vid; $v('vname').textContent = b.dataset.name; $v('vpick').disabled = pickOf(b).disabled; $v('vpick').textContent = pickOf(b).textContent;
   vv.addEventListener('loadedmetadata', () => {{ if (t) vv.currentTime = Math.min(t, Math.max(0, vv.duration - .2)); vv.play().catch(() => {{}}); }}, {{ once: true }});
 }};
 const vshut = () => {{ vv.pause(); vv.removeAttribute('src'); vv.load(); bigv.hidden = true; if (vfrom) vfrom.focus(); }};

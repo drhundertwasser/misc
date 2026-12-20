@@ -235,6 +235,17 @@ FATHERG=("0 to 10 seconds, one continuous shot, exactly the framing of @image_1:
          "0 TO 3 SECONDS: he is grave and deeply moved, his eyes alive and shining; he breathes; the wind stirs his hair. "
          "3 TO 10 SECONDS: very slowly and evenly, the corners of his mouth lift and the lines around his eyes soften into a faint, closed-mouth smile of quiet joy and hope that grows gently until the last frame. "
          "Smoke drifts behind him. His face stays exactly the face in @image_1 from the first frame to the last: the same lean, narrow face, the same eyes, nose, hair and beard. The camera is almost still: hand-held, breathing, never locked off, never moving closer.")
+# Round 9, hands raised (shot 15). The film's shot: arms down at first, they rise over the first seconds and stay up to the cut, while the camera eases back.
+HANDS15=("0 to 15 seconds, one continuous shot. Seen from a small boy's eye height inside the stone circle, among the villagers, who stand with their backs to us facing the great central stone arch; the low rising sun burns in the middle of it. "
+         "0 TO 2 SECONDS: everyone stands still, arms down at their sides, heads tipped up toward the light. "
+         "2 TO 6 SECONDS: slowly, in awe, the people raise both arms toward the sun: first a few near the arch, then more, then everyone, arms rising all the way from their sides to high above their heads, palms open to the light. "
+         "6 TO 15 SECONDS: EVERY ARM STAYS UP. For nine full seconds the whole crowd holds both arms high above their heads, swaying very slightly; no arm comes down, drops, bends or lowers before the last frame. "
+         "Nobody walks or steps: all feet stay planted, nobody moves forward or backward, nobody turns round, nobody kneels, nobody speaks, nobody cheers. "
+         "CAMERA: hand-held, it eases very slowly and steadily backward a short way through the whole shot, so a little more of the crowd comes into view at the edges. No zoom, no pan, no tilt. "
+         "THE STONES are solid rock, heavy and completely motionless: they never move, bend, tilt, grow, shrink or change shape, and they keep exactly the height, the width and the gap between the uprights that they have in @image_1. "
+         "They do NOT get bigger compared with the people: the people stay as tall against the stones as they are in @image_1. "
+         "LIGHT: the sun stays where it is, low in the gap of the arch, and brightens only a little; thin smoke drifts through its light and glows gold; one or two birds cross the sky. No fire, no flames, no torches.")
+STYLEHANDS=STYLEFAM.replace('low warm sunlight from the left, deep blue sky','the low sun is straight ahead, seen through the great stone arch, so the people are dark shapes rimmed with gold against it, under a deep blue sky')
 STYLEFATHER=STYLEFAM.replace('People are weathered, grave and unsmiling, in awe of their gods.','People are weathered and grave, in awe of their gods; only the father looks at the camera.')
 # The mother shot with NO ZOOM (the user: "is there a zoom in the middle? we don't want a zoom"): the last picture (m11a) is the first picture (m10a) with only her head turned, so the camera, her size and the boy's shoulder are identical at both ends.
 MTURNBACK="without stopping, she turns her head and shoulders back toward her son, so that we see her face in three-quarter view over her shoulder."
@@ -367,6 +378,9 @@ J={
 'torch30':dict(out='shot09_k4_walk',dur=30,start=B+'/stills/k/shot13.jpg',mid=[B+'/stills/r8/shot09_k0.jpg',B+'/stills/r8/k1a.jpg'],end=B+'/stills/r8/shot09_walk_end.jpg',p=TORCHWALK),
 # start: torches lit; in between: every face lifted (still kneeling); end: everyone standing, faces up
 'torch25':dict(out='shot09_k4',dur=25,start=B+'/stills/k/shot13.jpg',mid=[B+'/stills/r8/k1a.jpg'],end=B+'/stills/r8/k2c.jpg',p=TORCH),
+# round 9, hands raised with people nearer the size of the stones (the user: "the people seem comically small"): cheap drafts (15 seconds, 480p, $0.74 each).
+# start: the picture with every arm down, 6 percent closer; end: the picture itself (A: the arch three times a person; B: two and a half times; C: B with the film's wide gap)
+**{'handsR9'+k:dict(out='shot15_r9_draft'+k.upper(),dur=15,draft=True,start=B+f'/stills/r9/t15{f}_start.jpg',end=B+f'/stills/r9/t15{f}.jpg',p=HANDS15+PINS,style=STYLEHANDS) for k,f in (('a','a'),('b','b'),('c','d'))},
 # round 9: two new moments for the mother, cheap drafts (10 seconds, 480p, $0.49 each)
 'motherR9b':dict(out='shot05_r9_draftB',dur=10,draft=True,start=B+'/stills/r9/m5b2.jpg',p=MKNEEL,style=STYLENIGHT),
 'motherR9d':dict(out='shot05_r9_draftD',dur=10,draft=True,start=B+'/stills/r9/m5d.jpg',p=MHOLD,style=STYLENIGHT),
