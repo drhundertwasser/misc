@@ -20,7 +20,9 @@ SHOTS = [
  (2, '0:15',  18, 'Out the door',               'done', '', []),
  (3, '0:26',  30, 'The village sets off',       'done', '', []),
  (4, '0:39',  43, 'The boy walks',              'done', '', []),
- (5, '0:51',  54, 'His mother and sister',      'check', '', [('New draft (low resolution)', B+'/clips/kling_l/shot05_k45_draftL4.mp4')]),
+ (5, '0:51',  54, 'His mother and sister',      'ok', '', [
+   ('A starts: she looks ahead, worried', B+'/stills/r8/m15a.jpg'), ('A ends: her look at him', B+'/stills/r8/m14c.jpg'),
+   ('B starts: she looks ahead, worried', B+'/stills/r8/m15d.jpg'), ('B ends: her look at him', B+'/stills/r8/m14d.jpg')]),
  (6, '1:01',  65, 'On his father\u2019s shoulders', 'done', 'Quiet walking sound is in.', []),
  (7, '1:14',  78, 'He senses it',               'done', '', []),
  (8, '1:25',  89, 'Black shapes',               'done', 'Wind in hair fixed.', []),
@@ -36,7 +38,7 @@ SHOTS = [
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 NEEDS = [
- (5,  'check', 'Play the mother draft with the boy holding the torch. If it is right, say yes to full quality ($1.97).'),
+ (5, 'ok', 'Mother shot, nearer to her: choose framing A or B for a new draft ($0.49).'),
  (16, 'ok', 'Father shot with the sun straight on his face: say yes to a low-resolution test ($0.50).'),
 ]
 COMING = [
@@ -45,8 +47,8 @@ COMING = [
 RECENT = ['Shot 13, the sunrise (version 9), is in the film.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
- 5:  [('you', 'Yes, run a new draft with his hand on the torch ($0.49).'),
-      ('claude', 'The new draft is here; press play. The boy\u2019s hand is on the torch for the whole shot, and it sways gently with his steps. One torch beside us; the others are far behind. No zoom. She turns to him about 5 seconds in and holds the look to the end. No jumps. This draft can be finished for about 55 minutes.')],
+ 5:  [('you', 'I don\u2019t know what\u2019s happening, we\u2019re getting further and further away from our goal of being closer to the mother. The hand and arm shown is totally disembodied and bizarre.'),
+      ('claude', 'You are right, and that is my doing: I kept patching the torch instead of serving the point of the shot. Here are two framings, both nearer to her, with no torch and no arm in front. Each starts with her looking ahead, worried, and ends on her warm look at him; the boy is only a dark shoulder at the edge. I would go with B: it is the nearest, and her face carries the shot.')],
  16: [('you', 'Show me more like the last one but the light should be hitting his face straight on (unlike now where it comes from the right of frame, making the shadow of his nose)'),
       ('claude', 'I could not make this for free. Moving the sun is a real relight, not a colour change, and three picture tools all kept the shadow beside his nose. There is a video tool made for exactly this, H3 Max Relight: it relights the take you approved and keeps his face, smile and timing. I have not used it before, so I suggest a low-resolution test first ($0.50). If it works, it costs $1.60 to finish sharp, and then I add the growing sunlight of version B for free.')],
 }
@@ -55,7 +57,8 @@ FILMCLIP = {5: (51.0, 10.0), 16: (196.0, 10.0)}   # shot -> (start in the film, 
 AFTER = {16: 14}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
- 5:  [('Yes, finish it at full quality ($1.97)', 'Yes, the mother draft (shot 5) with the boy holding the torch is right. Finish it at full quality, $1.97.')],
+ 5:  [('Yes, draft A, from the waist up ($0.49)', 'Yes, run a new 10-second draft of the mother shot (shot 5) in framing A (from the waist up, no torch or arm in front), on Kling 4.5 Preview, $0.49.'),
+      ('Yes, draft B, close-up ($0.49)', 'Yes, run a new 10-second draft of the mother shot (shot 5) in framing B (close-up, no torch or arm in front), on Kling 4.5 Preview, $0.49.')],
  16: [('Yes, run the low-resolution relight test ($0.50)', 'Yes, run a low-resolution test of the father shot (shot 16) relit with the sun straight on his face, on H3 Max Relight, $0.50.'),
       ('Put B in the film as it is', 'Shot 16, his father: put version B (the sunlight grows more) in the film.')],
 }

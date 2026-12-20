@@ -246,6 +246,17 @@ STEADY2=("The burning torch of bound sticks in the foreground is CARRIED BY THE 
          "He does not pump it up and down and does not wave it. It never touches the ground and is never planted in the ground; his hand is always on it. ")
 ONETORCH2=ONETORCH.replace("the one at the lower right that is carried along with us","the one in the boy's hand")
 NOZOOM=" The camera NEVER zooms and NEVER moves closer to her: it keeps exactly the same distance behind the boy, and she is exactly the same size and in the same place in the frame in the last frame as in the first."
+# The mother shot from nearer to her, with NO torch, hand or arm in the foreground (the user: "we're getting further and further away from our goal of being closer to the mother.
+# The hand and arm shown is totally disembodied and bizarre."). The shot is her face: worried and looking ahead, then her warm look at her son.
+def MNEAR(shot):
+    return ("0 to 10 seconds, one continuous shot, exactly the people and the framing of @image_1. "+MWALK+
+       "The camera walks close beside a ten-year-old boy, a little lower than his head, keeping pace with him: the dark, soft shape of his head and shoulder stays at the right edge of the frame, close to the lens, for the whole shot; we never see his face. "
+       "Close beside him walks his MOTHER, "+shot+", her small blond daughter asleep on her back in a hide sling. She walks the entire time, her head and shoulders rising and falling gently with each step, and she stays exactly the same size in the frame. "
+       "0 TO 4 SECONDS: she walks with her face in profile, looking ahead into the dark where everyone is going. She is worried and tense: her brows are drawn and her lips pressed shut; she swallows; her hair stirs in the wind. "
+       "4 TO 6 SECONDS: still walking, she feels her son watching her. She turns her head toward him, and as she turns she hides her fear: her brow softens. "
+       "6 TO 10 SECONDS: still walking, she holds his eyes. Her eyes are bright on him with deep, quiet encouragement and pride, and the corners of her closed mouth lift in a small, loving smile. She keeps looking at him until the end. The child sleeps on throughout. "
+       "LIGHT: warm, flickering torchlight on her face from low on the right, from the boy's torch, which is BELOW THE FRAME and is never seen. There is NO torch, NO flame, NO hand and NO arm in the foreground at any time, and nothing ever passes between her and the camera. "
+       "The other villagers' torches are far behind her, small and out of focus, each held up by a walking person; their number does not change.")
 J={
 # cheap draft of the mother shot, 10 seconds like the shot in the film
 'motherD10d':dict(out='shot05_k45_draftD',dur=10,draft=True,start=B+'/stills/r8/m6d.jpg',p=MOTHERPOV2,style=STYLENIGHT),
@@ -268,6 +279,8 @@ J={
 # in motherL3b the torches were right (one beside us, none appearing), but our torch lifted and dipped about every two seconds: the same with the torch held steady
 'motherL3c':dict(out='shot05_k45_draftL3c',dur=10,draft=True,start=B+'/stills/r8/m10a.jpg',end=B+'/stills/r8/m11a.jpg',p=MBACK(MTURNBACK,"her eyes are bright on him with deep, quiet encouragement and pride, and the corners of her closed mouth lift in a small, loving smile.").replace(STEADY0,STEADY1)+NOZOOM+ONETORCH+PINS,style=STYLENIGHT.replace('People are weathered, grave and unsmiling.','People are weathered and grave.')),
 # in motherL3c the torch stood still with no hand on it, so it looked planted (the user: "the torch is simply stuck in the ground and looks crazy"): new pictures with the boy's hand gripping it
+'motherN1':dict(out='shot05_k45_draftN1',dur=10,draft=True,start=B+'/stills/r8/m15a.jpg',end=B+'/stills/r8/m14c.jpg',p=MNEAR("seen from the waist up")+NOZOOM+PINS,style=STYLENIGHT.replace('People are weathered, grave and unsmiling.','People are weathered and grave.')),
+'motherN2':dict(out='shot05_k45_draftN2',dur=10,draft=True,start=B+'/stills/r8/m15d.jpg',end=B+'/stills/r8/m14d.jpg',p=MNEAR("in a close-up of her head and shoulders")+NOZOOM+PINS,style=STYLENIGHT.replace('People are weathered, grave and unsmiling.','People are weathered and grave.')),
 'motherL4':dict(out='shot05_k45_draftL4',dur=10,draft=True,start=B+'/stills/r8/m12a.jpg',end=B+'/stills/r8/m13a.jpg',p=MBACK(MTURNBACK,"her eyes are bright on him with deep, quiet encouragement and pride, and the corners of her closed mouth lift in a small, loving smile.").replace(STEADY0,STEADY2)+NOZOOM+ONETORCH2+PINS,style=STYLENIGHT.replace('People are weathered, grave and unsmiling.','People are weathered and grave.')),
 # the same, from the start picture without the cut on his lip and the scratch on his nose (the user: "Why does he have streaks of blood on his mustache and upper lip")
 'fatherD10d':dict(out='shot16_k45_draftD2',dur=10,draft=True,start=B+'/stills/r8/n16h.jpg',p=FATHERG+" His skin is unbroken: there is no blood, no cut, no scratch and no wound anywhere on his face or lips at any time.",style=STYLEFATHER),
