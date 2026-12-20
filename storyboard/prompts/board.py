@@ -27,8 +27,8 @@ SHOTS = [
  (8, '1:25',  89, 'Black shapes',               'done', 'Wind in hair fixed.', []),
  (9, '1:36',  98, 'The torches go out',         'done', 'New torch dunk is in.', []),
  (10,'1:56', 120, 'Cold stone',                 'done', '', []),
- (11,'2:06', 131, 'Father points',              'check', 'Only the dawn glow is changed. Everything else is the film\u2019s shot, frame for frame.', [('New: dawn light at half brightness', CL+'/shot11_k4edit2_dim50.mp4')]),
- (12,'2:19', 153.5, 'Light in his eyes',        'check', 'Same as the film until 9 s. Then the light keeps growing to the end: a touch brighter, spreading a little onto his cheeks.', [('New: the light keeps growing', CL+'/shot12_band2.mp4')]),
+ (11,'2:06', 131, 'Father points',              'done', 'Dawn light at half brightness is in.', []),
+ (12,'2:19', 153.5, 'Light in his eyes',        'working', 'A new version is coming: the band widens until it spans the face.', [('New: the light keeps growing', CL+'/shot12_band2.mp4')]),
  (13,'2:34', 155, 'Sunrise',                    'check', 'Your pick (bottom left) is the film as it is at the end of the shot. So the start is lifted to match it. The sky, the sun and the end are untouched. No flare.',
      [('A: people as visible all through as at the end', CL+'/shot13_glow09_people100.mp4'), ('B: half way to A', CL+'/shot13_glow09_people50.mp4')]),
  (14,'2:49', 173, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
@@ -41,34 +41,30 @@ SHOTS = [
 # The latest cut of the film always plays from the top of the board (the user: "if you could always provide a link to the latest version of the film"): republish after every rebuild of the film.
 NEEDS = [
  (5,  'ok',    'His mother: one yes runs the drafts of B and D ($0.98 in all).'),
- (11, 'check', 'Father points: the dawn light at half brightness. Put it in the film?'),
- (12, 'check', 'Light in his eyes: the band of sun now keeps growing. Put it in the film?'),
  (13, 'check', 'Sunrise: people visible from the start, A or B. Put one in the film?'),
  (15, 'pick',  'Hands raised: pick A or B, people larger, for a draft ($0.74).'),
 ]
 COMING = [
+ (12, 'Light in his eyes: spreading the band of light across the width of the face.'),
 ]
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
-RECENT = []
+RECENT = ['Father points (shot 11): the dawn light at half brightness is in the film.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
  5:  [('you', 'Let\u2019s see B and D.'), ('claude', 'Both, as moving drafts. They cost $0.49 each, so one click below runs the two.')],
- 11: [('you', 'The shot of the dad pointing is great but the sunlight needs to be half its brightness.'), ('claude', 'Done in code, free. Play both and compare.')],
- 12: [('you', 'The band of sun on his face doesn\u2019t evolve enough. Just a touch more.'), ('claude', 'Done in code, free. The difference is in the last 6 seconds.')],
+ 12: [('you', 'The band of light should spread to cover the width of their face.'), ('claude', 'On it. The band will widen until it spans the face; the new version will replace this one.')],
  13: [('you', 'The foreground people seem much much darker than before, practically invisible now, I miss seeing them.'), ('you', 'In this image you posted, the best version is the one in the bottom left.'),
       ('claude', 'Done in code, free. The difference is biggest at the start of the shot.')],
  15: [('you', 'In the shot with the giant trilithon the people seem comically small, so I think in spite of our measurements it looks wrong.'), ('claude', 'Agreed. Two pictures with the people larger. Each button runs a 15-second low-resolution draft from that picture.')],
 }
-POSTER = {11: 5.0, 12: 14.5, 13: 1.0}   # shot -> seconds into its clip for the still shown before it plays
-FILMCLIP = {5: (51.0, 10.0), 11: (126.0, 13.0), 12: (139.0, 15.0), 13: (154.0, 15.0), 15: (181.0, 15.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
+POSTER = {12: 14.5, 13: 1.0}   # shot -> seconds into its clip for the still shown before it plays
+FILMCLIP = {5: (51.0, 10.0), 12: (139.0, 15.0), 13: (154.0, 15.0), 15: (181.0, 15.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
 AFTER = {}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
  5:  [('Yes, run both drafts, $0.98', 'Yes, run two 10-second drafts of the mother shot (shot 5), one from picture B (she kneels and ties his tunic) and one from picture D (she holds him and her fear shows), on Kling 4.5 Preview, $0.98 in all.')],
- 11: [('Put it in the film', 'Shot 11, father points: put the version with the dawn light at half brightness in the film.'), ('Keep the film as it is', 'Shot 11, father points: keep the shot as it is in the film.')],
- 12: [('Put it in the film', 'Shot 12, light in his eyes: put the version where the band of sun keeps growing in the film.'), ('Keep the film as it is', 'Shot 12, light in his eyes: keep the shot as it is in the film.')],
  13: [('Put A in the film', 'Shot 13, sunrise: put version A (people as visible from the start as at the end) in the film.'), ('Put B in the film', 'Shot 13, sunrise: put version B (people lifted half way) in the film.'),
       ('Keep the film as it is', 'Shot 13, sunrise: keep the shot as it is in the film.')],
  15: [('A: run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the hands-raised shot (shot 15) from picture A (the great arch three times the height of a person), on Kling 4.5 Preview, $0.74.'), ('B: run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the hands-raised shot (shot 15) from picture B (the great arch two and a half times the height of a person), on Kling 4.5 Preview, $0.74.')],
