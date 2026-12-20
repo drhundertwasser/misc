@@ -241,6 +241,10 @@ ONETORCH=(" TORCHES: there is exactly ONE torch near the camera for the whole sh
 STEADY0="The burning torch of bound sticks at the lower right is carried along with us and bobs with each step; it is never planted in the ground. "
 STEADY1=("The burning torch of bound sticks at the lower right is carried along with us and HELD STEADY: it stays low, at the same place and the same height in the frame, for the whole shot. "
          "It never lifts, dips, swings or waves; only its flame flickers and streams sideways in the wind. It is never planted in the ground. ")
+STEADY2=("The burning torch of bound sticks in the foreground is CARRIED BY THE BOY: his small hand, reaching in from the right, grips the bundle for the whole shot and never lets go. "
+         "He holds it up in front of him as he walks, so it travels forward with him and with the camera and stays in about the same place in the frame, swaying only a little, gently, with his steps. "
+         "He does not pump it up and down and does not wave it. It never touches the ground and is never planted in the ground; his hand is always on it. ")
+ONETORCH2=ONETORCH.replace("the one at the lower right that is carried along with us","the one in the boy's hand")
 NOZOOM=" The camera NEVER zooms and NEVER moves closer to her: it keeps exactly the same distance behind the boy, and she is exactly the same size and in the same place in the frame in the last frame as in the first."
 J={
 # cheap draft of the mother shot, 10 seconds like the shot in the film
@@ -263,6 +267,8 @@ J={
 'motherL3b':dict(out='shot05_k45_draftL3b',dur=10,draft=True,start=B+'/stills/r8/m10a.jpg',end=B+'/stills/r8/m11a.jpg',p=MBACK(MTURNBACK,"her eyes are bright on him with deep, quiet encouragement and pride, and the corners of her closed mouth lift in a small, loving smile.")+NOZOOM+ONETORCH+PINS,style=STYLENIGHT.replace('People are weathered, grave and unsmiling.','People are weathered and grave.')),
 # in motherL3b the torches were right (one beside us, none appearing), but our torch lifted and dipped about every two seconds: the same with the torch held steady
 'motherL3c':dict(out='shot05_k45_draftL3c',dur=10,draft=True,start=B+'/stills/r8/m10a.jpg',end=B+'/stills/r8/m11a.jpg',p=MBACK(MTURNBACK,"her eyes are bright on him with deep, quiet encouragement and pride, and the corners of her closed mouth lift in a small, loving smile.").replace(STEADY0,STEADY1)+NOZOOM+ONETORCH+PINS,style=STYLENIGHT.replace('People are weathered, grave and unsmiling.','People are weathered and grave.')),
+# in motherL3c the torch stood still with no hand on it, so it looked planted (the user: "the torch is simply stuck in the ground and looks crazy"): new pictures with the boy's hand gripping it
+'motherL4':dict(out='shot05_k45_draftL4',dur=10,draft=True,start=B+'/stills/r8/m12a.jpg',end=B+'/stills/r8/m13a.jpg',p=MBACK(MTURNBACK,"her eyes are bright on him with deep, quiet encouragement and pride, and the corners of her closed mouth lift in a small, loving smile.").replace(STEADY0,STEADY2)+NOZOOM+ONETORCH2+PINS,style=STYLENIGHT.replace('People are weathered, grave and unsmiling.','People are weathered and grave.')),
 # the same, from the start picture without the cut on his lip and the scratch on his nose (the user: "Why does he have streaks of blood on his mustache and upper lip")
 'fatherD10d':dict(out='shot16_k45_draftD2',dur=10,draft=True,start=B+'/stills/r8/n16h.jpg',p=FATHERG+" His skin is unbroken: there is no blood, no cut, no scratch and no wound anywhere on his face or lips at any time.",style=STYLEFATHER),
 # the mother shot ending on look 3, with the same framing at both ends (no zoom)

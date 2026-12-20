@@ -20,7 +20,7 @@ SHOTS = [
  (2, '0:15',  18, 'Out the door',               'done', '', []),
  (3, '0:26',  30, 'The village sets off',       'done', '', []),
  (4, '0:39',  43, 'The boy walks',              'done', '', []),
- (5, '0:51',  54, 'His mother and sister',      'check', '', [('New draft (low resolution)', B+'/clips/kling_l/shot05_k45_draftL3c.mp4')]),
+ (5, '0:51',  54, 'His mother and sister',      'ok', '', [('New start picture: his hand on the torch', B+'/stills/r8/m12a.jpg'), ('New end picture', B+'/stills/r8/m13a.jpg')]),
  (6, '1:01',  65, 'On his father\u2019s shoulders', 'done', 'Quiet walking sound is in.', []),
  (7, '1:14',  78, 'He senses it',               'done', '', []),
  (8, '1:25',  89, 'Black shapes',               'done', 'Wind in hair fixed.', []),
@@ -36,7 +36,7 @@ SHOTS = [
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 NEEDS = [
- (5,  'check', 'Play the mother draft with the steady torch. If it is right, say yes to full quality ($1.97).'),
+ (5,  'ok', 'Look at the two new pictures with the boy\u2019s hand on the torch. If they are right, say yes to a new draft ($0.49).'),
  (16, 'check', 'Play the father draft without the red marks. If it is right, say yes to full quality ($1.97).'),
 ]
 COMING = [
@@ -45,8 +45,8 @@ COMING = [
 RECENT = ['Shot 13, the sunrise (version 9), is in the film.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
- 5:  [('you', 'New draft with a steadier torch ($0.49).'),
-      ('claude', 'The new draft is here; press play. The torch now stays low and still, with only its flame moving. One torch beside us; the others are far behind, carried by the column. No zoom: she stays the same size. She turns to him about 5 seconds in and holds the look to the end. No jumps. The first clip is the shot as it is in the film now. This draft can be finished for about an hour.')],
+ 5:  [('you', 'Now the torch is simply stuck in the ground and looks crazy'),
+      ('claude', 'You are right. The picture never showed anyone holding the torch, so once it stopped bouncing it read as planted. It is the boy\u2019s torch (he carries it in the shot before), so the two new pictures show his hand on it. Nothing else has changed: same framing, no zoom, the same look at the end. A new draft costs $0.49.')],
  16: [('you', 'Are you sure that\u2019s the shot that\u2019s in the film. It doesn\u2019t look the same as I remember it.'),
       ('claude', 'Yes. I checked it frame by frame against the film file: it is 3:16 to 3:26 of the current cut, the same take that has been in the film since 8 December. It may look different here because it is a small, soft copy with no sound (made light for your connection), and it plays on its own instead of after the raised-hands shot. To check, play the film from 3:16. The second clip is the new draft, with no red marks; it can be finished for about 45 more minutes.')],
 }
@@ -55,7 +55,7 @@ FILMCLIP = {5: (51.0, 10.0), 16: (196.0, 10.0)}   # shot -> (start in the film, 
 AFTER = {16: 14}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
- 5:  [('Yes, finish it at full quality ($1.97)', 'Yes, the mother draft (shot 5) with the steady torch is right. Finish it at full quality, $1.97.')],
+ 5:  [('Yes, run a new draft with his hand on the torch ($0.49)', 'Yes, run a new 10-second draft of the mother shot (shot 5) with the boy holding the torch in his hand, on Kling 4.5 Preview, $0.49.')],
  16: [('Yes, finish it at full quality ($1.97)', 'Yes, the father draft (shot 16) without the red marks is right. Finish it at full quality, $1.97.')],
 }
 # the sunrise versions to choose from. Names come from the script that makes them.
