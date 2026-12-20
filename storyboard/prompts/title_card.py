@@ -17,7 +17,7 @@ line(mask,'by',font('CormorantGaramond',64,500),352,0)
 line(mask,'PHILIP SHANE',font('Cinzel',88,500),448,6)
 line(dim,'Tools',font('CormorantGaramond',66,700),678,1)
 line(dim,'Claude Opus 5.5 & Fable 5.2  \u2022  Seedream 5.5',font('CormorantGaramond',60,600),778,0.5)
-line(dim,'Kling 3.0  \u2022  ElevenLabs Sound Effects v3',font('CormorantGaramond',60,600),862,0.5)
+line(dim,'Kling 3.0, 4.0 & 4.5 Preview  \u2022  ElevenLabs Sound Effects v3',font('CormorantGaramond',60,600),862,0.5)     # every Kling version with a shot in the film (3.0: most shots and the father's close-up; 4.0: the father pointing; 4.5 Preview: the torches, the sunrise, the family)
 # gold: a soft vertical gradient, lighter at the top of each line
 gold=Image.new('RGB',(W,H)); px=gold.load()
 for y in range(H):

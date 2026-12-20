@@ -32,28 +32,25 @@ SHOTS = [
  (14,'2:49', 173, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
  (15,'3:01', 187, 'He takes it all in',        'done', 'Left as it is in the film (the user, 19 Dec): true-size versions looked no different from this close.', []),
  (16,'3:16', 200, 'His father',                 'done', 'New take is in (20 Dec): draft 4\u2019s movement and smile on the film\u2019s side-lit picture, steadied, the light growing.', []),
- (17,'3:26', 211, 'End card',                   'ok', '', [('The credits with the Kling versions that are in the film now', R+'/title_card_new.png')]),
+ (17,'3:26', 211, 'End card',                   'done', 'Credits updated (20 Dec): Kling 3.0, 4.0 & 4.5 Preview.', []),
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 NEEDS = [
- (17, 'ok', 'End card: every shot is in. Update the credits when you are ready (one click, free).'),
 ]
 COMING = [
 ]
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
-RECENT = ['Shot 16, his father: the new take (draft 4\u2019s movement, steadied, the light growing) is in the film. Checked: same length, every other shot and all the sound unchanged.', 'Shot 5, his mother: left as it is in the film, as you asked.', 'Shot 13, the sunrise (version 9), is in the film.']
+RECENT = ['End card: the credits now say \u201cKling 3.0, 4.0 & 4.5 Preview\u201d. Checked: only the end card changed; every shot and all the sound are the same.', 'Shot 16, his father: the new take (draft 4\u2019s movement, steadied, the light growing) is in the film.', 'Shot 5, his mother: left as it is in the film, as you asked.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
- 17: [('claude', 'The film now uses Kling 3.0, Kling 4.0 and Kling 4.5 Preview, and the credits still say only Kling 3.0. You asked to do this last. The picture shows the new line; nothing else on the card changes.')],
 }
 POSTER = {5: 8.5, 13: 13.5, 14: 6.0, 16: 9.0}   # shot -> seconds into its clip for the still shown before it plays
 FILMCLIP = {16: (196.0, 10.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
 AFTER = {16: 14}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
- 17: [('Update the credits now', 'End card: update the credits now to "Kling 3.0, 4.0 & 4.5 Preview" and rebuild the film.')],
 }
 # the sunrise versions to choose from. Names come from the script that makes them.
 GLOWSHOW = [5, 9]; GLOWFULL = B+'/clips/kling_l/shot13_glow{:02d}.mp4'      # the versions on the card now, and where their full-quality clips are
@@ -294,7 +291,7 @@ a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-r
   {''.join(f'<p class="recent">Just done: {e(x)}</p>' for x in RECENT)}
 </header>
 <div class="lists">
-  <section class="you"><h2>Waiting on you</h2><ul>{needs}</ul></section>
+  <section class="you"><h2>Waiting on you</h2><ul>{needs or '<li><span class="ask">Nothing. Every shot is in the film.</span></li>'}</ul></section>
   {'<section><h2>Coming to you next</h2><ul>'+coming+'</ul></section>' if coming else ''}
   {'<section><h2>Saved for the end</h2><ul>'+''.join(f'<li><span class="ask">{e(x)}</span></li>' for x in LATER)+'</ul></section>' if LATER else ''}
   <section class="tell"><h2>Anything else</h2>
@@ -303,7 +300,7 @@ a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-r
   </section>
 </div>
 <section>
-  <h2>Still in play</h2>
+  {'<h2>Still in play</h2>' if cards else ''}
   <div class="grid">
 {chr(10).join(ordered)}
   </div>
