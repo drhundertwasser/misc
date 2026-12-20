@@ -31,12 +31,12 @@ SHOTS = [
  (13,'2:34', 160, 'Sunrise',                    'done', 'Version 9 is in (19 Dec): no flare, a very wide glow, the whole sky brightening.', []),
  (14,'2:49', 173, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
  (15,'3:01', 187, 'He takes it all in',        'done', 'Left as it is in the film (the user, 19 Dec): true-size versions looked no different from this close.', []),
- (16,'3:16', 200, 'His father',                 'ok', '', [('Draft 4: the movement you picked (flat front light)', B+'/clips/kling_l/shot16_k45_draftS4.mp4')]),
+ (16,'3:16', 200, 'His father',                 'ok', '', [('Built in code, version 1: a plan of the movement, not the final look', B+'/clips/kling_l/shot16_puppet_v1.mp4'), ('Draft 4, where the movement was measured', B+'/clips/kling_l/shot16_k45_draftS4.mp4')]),
  (17,'3:26', 211, 'End card',                   'done', '', []),
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 NEEDS = [
- (16, 'ok', 'His father: pick a route to get 4\u2019s movement with the film\u2019s light.'),
+ (16, 'ok', 'His father: the movement built in code is on the card. Change anything for free (use the note box), or have it rendered for real ($1.68)?'),
 ]
 COMING = [
 ]
@@ -46,16 +46,15 @@ LATER = ['End card: update the credits to name the newer Kling versions used. Wa
 RECENT = ['Shot 16, his father: version B (the sunlight grows) is in the film.', 'Shot 5, his mother: left as it is in the film, as you asked.', 'Shot 13, the sunrise (version 9), is in the film.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
- 16: [('you', 'A for effort and cleverness but the result looks terrible I\u2019m afraid. What other methods might we have. I\u2019ve seen some people creating a shot in code and then sending that to a model for full rendering that matches the reference movements exactly.'),
-      ('claude', 'Understood: the relight is dropped. Yes, that method exists: a video model takes a clip for the movement and a picture for the look, then renders the shot anew with real light and shadows. Movement transfer (Kling 3.0 Motion Control, $1.68): draft 4\u2019s movement on the film\u2019s side-lit picture. My pick. It has no cheap draft mode, and a smile this small may not copy exactly. New draft from the side-lit picture with 4\u2019s directions ($0.49): a similar movement, not the identical one. The 9:06 AM EST deadline passed, so 4 was not finished at full quality. Both routes still work from the draft I have. The video-edit route would now start from that low-resolution draft, so I would skip it.')],
+ 16: [('you', 'Oh what I meant was that you create the shot in code, making the exact gesture and movement we want. Being able to adjust in code is almost free. When that\u2019s done, it\u2019s given to a video model for real rendering.'),
+      ('claude', 'Here it is, free. The first clip after the film\u2019s is the film\u2019s own side-lit picture, moved in code. For version 1 I measured the movement of draft 4 frame by frame and applied it: the breath at 6 seconds, the small smile from 8 seconds. I checked that the corners of his mouth lift as far as in 4. It is a plan of the movement, so it looks a little stiff: nothing in the picture is new, it is only moved. What I can change for free: the size of the smile, the breath, the eyes, how much he moves in all, and the timing. I tested half the smile and everything two seconds earlier; both work. Write changes in the note box. When the movement is right, a video model renders it for real: Kling 3.0 Motion Control, $1.68. I have not used that tool on this film yet, so the first render is a test. The growing sunlight is added at the end, as in version B.')],
 }
 POSTER = {5: 8.5, 13: 13.5, 14: 6.0, 16: 9.0}   # shot -> seconds into its clip for the still shown before it plays
 FILMCLIP = {16: (196.0, 10.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
 AFTER = {16: 14}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
- 16: [('Movement transfer ($1.68)', 'Yes, run the father shot (shot 16) on Kling 3.0 Motion Control: the movement of draft 4 on the film\u2019s side-lit picture, 10 seconds, $1.68.'),
-      ('New draft, 4\u2019s directions, film lighting ($0.49)', 'Yes, run a new 10-second draft of the father shot (shot 16) with the directions of smile 4, from the side-lit start picture, on Kling 4.5 Preview, $0.49.'),
+ 16: [('The movement is right: render it for real ($1.68)', 'Yes, render the code-made movement (version 1) of the father shot (shot 16) for real on Kling 3.0 Motion Control, from the film\u2019s side-lit picture, 10 seconds, $1.68.'),
       ('Keep B, no other version', 'Shot 16, his father: keep version B in the film. No other version.')],
 }
 # the sunrise versions to choose from. Names come from the script that makes them.

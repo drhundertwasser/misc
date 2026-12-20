@@ -306,7 +306,8 @@ J={
 # The user picked the movement of smile draft 4 (fatherS4) but wants the light of the shot in the film: "I'd like the lighting of the shot currently in the film,
 # with the movement of this shot 4." My own 3D relight of the draft looked bad to the user, so two real re-renders are offered instead.
 # a) movement transfer: draft 4 is the movement reference, the film's side-lit start picture is the look
-'fatherMC':dict(out='shot16_mc_s4',motion=B+'/clips/kling_l/shot16_k45_draftS4.mp4',start=B+'/stills/r8/n16h.jpg',style='',
+'fatherMC':dict(out='shot16_mc_v1',motion=B+'/clips/kling_l/shot16_puppet_v1.mp4',   # the movement reference is the clip built in code (prompts/r8_puppet.py), as the user asked
+  start=B+'/stills/r8/n16h.jpg',style='',
   p="A held close-up of a weathered Neolithic man's face at sunrise, with exactly the framing, face, grey hair, beard, hide clothing, background and lighting of the reference image: low warm sunlight falls on his face from one side and the other side of his face stays in soft shadow. He performs exactly the movements and the expression of the reference video: he looks straight into the camera lens and stays grave; then he draws one slow, deep breath in through his nose, and as he lets it out the tension leaves his brow and jaw and a small, tired, grateful closed-mouth smile comes to his lips. He holds it, small and still; he never grins and never opens his mouth. The side the light comes from never changes; the sunlight on his face grows very slowly a little brighter and warmer. His skin is unbroken: no blood, no cut, no scratch. The camera does not move. Photorealistic, natural, filmic."),
 # b) a new draft with the directions of smile 4, from the film's side-lit start picture: a similar movement, not the identical one
 'fatherS4side':dict(out='shot16_k45_draftS4side',dur=10,draft=True,start=B+'/stills/r8/n16h.jpg',
