@@ -36,7 +36,7 @@ SHOTS = [
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 NEEDS = [
- (16, 'ok', 'His father: the movement built in code is on the card. Change anything for free (use the note box), or have it rendered for real ($1.68)?'),
+ (16, 'ok', 'His father: the movement built in code is on the card. Change it for free (note box), or pick a real render: Motion Control ($1.68) or the reference-video test ($1.26)?'),
 ]
 COMING = [
 ]
@@ -46,15 +46,16 @@ LATER = ['End card: update the credits to name the newer Kling versions used. Wa
 RECENT = ['Shot 16, his father: version B (the sunlight grows) is in the film.', 'Shot 5, his mother: left as it is in the film, as you asked.', 'Shot 13, the sunrise (version 9), is in the film.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
- 16: [('you', 'Oh what I meant was that you create the shot in code, making the exact gesture and movement we want. Being able to adjust in code is almost free. When that\u2019s done, it\u2019s given to a video model for real rendering.'),
-      ('claude', 'Here it is, free. The first clip after the film\u2019s is the film\u2019s own side-lit picture, moved in code. For version 1 I measured the movement of draft 4 frame by frame and applied it: the breath at 6 seconds, the small smile from 8 seconds. I checked that the corners of his mouth lift as far as in 4. It is a plan of the movement, so it looks a little stiff: nothing in the picture is new, it is only moved. What I can change for free: the size of the smile, the breath, the eyes, how much he moves in all, and the timing. I tested half the smile and everything two seconds earlier; both work. Write changes in the note box. When the movement is right, a video model renders it for real: Kling 3.0 Motion Control, $1.68. I have not used that tool on this film yet, so the first render is a test. The growing sunlight is added at the end, as in version B.')],
+ 16: [('you', 'Like people create the shot in Blender or even better in the LLM itself. People are doing this a lot with ChatGPT Astra 6.3 now for instance. Look up some examples'),
+      ('claude', 'I looked. GPT-6.3 Astra is not a video model: it writes code that moves pictures or a 3D scene. In Simon Willison\u2019s test it made six pictures, then wrote its own animation engine to move them, 30 seconds. For real-looking footage, people have the model write a Blender script for a rough grey 3D scene, and a video model re-renders that clip, keeping the camera move, the action and the timing. Mostly Seedance 2.5, also Kling 4.0. My sources for that step are mostly the tool makers\u2019 own pages; I found no independent test. Those examples are camera moves and body action with grey dummies. Our shot is a face close-up where a tiny smile is everything, and a grey dummy head cannot carry that. So version 1 above is the same method fitted to a face: his real side-lit picture, moved in code, the movement measured from draft 4. It looks a little stiff; it is the plan. Free to change: smile, breath, eyes, amount, timing. For the real render I would try Kling 3.0 Motion Control first ($1.68); it is made for faces. The tool type from the examples is Kling 4.0 reference video: $1.26 for a 720p test, $2.82 at full quality. Seedance 2.5 would be about $2.50 for a draft plus about $13.60 to finish, so I would skip it.')],
 }
 POSTER = {5: 8.5, 13: 13.5, 14: 6.0, 16: 9.0}   # shot -> seconds into its clip for the still shown before it plays
 FILMCLIP = {16: (196.0, 10.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
 AFTER = {16: 14}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
- 16: [('The movement is right: render it for real ($1.68)', 'Yes, render the code-made movement (version 1) of the father shot (shot 16) for real on Kling 3.0 Motion Control, from the film\u2019s side-lit picture, 10 seconds, $1.68.'),
+ 16: [('Render it for real: Motion Control ($1.68)', 'Yes, render the code-made movement (version 1) of the father shot (shot 16) for real on Kling 3.0 Motion Control, from the film\u2019s side-lit picture, 10 seconds, $1.68.'),
+      ('Test the tool from the examples: Kling 4.0 reference video, 720p ($1.26)', 'Yes, run a 720p test of the father shot (shot 16) on Kling 4.0 Flash reference-to-video: the code-made movement (version 1) as the reference clip, the film\u2019s side-lit picture as the first frame, 10 seconds, $1.26.'),
       ('Keep B, no other version', 'Shot 16, his father: keep version B in the film. No other version.')],
 }
 # the sunrise versions to choose from. Names come from the script that makes them.

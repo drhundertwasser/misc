@@ -10,6 +10,7 @@
 # This model has no "negative prompt" and no sound switch, so everything it must not do is written into the words.
 import json,os,sys,time,base64,subprocess,urllib.request
 K=os.environ['FAL_KEY']; B='/home/user/misc/storyboard'; S='/tmp/claude-0/s/493982551386/scratchpad'; EP='kling/v4/image-to-video'; EP45='kling/v4.5-preview/image-to-video'; FIN='kling/v4.5-preview/draft-to-video'; EPE='kling/v4/video-to-video/edit'
+EPR='kling/v4/flash/reference-to-video'   # Kling 4.0 Flash, 720p: a reference clip gives the movement, a start picture gives the first frame ($0.063 a second of reference plus result)
 EPM='fal-ai/kling-video/v3/pro/motion-control'   # Kling 3.0 Motion Control: the picture gives the man, the light and the frame; a reference clip gives the movement ($0.168 a second)
 STYLE=(" STYLE: documentary footage on grainy 16mm film. One single continuous unbroken take with no cut. The camera is on a heavy tripod, completely static and locked off for the whole shot: "
        "no pan, no tilt, no zoom, no push in, no pull back, no drift, no shake. Real-time natural motion, never slow motion and never sped up. Neolithic Britain 2500 BC, deep night. "
@@ -309,6 +310,9 @@ J={
 'fatherMC':dict(out='shot16_mc_v1',motion=B+'/clips/kling_l/shot16_puppet_v1.mp4',   # the movement reference is the clip built in code (prompts/r8_puppet.py), as the user asked
   start=B+'/stills/r8/n16h.jpg',style='',
   p="A held close-up of a weathered Neolithic man's face at sunrise, with exactly the framing, face, grey hair, beard, hide clothing, background and lighting of the reference image: low warm sunlight falls on his face from one side and the other side of his face stays in soft shadow. He performs exactly the movements and the expression of the reference video: he looks straight into the camera lens and stays grave; then he draws one slow, deep breath in through his nose, and as he lets it out the tension leaves his brow and jaw and a small, tired, grateful closed-mouth smile comes to his lips. He holds it, small and still; he never grins and never opens his mouth. The side the light comes from never changes; the sunlight on his face grows very slowly a little brighter and warmer. His skin is unbroken: no blood, no cut, no scratch. The camera does not move. Photorealistic, natural, filmic."),
+# c) the same code-made clip given to a reference-video model, the way the published "previs, then a video model" examples work: a 720p test
+'fatherREF':dict(out='shot16_ref_v1',ref=B+'/clips/kling_l/shot16_puppet_v1.mp4',start=B+'/stills/r8/n16h.jpg',dur=10,style='',
+  p="Follow @Video1 exactly, frame for frame: the same framing, the same small movements of the head, the same slow deep breath with the shoulders rising, the same timing, and the same small, tired, grateful closed-mouth smile that comes near the end and is held. Do not add any other movement or expression; he never grins and never opens his mouth; he looks straight into the camera lens. Render it as real, natural film footage of the man in the first frame: living skin that creases naturally as he smiles, natural eyes, hair and beard stirring very slightly in a light breeze, the people behind him out of focus with their arms raised. The lighting stays exactly as in the first frame: low warm sunlight from one side, the other side of his face in soft shadow; the sunlight grows very slowly a little brighter and warmer. The camera does not move. His skin is unbroken: no blood, no cut, no scratch. No music, no speech."),
 # b) a new draft with the directions of smile 4, from the film's side-lit start picture: a similar movement, not the identical one
 'fatherS4side':dict(out='shot16_k45_draftS4side',dur=10,draft=True,start=B+'/stills/r8/n16h.jpg',
   p=FATHERG.replace("3 TO 10 SECONDS: very slowly and evenly, the corners of his mouth lift and the lines around his eyes soften into a faint, closed-mouth smile of quiet joy and hope that grows gently until the last frame. ",
@@ -370,7 +374,10 @@ for k in sys.argv[1:]:
         assert len(p)<=2500,(k,len(p))
         t=f'{S}/k4v_{k}_ref.mp4'; subprocess.run(['ffmpeg','-y','-loglevel','error','-i',j['motion'],'-t','10','-an','-c:v','libx264','-crf','12','-pix_fmt','yuv420p',t],check=True)
         d={'prompt':p,'image_url':uri(j['start'],k+'s'),'video_url':'data:video/mp4;base64,'+base64.b64encode(open(t,'rb').read()).decode(),'character_orientation':'image','keep_original_sound':False}
-    r=req('https://queue.fal.run/'+(EPM if j.get('motion') else EPE if j.get('edit') else EP45 if j.get('draft') else EP),d); st[k]={'status_url':r['status_url'],'response_url':r['response_url'],'done':False}; json.dump(st,open(sf,'w')); print('submitted',k,flush=True)
+    if j.get('ref'):      # reference video: the clip built in code is the movement, the start picture is the first frame
+        t=f'{S}/k4v_{k}_ref.mp4'; subprocess.run(['ffmpeg','-y','-loglevel','error','-i',j['ref'],'-t','10','-an','-vf','scale=1280:720','-c:v','libx264','-crf','14','-pix_fmt','yuv420p',t],check=True)
+        d={'prompt':p,'start_image_url':uri(j['start'],k+'s'),'video_urls':['data:video/mp4;base64,'+base64.b64encode(open(t,'rb').read()).decode()],'duration':j['dur'],'resolution':'720p','aspect_ratio':'16:9','keep_audio':False}
+    r=req('https://queue.fal.run/'+(EPR if j.get('ref') else EPM if j.get('motion') else EPE if j.get('edit') else EP45 if j.get('draft') else EP),d); st[k]={'status_url':r['status_url'],'response_url':r['response_url'],'done':False}; json.dump(st,open(sf,'w')); print('submitted',k,flush=True)
 while any(st[k]['done'] is False for k in sys.argv[1:]):
     for k in sys.argv[1:]:
         if st[k]['done'] is not False: continue
