@@ -31,12 +31,12 @@ SHOTS = [
  (13,'2:34', 160, 'Sunrise',                    'done', 'Version 9 is in (19 Dec): no flare, a very wide glow, the whole sky brightening.', []),
  (14,'2:49', 173, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
  (15,'3:01', 187, 'He takes it all in',        'done', 'Left as it is in the film (the user, 19 Dec): true-size versions looked no different from this close.', []),
- (16,'3:16', 200, 'His father',                 'ok', '', [('Built in code, version 2: smile creases, eyes, light and smoke copied from draft 4', B+'/clips/kling_l/shot16_puppet_v2.mp4'), ('Draft 4, where it was all measured', B+'/clips/kling_l/shot16_k45_draftS4.mp4')]),
+ (16,'3:16', 200, 'His father',                 'check', '', [('New take, ready for the film: draft 4\u2019s movement and smile, the film\u2019s side light, the light growing', B+'/clips/kling_l/shot16_mc_v2_film.mp4'), ('The same take exactly as it was rendered (deeper colour, light does not grow)', B+'/clips/kling_l/shot16_mc_v2.mp4'), ('Draft 4, where the movement came from', B+'/clips/kling_l/shot16_k45_draftS4.mp4')]),
  (17,'3:26', 211, 'End card',                   'done', '', []),
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 NEEDS = [
- (16, 'ok', 'His father: version 2 of the code-made shot is on the card. More changes (free, note box), or a real render: Motion Control ($1.68) or the reference-video test ($1.26)?'),
+ (16, 'check', 'His father: the real render is here. Put the new take in the film, or keep what is there?'),
 ]
 COMING = [
 ]
@@ -46,17 +46,16 @@ LATER = ['End card: update the credits to name the newer Kling versions used. Wa
 RECENT = ['Shot 16, his father: version B (the sunlight grows) is in the film.', 'Shot 5, his mother: left as it is in the film, as you asked.', 'Shot 13, the sunrise (version 9), is in the film.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
- 16: [('you', 'Code v1 is pretty good (kind of amazing really) but the smile and the eyes and the slight whisp of smoke that goes by in the bg could all be better copied)'),
-      ('claude', 'Version 2 is the first clip after the film\u2019s, free. Version 1 only moved the picture. Version 2 also copies how every spot of draft 4 changes in brightness and colour, and tracks the movement more finely. The smile: the creases beside his mouth now form. The eyes: they narrow as far as in 4 (I measured about 14 percent, the same in both). The smoke and the growing light: the background now gets lighter and hazier where and when it does in 4. Limits: the crease on his shadow side is fainter than in 4, because that side is dark in the film\u2019s picture. The fine wrinkles at the corners of his eyes are faint, because the draft is low resolution. I checked frames and measurements, but I cannot watch it play, so please judge the motion. The start of the movement or its size can still be changed for free.')],
+ 16: [('you', 'You clicked: Render it for real: Motion Control ($1.68)'),
+      ('claude', 'Done, $1.68 spent. It worked: draft 4\u2019s movement and closed-mouth smile on the film\u2019s side-lit picture, eyes into the lens, no blink. Three honest notes. 1: the light is harder than in the film now, the shadow side of his face is deeper; code cannot soften that without it looking fake. 2: the small rise of his head on the breath at 6 to 7 seconds did not come through. 3: as rendered, the light swelled and then fell; the first clip fixes that for free, so the light grows as it does in the film now. Nothing is in the film yet.')],
 }
 POSTER = {5: 8.5, 13: 13.5, 14: 6.0, 16: 9.0}   # shot -> seconds into its clip for the still shown before it plays
 FILMCLIP = {16: (196.0, 10.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
 AFTER = {16: 14}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
- 16: [('Render it for real: Motion Control ($1.68)', 'Yes, render the code-made movement (version 2) of the father shot (shot 16) for real on Kling 3.0 Motion Control, from the film\u2019s side-lit picture, 10 seconds, $1.68.'),
-      ('Test the tool from the examples: Kling 4.0 reference video, 720p ($1.26)', 'Yes, run a 720p test of the father shot (shot 16) on Kling 4.0 Flash reference-to-video: the code-made movement (version 2) as the reference clip, the film\u2019s side-lit picture as the first frame, 10 seconds, $1.26.'),
-      ('Keep B, no other version', 'Shot 16, his father: keep version B in the film. No other version.')],
+ 16: [('Put the new take in the film', 'Shot 16, his father: put the new take (the real render, made ready for the film with the light growing) in the film.'),
+      ('Keep what is in the film', 'Shot 16, his father: keep version B in the film. Do not use the new take.')],
 }
 # the sunrise versions to choose from. Names come from the script that makes them.
 GLOWSHOW = [5, 9]; GLOWFULL = B+'/clips/kling_l/shot13_glow{:02d}.mp4'      # the versions on the card now, and where their full-quality clips are

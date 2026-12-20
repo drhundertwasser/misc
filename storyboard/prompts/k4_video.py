@@ -350,6 +350,10 @@ J={
 def req(url,d=None):
     r=urllib.request.Request(url,data=json.dumps(d).encode() if d is not None else None,headers={'Authorization':'Key '+K,'Content-Type':'application/json'})
     return json.load(urllib.request.urlopen(r,timeout=120))
+def up(path,ctype):      # put a file in fal's own storage and get its address (Motion Control does not accept a clip sent inline)
+    r=req('https://rest.alpha.fal.ai/storage/upload/initiate?storage_type=fal-cdn-v3',{'file_name':os.path.basename(path),'content_type':ctype})
+    urllib.request.urlopen(urllib.request.Request(r['upload_url'],data=open(path,'rb').read(),method='PUT',headers={'Content-Type':ctype}),timeout=300)
+    return r['file_url']
 def uri(p,tag):
     t=f'{S}/k4v_{tag}.jpg'; subprocess.run(['ffmpeg','-y','-loglevel','error','-i',p,'-vf','scale=1920:1080','-q:v','2',t],check=True)
     return 'data:image/jpeg;base64,'+base64.b64encode(open(t,'rb').read()).decode()
@@ -372,8 +376,8 @@ for k in sys.argv[1:]:
         if j.get('end'): d['end_image_url']=uri(j['end'],k+'e')
     if j.get('motion'):   # movement transfer: the reference clip cut to exactly 10 seconds, without sound
         assert len(p)<=2500,(k,len(p))
-        t=f'{S}/k4v_{k}_ref.mp4'; subprocess.run(['ffmpeg','-y','-loglevel','error','-i',j['motion'],'-t','10','-an','-c:v','libx264','-crf','12','-pix_fmt','yuv420p',t],check=True)
-        d={'prompt':p,'image_url':uri(j['start'],k+'s'),'video_url':'data:video/mp4;base64,'+base64.b64encode(open(t,'rb').read()).decode(),'character_orientation':'image','keep_original_sound':False}
+        t=f'{S}/k4v_{k}_ref.mp4'; subprocess.run(['ffmpeg','-y','-loglevel','error','-i',j['motion'],'-t','10','-an','-vf','scale=1280:720','-c:v','libx264','-crf','14','-pix_fmt','yuv420p',t],check=True)
+        uri(j['start'],k+'s'); d={'prompt':p,'image_url':up(f'{S}/k4v_{k}s.jpg','image/jpeg'),'video_url':up(t,'video/mp4'),'character_orientation':'image','keep_original_sound':False}
     if j.get('ref'):      # reference video: the clip built in code is the movement, the start picture is the first frame
         t=f'{S}/k4v_{k}_ref.mp4'; subprocess.run(['ffmpeg','-y','-loglevel','error','-i',j['ref'],'-t','10','-an','-vf','scale=1280:720','-c:v','libx264','-crf','14','-pix_fmt','yuv420p',t],check=True)
         d={'prompt':p,'start_image_url':uri(j['start'],k+'s'),'video_urls':['data:video/mp4;base64,'+base64.b64encode(open(t,'rb').read()).decode()],'duration':j['dur'],'resolution':'720p','aspect_ratio':'16:9','keep_audio':False}
