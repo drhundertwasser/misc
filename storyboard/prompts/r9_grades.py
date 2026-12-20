@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Round 9: three changes made in code, free (no model is called). Each writes a new clip beside the one in the film.
+"""Round 9: changes made in code, free (no model is called). Each writes a new clip beside the one in the film.
 
   python3 prompts/r9_grades.py dawn [0.5]     shot 11, father points: the dawn light on the horizon at half its brightness
   python3 prompts/r9_grades.py people [1.0]   shot 13, sunrise: the people in front brought back out of the dark
-  python3 prompts/r9_grades.py band [1.0]     shot 12, light in his eyes: see assemble_n.py (the grade lives there); this makes a preview clip
+  python3 prompts/r9_grades.py band [0.22]    shot 12, light in his eyes: the band goes on brightening to the end (superseded by spread)
+  python3 prompts/r9_grades.py spread [0.85]  shot 12, light in his eyes: the band of sun spreads across the whole face
 """
 import subprocess, sys, numpy as np, cv2
 B='/home/user/misc/storyboard'; C=B+'/clips/kling_l'
@@ -143,8 +144,66 @@ def band(extra=0.22,src=C+'/shot12.mp4',out=None):
         ff.stdin.write(band_frame(f,n/24.0,extra).tobytes()); n+=1
     ff.stdin.close(); ff.wait(); print('wrote',out,n,'frames')
 
+# ---------- shot 12: the band of sun spreads across the whole face ----------
+# The newly lit skin is not the dark footage turned up (that looks blotchy). It comes from a still of the shot's last frame with the band already
+# right across the face (stills/r9/b12c.jpg, prompts/r9_stills.py), added to each frame as light. Where the frame is already lit, and in the eyes,
+# the frame keeps its own detail and only gets a smooth gain. The light follows the face with a motion measured on every frame.
+SP_REF=348; SP_BOX=(440,1480,250,680)            # the frame the still was made from; the part of the picture that can change at all (x0,x1,y0,y1)
+SP_DATA=B+'/stills/r9/shot12_spread_data.npz'    # the face's motion on every frame, and the outline of the eyes on the reference frame
+def sp_gray(f): return cv2.GaussianBlur(np.sqrt(cv2.cvtColor(f,cv2.COLOR_BGR2GRAY).astype(np.float32)/255.0),(0,0),1.2)
+def sp_register(src,ref,eyes):
+    """How the face moves against the reference frame, as a small affine motion per frame. The eyes are left out: lids and gaze move on their own."""
+    y0,y1,x0,x1=300,860,600,1320; g0=sp_gray(ref)[y0:y1,x0:x1]; mask=np.full((1080,1920),255,np.uint8)
+    for e in eyes: cv2.fillPoly(mask,[cv2.convexHull(e.astype(np.int32))],0)
+    mask=cv2.erode(mask,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(41,41)))[y0:y1,x0:x1]; Ms=[]
+    for f in reader(src,'scale=1920:1080,fps=24'):
+        M=np.eye(2,3,dtype=np.float32)
+        try: _,M=cv2.findTransformECC(g0,sp_gray(f)[y0:y1,x0:x1],M,cv2.MOTION_AFFINE,(cv2.TERM_CRITERIA_EPS|cv2.TERM_CRITERIA_COUNT,200,1e-7),mask,5)
+        except cv2.error: pass
+        Ms.append(M)
+    Ms=np.array(Ms); o=np.array([x0,y0],np.float32); Ms[:,:,2]=Ms[:,:,2]+o-Ms[:,:,:2]@o; return Ms
+def sp_setup(ref,still,eyes,amount=0.85,soft_sig=0.8):
+    x0,x1,y0,y1=SP_BOX; rl=lin(ref.astype(np.float32)/255.0).astype(np.float32)
+    st=cv2.GaussianBlur(cv2.resize(still,(1920,1080),interpolation=cv2.INTER_AREA).astype(np.float32)/255.0,(0,0),soft_sig)       # softened to the footage's sharpness
+    sl=lin(st).astype(np.float32); sl=rl+(sl-rl)*amount
+    win=np.zeros((1080,1920),np.float32); win[y0+40:y1-40,x0+40:x1-40]=1; win=cv2.GaussianBlur(win,(0,0),18)[...,None]              # only the boy's face and hair; the people behind stay dark
+    D=(sl-rl)*win                                                                                                                # light to add where the frame is in shade
+    b=lambda a: cv2.GaussianBlur(a,(0,0),5); gain=((b(sl)+0.004)/(b(rl)+0.004)-1)*win                                            # a smooth gain where the frame is already lit
+    em=np.zeros((1080,1920),np.uint8)
+    for e in eyes: cv2.fillPoly(em,[cv2.convexHull(e.astype(np.int32))],255)
+    em=cv2.GaussianBlur(cv2.dilate(em,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(13,13))).astype(np.float32)/255,(0,0),3)
+    lum=cv2.GaussianBlur(rl@np.array([0.0722,0.7152,0.2126],np.float32),(0,0),3)
+    q=np.maximum(step((lum-0.05)/0.10),em*step((lum-0.012)/0.02))[...,None]                                                      # 1 = keep the frame's own detail (lit skin, the eyes), 0 = take the lit skin from the still
+    core=np.clip(cv2.resize(band_mask(ref),(1920,1080),interpolation=cv2.INTER_LINEAR)*1.6,0,1)                                  # where the band already is
+    return np.concatenate([D,gain,q],2),core
+def sp_weight(T,core):
+    """The lit strip opens outward both ways: from where the band is now to the edges of his face by 12.5 s, then on into the hair at both temples by the end."""
+    g1=float(step(np.float32((T-3.0)/9.5))); g2=float(step(np.float32((T-11.5)/3.0))); x=np.arange(1920,dtype=np.float32)[None,:]; soft=80.0
+    a=760.0-160.0*g1-120.0*g2; b=900.0+420.0*g1+130.0*g2; sweep=step((x-a)/soft+0.5)*step((b-x)/soft+0.5)*min(1.0,g1*8)
+    return (sweep*(1-core)+g1*core)[...,None]
+def sp_frame(f,T,P,core,M,seed=0):
+    x0,x1,y0,y1=SP_BOX; w=sp_weight(T,core)[y0:y1,x0:x1]; Pw=cv2.warpAffine(P,M,(1920,1080),flags=cv2.INTER_LINEAR)[y0:y1,x0:x1]
+    D,gain,q=Pw[...,0:3],Pw[...,3:6],Pw[...,6:7]; v0=lin(f[y0:y1,x0:x1].astype(np.float32)/255.0); v=v0+w*((1-q)*D+q*v0*gain)
+    rs=np.random.RandomState(seed); lum=np.clip((w*(1-q)*D).mean(2,keepdims=True),0,1)
+    n=cv2.GaussianBlur(rs.randn(y1-y0,x1-x0).astype(np.float32),(0,0),0.7)[...,None]*0.035*np.sqrt(lum)                           # a little grain on the light that came from the still, so it sits in the footage
+    vs=srgb(np.clip(v*(1+n),0,None)); k=0.86; vs=np.where(vs>k,np.maximum(k+(1-k)*np.tanh((vs-k)/(1-k)),f[y0:y1,x0:x1].astype(np.float32)/255.0),vs)   # the brightest points (the white of an eye) roll off, they never burn out
+    out=f.copy(); out[y0:y1,x0:x1]=(vs*255+0.5).astype(np.uint8)
+    return band_frame(out,T,0.0,0.0)                                                                                             # then the film's own grade, as before
+def spread(amount=0.85,src=C+'/shot12.mp4',out=None):
+    out=out or C+'/shot12_spread.mp4'; d=np.load(SP_DATA); eyes=[d['eye_a'],d['eye_b']]
+    for n,f in enumerate(reader(src,'scale=1920:1080,fps=24')):
+        if n==SP_REF: ref=f.copy(); break
+    Ms=d['motion'] if 'motion' in d else sp_register(src,ref,eyes)
+    k=np.exp(-0.5*(np.arange(-8,9)/2.0)**2); k/=k.sum(); p=np.concatenate([np.repeat(Ms[:1],8,0),Ms,np.repeat(Ms[-1:],8,0)]); Mt=np.stack([np.tensordot(k,p[i:i+17],axes=(0,0)) for i in range(len(Ms))])   # steadied over time
+    P,core=sp_setup(ref,cv2.imread(B+'/stills/r9/b12c.jpg'),eyes,amount); ff=writer(out,1920,1080); n=0
+    for f in reader(src,'scale=1920:1080,fps=24'):
+        if n>=360: break
+        ff.stdin.write(sp_frame(f,n/24.0,P,core,Mt[n].astype(np.float32),n).tobytes()); n+=1
+    ff.stdin.close(); ff.wait(); print('wrote',out,n,'frames')
+
 if __name__=='__main__':
     a=sys.argv[1:]; k=float(a[1]) if len(a)>1 else None
     if a and a[0]=='dawn': dawn(k if k is not None else 0.5)
     if a and a[0]=='people': people(k if k is not None else 1.0)
     if a and a[0]=='band': band(k if k is not None else 0.22)
+    if a and a[0]=='spread': spread(k if k is not None else 0.85)

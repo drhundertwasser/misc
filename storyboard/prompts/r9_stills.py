@@ -49,6 +49,11 @@ J={**{k:(MREFS,MWHO+v+MEND) for k,v in M5.items()},
  # shot 12 (the user: "The band of light should spread to cover the width of their face"): the last frame of the shot with the band of sun right across his face, as a target for the light
  'b12a':([R+'/ref_boy12_end.jpg'],B12),
  'b12b':([R+'/ref_boy12_end.jpg'],B12+" The band is a clean, even strip of light with soft upper and lower edges, like sunlight coming through a gap between two stones."),
+ # the band in b12a stops short of the temple on the right of the picture; these carry it to the edge of his face on both sides
+ 'b12c':([R+'/b12a.jpg'],"Keep this photograph exactly: the same boy, the same face, eyes and expression, the same hair, the same people behind him, the same framing, colours and film grain, and the same band of warm sunlight across his eyes. "
+     "Change ONLY this: on the right-hand side of the picture the band of sunlight stops just past the outer corner of his eye. Carry it on to the very edge of his face on that side. The skin beyond the outer corner of that eye, his temple and the top of that cheekbone, right up to his hairline, are now lit by the same warm golden-orange sunlight, as bright as the skin beside his other eye on the left-hand side of the picture, and the strands of hair that hang beside that temple catch the light exactly as the strands on the left-hand side do. "
+     "The band keeps the same height and the same soft upper and lower edges. The band is now the same brightness on both sides of his face. The skin is natural, with fine texture: not blown out, not smooth. Nothing else changes."),
+ 'b12d':([R+'/ref_boy12_end.jpg'],B12+" The band goes from the very edge of his face on one side to the very edge on the other, equally bright at both ends: the skin beside the outer corner of each eye and each temple right up to the hairline is fully lit, and the strands of hair hanging beside both temples catch the light."),
  't15a':([R8+'/layout_hands15p14.jpg',R8+'/shot15_frame_late.jpg'],L15("only about three times","reach a third of the way up it")),
  't15b':([R8+'/layout_hands15p17.jpg',R8+'/shot15_frame_late.jpg'],L15("only about two and a half times","reach nearly half way up it")),
 }
