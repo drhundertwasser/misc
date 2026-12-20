@@ -36,7 +36,7 @@ SHOTS = [
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 NEEDS = [
- (5,  'check', 'Play the new mother draft. Finish it ($1.97), or one more draft with a steadier torch ($0.49)?'),
+ (5,  'check', 'His mother: one more draft with the torch held steady ($0.49), or finish this one ($1.97)?'),
  (16, 'check', 'His father: a new draft without the red marks ($0.49), or finish this one ($1.97)?'),
 ]
 COMING = [
@@ -45,8 +45,8 @@ COMING = [
 RECENT = ['Shot 13, the sunrise (version 9), is in the film.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
- 5:  [('you', 'New draft with the torches fixed ($0.49).'),
-      ('claude', 'The new draft is here; press play. The torches are right now: one beside us the whole time, none appearing or vanishing. No zoom, and her turn and the look work. One thing to judge: our torch lifts and dips about every two seconds as we walk. If that bothers you, one more draft with a steadier torch. This draft can be finished for about an hour.')],
+ 5:  [('you', 'What\u2019s with the weird bouncing torch in the center foreground'),
+      ('claude', 'That is the boy\u2019s own torch, the one he carries in the film\u2019s shot. In this take it pumps up and down about every two seconds, which is a flaw of the take, not something I asked for. The fix is one more draft with the torch held low and still, only its flame moving. Everything else stays: no zoom, her turn, the look.')],
  16: [('you', 'Why does he have streaks of blood on his mustache and upper lip'),
       ('claude', 'They come from his casting picture: a small cut on his upper lip and a scratch down the bridge of his nose. They are in the film\u2019s shot 16 too; this draft did not add them. The last picture here is the same start frame without them; nothing else in it is changed. A new draft from it uses the same words, so it will be close to this one but not identical. This draft can be finished for about 40 minutes.')],
 }
@@ -54,8 +54,8 @@ POSTER = {5: 8.5, 13: 13.5, 14: 6.0, 16: 9.0}   # shot -> seconds into its clip 
 AFTER = {16: 14}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
- 5:  [('Yes, finish it at full quality ($1.97)', 'Yes, the new mother draft (shot 5) is right. Finish it at full quality, $1.97.'),
-      ('New draft with a steadier torch ($0.49)', 'Yes, run a new 10-second draft of the mother shot (shot 5) with a steadier torch, on Kling 4.5 Preview, $0.49.')],
+ 5:  [('New draft with a steadier torch ($0.49)', 'Yes, run a new 10-second draft of the mother shot (shot 5) with a steadier torch, on Kling 4.5 Preview, $0.49.'),
+      ('Finish this one as it is ($1.97)', 'Yes, the new mother draft (shot 5) is right. Finish it at full quality, $1.97.')],
  16: [('New draft without the marks ($0.49)', 'Yes, run a new 10-second draft of the father shot (shot 16) without the cut on his lip and the scratch on his nose, on Kling 4.5 Preview, $0.49.'),
       ('Keep the marks: finish this draft ($1.97)', 'Yes, the new father draft (shot 16), narrow face and greyer hair, is right. Finish it at full quality, $1.97.')],
 }
