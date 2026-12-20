@@ -30,6 +30,11 @@ M5={
 }
 # ---- shot 15, hands raised (the user: "in the shot with the giant trilithon the people seem comically small, so I think in spite of our measurements it looks wrong").
 # To-scale drawings with the PEOPLE drawn larger than life (PEOPLE=1.4 and 1.75 in r8_scale15.py), so the great arch stands about three times, or two and a half times, their height.
+B12=("Keep this photograph exactly: the same boy in the same big close-up, the same face and grave expression, the same tousled hair, the same out-of-focus people behind him, the same cool blue light of dawn, the same framing, colours and film grain. "
+     "Change ONLY the patch of warm sunlight on his face. It has widened into a band that runs right across the whole width of his face at the level of his eyes, from one temple to the other: "
+     "both eyes, both eyelids, the bridge of his nose, both temples and the tops of both cheekbones are lit by the same low, warm, golden-orange sunlight as the patch between his eyes was. The light is brightest in the middle of his face and falls off gently toward its sides. "
+     "The band is exactly as tall as the patch was: it reaches from his eyebrows down to the middle of his nose, with soft edges. Everything above it (his forehead and fringe) and everything below it (the tip of his nose, his cheeks, mouth and chin) stays in the same cool blue shadow as before. "
+     "Both his eyes are bright and clear in the light, pale grey-green, each with a small point of light in it. His skin in the light is natural, with fine texture and freckles: not blown out, not smooth, not orange paint.")
 def L15(times,way):
     return (S8.LAYOUT15.replace("about four times the height of the people standing at its foot",times+" the height of the people standing at its foot: it is big, but it is NOT gigantic")
             .replace("Its lintel is just inside the top of the frame with dark blue sky above it.","It stands in the middle of the frame with a band of dark blue sky above its lintel: it does NOT run out of the top of the frame.")
@@ -41,6 +46,9 @@ J={**{k:(MREFS,MWHO+v+MEND) for k,v in M5.items()},
          "the same out-of-focus villagers with two torches far behind, the same night, the same warm light from below on both faces, the same framing, colours and film grain. "
          "Change ONLY the bottom edge of the picture, between and below them: remove the bundle of thin sticks under her forearm and remove the bright flame and its glare at the very bottom edge. In their place there is only the dark lower part of her sleeve, the front of his tunic and the dark grass behind. "
          "There is no torch, no stick, no flame and no fire anywhere in the foreground. Nothing else changes."),
+ # shot 12 (the user: "The band of light should spread to cover the width of their face"): the last frame of the shot with the band of sun right across his face, as a target for the light
+ 'b12a':([R+'/ref_boy12_end.jpg'],B12),
+ 'b12b':([R+'/ref_boy12_end.jpg'],B12+" The band is a clean, even strip of light with soft upper and lower edges, like sunlight coming through a gap between two stones."),
  't15a':([R8+'/layout_hands15p14.jpg',R8+'/shot15_frame_late.jpg'],L15("only about three times","reach a third of the way up it")),
  't15b':([R8+'/layout_hands15p17.jpg',R8+'/shot15_frame_late.jpg'],L15("only about two and a half times","reach nearly half way up it")),
 }
