@@ -20,7 +20,7 @@ SHOTS = [
  (2, '0:15',  18, 'Out the door',               'done', '', []),
  (3, '0:26',  30, 'The village sets off',       'done', '', []),
  (4, '0:39',  43, 'The boy walks',              'done', '', []),
- (5, '0:51',  54, 'His mother and sister',      'working', 'The 10-second draft is being made. It will play here in a few minutes.', [('How it starts', R+'/m10a.jpg'), ('How it ends (same camera, no zoom)', R+'/m11a.jpg')]),
+ (5, '0:51',  54, 'His mother and sister',      'check', '', [('New draft (low resolution)', B+'/clips/kling_l/shot05_k45_draftL3.mp4')]),
  (6, '1:01',  65, 'On his father\u2019s shoulders', 'done', 'Quiet walking sound is in.', []),
  (7, '1:14',  78, 'He senses it',               'done', '', []),
  (8, '1:25',  89, 'Black shapes',               'done', 'Wind in hair fixed.', []),
@@ -31,31 +31,32 @@ SHOTS = [
  (13,'2:34', 160, 'Sunrise',                    'done', 'Version 9 is in (19 Dec): no flare, a very wide glow, the whole sky brightening.', []),
  (14,'2:49', 173, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
  (15,'3:01', 187, 'He takes it all in',        'done', 'Left as it is in the film (the user, 19 Dec): true-size versions looked no different from this close.', []),
- (16,'3:16', 200, 'His father',                 'ok', 'The film\u2019s own frame, him in the centre, with the narrower face.', [('A: only the face is narrower', R+'/n16b.jpg'), ('B: also the greyer hair and beard of the newer shots', R+'/n16a.jpg')]),
+ (16,'3:16', 200, 'His father',                 'ok', '', [('New: the face of A, the greyer hair of B', R+'/n16g.jpg'), ('A', R+'/n16b.jpg'), ('B', R+'/n16a.jpg')]),
  (17,'3:26', 211, 'End card',                   'done', '', []),
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 NEEDS = [
- (16, 'ok', 'His father: choose face A or B for the 10-second draft ($0.49).'),
+ (5,  'check', 'Play the mother draft. A new draft with the torches fixed ($0.49), or finish this one ($1.97)?'),
+ (16, 'ok', 'His father: A\u2019s face with B\u2019s hair. Say yes to the 10-second draft ($0.49).'),
 ]
 COMING = [
- (5, 'His mother: the 10-second draft is being made.'),
 ]
 # what was finished since the user last answered (one line each, shown under the title)
 RECENT = ['Shot 13, the sunrise (version 9), is in the film.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
  5:  [('you', 'Yes, run the draft, no zoom ($0.49).'),
-      ('claude', 'Running now: one 10-second draft, same framing from start to end, ending on look 3.')],
- 16: [('you', 'nah, he looks bored. let\u2019s go back to the original framing with him in the center. basically keep the \u2018in the film\u2019 shot exactly the same, but use the newer slightly more narrow face of the father which is more consistent with the rest of the film.'),
-      ('claude', 'Draft dropped. These are the film\u2019s own first frame with only the man changed. A: just the narrower face. B: the narrower face with the greyer hair and beard he has in the newer shots. The draft uses the words of the shot in the film: eyes on the lens, grave at first, then the faint smile growing to the end.')],
+      ('claude', 'The draft is here; press play. No zoom: she stays the same size from start to end, and her turn and the look work. One flaw: in the middle (about 1 to 6 seconds) two extra torches appear beside her and then vanish. Full quality would keep that, so I would run one more draft with the torches fixed. This draft can be finished for about an hour.')],
+ 16: [('you', 'I like the more grey hair of B, but in B his face is slightly wider, I like his slightly narrower face of A'),
+      ('claude', 'Here it is: exactly the face of A, with hair and beard as grey as B. A and B are beside it to compare.')],
 }
-POSTER = {5: 0.1, 13: 13.5, 14: 6.0, 16: 5.0}   # shot -> seconds into its clip for the still shown before it plays
+POSTER = {5: 9.0, 13: 13.5, 14: 6.0, 16: 5.0}   # shot -> seconds into its clip for the still shown before it plays
 AFTER = {16: 14}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
- 16: [('Yes, run the draft with face A ($0.49)', 'Yes, run the 10-second draft of the father shot (shot 16), the film\u2019s framing with face A, on Kling 4.5 Preview, $0.49.'),
-      ('Yes, run the draft with face B ($0.49)', 'Yes, run the 10-second draft of the father shot (shot 16), the film\u2019s framing with face B, on Kling 4.5 Preview, $0.49.')],
+ 5:  [('New draft with the torches fixed ($0.49)', 'Yes, run a new 10-second draft of the mother shot (shot 5) with the extra torches fixed, on Kling 4.5 Preview, $0.49.'),
+      ('Finish this one at full quality ($1.97)', 'Yes, the mother draft (shot 5) is right as it is. Finish it at full quality, $1.97.')],
+ 16: [('Yes, run the draft with this face ($0.49)', 'Yes, run the 10-second draft of the father shot (shot 16), the film\u2019s framing with the narrow face and greyer hair, on Kling 4.5 Preview, $0.49.')],
 }
 # the sunrise versions to choose from. Names come from the script that makes them.
 GLOWSHOW = [5, 9]; GLOWFULL = B+'/clips/kling_l/shot13_glow{:02d}.mp4'      # the versions on the card now, and where their full-quality clips are

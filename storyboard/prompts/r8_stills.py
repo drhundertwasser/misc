@@ -88,6 +88,10 @@ N16END=("Keep this photograph (reference image 1) exactly: the same big close-up
         "the same low warm sunlight and shadows, the same out-of-focus villagers behind him with both arms raised, the same sky, the same hide coat, the same framing and film grain. "
         "Change ONLY who he is: he must be exactly the man in reference image 2 (the same shot a few seconds earlier): the same narrower, leaner face, the same eyes, nose and cheekbones, the same hair and the same beard as there. "
         "His expression stays exactly that of reference image 1: a faint, closed-mouth smile of quiet joy, lips together, no teeth. His eyes look straight into the camera lens. Nothing else in the photograph changes.")
+N16GREY=("Keep this photograph (reference image 1) exactly: the same man with exactly the same NARROW face: the same width and shape of his face, cheeks and jaw, the same eyes, nose, mouth, skin and expression, the same position and size of his head, "
+         "the same low warm sunlight, the same out-of-focus villagers with both arms raised, the same sky, coat, framing and film grain. Do not make his face wider or rounder. "
+         "Change ONLY the COLOUR of his hair and beard: they are greyer and duller: lank grey-brown hair with grey strands, and a grizzled grey beard and moustache, exactly the colour of the hair and beard of the man in reference image 2 (the same man). "
+         "The shape, length and strands of his hair and beard stay as in reference image 1; only their colour changes. Nothing else in the photograph changes.")
 KKEEP=("Keep this very dark night image exactly: the same people kneeling in a row at the water's edge, every person in exactly the same place, the same clothes and hair, the same hands gripping the same dead torches that rest in the water, "
        "the same thin smoke, the same ripples, the same pure black standing stones against the same starry sky, the same framing, the same deep darkness lit only by faint cold blue starlight, the same film grain. Do not brighten the image. ")
 KKEEP2=("Keep this very dark night image exactly: the same people in the same clothes with the same hair, in the same order along the same water's edge, the same dead torches resting with their heads in the water, "
@@ -373,6 +377,10 @@ J={
         "with the features of the man in reference image 2 (the same man in another shot): the same deep-set eyes under a heavy brow, the same nose and cheekbones. "+N16POSE),
 'n16c':([R+'/shot16_film_start.jpg',R+'/l7c.jpg',B+'/stills/casting/LOCKED/father.jpg'],N16KEEP+"The man in reference image 1 must become the man of reference images 2 and 3 (one man, the father, seen in two other shots): replace his face, hair and beard with that man's: "
         "the long, narrow, weathered face, deep-set eyes under a heavy brow, lank grey-brown hair hanging to his jaw, grizzled grey beard. Do not copy the light or the background of reference images 2 and 3: the light stays as in reference image 1. "+N16POSE),
+# the user: "I like the more grey hair of B, but in B his face is slightly wider, I like his slightly narrower face of A": A (n16b) with only the hair and beard greyed, as in B (n16a)
+'n16d':([R+'/n16b.jpg',R+'/n16a.jpg'],N16GREY),
+'n16e':([R+'/n16b.jpg',R+'/n16a.jpg'],N16GREY),
+'n16f':([R+'/n16b.jpg'],N16GREY.replace(", exactly the colour of the hair and beard of the man in reference image 2 (the same man)","")),
 # the last frame of the film's shot, changed the same way, so that the first and the last frame of the new shot are the same man
 'n16ae':([R+'/shot16_film_end.jpg',R+'/n16a.jpg'],N16END),
 'n16be':([R+'/shot16_film_end.jpg',R+'/n16b.jpg'],N16END),

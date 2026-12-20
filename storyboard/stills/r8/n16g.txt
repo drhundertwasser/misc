@@ -1,0 +1,3 @@
+Not a new generation: a 65/35 blend of two pictures that line up exactly.
+n16b.jpg (face A: the film's frame with only the face narrower) x 0.65  +  n16f.jpg (the same picture with only the hair and beard greyed) x 0.35.
+Result: the narrow face of A with hair and beard about as grey as B (n16a). The user: "I like the more grey hair of B, but in B his face is slightly wider, I like his slightly narrower face of A".
