@@ -40,6 +40,8 @@ NEEDS = [
 ]
 COMING = [
 ]
+# agreed, but to be done last, when nothing else will change (one line each)
+LATER = ['End card: update the credits to name the newer Kling versions used. Waiting until everything else is final, as you asked.']
 # what was finished since the user last answered (one line each, shown under the title)
 RECENT = ['Shot 16, his father: version B (the sunlight grows) is in the film.', 'Shot 5, his mother: left as it is in the film, as you asked.', 'Shot 13, the sunrise (version 9), is in the film.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
@@ -299,6 +301,7 @@ a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-r
 <div class="lists">
   <section class="you"><h2>Waiting on you</h2><ul>{needs}</ul></section>
   {'<section><h2>Coming to you next</h2><ul>'+coming+'</ul></section>' if coming else ''}
+  {'<section><h2>Saved for the end</h2><ul>'+''.join(f'<li><span class="ask">{e(x)}</span></li>' for x in LATER)+'</ul></section>' if LATER else ''}
   <section class="tell"><h2>Anything else</h2>
     <form class="sayform" id="sayform-all" data-where="About the whole film"><label for="note-all">A note to Claude about the whole film, or a finished shot</label><textarea id="note-all" rows="2" maxlength="3000"></textarea>
     <button class="act alt send" type="submit" disabled>Send to Claude</button><p class="sent" role="status" aria-live="polite"></p></form>
