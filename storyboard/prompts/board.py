@@ -20,7 +20,7 @@ SHOTS = [
  (2, '0:15',  18, 'Out the door',               'done', '', []),
  (3, '0:26',  30, 'The village sets off',       'done', '', []),
  (4, '0:39',  43, 'The boy walks',              'done', '', []),
- (5, '0:51',  54, 'His mother and sister',      'working', 'A new 10-second draft with the torches fixed is being made. It will play here in a few minutes.', []),
+ (5, '0:51',  54, 'His mother and sister',      'check', '', [('New draft (low resolution)', B+'/clips/kling_l/shot05_k45_draftL3b.mp4')]),
  (6, '1:01',  65, 'On his father\u2019s shoulders', 'done', 'Quiet walking sound is in.', []),
  (7, '1:14',  78, 'He senses it',               'done', '', []),
  (8, '1:25',  89, 'Black shapes',               'done', 'Wind in hair fixed.', []),
@@ -36,9 +36,9 @@ SHOTS = [
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 NEEDS = [
+ (5,  'check', 'Play the new mother draft. Finish it ($1.97), or one more draft with a steadier torch ($0.49)?'),
 ]
 COMING = [
- (5, 'His mother: a new draft with the torches fixed is being made.'),
  (16, 'His father: the 10-second draft is being made.'),
 ]
 # what was finished since the user last answered (one line each, shown under the title)
@@ -46,14 +46,16 @@ RECENT = ['Shot 13, the sunrise (version 9), is in the film.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
  5:  [('you', 'New draft with the torches fixed ($0.49).'),
-      ('claude', 'Running now: the same shot with no zoom, told to keep one torch beside us and none appearing or vanishing.')],
+      ('claude', 'The new draft is here; press play. The torches are right now: one beside us the whole time, none appearing or vanishing. No zoom, and her turn and the look work. One thing to judge: our torch lifts and dips about every two seconds as we walk. If that bothers you, one more draft with a steadier torch. This draft can be finished for about an hour.')],
  16: [('you', 'Yes, run the draft with this face ($0.49).'),
       ('claude', 'Running now: one 10-second draft in the film\u2019s framing, with the narrow face and greyer hair.')],
 }
-POSTER = {5: 9.0, 13: 13.5, 14: 6.0, 16: 5.0}   # shot -> seconds into its clip for the still shown before it plays
+POSTER = {5: 8.5, 13: 13.5, 14: 6.0, 16: 5.0}   # shot -> seconds into its clip for the still shown before it plays
 AFTER = {16: 14}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
+ 5:  [('Yes, finish it at full quality ($1.97)', 'Yes, the new mother draft (shot 5) is right. Finish it at full quality, $1.97.'),
+      ('New draft with a steadier torch ($0.49)', 'Yes, run a new 10-second draft of the mother shot (shot 5) with a steadier torch, on Kling 4.5 Preview, $0.49.')],
 }
 # the sunrise versions to choose from. Names come from the script that makes them.
 GLOWSHOW = [5, 9]; GLOWFULL = B+'/clips/kling_l/shot13_glow{:02d}.mp4'      # the versions on the card now, and where their full-quality clips are

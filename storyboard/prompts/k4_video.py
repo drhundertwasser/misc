@@ -238,6 +238,9 @@ STYLEFATHER=STYLEFAM.replace('People are weathered, grave and unsmiling, in awe 
 MTURNBACK="without stopping, she turns her head and shoulders back toward her son, so that we see her face in three-quarter view over her shoulder."
 ONETORCH=(" TORCHES: there is exactly ONE torch near the camera for the whole shot, the one at the lower right that is carried along with us; it is there in every frame and is the only flame in the foreground. "
           "No other torch ever appears beside the mother or between her and the camera, and no torch or stake ever stands in the ground. The other villagers' torches are far behind her, small and out of focus, each held up in the hand of a walking person; their number does not change.")
+STEADY0="The burning torch of bound sticks at the lower right is carried along with us and bobs with each step; it is never planted in the ground. "
+STEADY1=("The burning torch of bound sticks at the lower right is carried along with us and HELD STEADY: it stays low, at the same place and the same height in the frame, for the whole shot. "
+         "It never lifts, dips, swings or waves; only its flame flickers and streams sideways in the wind. It is never planted in the ground. ")
 NOZOOM=" The camera NEVER zooms and NEVER moves closer to her: it keeps exactly the same distance behind the boy, and she is exactly the same size and in the same place in the frame in the last frame as in the first."
 J={
 # cheap draft of the mother shot, 10 seconds like the shot in the film
@@ -258,6 +261,8 @@ J={
 'fatherC10d':dict(out='shot16_k45_draftC2',dur=10,draft=True,start=B+'/stills/r8/n16g.jpg',p=FATHERG,style=STYLEFATHER),
 # the first no-zoom draft (motherL3) was right in framing and look, but two extra torches appeared beside her in the middle and vanished again: the same with the torches pinned down
 'motherL3b':dict(out='shot05_k45_draftL3b',dur=10,draft=True,start=B+'/stills/r8/m10a.jpg',end=B+'/stills/r8/m11a.jpg',p=MBACK(MTURNBACK,"her eyes are bright on him with deep, quiet encouragement and pride, and the corners of her closed mouth lift in a small, loving smile.")+NOZOOM+ONETORCH+PINS,style=STYLENIGHT.replace('People are weathered, grave and unsmiling.','People are weathered and grave.')),
+# in motherL3b the torches were right (one beside us, none appearing), but our torch lifted and dipped about every two seconds: the same with the torch held steady
+'motherL3c':dict(out='shot05_k45_draftL3c',dur=10,draft=True,start=B+'/stills/r8/m10a.jpg',end=B+'/stills/r8/m11a.jpg',p=MBACK(MTURNBACK,"her eyes are bright on him with deep, quiet encouragement and pride, and the corners of her closed mouth lift in a small, loving smile.").replace(STEADY0,STEADY1)+NOZOOM+ONETORCH+PINS,style=STYLENIGHT.replace('People are weathered, grave and unsmiling.','People are weathered and grave.')),
 # the mother shot ending on look 3, with the same framing at both ends (no zoom)
 'motherL3':dict(out='shot05_k45_draftL3',dur=10,draft=True,start=B+'/stills/r8/m10a.jpg',end=B+'/stills/r8/m11a.jpg',p=MBACK(MTURNBACK,"her eyes are bright on him with deep, quiet encouragement and pride, and the corners of her closed mouth lift in a small, loving smile.")+NOZOOM+PINS,style=STYLENIGHT.replace('People are weathered, grave and unsmiling.','People are weathered and grave.')),
 'fatherF10d':dict(out='shot16_k45_draftF',dur=10,draft=True,start=B+'/stills/r8/l7c.jpg',end=B+'/stills/r8/l8e.jpg',p=FATHERD,style=STYLEFAM.replace('low warm sunlight from the left','the low warm sun directly behind the camera').replace('Everyone','The father').replace('People are weathered, grave and unsmiling, in awe of their gods.','People are weathered and grave, in awe of their gods.')),
