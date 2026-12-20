@@ -47,8 +47,8 @@ RECENT = ['Shot 13, the sunrise (version 9), is in the film.']
 LOG = {
  5:  [('you', 'New draft with a steadier torch ($0.49).'),
       ('claude', 'The new draft is here; press play. The torch now stays low and still, with only its flame moving. One torch beside us; the others are far behind, carried by the column. No zoom: she stays the same size. She turns to him about 5 seconds in and holds the look to the end. No jumps. The first clip is the shot as it is in the film now. This draft can be finished for about an hour.')],
- 16: [('you', 'Can you show me the whole shot that\u2019s in the film'),
-      ('claude', 'It is the first clip on this card now: shot 16 as it plays in the film, all 10 seconds. The second clip is the new draft, with no cut on his lip and no scratch on his nose; it can be finished for about 50 minutes.')],
+ 16: [('you', 'Are you sure that\u2019s the shot that\u2019s in the film. It doesn\u2019t look the same as I remember it.'),
+      ('claude', 'Yes. I checked it frame by frame against the film file: it is 3:16 to 3:26 of the current cut, the same take that has been in the film since 8 December. It may look different here because it is a small, soft copy with no sound (made light for your connection), and it plays on its own instead of after the raised-hands shot. To check, play the film from 3:16. The second clip is the new draft, with no red marks; it can be finished for about 45 more minutes.')],
 }
 POSTER = {5: 8.5, 13: 13.5, 14: 6.0, 16: 9.0}   # shot -> seconds into its clip for the still shown before it plays
 FILMCLIP = {5: (51.0, 10.0), 16: (196.0, 10.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
@@ -104,7 +104,8 @@ for n, tc, sec, title, state, note, extra in SHOTS:
     if state == 'done': continue   # finished shots stay off the board; only their count is shown
     pics = [('In the film' if extra else '', thumb(FILM, f's{n:02d}', sec), None)]
     if n in FILMCLIP:   # the whole shot as it is in the film now, to play beside the new draft
-        pics = [('In the film now (the whole shot)', pics[0][1], filmclip(n, *FILMCLIP[n]))]
+        st, ln = FILMCLIP[n]; tc2 = lambda x: f'{int(x)//60}:{int(x)%60:02d}'
+        pics = [(f'In the film now, {tc2(st)} to {tc2(st+ln)} (small copy, no sound)', pics[0][1], filmclip(n, st, ln))]
     for k, (lab, p) in enumerate(extra):
         if p.endswith('.mp4'):   # a clip: it plays on the board, with a frame from it as the poster
             pics.append((lab, thumb(p, f's{n:02d}_x{k}', POSTER.get(n, 1.0)), clip(p, f'shot{n:02d}'+('' if k == 0 else f'_{k}'))))
