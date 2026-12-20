@@ -36,7 +36,7 @@ SHOTS = [
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 NEEDS = [
- (16, 'ok', 'His father: pick a route to get 4\u2019s movement with the film\u2019s light. Finishing 4 ($1.97) is only possible until 9:06 AM EST.'),
+ (16, 'ok', 'His father: pick a route to get 4\u2019s movement with the film\u2019s light.'),
 ]
 COMING = [
 ]
@@ -47,16 +47,15 @@ RECENT = ['Shot 16, his father: version B (the sunlight grows) is in the film.',
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
  16: [('you', 'A for effort and cleverness but the result looks terrible I\u2019m afraid. What other methods might we have. I\u2019ve seen some people creating a shot in code and then sending that to a model for full rendering that matches the reference movements exactly.'),
-      ('claude', 'Understood: the relight is dropped. Yes, that method exists: a video model takes a clip for the movement and a picture for the look, then renders the shot anew with real light and shadows. Three routes. 1, movement transfer (Kling 3.0 Motion Control, $1.68): draft 4\u2019s movement on the film\u2019s side-lit picture. My pick to try first. It has no cheap draft mode, and a smile this small may not copy exactly. 2, video edit (Kling 4.0, $2.82): changes the light inside 4 itself. It needs 4 at full quality first. 3, new draft from the side-lit picture with 4\u2019s directions ($0.49): a similar movement, not the identical one. Only one thing has a deadline: 4 can be finished ($1.97) until 9:06 AM EST. I would finish it: it cannot be redone later, and it gives routes 1 and 2 the sharpest copy of the movement.')],
+      ('claude', 'Understood: the relight is dropped. Yes, that method exists: a video model takes a clip for the movement and a picture for the look, then renders the shot anew with real light and shadows. Movement transfer (Kling 3.0 Motion Control, $1.68): draft 4\u2019s movement on the film\u2019s side-lit picture. My pick. It has no cheap draft mode, and a smile this small may not copy exactly. New draft from the side-lit picture with 4\u2019s directions ($0.49): a similar movement, not the identical one. The 9:06 AM EST deadline passed, so 4 was not finished at full quality. Both routes still work from the draft I have. The video-edit route would now start from that low-resolution draft, so I would skip it.')],
 }
 POSTER = {5: 8.5, 13: 13.5, 14: 6.0, 16: 9.0}   # shot -> seconds into its clip for the still shown before it plays
 FILMCLIP = {16: (196.0, 10.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
 AFTER = {16: 14}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
- 16: [('Finish 4 now ($1.97), only until 9:06 AM EST', 'Yes, finish smile 4 of the father shot (shot 16) at full quality now, $1.97, to keep its exact movement.'),
-      ('1: movement transfer ($1.68)', 'Yes, run the father shot (shot 16) on Kling 3.0 Motion Control: the movement of draft 4 on the film\u2019s side-lit picture, 10 seconds, $1.68.'),
-      ('3: new draft, 4\u2019s directions, film lighting ($0.49)', 'Yes, run a new 10-second draft of the father shot (shot 16) with the directions of smile 4, from the side-lit start picture, on Kling 4.5 Preview, $0.49.'),
+ 16: [('Movement transfer ($1.68)', 'Yes, run the father shot (shot 16) on Kling 3.0 Motion Control: the movement of draft 4 on the film\u2019s side-lit picture, 10 seconds, $1.68.'),
+      ('New draft, 4\u2019s directions, film lighting ($0.49)', 'Yes, run a new 10-second draft of the father shot (shot 16) with the directions of smile 4, from the side-lit start picture, on Kling 4.5 Preview, $0.49.'),
       ('Keep B, no other version', 'Shot 16, his father: keep version B in the film. No other version.')],
 }
 # the sunrise versions to choose from. Names come from the script that makes them.

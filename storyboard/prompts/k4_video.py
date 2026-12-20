@@ -10,6 +10,7 @@
 # This model has no "negative prompt" and no sound switch, so everything it must not do is written into the words.
 import json,os,sys,time,base64,subprocess,urllib.request
 K=os.environ['FAL_KEY']; B='/home/user/misc/storyboard'; S='/tmp/claude-0/s/493982551386/scratchpad'; EP='kling/v4/image-to-video'; EP45='kling/v4.5-preview/image-to-video'; FIN='kling/v4.5-preview/draft-to-video'; EPE='kling/v4/video-to-video/edit'
+EPM='fal-ai/kling-video/v3/pro/motion-control'   # Kling 3.0 Motion Control: the picture gives the man, the light and the frame; a reference clip gives the movement ($0.168 a second)
 STYLE=(" STYLE: documentary footage on grainy 16mm film. One single continuous unbroken take with no cut. The camera is on a heavy tripod, completely static and locked off for the whole shot: "
        "no pan, no tilt, no zoom, no push in, no pull back, no drift, no shake. Real-time natural motion, never slow motion and never sped up. Neolithic Britain 2500 BC, deep night. "
        "The people are weathered, grave and unsmiling, hushed and reverent, like a congregation at a rite. Nobody speaks, nobody smiles, nobody looks at the camera. "
@@ -302,6 +303,17 @@ J={
     # 4 after a breath
     "3 TO 6 SECONDS: he stays grave. At 6 seconds he draws one slow, deep breath in through his nose, his chest and shoulders rising; as he lets it out, the tension leaves his brow and jaw, and by 8 seconds a small, tired, grateful closed-mouth smile has come to his lips. He holds it, small and still, to the last frame; he never grins. ",
   ),1)},
+# The user picked the movement of smile draft 4 (fatherS4) but wants the light of the shot in the film: "I'd like the lighting of the shot currently in the film,
+# with the movement of this shot 4." My own 3D relight of the draft looked bad to the user, so two real re-renders are offered instead.
+# a) movement transfer: draft 4 is the movement reference, the film's side-lit start picture is the look
+'fatherMC':dict(out='shot16_mc_s4',motion=B+'/clips/kling_l/shot16_k45_draftS4.mp4',start=B+'/stills/r8/n16h.jpg',style='',
+  p="A held close-up of a weathered Neolithic man's face at sunrise, with exactly the framing, face, grey hair, beard, hide clothing, background and lighting of the reference image: low warm sunlight falls on his face from one side and the other side of his face stays in soft shadow. He performs exactly the movements and the expression of the reference video: he looks straight into the camera lens and stays grave; then he draws one slow, deep breath in through his nose, and as he lets it out the tension leaves his brow and jaw and a small, tired, grateful closed-mouth smile comes to his lips. He holds it, small and still; he never grins and never opens his mouth. The side the light comes from never changes; the sunlight on his face grows very slowly a little brighter and warmer. His skin is unbroken: no blood, no cut, no scratch. The camera does not move. Photorealistic, natural, filmic."),
+# b) a new draft with the directions of smile 4, from the film's side-lit start picture: a similar movement, not the identical one
+'fatherS4side':dict(out='shot16_k45_draftS4side',dur=10,draft=True,start=B+'/stills/r8/n16h.jpg',
+  p=FATHERG.replace("3 TO 10 SECONDS: very slowly and evenly, the corners of his mouth lift and the lines around his eyes soften into a faint, closed-mouth smile of quiet joy and hope that grows gently until the last frame. ",
+     "3 TO 6 SECONDS: he stays grave. At 6 seconds he draws one slow, deep breath in through his nose, his chest and shoulders rising; as he lets it out, the tension leaves his brow and jaw, and by 8 seconds a small, tired, grateful closed-mouth smile has come to his lips. He holds it, small and still, to the last frame; he never grins. ")
+    +" The sunlight on his face grows very slowly a little brighter and warmer during the shot, as the sun climbs. His skin is unbroken: there is no blood, no cut, no scratch and no wound anywhere on his face or lips at any time.",
+  style=STYLEFATHER),
 'motherN1':dict(out='shot05_k45_draftN1',dur=10,draft=True,start=B+'/stills/r8/m15a.jpg',end=B+'/stills/r8/m14c.jpg',p=MNEAR("seen from the waist up")+NOZOOM+PINS,style=STYLENIGHT.replace('People are weathered, grave and unsmiling.','People are weathered and grave.')),
 'motherN2':dict(out='shot05_k45_draftN2',dur=10,draft=True,start=B+'/stills/r8/m15d.jpg',end=B+'/stills/r8/m14d.jpg',p=MNEAR("in a close-up of her head and shoulders")+NOZOOM+PINS,style=STYLENIGHT.replace('People are weathered, grave and unsmiling.','People are weathered and grave.')),
 'motherL4':dict(out='shot05_k45_draftL4',dur=10,draft=True,start=B+'/stills/r8/m12a.jpg',end=B+'/stills/r8/m13a.jpg',p=MBACK(MTURNBACK,"her eyes are bright on him with deep, quiet encouragement and pride, and the corners of her closed mouth lift in a small, loving smile.").replace(STEADY0,STEADY2)+NOZOOM+ONETORCH2+PINS,style=STYLENIGHT.replace('People are weathered, grave and unsmiling.','People are weathered and grave.')),
@@ -353,7 +365,11 @@ for k in sys.argv[1:]:
     if j.get('edit'):     # edit an existing clip: the clip itself is sent along, its own sound is kept, the length stays the clip's length
         d={'prompt':p,'video_url':'data:video/mp4;base64,'+base64.b64encode(open(j['edit'],'rb').read()).decode(),'start_image_url':uri(j['start'],k+'s'),'keep_audio':True,'resolution':'1080p'}
         if j.get('end'): d['end_image_url']=uri(j['end'],k+'e')
-    r=req('https://queue.fal.run/'+(EPE if j.get('edit') else EP45 if j.get('draft') else EP),d); st[k]={'status_url':r['status_url'],'response_url':r['response_url'],'done':False}; json.dump(st,open(sf,'w')); print('submitted',k,flush=True)
+    if j.get('motion'):   # movement transfer: the reference clip cut to exactly 10 seconds, without sound
+        assert len(p)<=2500,(k,len(p))
+        t=f'{S}/k4v_{k}_ref.mp4'; subprocess.run(['ffmpeg','-y','-loglevel','error','-i',j['motion'],'-t','10','-an','-c:v','libx264','-crf','12','-pix_fmt','yuv420p',t],check=True)
+        d={'prompt':p,'image_url':uri(j['start'],k+'s'),'video_url':'data:video/mp4;base64,'+base64.b64encode(open(t,'rb').read()).decode(),'character_orientation':'image','keep_original_sound':False}
+    r=req('https://queue.fal.run/'+(EPM if j.get('motion') else EPE if j.get('edit') else EP45 if j.get('draft') else EP),d); st[k]={'status_url':r['status_url'],'response_url':r['response_url'],'done':False}; json.dump(st,open(sf,'w')); print('submitted',k,flush=True)
 while any(st[k]['done'] is False for k in sys.argv[1:]):
     for k in sys.argv[1:]:
         if st[k]['done'] is not False: continue
