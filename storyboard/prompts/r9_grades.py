@@ -5,6 +5,7 @@
   python3 prompts/r9_grades.py people [1.0]   shot 13, sunrise: the people in front brought back out of the dark
   python3 prompts/r9_grades.py band [0.22]    shot 12, light in his eyes: the band goes on brightening to the end (superseded by spread)
   python3 prompts/r9_grades.py spread [0.85]  shot 12, light in his eyes: the band of sun spreads across the whole face
+  python3 prompts/r9_grades.py moon           shot 13, sunrise: nine stills with a hint of moonlight on the people and stones (to choose the look)
 """
 import subprocess, sys, numpy as np, cv2
 B='/home/user/misc/storyboard'; C=B+'/clips/kling_l'
@@ -201,9 +202,37 @@ def spread(amount=0.85,src=C+'/shot12.mp4',out=None):
         ff.stdin.write(sp_frame(f,n/24.0,P,core,Mt[n].astype(np.float32),n).tobytes()); n+=1
     ff.stdin.close(); ff.wait(); print('wrote',out,n,'frames')
 
+# ---------- shot 13: a hint of moonlight on the people and the stones (stills, to choose the look) ----------
+# A still of the frame with moonlight on it (stills/r9/n13g/h/i.jpg, prompts/r9_stills.py) is far too strong on its own. Only the light it ADDS is
+# taken (never darker, never in the sky), and laid onto the film's own frame at a chosen strength. The sky, the dawn and the sun are not touched.
+MOON_LOOKS={'g':'edge light from the left','h':'soft, from behind us','i':'from above'}; MOON_STRENGTHS=((0.08,'barely there'),(0.16,'a hint'),(0.30,'a little more'))
+def moon_to_film(f): return cv2.resize(f,(1920,1090),interpolation=cv2.INTER_LANCZOS4)[5:1085]     # as the film shows this 1888x1072 clip: filled to 1920 wide, 5 rows cropped top and bottom
+def moon_edges(f): g=cv2.GaussianBlur(np.sqrt(cv2.cvtColor(f,cv2.COLOR_BGR2GRAY).astype(np.float32)/255.0),(0,0),1.5); return cv2.GaussianBlur(np.hypot(cv2.Sobel(g,cv2.CV_32F,1,0,ksize=3),cv2.Sobel(g,cv2.CV_32F,0,1,ksize=3)),(0,0),2)
+def moon_light(ref,still,sky):
+    """The light the moonlit still adds to the frame, in linear light. The still is first brought exactly onto the frame (the model may shift it by a pixel)."""
+    v=cv2.resize(still,(1920,1080),interpolation=cv2.INTER_AREA); M=np.eye(2,3,dtype=np.float32)
+    try: _,M=cv2.findTransformECC(moon_edges(ref),moon_edges(v),M,cv2.MOTION_AFFINE,(cv2.TERM_CRITERIA_EPS|cv2.TERM_CRITERIA_COUNT,300,1e-7),None,5)
+    except cv2.error: pass
+    v=cv2.warpAffine(v,M,(1920,1080),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE)
+    wt=np.clip(1-2.2*cv2.GaussianBlur(sky,(0,0),2.0),0,1)[...,None]; b=lambda a: cv2.GaussianBlur(a,(0,0),0.8).astype(np.float32)/255.0
+    return (np.clip(lin(b(v))-lin(b(ref)),0,None)*wt).astype(np.float32)
+def moon(t=7.0):
+    """Nine stills of the frame at t seconds: three kinds of moonlight, each at three strengths -> stills/r9/moon13_<look><strength>.jpg, and moon13_now.jpg (the film as it is)."""
+    R=B+'/stills/r9'
+    for n,f in enumerate(reader(C+'/shot13_glow09.mp4')):
+        if n==int(t*24): ref=moon_to_film(f); break
+    sky=cv2.resize(sky_of(ref,horizon_of(ref)).astype(np.float32),(1920,1080),interpolation=cv2.INTER_LINEAR)
+    cv2.imwrite(R+'/moon13_now.jpg',ref,[cv2.IMWRITE_JPEG_QUALITY,95]); rl=lin(ref.astype(np.float32)/255.0)
+    for look in MOON_LOOKS:
+        D=moon_light(ref,cv2.imread(f'{R}/n13{look}.jpg'),sky)
+        for k,_ in MOON_STRENGTHS:
+            o=(srgb(rl+k*D)*255+0.5).astype(np.uint8); cv2.imwrite(f'{R}/moon13_{look}{int(round(k*100)):02d}.jpg',o,[cv2.IMWRITE_JPEG_QUALITY,95])
+            d=o.astype(np.float32)-ref; print(look,k,'change outside the sky %+.2f levels, in the sky %+.3f'%(d[sky<0.5].mean(),d[sky>=0.5].mean()))
+
 if __name__=='__main__':
     a=sys.argv[1:]; k=float(a[1]) if len(a)>1 else None
     if a and a[0]=='dawn': dawn(k if k is not None else 0.5)
     if a and a[0]=='people': people(k if k is not None else 1.0)
     if a and a[0]=='band': band(k if k is not None else 0.22)
     if a and a[0]=='spread': spread(k if k is not None else 0.85)
+    if a and a[0]=='moon': moon()
