@@ -31,27 +31,32 @@ SHOTS = [
  (13,'2:34', 160, 'Sunrise',                    'done', 'Version 9 is in (19 Dec): no flare, a very wide glow, the whole sky brightening.', []),
  (14,'2:49', 173, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
  (15,'3:01', 187, 'He takes it all in',        'done', 'Left as it is in the film (the user, 19 Dec): true-size versions looked no different from this close.', []),
- (16,'3:16', 200, 'His father',                 'working', '', []),
+ (16,'3:16', 200, 'His father',                 'pick', '', [('1: barely there, the faintest lift at the very end', B+'/clips/kling_l/shot16_k45_draftS1.mp4'), ('2: warm (asked for his eyes only, but his mouth smiles too)', B+'/clips/kling_l/shot16_k45_draftS2.mp4'), ('3: a small smile from the middle on; the light grows most', B+'/clips/kling_l/shot16_k45_draftS3.mp4'), ('4: grave, then a small smile after a breath', B+'/clips/kling_l/shot16_k45_draftS4.mp4')]),
  (17,'3:26', 211, 'End card',                   'done', '', []),
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 NEEDS = [
+ (16, 'pick', 'His father: four front-lit drafts with different smiles. Pick one to finish at full quality ($1.97), or keep B.'),
 ]
 COMING = [
- (16, 'His father: four front-lit drafts with different smiles are rendering.'),
 ]
 # what was finished since the user last answered (one line each, shown under the title)
 RECENT = ['Shot 16, his father: version B (the sunlight grows) is in the film.', 'Shot 5, his mother: left as it is in the film, as you asked.', 'Shot 13, the sunrise (version 9), is in the film.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
  16: [('you', 'So is \u201cversion B\u201d draft quality while the rest of the film is full quality? Also show me 4 more draft runs, let\u2019s see what variations we can get in the smile.'),
-      ('claude', 'No: B is full quality, the finished take you approved with a colour grade on top. It is in the film now (the clip above). Four front-lit drafts with four different smiles are rendering ($1.96) and will appear here.')],
+      ('claude', 'No: B is full quality, the finished take you approved with a colour grade on top. It is in the film now (the first clip). The four drafts are here ($1.96), all lit from straight ahead, with no nose shadow. From the faintest smile to the broadest: 1, 4, 3, 2. My pick is 1, the closest to \u201cthe most subtle of smiles\u201d. A draft can only be finished until 14:06 UTC today.')],
 }
 POSTER = {5: 8.5, 13: 13.5, 14: 6.0, 16: 9.0}   # shot -> seconds into its clip for the still shown before it plays
 FILMCLIP = {16: (196.0, 10.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
 AFTER = {16: 14}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
+ 16: [('Finish 1 at full quality ($1.97)', 'Shot 16, his father: smile 1 (barely there) is right. Finish it at full quality, $1.97.'),
+      ('Finish 2 at full quality ($1.97)', 'Shot 16, his father: smile 2 (warm) is right. Finish it at full quality, $1.97.'),
+      ('Finish 3 at full quality ($1.97)', 'Shot 16, his father: smile 3 (small, from the middle on) is right. Finish it at full quality, $1.97.'),
+      ('Finish 4 at full quality ($1.97)', 'Shot 16, his father: smile 4 (after a breath) is right. Finish it at full quality, $1.97.'),
+      ('Keep B, no front-lit version', 'Shot 16, his father: keep version B in the film. No front-lit version.')],
 }
 # the sunrise versions to choose from. Names come from the script that makes them.
 GLOWSHOW = [5, 9]; GLOWFULL = B+'/clips/kling_l/shot13_glow{:02d}.mp4'      # the versions on the card now, and where their full-quality clips are
