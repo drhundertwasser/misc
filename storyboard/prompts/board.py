@@ -20,7 +20,7 @@ SHOTS = [
  (2, '0:15',  18, 'Out the door',               'done', '', []),
  (3, '0:26',  30, 'The village sets off',       'done', '', []),
  (4, '0:39',  43, 'The boy walks',              'done', '', []),
- (5, '0:51',  54, 'His mother and sister',      'check', '', [('New draft (low resolution)', B+'/clips/kling_l/shot05_k45_draftL3b.mp4')]),
+ (5, '0:51',  54, 'His mother and sister',      'ok', 'This draft is now too old to finish (drafts last one hour); it is here to look at only.', [('Last draft (low resolution)', B+'/clips/kling_l/shot05_k45_draftL3b.mp4')]),
  (6, '1:01',  65, 'On his father\u2019s shoulders', 'done', 'Quiet walking sound is in.', []),
  (7, '1:14',  78, 'He senses it',               'done', '', []),
  (8, '1:25',  89, 'Black shapes',               'done', 'Wind in hair fixed.', []),
@@ -31,15 +31,15 @@ SHOTS = [
  (13,'2:34', 160, 'Sunrise',                    'done', 'Version 9 is in (19 Dec): no flare, a very wide glow, the whole sky brightening.', []),
  (14,'2:49', 173, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
  (15,'3:01', 187, 'He takes it all in',        'done', 'Left as it is in the film (the user, 19 Dec): true-size versions looked no different from this close.', []),
- (16,'3:16', 200, 'His father',                 'check', '', [('The draft (low resolution)', B+'/clips/kling_l/shot16_k45_draftC2.mp4'), ('New start picture: no cut on his lip, no scratch on his nose', R+'/n16h.jpg')]),
+ (16,'3:16', 200, 'His father',                 'working', 'A new 10-second draft without the red marks is being made. It will play here in a few minutes.', [('The picture it starts from', R+'/n16h.jpg')]),
  (17,'3:26', 211, 'End card',                   'done', '', []),
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 NEEDS = [
- (5,  'check', 'His mother: one more draft with the torch held steady ($0.49), or finish this one ($1.97)?'),
- (16, 'check', 'His father: a new draft without the red marks ($0.49), or finish this one ($1.97)?'),
+ (5,  'ok', 'His mother: say yes to one more draft with the torch held steady ($0.49).'),
 ]
 COMING = [
+ (16, 'His father: a new draft without the red marks is being made.'),
 ]
 # what was finished since the user last answered (one line each, shown under the title)
 RECENT = ['Shot 13, the sunrise (version 9), is in the film.']
@@ -47,17 +47,14 @@ RECENT = ['Shot 13, the sunrise (version 9), is in the film.']
 LOG = {
  5:  [('you', 'What\u2019s with the weird bouncing torch in the center foreground'),
       ('claude', 'That is the boy\u2019s own torch, the one he carries in the film\u2019s shot. In this take it pumps up and down about every two seconds, which is a flaw of the take, not something I asked for. The fix is one more draft with the torch held low and still, only its flame moving. Everything else stays: no zoom, her turn, the look.')],
- 16: [('you', 'Why does he have streaks of blood on his mustache and upper lip'),
-      ('claude', 'They come from his casting picture: a small cut on his upper lip and a scratch down the bridge of his nose. They are in the film\u2019s shot 16 too; this draft did not add them. The last picture here is the same start frame without them; nothing else in it is changed. A new draft from it uses the same words, so it will be close to this one but not identical. This draft can be finished for about 40 minutes.')],
+ 16: [('you', 'New draft without the marks ($0.49).'),
+      ('claude', 'Running now: the same shot from the picture without the cut on his lip and the scratch on his nose.')],
 }
 POSTER = {5: 8.5, 13: 13.5, 14: 6.0, 16: 9.0}   # shot -> seconds into its clip for the still shown before it plays
 AFTER = {16: 14}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
- 5:  [('New draft with a steadier torch ($0.49)', 'Yes, run a new 10-second draft of the mother shot (shot 5) with a steadier torch, on Kling 4.5 Preview, $0.49.'),
-      ('Finish this one as it is ($1.97)', 'Yes, the new mother draft (shot 5) is right. Finish it at full quality, $1.97.')],
- 16: [('New draft without the marks ($0.49)', 'Yes, run a new 10-second draft of the father shot (shot 16) without the cut on his lip and the scratch on his nose, on Kling 4.5 Preview, $0.49.'),
-      ('Keep the marks: finish this draft ($1.97)', 'Yes, the new father draft (shot 16), narrow face and greyer hair, is right. Finish it at full quality, $1.97.')],
+ 5:  [('New draft with a steadier torch ($0.49)', 'Yes, run a new 10-second draft of the mother shot (shot 5) with a steadier torch, on Kling 4.5 Preview, $0.49.')],
 }
 # the sunrise versions to choose from. Names come from the script that makes them.
 GLOWSHOW = [5, 9]; GLOWFULL = B+'/clips/kling_l/shot13_glow{:02d}.mp4'      # the versions on the card now, and where their full-quality clips are
