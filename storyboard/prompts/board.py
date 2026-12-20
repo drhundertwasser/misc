@@ -11,7 +11,7 @@ import os, subprocess, html
 from PIL import Image
 B = '/home/user/misc/storyboard'; OUT = B+'/status'; os.makedirs(OUT+'/img', exist_ok=True)
 FILM = B+'/First_Light.mp4'; R = B+'/stills/r8'
-UPDATED = '19 Dec'
+UPDATED = '20 Dec'
 
 # state: done | working (Claude is on it) | pick (the user chooses a picture) | ok (a paid render needs the user's yes) | check (the user looks at a result)
 # (number, time in the film, seconds into the film for the thumbnail, title, state, one line, [(label, picture or .mp4 clip)] shown beside the film frame)
@@ -67,21 +67,26 @@ LABEL = {'done': 'Done', 'working': 'Claude is on it', 'pick': 'Your pick', 'ok'
 # pictures shown as a close-up on the board: the part to show (the large view shows the same part)
 LOOKBOX = (500, 160, 1700, 835)
 CROPS = {}      # by the picture's label on the card
+# LIGHT PAGE (the user is on a slow connection): the card shows a small picture (about 20 KB); the full picture is fetched only when it is opened large.
+# Clips are small and nothing of a clip is fetched until Play is pressed. No web fonts.
+SMALL = (640, 360); SMALLQ = 60
 def thumb(src, name, t=None, crop=None):
-    dst = f'{OUT}/img/{name}.jpg'
+    os.makedirs(OUT+'/img/big', exist_ok=True); big = f'{OUT}/img/big/{name}.jpg'
     if t is not None:
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', str(t), '-i', src, '-frames:v', '1', '-vf', 'scale=1280:720', '-q:v', '5', dst], check=True)
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', str(t), '-i', src, '-frames:v', '1', '-vf', 'scale=1280:720', '-q:v', '5', big], check=True)
     else:
         im = Image.open(src).convert('RGB')
         if crop: im = im.crop(crop)
-        im.resize((1280, 720), Image.LANCZOS).save(dst, quality=82)
+        im.resize((1280, 720), Image.LANCZOS).save(big, quality=80, optimize=True, progressive=True)
+    Image.open(big).convert('RGB').resize(SMALL, Image.LANCZOS).save(f'{OUT}/img/{name}.jpg', quality=SMALLQ, optimize=True, progressive=True)
     return f'img/{name}.jpg'
+def full(src): return src.replace('img/', 'img/big/', 1)
 
 def clip(src, name):
     # a small copy of a clip, to play on the board
     os.makedirs(OUT+'/vid', exist_ok=True); dst = f'{OUT}/vid/{name}.mp4'
     if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-an', '-vf', 'scale=960:-2,crop=960:540', '-c:v', 'libx264', '-crf', '19', '-preset', 'slow',
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-an', '-vf', 'scale=640:-2,crop=640:360', '-c:v', 'libx264', '-crf', '26', '-preset', 'slow',
                         '-pix_fmt', 'yuv420p', '-movflags', '+faststart', dst], check=True)
     return f'vid/{name}.mp4'
 
@@ -99,8 +104,8 @@ for n, tc, sec, title, state, note, extra in SHOTS:
         cap = "<figcaption>"+e(lab)+"</figcaption>" if lab else ""
         name = e(title)+(": "+e(lab) if lab else "")
         if vid:
-            return f'<figure><video controls playsinline preload="metadata" poster="{src}" src="{vid}" aria-label="{name}, the clip"></video>{cap}</figure>'
-        return f'<figure><button class="zoom" type="button" data-cap="{e(lab) if lab else "In the film"}" aria-label="Enlarge: {name}"><img src="{src}" alt="{name}" loading="lazy"></button>{cap}</figure>'
+            return f'<figure><video controls playsinline preload="none" poster="{src}" src="{vid}" width="640" height="360" aria-label="{name}, the clip"></video>{cap}</figure>'
+        return f'<figure><button class="zoom" type="button" data-cap="{e(lab) if lab else "In the film"}" aria-label="Enlarge: {name}"><img src="{src}" data-full="{full(src)}" alt="{name}" width="640" height="360" loading="lazy" decoding="async"></button>{cap}</figure>'
     figs = ''.join(fig(*x) for x in pics)
     acts = ''
     if n in ACTS:
@@ -115,10 +120,12 @@ for n, tc, sec, title, state, note, extra in SHOTS:
         for g in GLOWSHOW:
             name = names[g]; src = GLOWFULL.format(g); v = f'vid/s13_{g:02d}.mp4'; im = f'img/s13_o{g:02d}.jpg'
             if not os.path.exists(OUT+'/'+v) or os.path.getmtime(OUT+'/'+v) < os.path.getmtime(src):
-                subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-an', '-vf', 'scale=1280:-2', '-c:v', 'libx264', '-crf', '18', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', OUT+'/'+v], check=True)
-            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-sseof', '-0.2', '-i', src, '-frames:v', '1', '-update', '1', '-vf', 'scale=1280:-2', '-q:v', '3', OUT+'/'+im], check=True)
+                subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-an', '-vf', 'scale=854:-2', '-c:v', 'libx264', '-crf', '25', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', OUT+'/'+v], check=True)
+            os.makedirs(OUT+'/img/big', exist_ok=True)
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-sseof', '-0.2', '-i', src, '-frames:v', '1', '-update', '1', '-vf', 'scale=1280:720', '-q:v', '4', OUT+'/'+full(im)], check=True)
+            Image.open(OUT+'/'+full(im)).convert('RGB').resize(SMALL, Image.LANCZOS).save(OUT+'/'+im, quality=SMALLQ, optimize=True, progressive=True)
             say = f'Shot 13, sunrise: put version {g} ({name}) in the film.'
-            tiles += (f'<div class="opt"><button class="zoom" type="button" data-cap="{g}: {e(name)}, the last frame" aria-label="Enlarge: version {g}, the last frame"><img src="{im}" alt="Sunrise version {g}: {e(name)}. The last frame of the shot." loading="lazy"></button>'
+            tiles += (f'<div class="opt"><button class="zoom" type="button" data-cap="{g}: {e(name)}, the last frame" aria-label="Enlarge: version {g}, the last frame"><img src="{im}" data-full="{full(im)}" alt="Sunrise version {g}: {e(name)}. The last frame of the shot." width="640" height="360" loading="lazy" decoding="async"></button>'
                       f'<div class="row"><span class="name"><b>{g}</b>{e(name)}</span><button class="play" type="button" data-vid="{v}" data-name="{g}: {e(name)}" aria-label="Play version {g}: {e(name)}">&#9654; Play</button>'
                       f'<button class="act alt mini" type="button" data-say="{e(say)}" aria-label="Put version {g} in the film: {e(name)}">Put {g} in the film</button></div></div>')
         acts = f'<div class="acts opts{" few" if len(GLOWSHOW) < 4 else ""}">{tiles}<p class="sent" role="status" aria-live="polite"></p></div>'
@@ -157,16 +164,14 @@ page = f'''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>First Light shot board</title>
 <meta name="claude:search" content="A status board for the short film First Light. It shows only the shots still being worked on, in film order, each with pictures or a clip to play, its time in the film and a status chip: being worked on, waiting for a picture pick, or waiting for a yes to a render. Finished shots appear only as a count. Click a picture to see it large, and use the left and right arrow keys to flip through the pictures of that shot. A list at the top shows what is waiting on the director, and buttons on those cards send a yes or a pick to Claude. Every card has a box for a typed note to Claude, and one more box takes a note about the whole film. Dark page with picture cards, like a production tracker or shot list.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {{
   /* one visual world: the film's night sky, with status carried by colour and by words. Layout: what is waiting on you first, then every shot in film order as picture cards. */
   --night: #0f141d; --panel: #171e2a; --line: #2a3446; --ink: #ece7dc; --dim: #98a2b3;
   --gold: #d8b56c;                       /* accent: titles and numbers */
   --done: #74b391; --working: #6ea8dc; --you: #f07f4f;   /* status only */
-  --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: Georgia, "Iowan Old Style", "Times New Roman", serif;     /* fonts already on the device: nothing to download */
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color-scheme: dark;
 }}
 * {{ box-sizing: border-box; }}
@@ -209,7 +214,8 @@ figure:has(video) figcaption {{ pointer-events: none; }}
 .zoom:focus-visible {{ outline: 2px solid var(--gold); outline-offset: -2px; }}
 #big {{ position: fixed; inset: 0; background: rgba(8, 11, 16, .96); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; z-index: 10; }}
 #big.on {{ display: flex; }}
-#big img {{ width: auto; max-width: 100%; max-height: calc(100% - 60px); aspect-ratio: auto; object-fit: contain; border-radius: 6px; cursor: zoom-out; }}
+#big img {{ width: min(100%, calc((100vh - 110px) * 16 / 9)); height: auto; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 6px; cursor: zoom-out; }}
+#big.wait #bname::after {{ content: " \00b7  sharper picture loading\2026"; color: var(--dim); }}
 #bname {{ min-width: 18ch; text-align: center; font-size: 16px; }}
 figcaption {{ position: absolute; left: 8px; top: 8px; background: rgba(15, 20, 29, .82); color: var(--ink); font: 600 12px/1 var(--body); padding: 5px 8px; border-radius: 5px; }}
 .meta {{ display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 4px 12px; padding: 12px 14px 4px; }}
@@ -308,6 +314,8 @@ a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-r
 const big = document.getElementById('big'), bimg = big.querySelector('img'), $b = i => document.getElementById(i); let from = null, pics = [], bi = 0;
 const showPic = i => {{
   bi = (i + pics.length) % pics.length; const im = pics[bi].querySelector('img'); bimg.src = im.src; bimg.alt = im.alt;
+  const f = im.dataset.full; big.classList.toggle('wait', !!f);
+  if (f) {{ const pre = new Image(); pre.onload = () => {{ if (pics[bi].querySelector('img') === im) {{ bimg.src = f; big.classList.remove('wait'); }} }}; pre.onerror = () => big.classList.remove('wait'); pre.src = f; }}
   $b('bname').textContent = (pics[bi].dataset.cap || '') + (pics.length > 1 ? ' (' + (bi + 1) + ' of ' + pics.length + ')' : '');
   $b('bprev').hidden = $b('bnext').hidden = pics.length < 2;
 }};
