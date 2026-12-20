@@ -36,7 +36,7 @@ SHOTS = [
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 NEEDS = [
- (16, 'ok', 'His father: draft 4 relit with the film\u2019s light is here as a test. Finish 4 at full quality ($1.97) before 14:06 UTC?'),
+ (16, 'ok', 'His father: draft 4 relit with the film\u2019s light is here as a test. Finish 4 at full quality ($1.97) before 9:06 AM EST?'),
 ]
 COMING = [
 ]
@@ -46,8 +46,8 @@ LATER = ['End card: update the credits to name the newer Kling versions used. Wa
 RECENT = ['Shot 16, his father: version B (the sunlight grows) is in the film.', 'Shot 5, his mother: left as it is in the film, as you asked.', 'Shot 13, the sunrise (version 9), is in the film.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
- 16: [('you', '4 is exceptionally great, but the lighting is, admittedly, so flat. In the end, I\u2019d like the lighting of the shot currently in the film, with the movement of this shot 4. Is that possible'),
-      ('claude', 'Yes. The second clip above is all of draft 4 relit with my 3D method: the same movement, the sun from the right with the shadow side as in the film, the light growing. It cost about 30 cents. It is soft only because it is the low-resolution draft. For film quality, 4 must be finished ($1.97) before 14:06 UTC; then I relight the finished clip the same way and show you before it goes in the film. If that time passes, the other route is a new draft with 4\u2019s directions from the film\u2019s side-lit picture ($0.49): the same kind of movement, not the identical one.')],
+ 16: [('you', 'Use EST instead of UTC times. Re: step 2, do you really think that would work, applying a color grade to achieve the same lighting as the original clip?'),
+      ('claude', 'EST from now on. It is not a colour grade: a grade cannot move a shadow. I work out the 3D shape of his face in every frame, then calculate how sun from the right falls on that shape. The first clip after the film\u2019s is that method on all of draft 4, so you can judge it by eye. Honest limits: it gets close to the film\u2019s light, not identical. There is no true cast shadow from his nose, and the glint in his eyes stays centred. The surer way to the film\u2019s real light is a new draft from the film\u2019s side-lit picture ($0.49), with a similar movement, not the identical one. Draft 4 can only be finished ($1.97) until 9:06 AM EST.')],
 }
 POSTER = {5: 8.5, 13: 13.5, 14: 6.0, 16: 9.0}   # shot -> seconds into its clip for the still shown before it plays
 FILMCLIP = {16: (196.0, 10.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
