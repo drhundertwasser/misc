@@ -53,8 +53,8 @@ if 'audio' not in sys.argv:
     if ti=='Father points':
         src=f'{C}/shot11_k4edit2.mp4'     # the same shot, same performance and camera move, with only the horizon light changed: the first light of dawn is small, on the horizon, where he points (the shot's sound is unchanged)
     if ti=='His father':
-        src=f'{C}/shot16_sunB.mp4'     # the approved new take (narrower face, greyer hair, eyes into the lens, a faint smile at the end) with the sunlight on his face growing through the shot (version B, the user's pick)
-        vf='scale=1920:-2,crop=1920:1080,fps=24,setsar=1'     # 1888x1072 render: fill the frame without stretching. No retime: this take already has the right length and pace. The shot's sound is unchanged
+        src=f'{C}/shot16_mc_v2_film.mp4'     # the new take (the user's pick, 20 Dec): draft 4's movement and closed-mouth smile on the film's side-lit picture, rendered from the code-made movement, then made film-ready by r8_father_mc.py (24 fps, 10.0 s, the side-to-side rocking near the end taken out, the sunlight growing as in version B). Before it: shot16_sunB.mp4
+        vf='scale=1920:-2,crop=1920:1080,fps=24,setsar=1'     # already 1920x1080, 24 fps, 10.0 s: nothing is changed here. The shot's sound is unchanged
     if ti=='He takes it all in': vf='setpts=1.23*PTS,'+base      # stop before the arms start to come down: hands stay up to the cut
     if ti=='Light in his eyes':
         # only the sunlit skin is held back at first and then released: the light is there on every face at once, very dim, and slowly brightens. Nothing else is graded.

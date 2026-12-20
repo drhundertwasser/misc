@@ -31,31 +31,29 @@ SHOTS = [
  (13,'2:34', 160, 'Sunrise',                    'done', 'Version 9 is in (19 Dec): no flare, a very wide glow, the whole sky brightening.', []),
  (14,'2:49', 173, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
  (15,'3:01', 187, 'He takes it all in',        'done', 'Left as it is in the film (the user, 19 Dec): true-size versions looked no different from this close.', []),
- (16,'3:16', 200, 'His father',                 'check', '', [('New take, steadied: the side-to-side rocking near the end is taken out', B+'/clips/kling_l/shot16_mc_v2_film.mp4'), ('The same take before steadying, as you saw it', B+'/clips/kling_l/shot16_mc_v2_film_rocking.mp4'), ('Draft 4, where the movement came from (it rocks too)', B+'/clips/kling_l/shot16_k45_draftS4.mp4')]),
- (17,'3:26', 211, 'End card',                   'done', '', []),
+ (16,'3:16', 200, 'His father',                 'done', 'New take is in (20 Dec): draft 4\u2019s movement and smile on the film\u2019s side-lit picture, steadied, the light growing.', []),
+ (17,'3:26', 211, 'End card',                   'ok', '', [('The credits with the Kling versions that are in the film now', R+'/title_card_new.png')]),
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 NEEDS = [
- (16, 'check', 'His father: the rocking near the end is taken out, free. Put the steadied take in the film, or keep what is there?'),
+ (17, 'ok', 'End card: every shot is in. Update the credits when you are ready (one click, free).'),
 ]
 COMING = [
 ]
 # agreed, but to be done last, when nothing else will change (one line each)
-LATER = ['End card: update the credits to name the newer Kling versions used. Waiting until everything else is final, as you asked.']
+LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
-RECENT = ['Shot 16, his father: version B (the sunlight grows) is in the film.', 'Shot 5, his mother: left as it is in the film, as you asked.', 'Shot 13, the sunrise (version 9), is in the film.']
+RECENT = ['Shot 16, his father: the new take (draft 4\u2019s movement, steadied, the light growing) is in the film. Checked: same length, every other shot and all the sound unchanged.', 'Shot 5, his mother: left as it is in the film, as you asked.', 'Shot 13, the sunrise (version 9), is in the film.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
- 16: [('you', 'He does a little side to side motion near the end that is distracting. Let\u2019s run it again if you think that\u2019s a temporary glitch'),
-      ('claude', 'Not a glitch, so I did not run it again and nothing was spent. Draft 4 has the same rocking, about once a second, and the render copied it faithfully; a re-run would repeat it. Free fix instead: in the last seconds he is moved back by the few pixels he rocks, and the background is not touched. Measured in the last two seconds: 18 pixels of rocking before, 2 after. His slow lean and the smile are unchanged. It is the first clip. Nothing is in the film yet.')],
+ 17: [('claude', 'The film now uses Kling 3.0, Kling 4.0 and Kling 4.5 Preview, and the credits still say only Kling 3.0. You asked to do this last. The picture shows the new line; nothing else on the card changes.')],
 }
 POSTER = {5: 8.5, 13: 13.5, 14: 6.0, 16: 9.0}   # shot -> seconds into its clip for the still shown before it plays
 FILMCLIP = {16: (196.0, 10.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
 AFTER = {16: 14}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
- 16: [('Put the steadied take in the film', 'Shot 16, his father: put the new take (steadied, with the light growing) in the film.'),
-      ('Keep what is in the film', 'Shot 16, his father: keep version B in the film. Do not use the new take.')],
+ 17: [('Update the credits now', 'End card: update the credits now to "Kling 3.0, 4.0 & 4.5 Preview" and rebuild the film.')],
 }
 # the sunrise versions to choose from. Names come from the script that makes them.
 GLOWSHOW = [5, 9]; GLOWFULL = B+'/clips/kling_l/shot13_glow{:02d}.mp4'      # the versions on the card now, and where their full-quality clips are
@@ -160,8 +158,8 @@ for n in cards:
     if AFTER.get(n) in cards: continue
     ordered.append(cards[n]); ordered += [cards[m] for m in cards if AFTER.get(m) == n]
 count = {k: sum(1 for s in SHOTS if s[4] == k) for k in LABEL}
-needs = ''.join(f'<li><a href="#shot-{n}"><span class="num">{n}</span><span class="chip {st}">{LABEL[st]}</span><span class="ask">{e(a)}</span></a></li>' for n, st, a in sorted(NEEDS))
-coming = ''.join(f'<li><a href="#shot-{n}"><span class="num">{n}</span><span class="chip working">{LABEL["working"]}</span><span class="ask">{e(a)}</span></a></li>' for n, a in COMING)
+needs = ''.join(f'<li><a href="#shot-{"end" if n == 17 else n}"><span class="num">{"End" if n == 17 else n}</span><span class="chip {st}">{LABEL[st]}</span><span class="ask">{e(a)}</span></a></li>' for n, st, a in sorted(NEEDS))
+coming = ''.join(f'<li><a href="#shot-{"end" if n == 17 else n}"><span class="num">{"End" if n == 17 else n}</span><span class="chip working">{LABEL["working"]}</span><span class="ask">{e(a)}</span></a></li>' for n, a in COMING)
 tally = ''.join(f'<span class="chip {k}">{count[k]} {LABEL[k].lower()}</span>' for k in ('done', 'working', 'pick', 'ok', 'check') if count[k])
 
 # Puts back what was typed in the note boxes when a new version of the board reloads the page (the platform's own snippet, unchanged).
