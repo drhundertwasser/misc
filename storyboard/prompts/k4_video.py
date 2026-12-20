@@ -281,7 +281,8 @@ J={
 # in motherL3c the torch stood still with no hand on it, so it looked planted (the user: "the torch is simply stuck in the ground and looks crazy"): new pictures with the boy's hand gripping it
 # the father shot once more, from a start picture lit from straight in front (stills/r8/n16_frontlit.jpg, made by prompts/r8_relight2.py). The user: "the light should be hitting
 # his face straight on (unlike now where it comes from the right of frame, making the shadow of his nose)". The same directions as the approved take (fatherD10d).
-'fatherG10d':dict(out='shot16_k45_draftG',dur=10,draft=True,start=B+'/stills/r8/n16_frontlit.jpg',
+# The start picture is now stills/r8/n16_front3d.jpg: checked against a 3D simulation of his face lit from straight ahead (prompts/r8_sim3d.py), as the user suggested.
+'fatherG10d':dict(out='shot16_k45_draftG',dur=10,draft=True,start=B+'/stills/r8/n16_front3d.jpg',
   p=FATHERG.replace("lit by the first low sunlight","lit from straight in front by the first low sunlight: the sun is directly behind the camera, so both sides of his face are lit, with no dark side and no shadow beside his nose at any time")
     +" The sunlight on his face grows very slowly a little brighter and warmer during the shot, as the sun climbs. His skin is unbroken: there is no blood, no cut, no scratch and no wound anywhere on his face or lips at any time.",
   style=STYLEFATHER.replace('low warm sunlight from the left','the low warm sun directly behind the camera')),

@@ -31,12 +31,12 @@ SHOTS = [
  (13,'2:34', 160, 'Sunrise',                    'done', 'Version 9 is in (19 Dec): no flare, a very wide glow, the whole sky brightening.', []),
  (14,'2:49', 173, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
  (15,'3:01', 187, 'He takes it all in',        'done', 'Left as it is in the film (the user, 19 Dec): true-size versions looked no different from this close.', []),
- (16,'3:16', 200, 'His father',                 'ok', '', [('New start picture: the sun straight on his face', B+'/stills/r8/n16_frontlit.jpg'), ('B: the sunlight grows more (light from the side, as now)', B+'/clips/kling_l/shot16_sunB.mp4')]),
+ (16,'3:16', 200, 'His father',                 'ok', '', [('3D simulation of his face: the sun from the side, and straight on', B+'/stills/r8/n16_sim_pair.jpg'), ('New start picture, matched to the simulation', B+'/stills/r8/n16_front3d.jpg'), ('B: the sunlight grows more (light from the side, as now)', B+'/clips/kling_l/shot16_sunB.mp4')]),
  (17,'3:26', 211, 'End card',                   'done', '', []),
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 NEEDS = [
- (16, 'ok', 'Father shot: the new start picture has the sun straight on his face. Say yes to a draft from it ($0.49), or put B in the film.'),
+ (16, 'ok', 'His father: a new start picture, matched to a 3D simulation of his face lit from straight ahead. Draft from it ($0.49), or put B in the film?'),
 ]
 COMING = [
 ]
@@ -44,8 +44,8 @@ COMING = [
 RECENT = ['Shot 5, his mother: left as it is in the film, as you asked.', 'Shot 13, the sunrise (version 9), is in the film.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
- 16: [('you', 'his face would really look like with light shining straight on it. There would be no nose shadow, for instance. We\u2019d probably see the reflection of the sun subtly in his pupils etc.'),
-      ('claude', 'Agreed, and here is a truer one (free). The sun is straight on his face: both sides are lit, the hard shadow beside his nose is gone (a faint soft shade is all that is left), and the sun shows as a small glint in each pupil. A draft from it would be a new performance with the same directions as the take you approved, with the sunlight growing.')],
+ 16: [('you', 'I mean to say you might want to create a 3D simulation of his face with light shining directly on it so you can get a grasp of realistic shading. For instance I don\u2019t think his nose would have a shadow. The sun might be reflected subtly in his pupils etc.'),
+      ('claude', 'Done (free). You were right: with the sun straight behind the camera the simulation shows no nose shadow at all, only a little shade on both sides of the nose, the same left and right. The 3D model also works as a light meter: my earlier picture still had the sun 64\u00b0 to the side. The new one reads 12\u00b0, both cheeks are equally bright, and a small glint of the sun sits in each pupil.')],
 }
 POSTER = {5: 8.5, 13: 13.5, 14: 6.0, 16: 9.0}   # shot -> seconds into its clip for the still shown before it plays
 FILMCLIP = {16: (196.0, 10.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
