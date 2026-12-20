@@ -20,7 +20,7 @@ SHOTS = [
  (2, '0:15',  18, 'Out the door',               'done', '', []),
  (3, '0:26',  30, 'The village sets off',       'done', '', []),
  (4, '0:39',  43, 'The boy walks',              'done', '', []),
- (5, '0:51',  54, 'His mother and sister',      'working', '', [('New start picture: his hand on the torch', B+'/stills/r8/m12a.jpg'), ('New end picture', B+'/stills/r8/m13a.jpg')]),
+ (5, '0:51',  54, 'His mother and sister',      'check', '', [('New draft (low resolution)', B+'/clips/kling_l/shot05_k45_draftL4.mp4')]),
  (6, '1:01',  65, 'On his father\u2019s shoulders', 'done', 'Quiet walking sound is in.', []),
  (7, '1:14',  78, 'He senses it',               'done', '', []),
  (8, '1:25',  89, 'Black shapes',               'done', 'Wind in hair fixed.', []),
@@ -31,33 +31,31 @@ SHOTS = [
  (13,'2:34', 160, 'Sunrise',                    'done', 'Version 9 is in (19 Dec): no flare, a very wide glow, the whole sky brightening.', []),
  (14,'2:49', 173, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
  (15,'3:01', 187, 'He takes it all in',        'done', 'Left as it is in the film (the user, 19 Dec): true-size versions looked no different from this close.', []),
- (16,'3:16', 200, 'His father',                 'pick', '', [('Unchanged: the take you approved', B+'/clips/kling_l/shot16_k45_draftD2_full.mp4'), ('A: the sunlight grows a little', B+'/clips/kling_l/shot16_sunA.mp4'), ('B: the sunlight grows more', B+'/clips/kling_l/shot16_sunB.mp4')]),
+ (16,'3:16', 200, 'His father',                 'working', '', [('Unchanged: the take you approved', B+'/clips/kling_l/shot16_k45_draftD2_full.mp4'), ('A: the sunlight grows a little', B+'/clips/kling_l/shot16_sunA.mp4'), ('B: the sunlight grows more', B+'/clips/kling_l/shot16_sunB.mp4')]),
  (17,'3:26', 211, 'End card',                   'done', '', []),
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 NEEDS = [
- (16, 'pick', 'Play the father shot with the sunlight growing, A and B, and pick one for the film.'),
+ (5,  'check', 'Play the mother draft with the boy holding the torch. If it is right, say yes to full quality ($1.97).'),
 ]
 COMING = [
- (5, 'His mother: a new draft with the boy\u2019s hand on the torch is being made.'),
+ (16, 'His father: pictures with the sunlight straight on his face are being made.'),
 ]
 # what was finished since the user last answered (one line each, shown under the title)
 RECENT = ['Shot 13, the sunrise (version 9), is in the film.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
  5:  [('you', 'Yes, run a new draft with his hand on the torch ($0.49).'),
-      ('claude', 'The new draft is being made from these two pictures. It will be here to play in a few minutes.')],
- 16: [('you', 'The shot looks ok. Let\u2019s see a version where the face is exactly the same but the sunlight on his face grows a bit brighter, because the sun is rising higher.'),
-      ('claude', 'Two versions, both free. Each is the take you approved with only its colour changed, so his face and smile are exactly the same, and each starts exactly as that take does. In A the sunlight on him is about 10% brighter by the end; in B about 17%. The light also turns a touch less red, as it does when the sun climbs. The stills shown are from the end of the shot. Pick one with a button.')],
+      ('claude', 'The new draft is here; press play. The boy\u2019s hand is on the torch for the whole shot, and it sways gently with his steps. One torch beside us; the others are far behind. No zoom. She turns to him about 5 seconds in and holds the look to the end. No jumps. This draft can be finished for about 55 minutes.')],
+ 16: [('you', 'Show me more like the last one but the light should be hitting his face straight on (unlike now where it comes from the right of frame, making the shadow of his nose)'),
+      ('claude', 'Making pictures of him with the sun straight on his face now (free). They will be here in a few minutes.')],
 }
 POSTER = {5: 8.5, 13: 13.5, 14: 6.0, 16: 9.0}   # shot -> seconds into its clip for the still shown before it plays
 FILMCLIP = {5: (51.0, 10.0), 16: (196.0, 10.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
 AFTER = {16: 14}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
- 16: [('Put A in the film', 'Shot 16, his father: put version A (the sunlight grows a little) in the film.'),
-      ('Put B in the film', 'Shot 16, his father: put version B (the sunlight grows more) in the film.'),
-      ('Put the unchanged one in the film', 'Shot 16, his father: put the unchanged version in the film.')],
+ 5:  [('Yes, finish it at full quality ($1.97)', 'Yes, the mother draft (shot 5) with the boy holding the torch is right. Finish it at full quality, $1.97.')],
 }
 # the sunrise versions to choose from. Names come from the script that makes them.
 GLOWSHOW = [5, 9]; GLOWFULL = B+'/clips/kling_l/shot13_glow{:02d}.mp4'      # the versions on the card now, and where their full-quality clips are

@@ -102,6 +102,17 @@ M13=("Keep reference image 1 exactly: the same night, the same camera position a
      "the same dark out-of-focus shape of a boy's shoulder and hair at the right edge of the frame (unchanged: we do not see his face), the same light and grain. "
      "Change ONLY the woman's head and shoulders: she has turned round toward the boy at the right edge, so that we see her face almost from the front, in three-quarter view, exactly as in reference image 2 (the same woman a few seconds later): "
      "the same face, the same warm, encouraging look with her eyes on the boy, her mouth closed. She is NOT closer to the camera and NOT larger: her head is the same size and at the same height in the frame as in reference image 1.")
+N16FRONT=("Keep this photograph exactly: the same man, the same narrow face, the same eyes looking straight into the camera lens, the same grave closed-mouth expression, the same greying hair and beard, the same hide coat, "
+          "his head at exactly the same size and in exactly the same place in the centre of the frame, the same out-of-focus villagers behind him with raised arms, the same dusky blue sky, the same framing and film grain. "
+          "Change ONLY the direction of the sunlight. The low golden sun of early morning is now DIRECTLY BEHIND THE CAMERA, so its warm light falls straight onto the front of his face. Both halves of his face are lit equally. "
+          "There is NO shadow of his nose across his cheek and NO dark side to his face: the only shadows are small and soft, directly under his brows, under the tip of his nose and under his lower lip. Both eyes are lit equally and each catches a small point of light. "
+          "The light is warm and gentle, not harsh: there are no blown-out white patches on his forehead, nose or cheeks, and his skin keeps its texture and colour. The villagers behind him are lit from the front by the same sun.")
+N16FRONT2=("Keep this photograph exactly: the same man, the same narrow face, the same eyes looking straight into the camera lens, the same grave closed-mouth expression, the same greying hair and beard, the same hide coat, "
+           "his head at exactly the same size and in exactly the same place in the centre of the frame, the same out-of-focus villagers behind him with raised arms, the same dusky blue sky, the same framing and film grain. "
+           "Change ONLY the lighting on him: it is pure FRONTAL light. The low golden morning sun is exactly behind the photographer, shining straight into his face. "
+           "The LEFT half and the RIGHT half of his face are EQUALLY BRIGHT, mirror images of each other in light: both cheeks, both temples, both sides of his nose, both eye sockets and both sides of his beard glow with the same warm light. "
+           "The bridge and both sides of his nose are lit; the nose casts NO shadow to either side. Nothing on his face is in shade except a thin soft shadow directly under the tip of the nose and under the lower lip. "
+           "Each eye has a small bright point of light in it. The light is warm and gentle, with no blown-out white patches; his skin keeps its texture and colour.")
 KKEEP=("Keep this very dark night image exactly: the same people kneeling in a row at the water's edge, every person in exactly the same place, the same clothes and hair, the same hands gripping the same dead torches that rest in the water, "
        "the same thin smoke, the same ripples, the same pure black standing stones against the same starry sky, the same framing, the same deep darkness lit only by faint cold blue starlight, the same film grain. Do not brighten the image. ")
 KKEEP2=("Keep this very dark night image exactly: the same people in the same clothes with the same hair, in the same order along the same water's edge, the same dead torches resting with their heads in the water, "
@@ -419,6 +430,13 @@ J={
 # shot 5: the end picture for m12a (the boy's hand on the torch): m12a with only her head turned, look 3
 'm13a':([R+'/m12a.jpg',R+'/m11a.jpg'],M13),
 'm13b':([R+'/m12a.jpg',R+'/m10i.jpg'],M13),
+# shot 16 lit from the front (the user: "the light should be hitting his face straight on (unlike now where it comes from the right of frame, making the shadow of his nose)"): the clean start picture with only the direction of the sun changed
+'n16j':([R+'/n16h.jpg'],N16FRONT),
+'n16k':([R+'/n16h.jpg'],N16FRONT+" The sun is a hair to the right of the camera, no more: the left half of his face is only a touch less bright than the right, enough to keep the roundness of his face, and still with no shadow of his nose on his cheek."),
+'n16l':([R+'/n16h.jpg'],N16FRONT+" He looks like a man with his face turned full to the rising sun: his whole face glows evenly in its light, and his eyes are clear and bright."),
+# second round, pushed further: the first three still kept some of the side light
+'n16m':([R+'/n16k.jpg'],N16FRONT2),
+'n16n':([R+'/n16h.jpg'],N16FRONT2),
 # a second wind-blown picture of the same moment, to use as the END frame of the hair test: the hair is still streaming right but every strand has moved
 'h1b':([R+'/h1.jpg'],"Keep this image exactly: the same crowd seen from behind, every person in exactly the same place and pose, the same torches in the same places with their flames streaming to the right, the same pure black standing stones against the same starry sky, the same framing, light and darkness. "
       "Change ONLY the shape of the wind-blown hair, as if this were the same shot a fraction of a second later in the same strong wind from the left: on every head the hair still streams out to the RIGHT, the same way the flames lean, but each lock has moved: locks that were high are now lower, locks that were low have lifted, the tips curl differently, a few new thin strands fly out to the right. No hair hangs straight down and no hair blows to the left."),
