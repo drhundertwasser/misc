@@ -20,7 +20,7 @@ SHOTS = [
  (2, '0:15',  18, 'Out the door',               'done', '', []),
  (3, '0:26',  30, 'The village sets off',       'done', '', []),
  (4, '0:39',  43, 'The boy walks',              'done', '', []),
- (5, '0:51',  54, 'His mother and sister',      'ok', '', [('New start picture: his hand on the torch', B+'/stills/r8/m12a.jpg'), ('New end picture', B+'/stills/r8/m13a.jpg')]),
+ (5, '0:51',  54, 'His mother and sister',      'working', '', [('New start picture: his hand on the torch', B+'/stills/r8/m12a.jpg'), ('New end picture', B+'/stills/r8/m13a.jpg')]),
  (6, '1:01',  65, 'On his father\u2019s shoulders', 'done', 'Quiet walking sound is in.', []),
  (7, '1:14',  78, 'He senses it',               'done', '', []),
  (8, '1:25',  89, 'Black shapes',               'done', 'Wind in hair fixed.', []),
@@ -36,17 +36,17 @@ SHOTS = [
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 NEEDS = [
- (5,  'ok', 'Look at the two new pictures with the boy\u2019s hand on the torch. If they are right, say yes to a new draft ($0.49).'),
  (16, 'pick', 'Play the father shot with the sunlight growing, A and B, and pick one for the film.'),
 ]
 COMING = [
+ (5, 'His mother: a new draft with the boy\u2019s hand on the torch is being made.'),
 ]
 # what was finished since the user last answered (one line each, shown under the title)
 RECENT = ['Shot 13, the sunrise (version 9), is in the film.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
- 5:  [('you', 'Now the torch is simply stuck in the ground and looks crazy'),
-      ('claude', 'You are right. The picture never showed anyone holding the torch, so once it stopped bouncing it read as planted. It is the boy\u2019s torch (he carries it in the shot before), so the two new pictures show his hand on it. Nothing else has changed: same framing, no zoom, the same look at the end. A new draft costs $0.49.')],
+ 5:  [('you', 'Yes, run a new draft with his hand on the torch ($0.49).'),
+      ('claude', 'The new draft is being made from these two pictures. It will be here to play in a few minutes.')],
  16: [('you', 'The shot looks ok. Let\u2019s see a version where the face is exactly the same but the sunlight on his face grows a bit brighter, because the sun is rising higher.'),
       ('claude', 'Two versions, both free. Each is the take you approved with only its colour changed, so his face and smile are exactly the same, and each starts exactly as that take does. In A the sunlight on him is about 10% brighter by the end; in B about 17%. The light also turns a touch less red, as it does when the sun climbs. The stills shown are from the end of the shot. Pick one with a button.')],
 }
@@ -55,7 +55,6 @@ FILMCLIP = {5: (51.0, 10.0), 16: (196.0, 10.0)}   # shot -> (start in the film, 
 AFTER = {16: 14}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
- 5:  [('Yes, run a new draft with his hand on the torch ($0.49)', 'Yes, run a new 10-second draft of the mother shot (shot 5) with the boy holding the torch in his hand, on Kling 4.5 Preview, $0.49.')],
  16: [('Put A in the film', 'Shot 16, his father: put version A (the sunlight grows a little) in the film.'),
       ('Put B in the film', 'Shot 16, his father: put version B (the sunlight grows more) in the film.'),
       ('Put the unchanged one in the film', 'Shot 16, his father: put the unchanged version in the film.')],
