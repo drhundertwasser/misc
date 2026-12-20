@@ -5,6 +5,7 @@
   python3 prompts/r9_grades.py people [1.0]   shot 13, sunrise: the people in front brought back out of the dark
   python3 prompts/r9_grades.py band [0.22]    shot 12, light in his eyes: the band goes on brightening to the end (superseded by spread)
   python3 prompts/r9_grades.py spread [0.85]  shot 12, light in his eyes: the band of sun spreads across the whole face
+  python3 prompts/r9_grades.py spread2 [0.85] shot 12, the same, and the patches of sun on the people behind him widen into bands too
   python3 prompts/r9_grades.py moon           shot 13, sunrise: nine stills with a hint of moonlight on the people and stones (to choose the look)
   python3 prompts/r9_grades.py moonmove h16   shot 13, sunrise: the chosen moonlight on the whole moving shot (look g, h or i; strength 08, 16 or 30)
 """
@@ -183,24 +184,51 @@ def sp_weight(T,core):
     g1=float(step(np.float32((T-3.0)/9.5))); g2=float(step(np.float32((T-11.5)/3.0))); x=np.arange(1920,dtype=np.float32)[None,:]; soft=80.0
     a=760.0-160.0*g1-120.0*g2; b=900.0+420.0*g1+130.0*g2; sweep=step((x-a)/soft+0.5)*step((b-x)/soft+0.5)*min(1.0,g1*8)
     return (sweep*(1-core)+g1*core)[...,None]
-def sp_frame(f,T,P,core,M,seed=0):
+# The people behind the boy (the user: "it's great on the boy but the same spread needs to appear on the people in the background"). They already carry small patches
+# of sun. A still of the shot's last frame with those patches widened into bands (stills/r9/b12e.jpg) gives the change, on and closely around each face.
+# They are out of focus and move less than a pixel in the whole shot, so the light needs no tracking. It opens outward from each patch in step with the boy's band.
+SP_BGBOX=((150,760,0,480),(150,760,1470,1920))     # the two parts of the picture that hold the people behind him (y0,y1,x0,x1); the boy lies between them
+def sp_bg_setup(ref,amount=0.85,reach=170.0):
+    base=cv2.imread(B+'/stills/r9/ref_boy12_spread_end.jpg'); st=cv2.resize(cv2.imread(B+'/stills/r9/b12e.jpg'),(1920,1080),interpolation=cv2.INTER_AREA)
+    b=lambda a,sg: cv2.GaussianBlur(a.astype(np.float32)/255.0,(0,0),sg)
+    d=lin(b(st,2.5))-lin(b(base,2.5)); big=cv2.GaussianBlur(np.clip(d,0,None).mean(2),(0,0),8.0)                        # the difference, softened like the blurred people themselves
+    band=(step((big-0.004)/0.010)>0.5).astype(np.uint8)                                                                  # where the still really added a band (not its pixel noise)
+    near=np.clip(cv2.GaussianBlur(cv2.dilate(band,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(141,141))).astype(np.float32),(0,0),25.0),0,1)
+    D=np.clip(d,0,None)*near[...,None]*amount                                                                           # the band itself: light, added
+    shade=(np.clip((lin(b(st,6.0))+0.004)/(lin(b(base,6.0))+0.004),0.25,1.0)-1.0)*near[...,None]*amount                  # the shade above and below it, which makes it read as a band: a smooth dimming (it keeps the footage's own texture)
+    win=np.zeros((1080,1920),np.float32)
+    for y0,y1,x0,x1 in SP_BGBOX: win[y0+25:y1-25,(x0+25 if x0 else 0):(x1-25 if x1<1920 else 1920)]=1
+    D=D*cv2.GaussianBlur(win,(0,0),12)[...,None]
+    core=np.clip(cv2.resize(band_mask(ref),(1920,1080),interpolation=cv2.INTER_LINEAR)*1.6,0,1)                         # the patches of sun they already have
+    dist=cv2.distanceTransform((core<0.3).astype(np.uint8),cv2.DIST_L2,5)                                                # how far each point is from one of those patches
+    return np.concatenate([D,shade*cv2.GaussianBlur(win,(0,0),12)[...,None]],2).astype(np.float32),core,np.minimum(dist,reach*1.5).astype(np.float32),reach
+def sp_bg_weight(T,core,dist,reach):
+    g1=float(step(np.float32((T-3.0)/9.5))); soft=45.0
+    return (step((g1*reach-dist)/soft+0.5)*min(1.0,g1*8)*(1-core)+g1*core)[...,None]
+def sp_frame(f,T,P,core,M,seed=0,BG=None):
     x0,x1,y0,y1=SP_BOX; w=sp_weight(T,core)[y0:y1,x0:x1]; Pw=cv2.warpAffine(P,M,(1920,1080),flags=cv2.INTER_LINEAR)[y0:y1,x0:x1]
     D,gain,q=Pw[...,0:3],Pw[...,3:6],Pw[...,6:7]; v0=lin(f[y0:y1,x0:x1].astype(np.float32)/255.0); v=v0+w*((1-q)*D+q*v0*gain)
     rs=np.random.RandomState(seed); lum=np.clip((w*(1-q)*D).mean(2,keepdims=True),0,1)
     n=cv2.GaussianBlur(rs.randn(y1-y0,x1-x0).astype(np.float32),(0,0),0.7)[...,None]*0.035*np.sqrt(lum)                           # a little grain on the light that came from the still, so it sits in the footage
     vs=srgb(np.clip(v*(1+n),0,None)); k=0.86; vs=np.where(vs>k,np.maximum(k+(1-k)*np.tanh((vs-k)/(1-k)),f[y0:y1,x0:x1].astype(np.float32)/255.0),vs)   # the brightest points (the white of an eye) roll off, they never burn out
     out=f.copy(); out[y0:y1,x0:x1]=(vs*255+0.5).astype(np.uint8)
+    if BG is not None:                                                                                                           # the people behind him
+        Db,cb,dist,reach=BG; wb=sp_bg_weight(T,cb,dist,reach)
+        for b0,b1,a0,a1 in SP_BGBOX:
+            ww=wb[b0:b1,a0:a1]; vb=lin(out[b0:b1,a0:a1].astype(np.float32)/255.0)*(1+ww*Db[b0:b1,a0:a1,3:6])+ww*Db[b0:b1,a0:a1,0:3]; vb=srgb(vb); vb=np.where(vb>k,k+(1-k)*np.tanh((vb-k)/(1-k)),vb)
+            out[b0:b1,a0:a1]=(np.clip(vb,0,1)*255+0.5).astype(np.uint8)
     return band_frame(out,T,0.0,0.0)                                                                                             # then the film's own grade, as before
-def spread(amount=0.85,src=C+'/shot12.mp4',out=None):
-    out=out or C+'/shot12_spread.mp4'; d=np.load(SP_DATA); eyes=[d['eye_a'],d['eye_b']]
+def spread(amount=0.85,src=C+'/shot12.mp4',out=None,behind=None):
+    """behind: None = the boy only (shot12_spread.mp4); a number = also the people behind him, at that strength (shot12_spread2.mp4)."""
+    out=out or C+('/shot12_spread.mp4' if behind is None else '/shot12_spread2.mp4'); d=np.load(SP_DATA); eyes=[d['eye_a'],d['eye_b']]
     for n,f in enumerate(reader(src,'scale=1920:1080,fps=24')):
         if n==SP_REF: ref=f.copy(); break
     Ms=d['motion'] if 'motion' in d else sp_register(src,ref,eyes)
     k=np.exp(-0.5*(np.arange(-8,9)/2.0)**2); k/=k.sum(); p=np.concatenate([np.repeat(Ms[:1],8,0),Ms,np.repeat(Ms[-1:],8,0)]); Mt=np.stack([np.tensordot(k,p[i:i+17],axes=(0,0)) for i in range(len(Ms))])   # steadied over time
-    P,core=sp_setup(ref,cv2.imread(B+'/stills/r9/b12c.jpg'),eyes,amount); ff=writer(out,1920,1080); n=0
+    P,core=sp_setup(ref,cv2.imread(B+'/stills/r9/b12c.jpg'),eyes,amount); BG=None if behind is None else sp_bg_setup(ref,behind); ff=writer(out,1920,1080); n=0
     for f in reader(src,'scale=1920:1080,fps=24'):
         if n>=360: break
-        ff.stdin.write(sp_frame(f,n/24.0,P,core,Mt[n].astype(np.float32),n).tobytes()); n+=1
+        ff.stdin.write(sp_frame(f,n/24.0,P,core,Mt[n].astype(np.float32),n,BG).tobytes()); n+=1
     ff.stdin.close(); ff.wait(); print('wrote',out,n,'frames')
 
 # ---------- shot 13: a hint of moonlight on the people and the stones (stills, to choose the look) ----------
@@ -299,6 +327,7 @@ if __name__=='__main__':
     if a and a[0]=='people': people(k if k is not None else 1.0)
     if a and a[0]=='band': band(k if k is not None else 0.22)
     if a and a[0]=='spread': spread(k if k is not None else 0.85)
+    if a and a[0]=='spread2': spread(0.85,behind=k if k is not None else 0.85)
     if a and a[0]=='moon': moon()
     if a and a[0]=='moonmove':     # moonmove h16 g08 ...  (add small=<folder> for board-size copies)
         sm=[x[6:] for x in a[1:] if x.startswith('small=')]; moonmove([x for x in a[1:] if not x.startswith('small=')],small=sm[0] if sm else None)

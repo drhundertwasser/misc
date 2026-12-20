@@ -28,7 +28,7 @@ SHOTS = [
  (9, '1:36',  98, 'The torches go out',         'done', 'New torch dunk is in.', []),
  (10,'1:56', 120, 'Cold stone',                 'done', '', []),
  (11,'2:06', 131, 'Father points',              'done', 'Dawn light at half brightness is in.', []),
- (12,'2:19', 153.5, 'Light in his eyes',        'check', 'The band of sun now spreads across his whole face, temple to temple, and at the end the hair beside it catches the light. His eyes are the film\u2019s own. Nothing else in the picture changed.', [('New: the band spreads across his face', CL+'/shot12_spread.mp4')]),
+ (12,'2:19', 153.5, 'Light in his eyes',        'check', 'The people behind him now get the same spread: a band of sun at eye level on the man, the woman and the two small faces, growing in step with the boy\u2019s. The boy is untouched. One thing to judge: on the man the band breaks at the bridge of his nose.', [('New: the band spreads on the boy and on the people behind', CL+'/shot12_spread2.mp4'), ('Before: the band spreads on the boy only', CL+'/shot12_spread.mp4')]),
  (13,'2:34', 155, 'Sunrise',                    'pick', 'Nine moonlight options, now on the moving shot: three kinds of light, each at three strengths. Press Play on any; Previous and Next (or the arrow keys) swap options at the same moment in the shot. The light is added in code and follows the camera and the people. Only the people, the stones and the grass get it; the sky and the dawn are untouched. Look hardest at the first seconds and at the man on the right, where it has the most to do.', []),
  (14,'2:49', 173, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
  (15,'3:01', 187, 'Hands raised',              'pick', 'C is B with the gap between the uprights as wide as it is in the film now. Pick one for a draft: the arms start down, rise in the first seconds and stay up, as in the film.',
@@ -40,12 +40,11 @@ SHOTS = [
 # The latest cut of the film always plays from the top of the board (the user: "if you could always provide a link to the latest version of the film"): republish after every rebuild of the film.
 NEEDS = [
  (5,  'pick',  'His mother: storyboards for B and D. Run a draft of one or both ($0.49 each)?'),
- (12, 'check', 'Light in his eyes: the band now spreads across his face. Put it in the film?'),
+ (12, 'check', 'Light in his eyes: the people behind the boy now get the same spread. Put it in the film?'),
  (13, 'pick',  'Sunrise: nine moonlight options, now playing on the moving shot. Put one in the film, or keep the film as it is.'),
  (15, 'pick',  'Hands raised: A, B or C (B with the film\u2019s wide gap) for a draft ($0.74).'),
 ]
-COMING = [
-]
+COMING = []
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
@@ -53,7 +52,7 @@ RECENT = []
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
  5:  [('you', 'Show me a storyboard that begins with the end of the shot before and ends with the start of the shot that follows, so we can see how this will work.'), ('claude', 'Below, for B and for D: one sheet each, and the same in time. My read: both ask us to accept that the walk stops. D carries her hidden fear; B is the warmer of the two.')],
- 12: [('you', 'The band of light should spread to cover the width of their face.'), ('claude', 'Done. It opens outward from the middle and reaches both temples by the end. Play it below.')],
+ 12: [('you', 'Almost perfect, it\u2019s great on the boy but the same spread needs to appear on the people in the background.'), ('claude', 'Done. The man, the woman and the two small faces behind him each get a band at eye level that grows with his. The boy is exactly as before. Play it below.')],
  13: [('you', 'The people and stones in shadow feel so flat. Just a hint (very very subtle) of moonlight might help give some shape to the dark people? Show me a range of variations.'), ('claude', 'Nine below, 1 to 9, each as a still and as the whole moving shot. No model re-rendered the shot: the film\u2019s own footage is underneath, with only the light added.')],
  15: [('you', 'Show me B but with the gap as wide as what is in the film now.'), ('claude', 'That is C below.')],
 }
@@ -63,7 +62,7 @@ AFTER = {}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
  5:  [('Run both drafts, $0.98', 'Yes, run two 10-second drafts of the mother shot (shot 5), one from picture B (she kneels and ties his tunic) and one from picture D (she holds him and her fear shows), on Kling 4.5 Preview, $0.98 in all.'), ('Run B only, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) from picture B (she kneels and ties his tunic), on Kling 4.5 Preview, $0.49.'), ('Run D only, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) from picture D (she holds him and her fear shows), on Kling 4.5 Preview, $0.49.')],
- 12: [('Put it in the film', 'Shot 12, light in his eyes: put the version with the band of sun spreading across his whole face in the film.'), ('Keep the film as it is', 'Shot 12, light in his eyes: keep the shot as it is in the film.')],
+ 12: [('Put it in the film', 'Shot 12, light in his eyes: put the version with the band spreading on the boy and on the people behind him in the film.'), ('Boy only: put that in the film', 'Shot 12, light in his eyes: put the version with the band spreading on the boy only in the film.'), ('Keep the film as it is', 'Shot 12, light in his eyes: keep the shot as it is in the film.')],
  15: [('A: run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the hands-raised shot (shot 15) from picture A (the great arch three times the height of a person), on Kling 4.5 Preview, $0.74.'), ('B: run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the hands-raised shot (shot 15) from picture B (the great arch two and a half times the height of a person), on Kling 4.5 Preview, $0.74.'), ('C: run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the hands-raised shot (shot 15) from picture C (picture B with the gap between the uprights as wide as in the film), on Kling 4.5 Preview, $0.74.')],
 }
 # versions of a shot to choose from, each with a still, a small moving copy and a button: shot -> [(number or '', name, still, small clip, what the button says, the exact answer it sends)]
