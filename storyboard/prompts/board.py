@@ -31,15 +31,15 @@ SHOTS = [
  (13,'2:34', 160, 'Sunrise',                    'done', 'Version 9 is in (19 Dec): no flare, a very wide glow, the whole sky brightening.', []),
  (14,'2:49', 173, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
  (15,'3:01', 187, 'He takes it all in',        'done', 'Left as it is in the film (the user, 19 Dec): true-size versions looked no different from this close.', []),
- (16,'3:16', 200, 'His father',                 'working', '', [('New draft (low resolution)', B+'/clips/kling_l/shot16_k45_draftD2.mp4')]),
+ (16,'3:16', 200, 'His father',                 'check', '', [('Finished at full quality (small copy here)', B+'/clips/kling_l/shot16_k45_draftD2_full.mp4')]),
  (17,'3:26', 211, 'End card',                   'done', '', []),
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 NEEDS = [
  (5,  'ok', 'Look at the two new pictures with the boy\u2019s hand on the torch. If they are right, say yes to a new draft ($0.49).'),
+ (16, 'check', 'Play the finished father shot. If it is right, say yes to put it in the film.'),
 ]
 COMING = [
- (16, 'His father: the draft is being finished at full quality.'),
 ]
 # what was finished since the user last answered (one line each, shown under the title)
 RECENT = ['Shot 13, the sunrise (version 9), is in the film.']
@@ -48,7 +48,7 @@ LOG = {
  5:  [('you', 'Now the torch is simply stuck in the ground and looks crazy'),
       ('claude', 'You are right. The picture never showed anyone holding the torch, so once it stopped bouncing it read as planted. It is the boy\u2019s torch (he carries it in the shot before), so the two new pictures show his hand on it. Nothing else has changed: same framing, no zoom, the same look at the end. A new draft costs $0.49.')],
  16: [('you', 'Yes, the draft without the red marks is right. Finish it at full quality ($1.97).'),
-      ('claude', 'Finishing it at full quality now. It will be here to check before it goes into the film.')],
+      ('claude', 'Finished at full quality; press play. No red marks. He is grave at first, the smile starts about 5 seconds in and grows to the end. Eyes on the lens, the arms stay up, no jumps. One note: the light on his face eases a touch darker over the shot, as it did in the draft. If it is right, the button puts it in the film.')],
 }
 POSTER = {5: 8.5, 13: 13.5, 14: 6.0, 16: 9.0}   # shot -> seconds into its clip for the still shown before it plays
 FILMCLIP = {5: (51.0, 10.0), 16: (196.0, 10.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
@@ -56,6 +56,7 @@ AFTER = {16: 14}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
  5:  [('Yes, run a new draft with his hand on the torch ($0.49)', 'Yes, run a new 10-second draft of the mother shot (shot 5) with the boy holding the torch in his hand, on Kling 4.5 Preview, $0.49.')],
+ 16: [('Yes, put it in the film', 'Yes, the father shot (shot 16) at full quality is right. Put it in the film.')],
 }
 # the sunrise versions to choose from. Names come from the script that makes them.
 GLOWSHOW = [5, 9]; GLOWFULL = B+'/clips/kling_l/shot13_glow{:02d}.mp4'      # the versions on the card now, and where their full-quality clips are
