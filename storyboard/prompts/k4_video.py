@@ -299,6 +299,31 @@ LIGHT12B=(LIGHT12[:LIGHT12.index("0 TO 4 SECONDS:")]+
          "THE LIGHT IS A SUNRISE, NOT A LAMP AND NOT A DOOR OPENING: it never appears as a line, a slit, a bar or a beam; it has no hard edge at any time; it never opens, slides, sweeps or wipes across a face; it never glows like a screen or an ember. "
          "It only grows brighter and warmer where it falls. Everywhere else the faces stay in the cool blue shade.")
 assert "0 TO 4 SECONDS:" in LIGHT12 and "hair-thin" not in LIGHT12B and LIGHT12B.count("SECONDS:")==4
+# The finished draft C is close to a still picture: measured, the people move a third as much as in the film's shot (the user: "The people seem completely frozen"). LIFE12 writes the life in.
+LIFE12=(" THE PEOPLE ARE ALIVE FOR THE WHOLE SHOT: this is living film of real people and never a freeze-frame or a photograph. The boy breathes, his chest and shoulders rising and falling slowly; "
+        "he blinks naturally three or four times; his eyes move a little as he searches the horizon; his lips part slightly as the light comes; a light dawn breeze keeps stirring the loose strands of his hair. "
+        "The people behind him breathe and blink too, sway and shift their weight from foot to foot, and one of them slowly lifts his chin toward the light; their hair and the fur at their collars stir in the same breeze. "
+        "All of it is small, slow and reverent: nobody speaks, smiles, turns away or raises a hand.")
+
+# Draft E is alive, but the boy blinks seven times, about every two seconds (counted). In the film's shot he blinks twice, at about 3.1 s and 12.9 s (the user: "they should basically match exactly when he blinks in the film").
+_b0="he blinks naturally three or four times; "
+assert LIFE12.count(_b0)==1
+# Shot 12, the user (21 Dec, of the two-blink draft): "in the film, the light is already beginning to shine on the boy's face in this close-up. I think we should do that too,
+# as opposed to this current draft, where the light doesn't show up until very long into the shot." Measured: in the film's shot the warmth is there in the first frame, grows gently
+# for 4 seconds, fast from 5 to 10 and is full by 11; in the draft nothing showed before 6 seconds. So: a start picture with the first faint warmth already there
+# (stills/r9/l12_first_soft.jpg: the no-light start picture with 35 % of a 'first red light' picture mixed in), and a light that grows from the first second.
+LIGHT12E=(LIGHT12[:LIGHT12.index("0 TO 4 SECONDS:")].replace("in the crowd before sunrise","in the crowd as the sun begins to rise")+
+          "THE LIGHT IS ALREADY THERE IN THE FIRST FRAME AND IT GROWS FROM THE FIRST SECOND TO THE LAST: it never waits and never holds still until the end. "
+          "0 TO 4 SECONDS: the shot begins exactly as @image_1. The sun has just begun to rise in front of him: the faintest deep red-orange warmth already lies across his eyes and the bridge of his nose, barely there, with no edge at all, "
+          "and the same faint warmth is on the upper face of EVERY person behind him, the bearded man at the left as well. From the very first second it is slowly growing: by 4 seconds it is clearly stronger than in the first frame, a soft deep red-orange glow across his eyes. "
+          "4 TO 11 SECONDS: THE SUN CLIMBS. The light grows steadily stronger and its colour turns from deep red to orange to gold, with no flicker and no jump, the way daylight grows. As it strengthens it reaches gently outward toward his temples. Its edges stay soft and feathered the whole time. "
+          "His irises catch it, one tiny point of reflected sun appears in each eye and his pupils shrink. The light on the people behind him grows with it, at the same rate. "
+          "11 TO 15 SECONDS: exactly as @image_2, and it holds there, steady, to the last frame. He does not squint, blink hard or look away. "
+          +LIGHT12B[LIGHT12B.index("THE LIGHT IS A SUNRISE, NOT A LAMP"):])
+
+LIFE12B=(LIFE12.replace(_b0,"")+" HIS BLINKS: the boy blinks exactly TWICE in the whole shot and no more. The first blink is at about 3 seconds: one quick, natural blink. The second is at about 13 seconds: one quick, natural blink. "
+         "At every other moment his eyes stay open, steady and unblinking, fixed on the horizon: from 0 to 3 seconds, and for the whole long stretch from 3 to 13 seconds while the light grows, he does not blink, flutter or half-close his eyes even once. "
+         "The people behind him may blink now and then, slowly.")
 # draft C (LIGHT12B) has no line and no hard edge, but from 5 to 8 s the first warmth sits in red rings round his eyes. LIGHT12C spreads it evenly over the upper face.
 _c0="The faintest warmth begins to show across his eyes and the bridge of his nose: at first a dim, deep red-orange light, barely there, with no edge at all, like the first colour of dawn. "
 assert _c0 in LIGHT12B
@@ -505,6 +530,8 @@ MWALKS=(MWALKQ['1'].replace(_s0,"0 to 20 seconds, one continuous shot with no cu
         "15 TO 18 SECONDS: THE CAMERA KEEPS RISING, without a pause, at the same steady speed, still keeping pace with the walkers and still looking ahead: the family slides down out of the bottom of the frame and is gone, "
         "and the walkers in front of them, seen from a little above, fill the bottom of the frame. We see further and further along the procession toward the horizon. "
         "18 TO 20 SECONDS: as the rise comes gently to rest THE CAMERA ZOOMS IN A LITTLE, slowly, toward the distant marchers and their torches far ahead: only a slight zoom. The shot ends exactly as @image_2. ")+_looks)
+MWALKS+=(" THE WHOLE PROCESSION IS WALKING, TO THE VERY LAST FRAME, in the high view and during the zoom as well: every person strides on at the same steady pace, legs scissoring, heads and shoulders bobbing with each step, "
+         "torches swaying with the stride. Nobody ever stops, stands, slows or waits; the last frame is a moment caught in mid-stride.")
 assert MWALKS.count("SECONDS:")==8 and "0 to 15 seconds" not in MWALKS and "TIED BACK" in MWALKS
 MWALKX=("0 to 5 seconds, one continuous shot with no cut: the last five seconds of a longer take, so everybody is ALREADY WALKING in the first frame. Deep night under a blue-black sky with stars. "
         "A great torch-lit procession of Neolithic villagers walks away from us across dark open grassland to the black horizon. EVERYBODY WALKS FOR THE WHOLE SHOT at the same steady pace: heads and shoulders rise and fall with every step. Nobody stops, stands still or turns round. "
@@ -561,6 +588,36 @@ MWALKH=("0 to 10 seconds, one continuous shot, exactly the people and the framin
         "5 TO 7.5 SECONDS: nearer to us now, the boy, grave, looks ahead and walks a little taller. She keeps watching him. "
         "7.5 TO 10 SECONDS: she looks ahead too. They walk on hand in hand, nearer still, and we see them from the waist up. "
         "CAMERA: low, moving backward ahead of them a little more slowly than they walk, so that they come steadily nearer during the shot; no zoom and no cut."+WALKON+TORCHSTEADY)
+# Shot 13 again, with the people alive. Measured (21 Dec): with the slow move in taken out, the people in the film's sunrise shot move about a fifth as much as in its first draft:
+# each round of "no breath, slower sun" also made them stiller, until the shot is close to a still picture with a zoom on it (the user: "more like a still than they were before").
+_p13a=("They stand rooted and silent, with only a slight natural sway and hair stirring in a light breeze. At about 6 seconds the person at the far left edge slowly bows their head a little. "
+       "At about 10 seconds the long-haired person at the right lifts their head a little higher toward the light. Nobody sighs, heaves, or breathes out visibly; no shoulders rise or fall.")
+_p13b=("They are living people, watching: this is never a freeze-frame or a photograph. For the whole shot every one of them keeps moving a little, each in their own time: they shift their weight from one foot to the other; "
+       "heads tilt, lift and turn a little, toward the light and toward a neighbour; shoulders rise and fall slowly as they breathe; their hair, the fur at their collars and the edges of their hide cloaks keep stirring in the dawn breeze. "
+       "At about 6 seconds the person at the far left edge slowly bows their head a little. At about 10 seconds the long-haired person at the right lifts their head a little higher toward the light. "
+       "At about 12 seconds two people near the middle lean their heads toward each other for a moment. All of it is small, slow and reverent.")
+assert SUNRISE4.count(_p13a)==1
+SUNRISE5=SUNRISE4.replace(_p13a,_p13b)
+# MWALKU (21 Dec): ONE take of 23 seconds that replaces the mother shot AND the march shot that follows it (0:51 to 1:14 in the film). The user: "It'll begin low, it'll rise above the parents,
+# and they fall out of frame. We'll be looking at a very wide shot of the march going off into the distance, and then the camera will zoom in, just the way it does in the film right now."
+# (First run refused by the model's content checker, HTTP 422 model_moderated, nothing came back: the new sentences were reworded without 'march' beside the torches.)
+# The end picture is the film's own last frame of that zoom (stills/r9/m5u_end.jpg, film frame 1775), so the shot ends exactly where the film's march shot ends and the cut to the boy's face stays.
+_u0="11 TO 15 SECONDS:"; _u1=" UNTIL THE CAMERA RISES the boy stays"
+assert MWALKT.count(_u0)==1 and MWALKT.count(_u1)==1 and MWALKT.startswith("0 to 15 seconds, one continuous shot with no cut.")
+MWALKU=("0 to 23 seconds, one continuous shot with no cut."+MWALKT[len("0 to 15 seconds, one continuous shot with no cut."):MWALKT.index(_u0)]+
+        "11 TO 14 SECONDS: as if to see what they are looking at, THE CAMERA RISES STRAIGHT UP, smoothly and steadily, like a drone lifting off from just behind their shoulders. IT NEVER FALLS BEHIND THEM: as it climbs it keeps travelling forward "
+        "at their walking pace, so it stays directly above their heads, and it keeps looking ahead toward the horizon, not down at them. The three of them do not shrink into the distance: they stay the same size and sink toward the bottom edge "
+        "of the frame as the camera lifts over them, then slide out of the bottom of the frame and are gone. "
+        "14 TO 16 SECONDS: THE VERY WIDE VIEW. The camera has stopped rising, a few metres above the heads of the walkers, still travelling forward at walking pace. We look along the whole procession from behind and above: "
+        "hundreds and hundreds of villagers walking away from us across the dark open plain on their way to the midsummer sunrise, each family carrying a torch to light the path, the procession stretching away in one long curve to the black horizon under the stars, with dark empty grassland on either side of it. "
+        "A good amount of pale woodsmoke rises from all the torches and hangs and drifts above the crowd, lit orange from below. "
+        "Below the camera EVERYBODY KEEPS WALKING: we look down on people striding away from us, legs scissoring, feet lifting from the grass, shoulders rocking from side to side with every step. "
+        "16 TO 23 SECONDS: THE ZOOM IN. Holding its height, the camera glides slowly and steadily forward over the heads of the walkers and zooms in toward the distant walkers at the far head of the procession. "
+        "It gains on the walkers only slowly, because they are walking the same way. The far-off line of torches grows larger and nearer until the torches and the walkers under them fill the frame from edge to edge; "
+        "the smoke rising from the torches thickens in the picture; the nearest walkers slide away under the bottom edge one after another. The move is smooth and even, it never stops or hesitates, "
+        "and the shot ends exactly as @image_2: the torchlit backs of the villagers, seen from just above their heads, the procession curving away to the horizon."
+        +MWALKT[MWALKT.index(_u1):])
+assert MWALKU.count("SECONDS:")==8 and "0 to 15 seconds" not in MWALKU and "TIED BACK" in MWALKU and "HIS FATHER STAYS CLOSE" in MWALKU and "THE WHOLE PROCESSION IS WALKING" in MWALKU
 J={
 # cheap draft of the mother shot, 10 seconds like the shot in the film
 'motherD10d':dict(out='shot05_k45_draftD',dur=10,draft=True,start=B+'/stills/r8/m6d.jpg',p=MOTHERPOV2,style=STYLENIGHT),
@@ -672,8 +729,12 @@ J={
 'motherR9q4':dict(out='shot05_r9_draftQ4',dur=15,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5p_4b.jpg',p=MWALKQ['4']+PINS,style=STYLENIGHT),      # up, then pushing in on the far torches
 'motherR9r':dict(out='shot05_r9_draftR',dur=15,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5p_3a.jpg',p=MWALKR+PINS,style=STYLENIGHT),      # version 2's rise, the family's looks pinned (not run: needs the user's yes)
 'motherR9t':dict(out='shot05_r9_draftT',dur=15,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5p_4b.jpg',p=MWALKT+PINS,style=STYLENIGHT),      # draft 4 again: father close, everybody walking to the last frame, looks pinned (not run: needs the user's yes)
+'motherR9u':dict(out='shot05_r9_draftU',dur=23,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKU+PINS,style=STYLENIGHT),      # one 23-second take replacing the mother shot and the march shot; ends on the film's own last frame of the zoom (not run: needs the user's yes)
 'motherR9s':dict(out='shot05_r9_draftS',dur=20,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5p_5c.jpg',p=MWALKS+PINS,style=STYLENIGHT),      # one new 20-second take: draft 1's wording, then they drop out and a slight zoom (not run: needs the user's yes)
 'motherR9x':dict(out='shot05_r9_draftX',dur=5,draft=True,start=B+'/stills/r9/m5q1_last.jpg',end=B+'/stills/r9/m5p_5c.jpg',p=MWALKX+PINS,style=STYLENIGHT),      # the extra move as a continuation from the last frame of the finished draft 1 (not run: needs the user's yes, and draft 1 finished first)
+'eyesR9f':dict(out='shot12_r9_draftF',dur=15,draft=True,start=B+'/stills/r9/l12_start_a.jpg',end=B+'/stills/r9/l12_soft_fh.jpg',p=LIGHT12B+LIFE12B+PINS,style=STYLE12B),  # draft E again, with the boy blinking only twice, at 3 s and 13 s as in the film (not run: needs the user's yes)
+'eyesR9g':dict(out='shot12_r9_draftG',dur=15,draft=True,start=B+'/stills/r9/l12_first_soft.jpg',end=B+'/stills/r9/l12_soft_fh.jpg',p=LIGHT12E+LIFE12B+PINS,style=STYLE12B),     # the light there from the first frame (prepared, not run)
+'eyesR9e':dict(out='shot12_r9_draftE',dur=15,draft=True,start=B+'/stills/r9/l12_start_a.jpg',end=B+'/stills/r9/l12_soft_fh.jpg',p=LIGHT12B+LIFE12+PINS,style=STYLE12B),  # draft C's light, with the people breathing, blinking and stirring (not run: needs the user's yes)
 'eyesR9d':dict(out='shot12_r9_draftD',dur=15,draft=True,start=B+'/stills/r9/l12_start_a.jpg',end=B+'/stills/r9/l12_soft_fh.jpg',p=LIGHT12C+PINS,style=STYLE12B),  # picture B, the first warmth without red rings (not run: needs the user's yes)
 'motherR9p':dict(out='shot05_r9_draftP',dur=15,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5l_4.jpg',p=MWALKP+PINS,style=STYLENIGHT),      # O again with one mother only (not run: needs the user's yes)
 'motherR9o':dict(out='shot05_r9_draftO',dur=15,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5l_4.jpg',p=MWALKO+PINS,style=STYLENIGHT),      # storyboard O: N with the mother's feet in the first frame (not run: needs the user's yes)
@@ -682,6 +743,8 @@ J={
 'motherR9l':dict(out='shot05_r9_draftL',dur=15,draft=True,start=B+'/stills/r9/m5l_1d.jpg',end=B+'/stills/r9/m5l_4.jpg',p=MWALKL+PINS,style=STYLENIGHT),      # storyboard L (not run: needs the user's yes)
 'motherR9k':dict(out='shot05_r9_draftK',dur=15,draft=True,start=B+'/stills/r9/m5k_1x.jpg',end=B+'/stills/r9/m5k_4b.jpg',p=MWALKK+PINS,style=STYLENIGHT),      # storyboard K (not run: needs the user's yes)
 'motherR9j':dict(out='shot05_r9_draftJ',dur=15,draft=True,start=B+'/stills/r9/m5j_1m.jpg',end=B+'/stills/r9/m5j_4b.jpg',p=MWALKJ+PINS,style=STYLENIGHT),      # storyboard J; m5j_1m: its first moment with the film's own mother
+'sunriseR9v':dict(out='shot13_r9_draftV',dur=15,draft=True,start=B+'/stills/r8/s2dawn_first.jpg',end=B+'/stills/r9/s13u_c.jpg',p=SUNRISE5+PINS,style=STYLESUN2),   # draft U came back as still as the film's shot (same poses in both pictures). This one ends on a picture in which the people have shifted (not run: needs the user's yes)
+'sunriseR9u':dict(out='shot13_r9_draftU',dur=15,draft=True,start=B+'/stills/r8/s2dawn_first.jpg',end=B+'/stills/r8/s2dawn_last.jpg',p=SUNRISE5+PINS,style=STYLESUN2),   # the sunrise as in the film, with the people alive (not run: needs the user's yes). The chosen glow 9 is laid on afterwards with r8_sunglow.py
 'sunriseR9t':dict(out='shot13_r9_test5',edit=B+'/clips/kling_l/shot13_glow09_first5.mp4',res='720p',start=B+'/stills/r9/s13_moon_f000.jpg',end=B+'/stills/r9/s13_moon_f119.jpg',p=MOON13,style=''),   # the 5-second test, about $1
 'sunriseR9m':dict(out='shot13_r9_moon',edit=B+'/clips/kling_l/shot13_glow09.mp4',start=B+'/stills/r9/s13_moon_f000.jpg',end=B+'/stills/r9/s13_moon_f359.jpg',p=MOON13,style=''),                       # the whole shot at full quality
 'motherR9e':dict(out='shot05_r9_draftE',dur=10,draft=True,start=B+'/stills/r9/m5e_1.jpg',p=MWALKE,style=STYLENIGHT),

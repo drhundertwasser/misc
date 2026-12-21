@@ -11,7 +11,10 @@ import shutil, os, subprocess, html
 from PIL import Image
 B = '/home/user/misc/storyboard'; OUT = B+'/status'; os.makedirs(OUT+'/img', exist_ok=True)
 FILM = B+'/First_Light.mp4'; R = B+'/stills/r8'; R9 = B+'/stills/r9'; CL = B+'/clips/kling_l'
-UPDATED = '20 Dec'
+import time, json
+os.environ['TZ'] = 'America/New_York'; time.tzset()
+UPDATED = time.strftime('%-d %b, %-I:%M %p') + ' EST'
+BUILD = time.strftime('%Y%m%d-%H%M%S')
 
 # state: done | working (Claude is on it) | pick (the user chooses a picture) | ok (a paid render needs the user's yes) | check (the user looks at a result)
 # (number, time in the film, seconds into the film for the thumbnail, title, state, one line, [(label, picture or .mp4 clip)] shown beside the film frame)
@@ -20,17 +23,18 @@ SHOTS = [
  (2, '0:15',  18, 'Out the door',               'done', '', []),
  (3, '0:26',  30, 'The village sets off',       'done', '', []),
  (4, '0:39',  43, 'The boy walks',              'done', '', []),
- (5, '0:51',  54, 'His mother and sister',      'working', 'Your yes is in: the corrected run of draft 4 is rendering ($0.74). It starts the moment the shot 12 render has finished. Same pictures and same move as 4; the whole march walks to the last frame, his father stays close, and the mother and the boy look as they do in draft 1 and in the film. I will check it frame by frame, the walking above all, before showing it. Draft 1 can still be finished until 12:27 AM EST.',
-     [('Draft 4 as it is now: the march stands still, his father drifts right', CL+'/shot05_r9_draftQ4.mp4'), ('Draft 1: the family sinks to the bottom edge', CL+'/shot05_r9_draftQ1.mp4')]),
+ (5, '0:51',  54, 'His mother and sister',      'check', 'The 23-second draft is back ($1.13; the second try passed the checker). One take for 0:51 to 1:14, no cut: feet, tilt up, her arm round him and their look, his father\u2019s look, the rise, the very wide view, the zoom in. It ends on the film\u2019s own last frame (checked against it). The weak point, plainly: the walking in the high view. They walk for the first two seconds of the wide view, then the crowd nearly glides while the camera closes in. Measured, the walking there is about a tenth of the film\u2019s march shot. The flames and the smoke are alive, so judge it by eye. Also: a torch flame sits behind his mother\u2019s shoulder from 6 to 8 seconds, as in the last draft. It can be finished until 1:35 AM EST by its own record (the model\u2019s page says 14 days; I go by the earlier one).',
+     [('New: the 23-second take', CL+'/shot05_r9_draftU.mp4'), ('The march shot in the film now, 1:01 to 1:14', CL+'/shot06.mp4'), ('The corrected draft 4 (15 seconds)', CL+'/shot05_r9_draftT.mp4')]),
  (6, '1:01',  65, 'On his father\u2019s shoulders', 'done', 'Quiet walking sound is in.', []),
  (7, '1:14',  78, 'He senses it',               'done', '', []),
  (8, '1:25',  89, 'Black shapes',               'done', 'Wind in hair fixed.', []),
  (9, '1:36',  98, 'The torches go out',         'done', 'New torch dunk is in.', []),
  (10,'1:56', 120, 'Cold stone',                 'done', '', []),
  (11,'2:06', 131, 'Father points',              'done', 'Dawn light at half brightness is in.', []),
- (12,'2:19', 153.5, 'Light in his eyes',        'check', 'The full-quality shot is here, bare and between its neighbours. It moves exactly as the draft did. Sharp, the red from 5 to 8 s reads better than I expected: less like sore eyes, more like a dim red light on his brow and eyes before it turns gold. Still uneven behind him: the woman at the right gets a clear patch of light over her eyes, the bearded man at the left only a faint warmth on his forehead. It is not in the film yet.',
-     [('Full quality: the bare shot', CL+'/shot12_r9_draftC_full.mp4'), ('Full quality, between the shots before and after it', CL+'/shot12_r9_full_context.mp4')]),
- (13,'2:34', 155, 'Sunrise',                    'done', 'Stays as it is in the film (your choice, 20 Dec). The new render is not used.', []),
+ (12,'2:19', 153.5, 'Light in his eyes',        'ok', 'Your note is in: the light should already be on his face when the shot begins, as in the film. Measured, you are right: in the film\u2019s shot the warmth is there in the first frame and is full by 11 seconds; in the draft nothing shows before 6. So I made a new start picture (free) with the first faint red warmth already on him and on the people behind him, and prepared a draft in which the light grows from the first second and is full by 11 seconds. Two blinks, at about 3 and 13 seconds, as before. The two-blink draft itself can still be finished until 1:29 AM EST by its own record.',
+     [('New start picture: the first light already on his face', R9+'/l12_first_soft.jpg'), ('Where it ends (unchanged)', R9+'/l12_soft_fh.jpg'), ('The two-blink draft: no light before 6 seconds', CL+'/shot12_r9_draftF.mp4')]),
+ (13,'2:34', 165, 'Sunrise',                    'check', 'The draft to the new end picture is back ($0.74). A small gain, not a fix. The people who differ in the end picture do move: the man at the far left bows his head and the big head at the right turns into the light, slowly, over the whole shot. Everyone else is as still as before. Measured 0.27, against 0.19 for the last draft and 0.15 for the film\u2019s shot; a clearly living shot measures 2 or more. The first clip is this draft with the film\u2019s sun and glow laid over it (free): how it would look finished. One more idea: a draft from the start picture alone. The end picture is what holds everyone in place, and the sun is laid in afterwards anyway. A gamble: the stones or the move could drift. This draft can be finished until 1:35 AM EST by its own record (the model\u2019s page says 14 days; I go by the earlier one).',
+     [('New draft, with the film\u2019s sun and glow', CL+'/shot13_r9_draftV_glow.mp4'), ('New draft as it came back', CL+'/shot13_r9_draftV.mp4')]),
  (14,'2:49', 173, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
  (15,'3:01', 187, 'Hands raised',              'done', 'New shot is in (20 Dec): arms rise from the sides into a wide V, with their faint shadows in the haze.', []),
  (16,'3:16', 200, 'His father',                 'done', 'New take is in (20 Dec): draft 4\u2019s movement and smile on the film\u2019s side-lit picture, steadied, the light growing.', []),
@@ -39,30 +43,35 @@ SHOTS = [
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 # The latest cut of the film always plays from the top of the board (the user: "if you could always provide a link to the latest version of the film"): republish after every rebuild of the film.
 NEEDS = [
- (12, 'check', 'Light in his eyes: the full-quality shot with the soft red-to-gold light. Put it in the film?'),
+ (5, 'check', 'His mother: the 23-second take is back. Finish it ($4.53), run it again for the walking ($1.13), or keep the film?'),
+ (12, 'ok', 'Light in his eyes: run a draft with the light there from the first frame, $0.74?'),
+ (13, 'check', 'Sunrise: the new draft moves a little more. Finish it ($2.96), try once more ($0.74), or leave the shot?'),
 ]
 COMING = [
- (5, 'His mother: the corrected run of draft 4 is rendering.'),
 ]
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
-RECENT = ['Shot 15, hands raised: the new shot (shadows from the arms only) is in the film.']
+RECENT = ['Everything on the board is now shown sharp: clips at their own full size, the film at 720p.', 'Shot 15, hands raised: the new shot (shadows from the arms only) is in the film.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
- 5:  [('you', 'Yes, run a new 15-second draft: draft 4 again with his father close and fully in frame, everybody walking to the last frame, and the mother and the boy looking as in draft 1, $0.74.'), ('claude', 'Rendering now.')],
- 12: [('you', 'Yes, this draft is right. Finish it at full quality, $2.96. I\u2019m curious about the red eyes. It might be cool-looking, so let\u2019s see how it turns out.'), ('claude', 'Finished ($2.96). The bare shot is here; it is not in the film yet.')],
- 13: [('you', 'Keep the shot as it is in the film, without the new render.'), ('claude', 'Done. Nothing changes in the film.')],
+ 5:  [('you', 'Yes, run a 23-second draft as one take that replaces the mother shot and the march shot: feet, tilt up, the embrace and the look, the rise over the family, the very wide view, then the zoom in ending on the film\u2019s own last frame, $1.13.'), ('claude', 'The first try was refused by the model\u2019s content checker; the second passed. The take is on the card.')],
+ 12: [('you', 'In the film, the light is already beginning to shine on the boy\u2019s face in this close-up. I think we should do that too, as opposed to this current draft, where the light doesn\u2019t show up until very long into the shot.'), ('claude', 'Agreed, and measured. A new start picture is on the card; the draft is ready to run.')],
+ 13: [('you', 'Yes, run a 15-second draft of the sunrise shot ending on the new end picture in which the people have shifted, $0.74.'), ('claude', 'It is back: a small gain. Four people shift; the rest are as still as before.')],
  15: [('you', 'That was too many shadows when we included the stones, but let\u2019s go with the shadows from the arms.'), ('claude', 'Done: it is in the film. No new render was needed.')],
 }
-POSTER = {5: 8.0, 12: 12.0, 15: 12.0}   # shot -> seconds into its clip for the still shown before it plays
-FILMCLIP = {5: (51.0, 10.0), 12: (139.0, 15.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
+POSTER = {5: 8.0, 12: 12.0, 13: 12.0, 15: 12.0}   # (card 5's last clip is the march shot: its poster is taken at 8 s too)   # shot -> seconds into its clip for the still shown before it plays
+FILMCLIP = {5: (51.0, 10.0), 12: (139.0, 15.0), 13: (154.0, 15.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
 AFTER = {}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
- 5:  [('Keep draft 1 too: finish it, $2.96', 'Yes, finish the mother draft 1 (shot 5), where the family sinks to the bottom edge, at full quality so that it is kept, $2.96.')],
+#5:  [('Run the 23-second draft, $1.13', 'Yes, run a 23-second draft of the mother shot (shot 5) as one take that replaces the mother shot and the march shot: feet, tilt up, the embrace and the look, the rise over the family, the very wide view, then the zoom in ending on the film\u2019s own last frame, on Kling 4.5 Preview, $1.13.'), ('Finish the corrected draft 4 instead, $2.96', 'Yes, the corrected mother draft (shot 5), draft 4 again with his father close and fully in frame, is right. Finish it at full quality, $2.96.'), ('Keep the film as it is', 'Shot 5, his mother: keep the shot as it is in the film.')],   # the first was clicked 21 Dec, 12:21 AM EST
 #5:  [('Run 4 again, corrected, $0.74', 'Yes, run a new 15-second draft of the mother shot (shot 5): draft 4 again with his father close and fully in frame, everybody walking to the last frame, and the mother and the boy looking as in draft 1, on Kling 4.5 Preview, $0.74.'), ('Also keep draft 1: finish it, $2.96', 'Yes, finish the mother draft 1 (shot 5), where the family sinks to the bottom edge, at full quality so that it is kept, $2.96.'), ('Draft 1 made longer instead: a 20-second take, $0.98', 'Yes, run a 20-second draft of the mother shot (shot 5): draft 1\u2019s wording, then the camera keeps rising until they drop out of the frame and zooms slightly toward the distant marchers, on Kling 4.5 Preview, $0.98.'), ('Keep the film as it is', 'Shot 5, his mother: keep the shot as it is in the film.')],
- 12: [('It is right: put it in the film', 'Shot 12, light in his eyes: the full-quality shot with the soft light growing from deep red to gold is right. Put it in the film.'), ('Keep the film as it is', 'Shot 12, light in his eyes: keep the shot as it is in the film.')],
+ 13: [('This is enough: finish it, $2.96', 'Yes, the sunrise draft (shot 13) to the new end picture, with four people shifting, is right. Finish it at full quality, $2.96.'), ('One more try: start picture only, $0.74', 'Yes, run a 15-second draft of the sunrise shot (shot 13) from the start picture only, with no end picture, so that the people are free to move, on Kling 4.5 Preview, $0.74.'), ('Leave the sunrise as it is', 'Shot 13, sunrise: keep the shot as it is in the film.')],
+ 5:  [('This take is right: finish it, $4.53', 'Yes, the 23-second mother take (shot 5), one take from the walking feet to the zoom ending on the film\u2019s last frame, is right. Finish it at full quality, $4.53.'), ('Run it again for the walking, $1.13', 'Yes, run a new 23-second draft of the mother shot (shot 5): the same take again, with the crowd walking through the high view and the zoom, on Kling 4.5 Preview, $1.13.'), ('Keep the film as it is', 'Shot 5, his mother: keep the shot as it is in the film.')],
+ 12: [('Run a draft with the light from the start, $0.74', 'Yes, run a new 15-second draft of the light-in-his-eyes shot (shot 12): the light already faintly on his face in the first frame and growing from the first second, as in the film, with two blinks at about 3 and 13 seconds, on Kling 4.5 Preview, $0.74.'), ('Finish the two-blink draft as it is, $2.96', 'Yes, the light-in-his-eyes draft (shot 12) with two blinks, at about 5 and 13 seconds, is right. Finish it at full quality, $2.96.'), ('Keep the film as it is', 'Shot 12, light in his eyes: keep the shot as it is in the film.')],
+#13: [('Run a draft to the new end picture, $0.74', 'Yes, run a 15-second draft of the sunrise shot (shot 13) ending on the new end picture in which the people have shifted, on Kling 4.5 Preview, $0.74.'), ('Leave the sunrise as it is', 'Shot 13, sunrise: keep the shot as it is in the film.')],   # the first was clicked 21 Dec, 12:30 AM EST
+#12: [('Run it again with two blinks, $0.74', 'Yes, run a new 15-second draft of the light-in-his-eyes shot (shot 12): the same as the last draft, with the boy blinking only twice, at about 3 and 13 seconds as in the film, on Kling 4.5 Preview, $0.74.'), ('Keep the film as it is', 'Shot 12, light in his eyes: keep the shot as it is in the film.')],   # clicked 21 Dec, 12:23 AM EST
 #12: [('Run it again without the red rings, $0.74', 'Yes, run a new 15-second draft of the light-in-his-eyes shot (shot 12) with the first warmth spread evenly over his brow and cheeks instead of red rings round his eyes, on Kling 4.5 Preview, $0.74.'), ('This draft is right: finish it, $2.96', 'Yes, the light-in-his-eyes draft (shot 12) with the soft light growing from deep red to gold is right. Finish it at full quality, $2.96.'), ('Keep the film as it is', 'Shot 12, light in his eyes: keep the shot as it is in the film.')],
 #5:  [('Draft is right: finish it, $2.96', 'Yes, the mother draft N (shot 5), opening on his walking feet, is right. Finish it at full quality, $2.96.'), ('Keep the film as it is', 'Shot 5, his mother: keep the shot as it is in the film.')],
 #12: [('Run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the light-in-his-eyes shot (shot 12) from the new start and end pictures (no warm light at first, then a thin line of sun widening into the band), on Kling 4.5 Preview, $0.74.'), ('Keep the film as it is', 'Shot 12, light in his eyes: keep the shot as it is in the film.')],
@@ -105,11 +114,13 @@ LOOKBOX = (500, 160, 1700, 835)
 CROPS = {}      # by the picture's label on the card
 # LIGHT PAGE (the user is on a slow connection): the card shows a small picture (about 20 KB); the full picture is fetched only when it is opened large.
 # Clips are small and nothing of a clip is fetched until Play is pressed. No web fonts.
-SMALL = (640, 360); SMALLQ = 60
+HI = True   # the user is at home on a fast connection (20 Dec): sharp pictures and clips. Set to False for the light page again.
+SMALL = (1280, 720) if HI else (640, 360); SMALLQ = 82 if HI else 60
+BIGW, BIGH = (1920, 1080) if HI else (1280, 720)
 def thumb(src, name, t=None, crop=None):
     os.makedirs(OUT+'/img/big', exist_ok=True); big = f'{OUT}/img/big/{name}.jpg'
     if t is not None:
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', str(t), '-i', src, '-frames:v', '1', '-vf', 'scale=1280:720', '-q:v', '5', big], check=True)
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', str(t), '-i', src, '-frames:v', '1', '-vf', f'scale={BIGW}:{BIGH}', '-q:v', '2' if HI else '5', big], check=True)
     else:
         im = Image.open(src).convert('RGB')
         if crop: im = im.crop(crop)
@@ -117,7 +128,7 @@ def thumb(src, name, t=None, crop=None):
             im.resize((2400, round(2400*im.height/im.width)), Image.LANCZOS).save(big, quality=85, optimize=True, progressive=True)
             sm = Image.new('RGB', SMALL, (0, 0, 0)); t = im.resize((SMALL[0], round(SMALL[0]*im.height/im.width)), Image.LANCZOS); sm.paste(t, (0, (SMALL[1]-t.height)//2))
             sm.save(f'{OUT}/img/{name}.jpg', quality=SMALLQ+10, optimize=True, progressive=True); return f'img/{name}.jpg'
-        im.resize((1280, 720), Image.LANCZOS).save(big, quality=80, optimize=True, progressive=True)
+        im.resize((2560, 1440) if HI and im.width >= 2560 else (BIGW, BIGH), Image.LANCZOS).save(big, quality=90 if HI else 80, optimize=True, progressive=True)
     Image.open(big).convert('RGB').resize(SMALL, Image.LANCZOS).save(f'{OUT}/img/{name}.jpg', quality=SMALLQ, optimize=True, progressive=True)
     return f'img/{name}.jpg'
 def full(src): return src.replace('img/', 'img/big/', 1)
@@ -126,8 +137,14 @@ FINECLIPS = ['shot13_moon_i16']
 def clip(src, name):
     # a small copy of a clip, to play on the board
     os.makedirs(OUT+'/vid', exist_ok=True); dst = f'{OUT}/vid/{name}.mp4'
-    if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
-        fine = any(k in src for k in FINECLIPS)   # a clip where a small fault (a flicker) is what is being checked: a sharper copy, about 1.5 MB
+    # which clip each copy was made from is remembered, so a copy is made again when its place on a card goes to another clip
+    memo = os.path.dirname(os.path.abspath(__file__))+'/board_clips.json'; made = json.load(open(memo)) if os.path.exists(memo) else {}
+    stale = made.get(name) != os.path.basename(src); made[name] = os.path.basename(src); json.dump(made, open(memo, 'w'), indent=0, sort_keys=True)
+    if stale or not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
+        codec = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=codec_name,pix_fmt', '-of', 'csv=p=0', src], capture_output=True, text=True).stdout.strip()
+        if HI and codec == 'h264,yuv420p':   # the clip itself, untouched (only its sound left off): nothing is lost
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-an', '-c:v', 'copy', '-movflags', '+faststart', dst], check=True); return f'vid/{name}.mp4'
+        fine = HI or any(k in src for k in FINECLIPS)   # a clip where a small fault (a flicker) is what is being checked: a sharper copy, about 1.5 MB
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-an', '-vf', 'scale=1280:-2,crop=1280:720' if fine else 'scale=640:-2,crop=640:360', '-c:v', 'libx264', '-crf', '21' if fine else '26', '-preset', 'slow',
                         '-pix_fmt', 'yuv420p', '-movflags', '+faststart', dst], check=True)
     return f'vid/{name}.mp4'
@@ -136,7 +153,7 @@ def filmclip(n, start, secs):
     # a small copy of one shot cut out of the film, to play on the board
     os.makedirs(OUT+'/vid', exist_ok=True); dst = f'{OUT}/vid/film{n:02d}.mp4'
     if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(FILM):
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', str(start), '-t', str(secs), '-i', FILM, '-an', '-vf', 'scale=640:-2,crop=640:360', '-c:v', 'libx264', '-crf', '26', '-preset', 'slow',
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', str(start), '-t', str(secs), '-i', FILM, '-an', '-vf', 'scale=1920:1080' if HI else 'scale=640:-2,crop=640:360', '-c:v', 'libx264', '-crf', '18' if HI else '26', '-preset', 'medium' if HI else 'slow',
                         '-pix_fmt', 'yuv420p', '-movflags', '+faststart', dst], check=True)
     return f'vid/film{n:02d}.mp4'
 
@@ -144,8 +161,14 @@ def filmcopy():
     # the latest cut of the whole film, small (960x540, with sound), to play from the top of the board. Made again whenever the film is newer.
     dst = OUT+'/film.mp4'
     if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(FILM):
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', FILM, '-vf', 'scale=960:540', '-c:v', 'libx264', '-crf', '27', '-preset', 'slow', '-pix_fmt', 'yuv420p',
-                        '-c:a', 'aac', '-b:a', '112k', '-movflags', '+faststart', dst], check=True)
+        if HI:   # 1280x720 in two passes at the largest size the board takes for one file (32 MiB). Measured on the torch march: at this size 720p keeps more than 1080p does.
+            log = '/tmp/claude-0/s/493982551386/scratchpad/plf'
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', FILM, '-an', '-vf', 'scale=1280:720:flags=lanczos', '-c:v', 'libx264', '-b:v', '1060k', '-preset', 'slow', '-pass', '1', '-passlogfile', log, '-f', 'null', '/dev/null'], check=True)
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', FILM, '-vf', 'scale=1280:720:flags=lanczos', '-c:v', 'libx264', '-b:v', '1060k', '-preset', 'slow', '-pass', '2', '-passlogfile', log, '-pix_fmt', 'yuv420p',
+                            '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', dst], check=True)
+        else:
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', FILM, '-vf', 'scale=960:540', '-c:v', 'libx264', '-crf', '27', '-preset', 'slow', '-pix_fmt', 'yuv420p',
+                            '-c:a', 'aac', '-b:a', '112k', '-movflags', '+faststart', dst], check=True)
     when = subprocess.run(['git', '-C', B, 'log', '-1', '--format=%cd', '--date=format-local:%-d %b, %-I:%M %p', '--', 'First_Light.mp4'], capture_output=True, text=True,
                           env={**os.environ, 'TZ': 'America/New_York'}).stdout.strip()
     return 'film.mp4', thumb(FILM, 'film', 167), when, os.path.getsize(dst)/1e6
@@ -158,7 +181,7 @@ for n, tc, sec, title, state, note, extra in SHOTS:
     pics = [('In the film' if extra else '', thumb(FILM, f's{n:02d}', sec), None)]
     if n in FILMCLIP:   # the whole shot as it is in the film now, to play beside the new draft
         st, ln = FILMCLIP[n]; tc2 = lambda x: f'{int(x)//60}:{int(x)%60:02d}'
-        pics = [(f'In the film now, {tc2(st)} to {tc2(st+ln)} (small copy, no sound)', pics[0][1], filmclip(n, st, ln))]
+        pics = [(f'In the film now, {tc2(st)} to {tc2(st+ln)} ({"" if HI else "small copy, "}no sound)', pics[0][1], filmclip(n, st, ln))]
     for k, (lab, p) in enumerate(extra):
         if p.endswith('.mp4'):   # a clip: it plays on the board, with a frame from it as the poster
             pics.append((lab, thumb(p, f's{n:02d}_x{k}', POSTER.get(n, 1.0)), clip(p, f'shot{n:02d}'+('' if k == 0 else f'_{k}'))))
@@ -217,6 +240,27 @@ coming = ''.join(f'<li><a href="#shot-{"end" if n == 17 else n}"><span class="nu
 tally = ''.join(f'<span class="chip {k}">{count[k]} {LABEL[k].lower()}</span>' for k in ('done', 'working', 'pick', 'ok', 'check') if count[k])
 
 # Puts back what was typed in the note boxes when a new version of the board reloads the page (the platform's own snippet, unchanged).
+# When this version of the board is one this browser has not shown yet, three soft notes play (the user: the sound is perfect, no strip needed).
+# (A browser may refuse sound until the page has been clicked. Nothing else depends on this.)
+CHIME = r"""<script>
+(() => {
+  const BUILD = __BUILD__, KEY = 'first-light-board-build';
+  let seen = null;
+  try { seen = localStorage.getItem(KEY); localStorage.setItem(KEY, BUILD); } catch (e) {}
+  if (seen === BUILD) return;                      // this version was already shown here: no strip, no sound
+  try {
+    const A = new (window.AudioContext || window.webkitAudioContext)();
+    const ring = () => [[880, 0], [1174.66, 0.2], [1318.5, 0.4]].forEach(([f, t]) => {
+      const o = A.createOscillator(), g = A.createGain(), t0 = A.currentTime + t;
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.2, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.9);
+      o.connect(g); g.connect(A.destination); o.start(t0); o.stop(t0 + 1);
+    });
+    if (A.state === 'running') ring();
+    else { let late = false; setTimeout(() => { late = true; if (A.state !== 'running') A.close(); }, 2500); A.resume().then(() => { if (!late) ring(); }, () => {}); }
+  } catch (e) {}
+})();
+</script>""".replace('__BUILD__', json.dumps(BUILD))
 HOT = r"""<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>"""
 
 page = f'''<!DOCTYPE html>
@@ -267,7 +311,7 @@ h2 {{ font: 600 13px/1 var(--body); letter-spacing: .12em; text-transform: upper
 .card.working {{ border-color: var(--working); }}
 .card:target {{ outline: 2px solid var(--gold); outline-offset: 2px; }}
 .pics {{ display: grid; gap: 2px; background: var(--night); }}
-.pics.n2 {{ grid-template-columns: repeat(2, 1fr); }} .pics.n3 {{ grid-template-columns: repeat(3, 1fr); }} .pics.n4 {{ grid-template-columns: repeat(4, 1fr); }} .pics.n5, .pics.n6 {{ grid-template-columns: repeat(3, 1fr); }}
+.pics.n2 {{ grid-template-columns: repeat(2, 1fr); }} .pics.n3 {{ grid-template-columns: repeat(3, 1fr); }} .pics.n4 {{ grid-template-columns: repeat(4, 1fr); }} .pics.n5, .pics.n6, .pics.n7, .pics.n8, .pics.n9 {{ grid-template-columns: repeat(3, 1fr); }}
 .pics.n11 {{ grid-template-columns: repeat(6, 1fr); }} .pics.n11 figure {{ grid-column: span 2; }} .pics.n11 figure:nth-child(-n+2) {{ grid-column: span 3; }}   /* two on top, then three rows of three */
 figure {{ margin: 0; position: relative; min-width: 0; }}
 img, video {{ display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }}
@@ -345,7 +389,7 @@ figcaption {{ position: absolute; left: 8px; top: 8px; background: rgba(15, 20, 
 .sent.copy {{ color: var(--ink); }}
 .sent .quote {{ display: block; margin-top: 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--night); user-select: all; -webkit-user-select: all; }}
 a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }}
-@media (max-width: 620px) {{ h1 {{ font-size: 32px; }} .tally {{ margin-left: 0; }} .pics.n2, .pics.n3, .pics.n4, .pics.n5, .pics.n6, .pics.n11 {{ grid-template-columns: 1fr; }} .pics.n11 figure, .pics.n11 figure:nth-child(-n+2) {{ grid-column: auto; }} }}   /* phones: one picture or clip per row */
+@media (max-width: 620px) {{ h1 {{ font-size: 32px; }} .tally {{ margin-left: 0; }} .pics.n2, .pics.n3, .pics.n4, .pics.n5, .pics.n6, .pics.n7, .pics.n8, .pics.n9, .pics.n11 {{ grid-template-columns: 1fr; }} .pics.n11 figure, .pics.n11 figure:nth-child(-n+2) {{ grid-column: auto; }} }}   /* phones: one picture or clip per row */
 @media (prefers-reduced-motion: reduce) {{ html {{ scroll-behavior: auto; }} }}
 </style>
 </head>
@@ -359,7 +403,7 @@ a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-r
 <div class="lists">
   <section class="film"><h2>The film, latest cut</h2>
     <figure><button class="vopen" type="button" data-vid="{FILMSRC}" data-name="First Light, the latest cut" aria-label="Play large: First Light, the latest cut of the whole film"><img src="{FILMPOSTER}" alt="First Light, the latest cut of the whole film" width="640" height="360"><span class="tri" aria-hidden="true"></span></button></figure>
-    <p>Cut of {e(FILMWHEN)} EST. 3:38, with sound. Small copy, {FILMMB:.0f} MB: nothing loads until you press Play. It opens large and starts from the beginning.</p>
+    <p>Cut of {e(FILMWHEN)} EST. 3:38, with sound. {'720p' if HI else 'Small copy'}, {FILMMB:.0f} MB{', the largest the board can hold; the full-quality film is the file First_Light.mp4 in the project' if HI else ''}: nothing loads until you press Play. It opens large and starts from the beginning.</p>
   </section>
   <section class="you"><h2>Waiting on you</h2><ul>{needs or ('<li><span class="ask">Nothing right now. Claude is working on the shots below.</span></li>' if coming else '<li><span class="ask">Nothing. Every shot is in the film.</span></li>')}</ul></section>
   {'<section><h2>Coming to you next</h2><ul>'+coming+'</ul></section>' if coming else ''}
@@ -501,6 +545,7 @@ document.querySelectorAll('.sayform').forEach(f => {{
   }});
 }});
 </script>
+{CHIME}
 {HOT}
 </body>
 </html>
