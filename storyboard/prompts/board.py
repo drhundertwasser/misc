@@ -15,7 +15,7 @@ import time, json
 os.environ['TZ'] = 'America/New_York'; time.tzset()
 UPDATED = time.strftime('%-d %b, %-I:%M %p') + ' EST'
 BUILD = time.strftime('%Y%m%d-%H%M%S')
-# The user, 21 Dec, 6:40 PM EST: "don't play a sound notification if there's nothing for me to check. only play it when there's something new for me to check."
+# The user, 21 Dec, 6:34 PM EST: "don't play a sound notification if there's nothing for me to check. only play it when there's something new for me to check."
 # So the chime no longer follows the build. Each card that is waiting on him gets a token made from what it shows; the sound plays only when a token appears that his browser has not seen.
 import hashlib
 WAITING = []
@@ -58,7 +58,7 @@ COMING = [
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
 RECENT = []
-CUTCOMING = [('e', 'Shot 4: draft 2 (side by side) at full quality, shown in context.'), ('f', 'The mother take: four new drafts between draft 1 and draft 2, shown in context.')]
+CUTCOMING = []
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
 # their price per second, and the number of stills at about $0.03. Add every new paid render to the fix-round figure.
@@ -333,12 +333,13 @@ CUTNOW = {
  # pace readings unsteady, mostly 1.3 to 1.5 steps a second (the film's shot 1.4 to 1.6). Seen in the frames: the three abreast to the last frame, everyone walking toward the camera,
  # the feet in frame until about 7 s, no faces of the parents. Its record: finishable until 7:22 PM EST (draft N1 until 7:06 PM EST).
  # 6:32 PM EST: the user clicked "Finish draft 2 (side by side), $2.36" (verified: owner, from the page, the button's exact words). The finish starts when the mother drafts' run ends: two runs cannot share the state file.
- 'e': dict(state='working', title='Shot 4: his parents\u2019 legs beside him',
-           note='Finishing draft 2 (side by side) at full quality, $2.36. It starts the moment the four mother drafts finish rendering, in a few minutes, and takes a few minutes more; well inside its 7:22 PM EST limit. '
-                'Then I will check it against the draft and show it in context before it goes into the film.',
-           figs=[('Draft 2, side by side, in context: shot 3, the draft, the next shot', (B+'/clips/ctx/shot04_draftN5_in_context.mp4', 15.0)), ('Draft 2 alone', (CL+'/shot04_r9_draftN5.mp4', 2.0))],
-           acts=[],
-           log=[('you', 'Draft 2 (side by side) is right. Finish it at full quality, $2.36.'), ('claude', 'Finishing it now.')]),
+ # 6:42 PM EST: the full-quality shot landed (shot04_r9_draftN5_full, 1888x1072, 289 frames). Against its draft: mean difference 2.3, max 2.6 (it follows the draft closely); no cut; first frame vs its picture 1.9, last 2.5.
+ 'e': dict(state='ok', title='Shot 4: his parents\u2019 legs beside him',
+           note='The full-quality shot, in context: shot 3, the new shot 4, then the next shot. It follows the draft you approved frame for frame, now sharp: no cut, the three abreast to the last frame, everyone walking his way, no faces of his parents. '
+                'It is the same length as the shot it replaces, so nothing else in the film moves. Say yes and I cut it in and show you the film.',
+           figs=[('The new shot 4 at full quality, in context: shot 3, the new shot, the next shot', (B+'/clips/ctx/shot04_N5_full_in_context.mp4', 15.0)), ('The new shot 4 alone, full quality', (CL+'/shot04_r9_draftN5_full.mp4', 2.0))],
+           acts=[('Put it in the film', 'Shot 4, the boy walks: put the full-quality shot with his parents in line with him, side by side, in the film.')],
+           log=[('you', 'Draft 2 (side by side) is right. Finish it at full quality, $2.36.'), ('claude', 'Done. The full-quality shot is above, in context.')]),
  # 21 Dec, 4:56 PM EST: the user clicked card F's button (twice; one draft): the 23-second draft, $1.13. Draft ZG landed 5:02 PM EST.
  # 5:20 PM EST, the user on draft ZG: "it's in slow motion for some reason, which is wrong. also mom and dad are waaaaaay tooooooo happpppy"
  # 5:35 PM EST: the user clicked card F's button: a new 23-second draft at a normal walking pace, both parents solemn, $1.13 (job motherR9zh). Draft ZH landed 5:40 PM EST.
@@ -354,14 +355,20 @@ CUTNOW = {
  # Seen in the frames: 1 = mouth closed, the faintest softening; 2, 3 and 4 = a clear closed-mouth smile each (4 the broadest). His father solemn in all four. Their records: finishable until 7:10 PM EST.
  # 6:26 PM EST, the user on the four drafts: "we want more than 1 but less than the others (2, 3 and 4 are WAY too big a smile)". He states what he wants made: by his standing rule that is the yes.
  # Four new drafts between 1 and 2, worded without the word smile (every mention of a smile has given a clear one).
- 'f': dict(state='working',
-           note='Making four new drafts between draft 1 and draft 2: about ten minutes, $4.52 in all. Each mention of a smile has given a big one, so these describe only what her face does: '
-                'A: the corners of her closed mouth ease for a moment. B: one corner lifts a little. C: her eyes crinkle and her lips press together. D: the corners lift slightly and hold for a second. '
-                'Drafts 1 and 2 stay here as the two ends; draft 1 can still be finished until 7:10 PM EST.',
-           figs=[('Her look in the first four drafts: 1 too little; 2, 3 and 4 too much', R9+'/zi_smiles.jpg'),
-                 ('Draft 1 in context: too little', (B+'/clips/ctx/shot05_draftZI1_in_context.mp4', 19.75)), ('Draft 2 in context: too much', (B+'/clips/ctx/shot05_draftZI2_in_context.mp4', 19.5))],
-           acts=[],
-           log=[('you', 'We want more than 1 but less than the others (2, 3 and 4 are WAY too big a smile).'), ('claude', 'Making four new drafts between 1 and 2 now, $4.52.')]),
+ # 6:38 PM EST: the four drafts ZJ1 to ZJ4 (A to D) landed. Measured on each: no cut; family 1.43 to 1.55 steps a second, the march 1.48 to 1.55 (the film 1.5 to 1.6); last frame = the film's (diff 2.5).
+ # Seen in the frames: A = a small closed-mouth smile for about a second, clearly less than ZI2; B, C and D = as big as ZI2 to ZI4. His father solemn in all four. Records: finishable until 7:33 PM EST.
+ 'f': dict(state='pick',
+           note='Four new drafts, each in context: shot 4, then the draft, then shot 7. Her look comes about 7 seconds into each draft (0:19 in each clip). The picture puts the new four beside drafts 1 and 2. '
+                'A is the one between them: a small closed-mouth smile for about a second as she nods, then her face is grave again. It is still a real smile, only a smaller one. '
+                'B, C and D came out as big as draft 2, even though none of the wordings mentions a smile. '
+                'His father is solemn in all four. Checked on each: no cut, the film\u2019s walking pace, the film\u2019s own last frame. Low resolution; it sharpens at full quality. '
+                'By their own records they can be finished until 7:33 PM EST (the model\u2019s page says 14 days; I go by the earlier). If A is still too much, say so in the box.',
+           figs=[('Her look: drafts 1 and 2 on top with new A between them; new B, C and D below', R9+'/zj_smiles.jpg'),
+                 ('New A in context: the corners of her mouth ease', (B+'/clips/ctx/shot05_draftZJ1_in_context.mp4', 19.5)), ('New B in context: one corner lifts', (B+'/clips/ctx/shot05_draftZJ2_in_context.mp4', 19.5)),
+                 ('New C in context: her eyes crinkle', (B+'/clips/ctx/shot05_draftZJ3_in_context.mp4', 19.5)), ('New D in context: the corners lift and hold', (B+'/clips/ctx/shot05_draftZJ4_in_context.mp4', 19.5))],
+           acts=[('Finish draft %s, $4.53' % k, 'Yes, mother draft %s (%s) is right. Finish it at full quality, $4.53.' % (k, w))
+                 for k, w in (('A', 'a small closed-mouth smile for a second'), ('B', 'one corner of her mouth lifts'), ('C', 'her eyes crinkle'), ('D', 'the corners of her mouth lift and hold'))],
+           log=[('you', 'We want more than 1 but less than the others (2, 3 and 4 are WAY too big a smile).'), ('claude', 'Done: four new drafts are above. A sits between 1 and 2 ($4.52).')]),
 }
 _F = ('k', 'title', 'tc', 'state', 'note', 'figs', 'acts', 'log')
 CUTFIX = [tuple({**dict(zip(_F, c)), **CUTNOW.get(c[0], {})}[f] for f in _F) for c in CUTFIX]
