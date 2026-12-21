@@ -20,7 +20,7 @@ SHOTS = [
  (2, '0:15',  18, 'Out the door',               'done', '', []),
  (3, '0:26',  30, 'The village sets off',       'done', '', []),
  (4, '0:39',  43, 'The boy walks',              'done', '', []),
- (5, '0:51',  54, 'His mother and sister',      'pick', 'Four moments where she comforts him and the walk never stops. In each she hides her fear, gives him one small nod, and they walk on. My read: E fits the cut best (it leads straight into the crowd seen from behind); G carries the most feeling; H shows the walk most clearly, but she is small in the frame at first. B and D (the walk stops) are set aside. Drafts are 10 seconds, low resolution.',
+ (5, '0:51',  54, 'His mother and sister',      'working', 'You asked for a storyboard of each walking option, like before: the shot before, four moments of the new shot, the shot after. I am making the four storyboards. The four first pictures stay below meanwhile.',
      [('E: from behind, her arm round him, the look between them', R9+'/m5e.jpg'), ('F: a kiss on his hair in mid-stride', R9+'/m5f2.jpg'), ('G: her fear shows where he can\u2019t see it, then she puts it away', R9+'/m5g2.jpg'), ('H: she takes his hand (they walk toward us and come nearer)', R9+'/m5h.jpg')]),
  (6, '1:01',  65, 'On his father\u2019s shoulders', 'done', 'Quiet walking sound is in.', []),
  (7, '1:14',  78, 'He senses it',               'done', '', []),
@@ -29,21 +29,21 @@ SHOTS = [
  (10,'1:56', 120, 'Cold stone',                 'done', '', []),
  (11,'2:06', 131, 'Father points',              'done', 'Dawn light at half brightness is in.', []),
  (12,'2:19', 153.5, 'Light in his eyes',        'done', 'New version is in (20 Dec): the band of sun spreads across his whole face, and the same spread grows on the people behind him.', []),
- (13,'2:34', 155, 'Sunrise',                    'working', 'You picked 8: moonlight from above, a hint. I am fixing the flicker on the lintels in the upper right. The fixed shot comes here for you to check before it goes in the film.', [('8 as you saw it (the flicker not yet fixed)', '/tmp/claude-0/s/493982551386/scratchpad/r9c/small/moon_i16.mp4')]),
+ (13,'2:34', 155, 'Sunrise',                    'check', 'Fixed. The flicker was thin white streaks of light on the top corners of two lintels on the right, which kept switching on and off. The switching is gone, and the streaks are toned down to a faint hint (steady, they read as chalk marks). Everything else in 8 is as you saw it. I can\u2019t watch it play, so please look at the top right.', [('8, fixed: moonlight from above, a hint', CL+'/shot13_moon_i16.mp4')]),
  (14,'2:49', 173, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
- (15,'3:01', 187, 'Hands raised',              'pick', 'C is B with the gap between the uprights as wide as it is in the film now. Pick one for a draft: the arms start down, rise in the first seconds and stay up, as in the film.',
-     [('A: the great arch three times a person', R9+'/t15a.jpg'), ('B: two and a half times a person', R9+'/t15b.jpg'), ('C: B with the gap as wide as in the film', R9+'/t15d.jpg')]),
+ (15,'3:01', 187, 'Hands raised',              'working', 'C is the one, with three changes you asked for: the wide-angle view of the shot in the film, the far people by the stones larger so the perspective is right, and the lintel twice as thick. I am making that picture.',
+     [('C as you saw it', R9+'/t15d.jpg')]),
  (16,'3:16', 200, 'His father',                 'done', 'New take is in (20 Dec): draft 4\u2019s movement and smile on the film\u2019s side-lit picture, steadied, the light growing.', []),
  (17,'3:26', 211, 'End card',                   'done', 'Credits updated (20 Dec): Kling 3.0, 4.0 & 4.5 Preview.', []),
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 # The latest cut of the film always plays from the top of the board (the user: "if you could always provide a link to the latest version of the film"): republish after every rebuild of the film.
 NEEDS = [
- (5,  'pick',  'His mother: four walking options, E to H. Pick one for a draft ($0.49).'),
- (15, 'pick',  'Hands raised: A, B or C (B with the film\u2019s wide gap) for a draft ($0.74).'),
+ (13, 'check', 'Sunrise: moonlight 8 with the flicker fixed. Put it in the film?'),
 ]
 COMING = [
- (13, 'Sunrise: moonlight 8 picked. Fixing the flicker on the upper-right lintels.'),
+ (5, 'His mother: a storyboard for each of the four walking options.'),
+ (15, 'Hands raised: C in the film\u2019s wide view, far people larger, lintel twice as thick.'),
 ]
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
@@ -51,10 +51,10 @@ LATER = []
 RECENT = ['Shot 12, light in his eyes: the version with the band on the boy and on the people behind him is in the film.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
- 5:  [('you', 'Show me some options that don\u2019t involve stopping walking.'), ('claude', 'Four below, E to H. Nobody stops in any of them.')],
+ 5:  [('you', 'Sorry I meant 4 storyboarded moments, like before, starting and ending with the shots before and after, and 4 storyboard moments for each variation.'), ('claude', 'On it: a storyboard for each of E, F, G and H, four moments each, between the shot before and the shot after.')],
  12: [('you', 'Put the version with the band spreading on the boy and on the people behind him in the film.'), ('claude', 'Done. It is in the film.')],
- 13: [('you', '8 is great but fix the bad flickering on the lintels in the upper right.'), ('claude', 'On it. 8 it is. The fixed shot comes here first.')],
- 15: [('you', 'Show me B but with the gap as wide as what is in the film now.'), ('claude', 'That is C below.')],
+ 13: [('you', '8 is great but fix the bad flickering on the lintels in the upper right.'), ('claude', 'Fixed. Play it below and check the top right.')],
+ 15: [('you', 'C is ok but use the wide angle view that\u2019s in the film, and the people in the distance closest to the stones are too tiny, the perspective is off. Also make the lintel in C twice as thick.'), ('claude', 'On it: one new picture with all three changes.')],
 }
 POSTER = {5: 4.5}   # shot -> seconds into its clip for the still shown before it plays
 FILMCLIP = {5: (51.0, 10.0), 13: (154.0, 15.0), 15: (181.0, 15.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
@@ -62,9 +62,10 @@ AFTER = {}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
 # 5:  [('Run both drafts, $0.98', 'Yes, run two 10-second drafts of the mother shot (shot 5), one from picture B (she kneels and ties his tunic) and one from picture D (she holds him and her fear shows), on Kling 4.5 Preview, $0.98 in all.'), ('Run B only, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) from picture B (she kneels and ties his tunic), on Kling 4.5 Preview, $0.49.'), ('Run D only, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) from picture D (she holds him and her fear shows), on Kling 4.5 Preview, $0.49.')],   # set aside while the walking options are made
- 5:  [('E: run a draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) from picture E (seen from behind, her arm round his shoulders as they walk), on Kling 4.5 Preview, $0.49.'), ('F: run a draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) from picture F (she kisses his hair in mid-stride), on Kling 4.5 Preview, $0.49.'), ('G: run a draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) from picture G (walking toward us, her fear shows over his head), on Kling 4.5 Preview, $0.49.'), ('H: run a draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) from picture H (wide, she takes his hand as they walk), on Kling 4.5 Preview, $0.49.')],
+# 5:  [('E: run a draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) from picture E (seen from behind, her arm round his shoulders as they walk), on Kling 4.5 Preview, $0.49.'), ('F: run a draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) from picture F (she kisses his hair in mid-stride), on Kling 4.5 Preview, $0.49.'), ('G: run a draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) from picture G (walking toward us, her fear shows over his head), on Kling 4.5 Preview, $0.49.'), ('H: run a draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) from picture H (wide, she takes his hand as they walk), on Kling 4.5 Preview, $0.49.')],
+ 13: [('Put it in the film', 'Shot 13, sunrise: put moonlight 8 (from above, a hint) with the flicker fixed in the film.'), ('Keep the film as it is', 'Shot 13, sunrise: no moonlight, keep the shot as it is in the film.')],
 # 12: [('Put it in the film', 'Shot 12, light in his eyes: put the version with the band spreading on the boy and on the people behind him in the film.'), ('Boy only: put that in the film', 'Shot 12, light in his eyes: put the version with the band spreading on the boy only in the film.'), ('Keep the film as it is', 'Shot 12, light in his eyes: keep the shot as it is in the film.')],   # answered: the first button
- 15: [('A: run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the hands-raised shot (shot 15) from picture A (the great arch three times the height of a person), on Kling 4.5 Preview, $0.74.'), ('B: run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the hands-raised shot (shot 15) from picture B (the great arch two and a half times the height of a person), on Kling 4.5 Preview, $0.74.'), ('C: run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the hands-raised shot (shot 15) from picture C (picture B with the gap between the uprights as wide as in the film), on Kling 4.5 Preview, $0.74.')],
+# 15: [('A: run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the hands-raised shot (shot 15) from picture A (the great arch three times the height of a person), on Kling 4.5 Preview, $0.74.'), ('B: run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the hands-raised shot (shot 15) from picture B (the great arch two and a half times the height of a person), on Kling 4.5 Preview, $0.74.'), ('C: run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the hands-raised shot (shot 15) from picture C (picture B with the gap between the uprights as wide as in the film), on Kling 4.5 Preview, $0.74.')],
 }
 # versions of a shot to choose from, each with a still, a small moving copy and a button: shot -> [(number or '', name, still, small clip, what the button says, the exact answer it sends)]
 # Shot 13: the moonlight laid on the whole moving shot in code (prompts/r9_grades.py moonmove). The small clips are made in the session scratch folder and copied to the board.
@@ -97,11 +98,13 @@ def thumb(src, name, t=None, crop=None):
     return f'img/{name}.jpg'
 def full(src): return src.replace('img/', 'img/big/', 1)
 
+FINECLIPS = ['shot13_moon_i16']
 def clip(src, name):
     # a small copy of a clip, to play on the board
     os.makedirs(OUT+'/vid', exist_ok=True); dst = f'{OUT}/vid/{name}.mp4'
     if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-an', '-vf', 'scale=640:-2,crop=640:360', '-c:v', 'libx264', '-crf', '26', '-preset', 'slow',
+        fine = any(k in src for k in FINECLIPS)   # a clip where a small fault (a flicker) is what is being checked: a sharper copy, about 1.5 MB
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-an', '-vf', 'scale=1280:-2,crop=1280:720' if fine else 'scale=640:-2,crop=640:360', '-c:v', 'libx264', '-crf', '21' if fine else '26', '-preset', 'slow',
                         '-pix_fmt', 'yuv420p', '-movflags', '+faststart', dst], check=True)
     return f'vid/{name}.mp4'
 
@@ -328,7 +331,7 @@ a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-r
     <video controls playsinline preload="none" poster="{FILMPOSTER}" src="{FILMSRC}" width="640" height="360" aria-label="First Light, the latest cut of the whole film"></video>
     <p>Cut of {e(FILMWHEN)} EST. 3:38, with sound. Small copy, {FILMMB:.0f} MB: nothing loads until you press Play.</p>
   </section>
-  <section class="you"><h2>Waiting on you</h2><ul>{needs or '<li><span class="ask">Nothing. Every shot is in the film.</span></li>'}</ul></section>
+  <section class="you"><h2>Waiting on you</h2><ul>{needs or ('<li><span class="ask">Nothing right now. Claude is working on the shots below.</span></li>' if coming else '<li><span class="ask">Nothing. Every shot is in the film.</span></li>')}</ul></section>
   {'<section><h2>Coming to you next</h2><ul>'+coming+'</ul></section>' if coming else ''}
   {'<section><h2>Saved for the end</h2><ul>'+''.join(f'<li><span class="ask">{e(x)}</span></li>' for x in LATER)+'</ul></section>' if LATER else ''}
   <section class="tell"><h2>Anything else</h2>

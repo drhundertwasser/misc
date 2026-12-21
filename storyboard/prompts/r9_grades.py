@@ -316,11 +316,11 @@ def mv_fill(D,keep):
         num=cv2.GaussianBlur(out,(0,0),sig); den=cv2.GaussianBlur(have,(0,0),sig); f=num/np.maximum(den,1e-4)[...,None]
         need=(have<0.999)&(den>0.05); out[need]=f[need]; have=np.where(need,1.0,have).astype(np.float32)
     return out
-def mv_calm(D,ok,k=1.5,c=0.004,sig=10.0):
+def mv_calm(D,ok,k=1.2,c=0.002,sig=10.0):
     """Thin, hard streaks of light on the stones (in the look from above: on the top corners of the lintels) read as white chalk marks, and they were what
-    flickered. Hold the stone light to about one and a half times what its surroundings get; broad light is not touched. ok: where light is allowed (not sky)."""
+    flickered. Hold the stone light to little more than what its surroundings get (at 1.5 times the marks still showed); broad light is not touched. ok: where light is allowed (not sky)."""
     Dm=D.mean(2); cur=Dm.copy(); den=np.maximum(cv2.GaussianBlur(ok,(0,0),sig),0.05)
-    for _ in range(4): cur=np.minimum(Dm,k*cv2.GaussianBlur(cur,(0,0),sig)/den+c)
+    for _ in range(8): cur=np.minimum(Dm,k*cv2.GaussianBlur(cur,(0,0),sig)/den+c)
     return D*(cur/np.maximum(Dm,1e-6))[...,None]
 def moonmove(picks,small=None):
     """picks: names like 'h16' (look, then strength in hundredths). Full size -> clips/kling_l/shot13_moon_<pick>.mp4; with small=<folder>, 854x480 copies for the board go there instead."""
