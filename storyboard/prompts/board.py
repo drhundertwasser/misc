@@ -28,8 +28,8 @@ SHOTS = [
  (9, '1:36',  98, 'The torches go out',         'done', 'New torch dunk is in.', []),
  (10,'1:56', 120, 'Cold stone',                 'done', '', []),
  (11,'2:06', 131, 'Father points',              'done', 'Dawn light at half brightness is in.', []),
- (12,'2:19', 153.5, 'Light in his eyes',        'working', 'You picked the version with the band spreading on the boy and on the people behind him. I am putting it in the film now; the film at the top of the board follows when it is rebuilt.', [('Going into the film: the band spreads on the boy and on the people behind', CL+'/shot12_spread2.mp4')]),
- (13,'2:34', 155, 'Sunrise',                    'pick', 'Nine moonlight options, now on the moving shot: three kinds of light, each at three strengths. Press Play on any; Previous and Next (or the arrow keys) swap options at the same moment in the shot. The light is added in code and follows the camera and the people. Only the people, the stones and the grass get it; the sky and the dawn are untouched. Look hardest at the first seconds and at the man on the right, where it has the most to do.', []),
+ (12,'2:19', 153.5, 'Light in his eyes',        'done', 'New version is in (20 Dec): the band of sun spreads across his whole face, and the same spread grows on the people behind him.', []),
+ (13,'2:34', 155, 'Sunrise',                    'working', 'You picked 8: moonlight from above, a hint. I am fixing the flicker on the lintels in the upper right. The fixed shot comes here for you to check before it goes in the film.', [('8 as you saw it (the flicker not yet fixed)', '/tmp/claude-0/s/493982551386/scratchpad/r9c/small/moon_i16.mp4')]),
  (14,'2:49', 173, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
  (15,'3:01', 187, 'Hands raised',              'pick', 'C is B with the gap between the uprights as wide as it is in the film now. Pick one for a draft: the arms start down, rise in the first seconds and stay up, as in the film.',
      [('A: the great arch three times a person', R9+'/t15a.jpg'), ('B: two and a half times a person', R9+'/t15b.jpg'), ('C: B with the gap as wide as in the film', R9+'/t15d.jpg')]),
@@ -40,25 +40,24 @@ SHOTS = [
 # The latest cut of the film always plays from the top of the board (the user: "if you could always provide a link to the latest version of the film"): republish after every rebuild of the film.
 NEEDS = [
  (5,  'pick',  'His mother: four walking options, E to H. Pick one for a draft ($0.49).'),
- (13, 'pick',  'Sunrise: nine moonlight options, now playing on the moving shot. Put one in the film, or keep the film as it is.'),
  (15, 'pick',  'Hands raised: A, B or C (B with the film\u2019s wide gap) for a draft ($0.74).'),
 ]
 COMING = [
- (12, 'Light in his eyes: going into the film now.'),
+ (13, 'Sunrise: moonlight 8 picked. Fixing the flicker on the upper-right lintels.'),
 ]
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
-RECENT = []
+RECENT = ['Shot 12, light in his eyes: the version with the band on the boy and on the people behind him is in the film.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
  5:  [('you', 'Show me some options that don\u2019t involve stopping walking.'), ('claude', 'Four below, E to H. Nobody stops in any of them.')],
- 12: [('you', 'Put the version with the band spreading on the boy and on the people behind him in the film.'), ('claude', 'On it. Rebuilding the film takes a few minutes.')],
- 13: [('you', 'The people and stones in shadow feel so flat. Just a hint (very very subtle) of moonlight might help give some shape to the dark people? Show me a range of variations.'), ('claude', 'Nine below, 1 to 9, each as a still and as the whole moving shot. No model re-rendered the shot: the film\u2019s own footage is underneath, with only the light added.')],
+ 12: [('you', 'Put the version with the band spreading on the boy and on the people behind him in the film.'), ('claude', 'Done. It is in the film.')],
+ 13: [('you', '8 is great but fix the bad flickering on the lintels in the upper right.'), ('claude', 'On it. 8 it is. The fixed shot comes here first.')],
  15: [('you', 'Show me B but with the gap as wide as what is in the film now.'), ('claude', 'That is C below.')],
 }
-POSTER = {5: 4.5, 12: 14.5}   # shot -> seconds into its clip for the still shown before it plays
-FILMCLIP = {5: (51.0, 10.0), 12: (139.0, 15.0), 15: (181.0, 15.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
+POSTER = {5: 4.5}   # shot -> seconds into its clip for the still shown before it plays
+FILMCLIP = {5: (51.0, 10.0), 13: (154.0, 15.0), 15: (181.0, 15.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
 AFTER = {}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
@@ -70,9 +69,10 @@ ACTS = {
 # versions of a shot to choose from, each with a still, a small moving copy and a button: shot -> [(number or '', name, still, small clip, what the button says, the exact answer it sends)]
 # Shot 13: the moonlight laid on the whole moving shot in code (prompts/r9_grades.py moonmove). The small clips are made in the session scratch folder and copied to the board.
 MOONSMALL = '/tmp/claude-0/s/493982551386/scratchpad/r9c/small'
-TILES = {13: [('', 'The film as it is', R9+'/moon13_now.jpg', MOONSMALL+'/moon_h00.mp4', 'Keep the film as it is', 'Shot 13, sunrise: no moonlight, keep the shot as it is in the film.')]
+TILES_MOON = {13: [('', 'The film as it is', R9+'/moon13_now.jpg', MOONSMALL+'/moon_h00.mp4', 'Keep the film as it is', 'Shot 13, sunrise: no moonlight, keep the shot as it is in the film.')]
             +[(str(3*a+b+1), f'{look}, {how}', R9+f'/moon13_{k}{st}.jpg', MOONSMALL+f'/moon_{k}{st}.mp4', f'Put {3*a+b+1} in the film', f'Shot 13, sunrise: put moonlight {3*a+b+1} ({look}, {how}) in the film.')
               for a, (k, look) in enumerate([('g', 'edge light from the left'), ('h', 'soft from behind us'), ('i', 'from above')]) for b, (st, how) in enumerate([('08', 'barely there'), ('16', 'a hint'), ('30', 'a little more')])]}
+TILES = {}   # the nine moonlight options (TILES_MOON) were answered: the user picked 8
 LABEL = {'done': 'Done', 'working': 'Claude is on it', 'pick': 'Your pick', 'ok': 'Needs your yes', 'check': 'Please check'}
 
 # pictures shown as a close-up on the board: the part to show (the large view shows the same part)
