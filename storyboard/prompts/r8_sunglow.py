@@ -168,6 +168,23 @@ def skymask(a, i):
     # Drop slivers and specks that pass the colour test but are not sky (sunlit strands of hair, a bright patch of hide): keep only what lies in or
     # right beside a broad area of sky.
     r2 = max(1, int(round(12*K))); core = np.clip((blur(sky, r2)-0.85)/0.1, 0, 1); sky = sky*np.clip(blur(core, 2*r2)*20.0, 0, 1)
+    if os.environ.get('MATTE') != 'old':
+        # (21 Dec) The colour test above works on a slightly blurred picture and takes bluish stone right beside the sky for sky. So at a stone's edge the matte was
+        # wrong by a pixel or three either way: a little glow spilled onto the stone, and the pixels where stone blends into sky got less glow than the sky beside
+        # them. Beside the brightened sky that read as a line drawn round the stones (the user: "the inside edges of the arches feel extremely black, almost like
+        # outlined in crayon"). Now, within a few pixels of the matte's edge, wherever the picture has real contrast there, a pixel counts as sky by its own
+        # brightness between the darkest and the brightest thing right beside it: the glow runs up to the stone's real edge, follows its soft blend, and stays off
+        # the stone. MATTE=old gives the earlier matte (the shot in the film until 21 Dec).
+        import cv2
+        L = lum(a).astype(np.float32); rr = max(2, int(round(6*K))); kk = np.ones((2*rr+1, 2*rr+1), np.uint8)
+        hard = (sky > 0.5).astype(np.uint8); zone = (cv2.dilate(hard, kk) > 0) & (cv2.erode(hard, kk) == 0)
+        Lhi = cv2.dilate(L, kk); Llo = cv2.erode(L, kk); span = Lhi-Llo
+        alpha = np.clip((L-Llo-0.30*span)/(0.5*np.maximum(span, 1.0)), 0, 1)      # (below 30 % of the way from stone to sky: a pale streak on the stone, not sky)
+        w = np.clip((span-15.0)/20.0, 0, 1)*zone
+        sky = sky*(1-w)+alpha*w
+        # ... and further into a stone than that, a dark pixel with something much brighter within 20 pixels of it is stone, not sky, however bluish it is.
+        k2 = np.ones((2*int(round(20*K))+1,)*2, np.uint8); lo2 = cv2.erode(L, k2); sp2 = cv2.dilate(L, k2)-lo2
+        sky = sky*(1-np.clip((sp2-30.0)/20.0, 0, 1)*np.clip(2.0-(L-lo2)/np.maximum(0.10*sp2, 1.0), 0, 1)*np.clip((46.0-L)/8.0, 0, 1))      # (only what is as dark as stone: never a dark streak of cloud in bright sky)
     return (sky*np.clip((HZ[i]-yy)/max(0.5, 1.5*K)+0.5, 0, 1)).astype(np.float32)
 
 FR = [float(x) for x in os.environ.get('FRAMES', '').split(',') if x]
