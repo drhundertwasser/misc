@@ -6,6 +6,9 @@
 import json,os,re,subprocess,sys
 B='/home/user/misc/storyboard'; C=B+'/clips/kling_l'; SND=B+'/sound'; T='/tmp/claude-0/s/493982551386/scratchpad/asm'; os.makedirs(T,exist_ok=True)
 L=json.load(open(B+'/stills/l/shotlist.json'))
+# 21 Dec, the cut review (the user: "swap shots 12 and 13 in the film, so the sunrise comes before the light in his eyes"): shot 13, the sunrise, now plays BEFORE shot 12,
+# the light in his eyes. The gold light used to be on his face before the sun had risen. Both shots are 15 s, so nothing else moves. The shots keep their numbers and file names.
+_i=[x['n'] for x in L]; _a,_b=_i.index(12),_i.index(13); L[_a],L[_b]=L[_b],L[_a]
 for x in L:
     if x['title']=='The torches go out': x['seconds']=20     # ONE render with no joins, 20 seconds like the original shot (the newer video model makes takes this long)
 FADE_IN=1.5; FADE_OUT=3.0; PRE=3.0     # PRE: the torches are dunked this many seconds into their shot

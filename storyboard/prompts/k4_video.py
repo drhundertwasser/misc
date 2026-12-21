@@ -694,6 +694,29 @@ MWALKF=(MWALKZ.replace(_f1,"his tall father, a man of about forty-five with tang
  .replace(_f2,"His father is about forty-five: tangled shoulder-length brown hair going grey at the temples, a grey-brown beard, a plain worn brown hide tunic with bare hide shoulders.")
  .replace("a man's big hide boots and fur-trimmed coat at the right","a man's big hide boots, dark leggings and the plain hem of his brown hide tunic at the right"))      # (the last replace is a no-op unless that phrase is in the wording)
 
+# MWALKJOIN (21 Dec): the user on the cut at 0:51: "mom & dad suddenly appear beside him (he was alone in the previous shot). I suggest that at the beginning ... the camera stay the same but we see
+# the mom & dad's feet stepping toward the boy from their respective sides and then the shot continues as it is". The take (with the father's look put right, MWALKF) gains a new opening:
+# the boy's feet ALONE (stills/r9/m5s_a.jpg), his parents' feet step in from the left and the right, and from there the take is the same, two seconds later throughout: 25 seconds.
+import re as _re
+_s0=MWALKF.index("0 TO 2 SECONDS: exactly @image_1."); _s1=MWALKF.index("2 TO 4 SECONDS: without a cut THE CAMERA")
+def _plus2(t):
+    t=_re.sub(r'(\d+) TO (\d+) SECONDS',lambda m:f"{int(m.group(1))+2} TO {int(m.group(2))+2} SECONDS",t)
+    t=_re.sub(r'From (\d+) to (\d+) seconds',lambda m:f"From {int(m.group(1))+2} to {int(m.group(2))+2} seconds",t)
+    return _re.sub(r'begins at (\d+) seconds',lambda m:f"begins at {int(m.group(1))+2} seconds",t)
+_j0="for the whole shot: other villagers walk"; assert MWALKF[:_s0].count(_j0)==1 and MWALKF[:_s0].count("0 to 23 seconds")==1
+MWALKJOIN=(MWALKF[:_s0].replace("0 to 23 seconds","0 to 25 seconds").replace(_j0,"from the moment his parents reach him, three seconds into the shot, to its end: other villagers walk")
+ +"0 TO 1 SECOND: exactly @image_1. The camera is just above the grass, close behind the ten-year-old boy, looking at his FEET: his two feet in soft hide boots with cuffs of pale fur walk away from us "
+ "in the exact centre of the frame, step after step, on dark trampled grass lit by the torch he carries. HE WALKS ALONE: nobody walks beside him; on his left and on his right there is only trampled grass. "
+ "Two or three paces ahead, right across the background, walk the legs and boots of many other villagers, row behind row, lit by their torches. The camera follows him at walking pace, low and steady. "
+ "1 TO 3 SECONDS: THE CAMERA STAYS EXACTLY AS IT IS, still looking at his feet, and HIS PARENTS COME TO HIM. From the LEFT edge of the frame HIS MOTHER'S FEET walk into the picture and, in three or four steps, "
+ "come diagonally across the grass to his side: hide boots bound with thongs, dark leggings, the ragged fur-edged hem of her long tan hide coat swinging at her knees. "
+ "At the same time, from the RIGHT edge of the frame, HIS FATHER'S bigger hide boots walk into the picture, dark leggings and the plain ragged hem of his brown hide tunic, and come across to his other side. "
+ "All three keep walking forward the whole time; the boy's feet never break their step and never turn. "
+ "3 TO 4 SECONDS: three pairs of feet now walk on side by side, close together: his mother's at the left, level with him and in step with him; his in the centre; his father's at the right, one step ahead. "
+ "Beyond their feet, only two or three paces ahead, walk the legs of the crowd: the three walk in the thick of the procession. The camera follows them at walking pace. "
+ +_plus2(MWALKF[_s1:]))
+assert "4 TO 6 SECONDS: without a cut THE CAMERA" in MWALKJOIN and "18 TO 25 SECONDS: THE ZOOM IN" in MWALKJOIN and "begins at 18 seconds" in MWALKJOIN and "From 16 to 18 seconds" in MWALKJOIN
+
 J={
 # cheap draft of the mother shot, 10 seconds like the shot in the film
 'motherD10d':dict(out='shot05_k45_draftD',dur=10,draft=True,start=B+'/stills/r8/m6d.jpg',p=MOTHERPOV2,style=STYLENIGHT),
@@ -808,6 +831,7 @@ J={
 'motherR9z2':dict(out='shot05_r9_draftZ2',dur=23,draft=True,start=B+'/stills/r9/m5z_c.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKZ2+PINS,style=STYLENIGHT),      # draft Z again without the mother's smile, the zoom a second earlier (prepared 21 Dec; runs only on the user's yes)
 'villageR9a':dict(out='shot03_r9_draftA',dur=13,draft=True,start=B+'/stills/r9/c3_f.jpg',end=B+'/stills/r9/c3_out_c.jpg',p=V3LIGHT+PINS,style=STYLENIGHT),      # the new shot 3: his father lights the boy's torch, the village streams out (prepared 21 Dec; runs only on the user's yes)
 'motherR9zf':dict(out='shot05_r9_draftZF',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKF+PINS,style=STYLENIGHT),      # the mother take with the father as in the rest of the film (prepared 21 Dec; runs only on the user's yes)
+'motherR9join':dict(out='shot05_r9_draftJOIN',dur=25,draft=True,start=B+'/stills/r9/m5s_a.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKJOIN+PINS,style=STYLENIGHT),      # the mother take opening on the boy's feet alone, his parents' feet stepping in (prepared 21 Dec; runs only on the user's yes)
 'motherR9z':dict(out='shot05_r9_draftZ',dur=23,draft=True,start=B+'/stills/r9/m5z_c.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKZ+PINS,style=STYLENIGHT),      # the 23-second take again with the family in the thick of the crowd and the zoom held until 16 s (prepared 21 Dec; runs only on the user's yes)
 'motherR9u':dict(out='shot05_r9_draftU',dur=23,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKU+PINS,style=STYLENIGHT),      # one 23-second take replacing the mother shot and the march shot; ends on the film's own last frame of the zoom (not run: needs the user's yes)
 'motherR9s':dict(out='shot05_r9_draftS',dur=20,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5p_5c.jpg',p=MWALKS+PINS,style=STYLENIGHT),      # one new 20-second take: draft 1's wording, then they drop out and a slight zoom (not run: needs the user's yes)

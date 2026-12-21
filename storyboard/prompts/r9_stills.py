@@ -534,6 +534,15 @@ M5FATHER=("Keep this photograph exactly as it is: the same three pairs of walkin
  "CHANGE ONLY THE MAN AT THE RIGHT: he wears a plain, worn, dark brown hide tunic whose bare ragged hem hangs at his knees, with no fur trim and no fur anywhere on him, dark hide leggings bound with thongs, and the same big plain hide boots. "
  "The woman's legs at the left and the boy's legs in the centre do not change at all. Nothing modern.")
 J.update({'m5zf_a':([R+'/m5z_c.jpg'],M5FATHER),'m5zf_b':([R+'/m5z_c.jpg'],M5FATHER)})
+# m5s (21 Dec): the user on the cut at 0:51: "mom & dad suddenly appear beside him (he was alone in the previous shot). I suggest that at the beginning ... the camera stay the same
+# but we see the mom & dad's feet stepping toward the boy from their respective sides and then the shot continues as it is". So the take's first frame shows the boy's feet ALONE.
+M5SOLO=("Keep this photograph exactly as it is: the same very low camera just above the grass, the same boy's legs and feet seen from behind in the exact centre of the frame (dark hide leggings, soft hide boots with cuffs of pale fur, "
+ "the ragged hem of his pale hide tunic at the top), in the same place and the same size, the same dense crowd of villagers' legs walking away from us two or three paces ahead across the whole background, "
+ "the same warm torchlight from the upper left, the same dark trampled grass, the same colours, film grain and darkness. "
+ "CHANGE ONLY THIS: REMOVE the woman's legs and coat at the left and REMOVE the man's legs and tunic at the right completely. The boy walks ALONE in the foreground: on his left and on his right there is nobody near him, "
+ "only the trampled grass and, beyond it, the out-of-focus legs and hems of the crowd walking ahead, continuing right across the frame where the two adults were. "
+ "Only one pair of legs is in the foreground: the boy's. Night. No faces, no heads and no upper bodies in the frame. Nothing modern.")
+J.update({'m5s_a':([R+'/m5zf_start.jpg'],M5SOLO),'m5s_b':([R+'/m5zf_start.jpg'],M5SOLO),'m5s_c':([R+'/m5zf_start.jpg'],M5SOLO)})
 def run(n):
     imgs,p=J[n]; open(f'{R}/{n}.txt','w').write(p)
     for t in range(3):
