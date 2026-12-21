@@ -57,11 +57,10 @@ if 'audio' not in sys.argv:
         vf='scale=1920:-2,crop=1920:1080,fps=24,setsar=1'     # already 1920x1080, 24 fps, 10.0 s: nothing is changed here. The shot's sound is unchanged
     if ti=='He takes it all in': vf='setpts=1.23*PTS,'+base      # stop before the arms start to come down: hands stay up to the cut
     if ti=='Light in his eyes':
-        # only the sunlit skin is held back at first and then released: the light is there on every face at once, very dim, and slowly brightens. Nothing else is graded.
-        f="pow(clip((T-0.5)/9,0,1),1.5)"
-        vf=(base+",split=3[o][m0][d0];[m0]scale=480:270,format=gbrp,geq=r='255*clip((r(X,Y)-b(X,Y)-22)/40,0,1)*clip((r(X,Y)-80)/60,0,1)':g='255*clip((r(X,Y)-b(X,Y)-22)/40,0,1)*clip((r(X,Y)-80)/60,0,1)':b='255*clip((r(X,Y)-b(X,Y)-22)/40,0,1)*clip((r(X,Y)-80)/60,0,1)',"
-            "format=gray,gblur=sigma=5,scale=1920:1080,format=gray[m];[d0]lutrgb=r='val*0.22':g='val*0.24':b='val*0.3'[dim];"
-            f"[o]split[o1][o2];[o1][dim]blend=all_expr='A*{f}+B*(1-{f})'[dk];[o2][dk][m]maskedmerge")
+        # the user's pick (20 Dec): the band of sun spreads across the boy's whole face, and the same spread grows on the people behind him.
+        # Made by prompts/r9_grades.py spread2 from shot12.mp4; the film's own grade (the sunlit skin held back at first, then released) is already in it.
+        # 1920x1080, 24 fps, 15.0 s: nothing is changed here. The shot's sound is unchanged. Before it: the same grade done here in ffmpeg on shot12.mp4 (see the history of this file)
+        src=f'{C}/shot12_spread2.mp4'; vf=base
     if i==0: vf+=f",fade=t=in:st=0:d={FADE_IN}"
     sh(pre_in+['-i',src,'-t',str(d),'-an','-filter_complex',f'[0:v]{vf},format=yuv420p[o]','-map','[o]','-c:v','libx264','-crf','18','-preset','medium',v])
 for x in L: vparts.append(f"{T}/v{x['n']:02d}.mp4")
