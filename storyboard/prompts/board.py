@@ -20,7 +20,7 @@ SHOTS = [
  (2, '0:15',  18, 'Out the door',               'done', '', []),
  (3, '0:26',  30, 'The village sets off',       'done', '', []),
  (4, '0:39',  43, 'The boy walks',              'done', '', []),
- (5, '0:51',  54, 'His mother and sister',      'pick', 'Four storyboards, one for each walking option. Each runs: the shot before, four moments of the new shot (2.5 seconds each), the shot after. Nobody stops walking in any of them. The clip beside each plays it in time. Pick one or more to draft.',
+ (5, '0:51',  54, 'His mother and sister',      'working', 'You picked E. Its 10-second draft is running now; it will appear here in a few minutes. The four storyboards stay below, and the other three can still be drafted.',
      [('E storyboard: seen from behind, her arm comes round him', R9+'/storyboard5_E.jpg'), ('E in time: film, the four moments, film', CL+'/storyboard5_E.mp4'), ('F storyboard: a kiss on his hair in mid-stride', R9+'/storyboard5_F.jpg'), ('F in time: film, the four moments, film', CL+'/storyboard5_F.mp4'), ('G storyboard: her fear shows where he can\u2019t see it', R9+'/storyboard5_G.jpg'), ('G in time: film, the four moments, film', CL+'/storyboard5_G.mp4'), ('H storyboard: she takes his hand, they come nearer', R9+'/storyboard5_H.jpg'), ('H in time: film, the four moments, film', CL+'/storyboard5_H.mp4')]),
  (6, '1:01',  65, 'On his father\u2019s shoulders', 'done', 'Quiet walking sound is in.', []),
  (7, '1:14',  78, 'He senses it',               'done', '', []),
@@ -39,11 +39,11 @@ SHOTS = [
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 # The latest cut of the film always plays from the top of the board (the user: "if you could always provide a link to the latest version of the film"): republish after every rebuild of the film.
 NEEDS = [
- (5, 'pick', 'His mother: four storyboards, E to H. Which should I draft?'),
  (13, 'check', 'Sunrise: moonlight 8 with the flicker fixed. Put it in the film?'),
  (15, 'ok', 'Hands raised: picture D (the film\u2019s wide view, larger people). Run a draft, $0.74?'),
 ]
 COMING = [
+ (5, 'His mother: the draft of storyboard E is running.'),
 ]
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
@@ -51,7 +51,7 @@ LATER = []
 RECENT = ['Shot 12, light in his eyes: the version with the band on the boy and on the people behind him is in the film.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
- 5:  [('you', 'Sorry I meant 4 storyboarded moments, like before, starting and ending with the shots before and after, and 4 storyboard moments for each variation.'), ('claude', 'Done: four storyboards below, E to H, each with a clip that plays it in time.')],
+ 5:  [('you', 'E: run a draft, $0.49.'), ('claude', 'Running the draft of storyboard E now.')],
  12: [('you', 'Put the version with the band spreading on the boy and on the people behind him in the film.'), ('claude', 'Done. It is in the film.')],
  13: [('you', '8 is great but fix the bad flickering on the lintels in the upper right.'), ('claude', 'Fixed. Play it below and check the top right.')],
  15: [('you', 'C is ok but use the wide angle view that\u2019s in the film, and the people in the distance closest to the stones are too tiny, the perspective is off. Also make the lintel in C twice as thick.'), ('claude', 'Done: picture D below.')],
@@ -61,7 +61,7 @@ FILMCLIP = {5: (51.0, 10.0), 13: (154.0, 15.0), 15: (181.0, 15.0)}   # shot -> (
 AFTER = {}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
- 5:  [('E: run a draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) following storyboard E (seen from behind, her arm comes round him as they walk), on Kling 4.5 Preview, $0.49.'), ('F: run a draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) following storyboard F (she kisses his hair in mid-stride), on Kling 4.5 Preview, $0.49.'), ('G: run a draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) following storyboard G (walking toward us, her fear shows over his head and she puts it away), on Kling 4.5 Preview, $0.49.'), ('H: run a draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) following storyboard H (wide, she takes his hand and they come nearer), on Kling 4.5 Preview, $0.49.'), ('All four drafts, $1.96', 'Yes, run four 10-second drafts of the mother shot (shot 5), one for each storyboard E, F, G and H, on Kling 4.5 Preview, $1.96 in all.')],
+ 5:  [('F: run a draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) following storyboard F (she kisses his hair in mid-stride), on Kling 4.5 Preview, $0.49.'), ('G: run a draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) following storyboard G (walking toward us, her fear shows over his head and she puts it away), on Kling 4.5 Preview, $0.49.'), ('H: run a draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) following storyboard H (wide, she takes his hand and they come nearer), on Kling 4.5 Preview, $0.49.')],   # E was clicked on 20 Dec (its draft is running); the 'all four' button went with it
 # 5:  [('Run both drafts, $0.98', 'Yes, run two 10-second drafts of the mother shot (shot 5), one from picture B (she kneels and ties his tunic) and one from picture D (she holds him and her fear shows), on Kling 4.5 Preview, $0.98 in all.'), ('Run B only, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) from picture B (she kneels and ties his tunic), on Kling 4.5 Preview, $0.49.'), ('Run D only, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) from picture D (she holds him and her fear shows), on Kling 4.5 Preview, $0.49.')],   # set aside while the walking options are made
 # 5:  [('E: run a draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) from picture E (seen from behind, her arm round his shoulders as they walk), on Kling 4.5 Preview, $0.49.'), ('F: run a draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) from picture F (she kisses his hair in mid-stride), on Kling 4.5 Preview, $0.49.'), ('G: run a draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) from picture G (walking toward us, her fear shows over his head), on Kling 4.5 Preview, $0.49.'), ('H: run a draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) from picture H (wide, she takes his hand as they walk), on Kling 4.5 Preview, $0.49.')],
  15: [('D: run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the hands-raised shot (shot 15) from picture D (the film\u2019s stones and wide view, with larger people), on Kling 4.5 Preview, $0.74.'), ('Keep the film as it is', 'Shot 15, hands raised: keep the shot as it is in the film.')],
