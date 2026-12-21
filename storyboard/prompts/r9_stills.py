@@ -548,6 +548,28 @@ C3TUNIC=("Keep image 1 exactly as it is: the same village of round thatched huts
  "the same camera, colours, film grain and darkness. CHANGE ONLY THE BOY'S CLOTHES: he wears exactly the clothes he wears in image 2: a PALE TAN hide tunic with a short light shoulder piece, belted with a strip of hide, "
  "bare-headed, with NO hood and no dark collar, dark hide leggings and fur-cuffed boots. His tousled light-brown hair, his face, his pose, his place in the frame and his burning torch do not change. Nothing modern.")
 J.update({'c3_out_d':([R+'/c3_out_c.jpg',R+'/c3_f.jpg'],C3TUNIC),'c3_out_e':([R+'/c3_out_c.jpg',R+'/c3_f.jpg'],C3TUNIC)})
+# 21 Dec, 4:48 PM EST, the user on the cut at 0:51 (after the step-in draft): "let's try changing the previous shot instead, the low angle shot of the boy walking with the stars above him.
+# Have his father and mother slightly behind him so that in the shot of the boy with the stars above him we are still fully focussed on him, but his parents are there just a little
+# behind him, so that when we cut to the rear low angle shot of all their feet it doesn't seem odd." New first and last frames of shot 4, from the film's own frames, in two distances.
+# Seen from the front the sides flip: his father (at his right in the rear view) is at screen LEFT, his mother (at his left) at screen RIGHT. His father's hands are empty: the boy
+# carries the torch now, and in the take that follows his father has none.
+S4PWHO=("Behind his right shoulder, on the LEFT side of the picture: his FATHER, the man of image 2: the same weathered face, the same tangled shoulder-length brown hair going grey, the same grey-brown beard, "
+        "a plain worn long-sleeved brown hide tunic belted with a thong. His hands are empty and hang at his sides; he carries no torch. "
+        "Behind his left shoulder, on the RIGHT side of the picture: his MOTHER, the woman of image 3: the same face, dark brown hair tied back at the nape of her neck, a long tan hide coat, "
+        "and on her back her small blond daughter of about two, asleep in a hide sling, the child's head resting against her shoulder. She carries no torch. "
+        "Both parents walk toward us at the boy's pace and look ahead over his head into the distance, grave, mouths closed; they do not look at the camera and they do not touch him. "
+        "The boy's torch is the only light on them: warm orange from the front, falling off quickly, so they are dimmer than he is, and they are a little OUT OF FOCUS. "
+        "THE BOY stays the subject: he is the nearest, the sharpest and the brightest figure, in the centre of the frame, exactly as in image 1. Only these two people are added: no other new people, no second torch, nothing modern. ")
+def S4P(keep,where): return ("Keep image 1 exactly as it is: "+keep+" the same colours, film grain, smoke, sparks and darkness. Change ONE thing: add his two parents, walking toward us "+where+" "+S4PWHO)
+_ks=("the same very low camera in the grass looking up, the same ten-year-old boy walking toward us in the centre with the burning torch of bound sticks in his left hand, the same starry night sky, "
+     "the same huge dark blurred legs of passing adults in the foreground at the left and at the right,")
+_ke=("the same low camera looking up at the same ten-year-old boy from the waist up, his face, his tousled hair, his pale hide tunic, the burning torch of bound sticks in his left hand at the right of the frame, "
+     "the same sky crowded with stars above him,")
+S4NEAR="just behind him, one step back, one at each side of him, so that each of them is partly hidden behind his shoulder or the torch and seen from the hips up."
+S4FAR="a little way behind him, three steps back, one at each side of him, clearly smaller in the picture than he is, seen whole or from the knees up, with the starry sky above their heads."
+J.update({'s4p_s_a':([R+'/cut_in_04.jpg',R+'/c3_ref_father.jpg',R+'/ref_mother_film.jpg'],S4P(_ks,S4NEAR)),'s4p_s_b':([R+'/cut_in_04.jpg',R+'/c3_ref_father.jpg',R+'/ref_mother_film.jpg'],S4P(_ks,S4FAR)),
+          's4p_e_a':([R+'/cut_out_04.jpg',R+'/c3_ref_father.jpg',R+'/ref_mother_film.jpg'],S4P(_ke,S4NEAR)),'s4p_e_b':([R+'/cut_out_04.jpg',R+'/c3_ref_father.jpg',R+'/ref_mother_film.jpg'],S4P(_ke,S4FAR)),
+          's4p_e_c':([R+'/cut_out_04.jpg',R+'/c3_ref_father.jpg',R+'/ref_mother_film.jpg'],S4P(_ke,S4NEAR)),'s4p_e_d':([R+'/cut_out_04.jpg',R+'/c3_ref_father.jpg',R+'/ref_mother_film.jpg'],S4P(_ke,S4FAR))})
 def run(n):
     imgs,p=J[n]; open(f'{R}/{n}.txt','w').write(p)
     for t in range(3):

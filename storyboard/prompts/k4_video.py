@@ -740,6 +740,33 @@ _f6=("His father is about forty-five: straight, tangled, shoulder-length DARK br
      "and a plain worn brown hide tunic with LONG SLEEVES that cover his arms to the wrists.")
 assert MWALKJOIN.count(_m2)==1 and MWALKJOIN.count(_f3)==1 and MWALKJOIN.count(_f5)==1
 MWALKJOIN2=MWALKJOIN.replace(_m2,_m4).replace(_f3,_f4).replace(_f5,_f6)
+# MWALKG (21 Dec, 4:48 PM EST; prepared, runs only on the user's yes). The user on draft JOIN: "it's a little weird actually seeing them walk in like that at the start of the shot,
+# it feels like they're intimidating him. let's try changing the previous shot instead". So the take opens on the three pairs of feet again, as in the film (23 s, as draft ZF), with
+# what the two drafts taught: her smile only a softening (the word "smile" left out), his father in long sleeves with darker, straighter hair.
+assert MWALKF.count(_m1)==1 and MWALKF.count(_m3)==1 and MWALKF.count(_f3)==1 and MWALKF.count(_f5)==1
+MWALKG=MWALKF.replace(_m1,_m4).replace(_m3,"Nobody talks: every mouth is closed. ").replace(_f3,_f4).replace(_f5,_f6)
+
+# BOYP (21 Dec, 4:48 PM EST; prepared, runs only on the user's yes). The user on the cut at 0:51: "let's try changing the previous shot instead, the low angle shot of the boy walking with
+# the stars above him. Have his father and mother slightly behind him so that ... we are still fully focussed on him, but his parents are there just a little behind him, so that when
+# we cut to the rear low angle shot of all their feet it doesn't seem odd." A new shot 4, 12 seconds, the film's own move (low in the grass ahead of him, legs passing, then up to him
+# against the stars), from the film's first and last frames with his parents added (stills s4p_*). Seen from the front his father is at screen left and his mother at screen right.
+def BOYP(back,size):
+    return ("0 to 12 seconds, one continuous shot with no cut. Deep night under a blue-black sky crowded with stars. 0 TO 1 SECOND: exactly @image_1. The camera is right down in the grass, "
+    "moving backwards just ahead of a ten-year-old boy who walks straight toward us in the centre of the frame: tousled brown hair, a pale tan hide tunic tied with a thong, dark leggings, "
+    "soft hide boots with cuffs of pale fur. In his left hand, at the right of the frame, he carries one burning torch of bound sticks; its flame, smoke and sparks stream sideways in the wind. "
+    "Close to the camera the huge, dark, blurred legs of other villagers stride past at the left and right edges of the frame. "
+    "BEHIND THE BOY, "+back+", walk his two parents, "+size+": behind his right shoulder, at the left of the frame, HIS FATHER, a man of about forty-five with tangled shoulder-length dark brown hair "
+    "streaked with grey, a grey-brown beard and a plain worn long-sleeved brown hide tunic, his hands empty at his sides; behind his left shoulder, at the right of the frame, HIS MOTHER, "
+    "about thirty-five, dark brown hair tied back, in a long tan hide coat, her small blond daughter of two asleep in a hide sling on her back. "
+    "THEY STAY BEHIND HIM FOR THE WHOLE SHOT, "+back+", one at each side, walking at his pace: they follow him, and he leads. They look ahead over his head, grave, mouths closed. "
+    "1 TO 6 SECONDS: everybody keeps walking toward us at the same steady pace, step after step, heads and shoulders rising and falling; the camera keeps retreating just ahead of the boy, low in the grass. "
+    "The last dark legs stride out of the frame at its edges and are gone, leaving the boy in front, his parents behind him and the stars above them. "
+    "6 TO 12 SECONDS: still retreating at his pace, the camera slowly RISES out of the grass and lets him come nearer, until it looks up at him from the waist up, exactly as @image_2: "
+    "the boy large in the centre of the frame, his torch burning at the right, his father behind him at the left and his mother behind him at the right, the sky crowded with stars above them all. "
+    "The boy looks ahead and a little up, grave, eyes wide, taking in the night; he blinks once or twice; his mouth stays closed. "
+    "THE BOY IS THE SUBJECT from the first frame to the last: he is always the nearest, the sharpest and the brightest figure, lit by his own torch; his parents are dimmer and a little soft behind him. "
+    "All three walk the whole time, to the last frame: hair stirs, the tunic and the coat swing, the flame streams and flickers, sparks fly, thin smoke drifts across the stars, "
+    "the sleeping child's head rocks gently with her mother's steps. There is ONE torch only: the boy's. Nobody talks; every mouth is closed. Nobody looks into the camera.")
 
 J={
 # cheap draft of the mother shot, 10 seconds like the shot in the film
@@ -856,6 +883,9 @@ J={
 'villageR9b':dict(out='shot03_r9_draftB',dur=13,draft=True,start=B+'/stills/r9/c3_f.jpg',end=B+'/stills/r9/c3_out_e.jpg',p=V3LIGHT.replace('a pale tan hide tunic, fur-cuffed boots','a pale tan hide tunic with a short shoulder piece, bare-headed, fur-cuffed boots; his clothes stay exactly the same from the first frame to the last')+PINS,style=STYLENIGHT),      # draft A again with the boy's tunic the same to the end (prepared 21 Dec; runs only on the user's yes)
 'villageR9a':dict(out='shot03_r9_draftA',dur=13,draft=True,start=B+'/stills/r9/c3_f.jpg',end=B+'/stills/r9/c3_out_c.jpg',p=V3LIGHT+PINS,style=STYLENIGHT),      # the new shot 3: his father lights the boy's torch, the village streams out (prepared 21 Dec; runs only on the user's yes)
 'motherR9zf':dict(out='shot05_r9_draftZF',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKF+PINS,style=STYLENIGHT),      # the mother take with the father as in the rest of the film (prepared 21 Dec; runs only on the user's yes)
+'boyR9p':dict(out='shot04_r9_draftP',dur=12,draft=True,start=B+'/stills/r9/s4p_s_b.jpg',end=B+'/stills/r9/s4p_e_d.jpg',p=BOYP("three steps back","clearly smaller in the picture than he is")+PINS,style=STYLENIGHT),      # new shot 4: his parents a few steps behind him (prepared 21 Dec; runs only on the user's yes)
+'boyR9q':dict(out='shot04_r9_draftQ',dur=12,draft=True,start=B+'/stills/r9/s4p_s_a.jpg',end=B+'/stills/r9/s4p_e_c.jpg',p=BOYP("one step back","each partly hidden behind his shoulder or his torch")+PINS,style=STYLENIGHT),      # new shot 4: his parents close behind him (prepared 21 Dec; runs only on the user's yes)
+'motherR9zg':dict(out='shot05_r9_draftZG',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKG+PINS,style=STYLEJOIN),      # the film's take again (three pairs of feet): father in long sleeves with darker hair, her smile only a softening (prepared 21 Dec; runs only on the user's yes)
 'motherR9join2':dict(out='shot05_r9_draftJOIN2',dur=25,draft=True,start=B+'/stills/r9/m5s_a.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKJOIN2+PINS,style=STYLEJOIN),      # draft JOIN again: her smile only a softening, his father in long sleeves with darker hair (prepared 21 Dec; runs only on the user's yes)
 'motherR9join':dict(out='shot05_r9_draftJOIN',dur=25,draft=True,start=B+'/stills/r9/m5s_a.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKJOIN+PINS,style=STYLEJOIN),      # the mother take opening on the boy's feet alone, his parents' feet stepping in, his mother with the barest hint of a smile (the user's yes: 21 Dec, 4:13 PM EST)
 'motherR9z':dict(out='shot05_r9_draftZ',dur=23,draft=True,start=B+'/stills/r9/m5z_c.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKZ+PINS,style=STYLENIGHT),      # the 23-second take again with the family in the thick of the crowd and the zoom held until 16 s (prepared 21 Dec; runs only on the user's yes)

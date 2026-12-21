@@ -49,7 +49,7 @@ COMING = [
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
-RECENT = ['The 25-second draft of the mother take, with his parents stepping in, is on card D.', 'Shot 3 stays as it is in the film: the new shot 3 is dropped, as you asked.']
+RECENT = ['The step-in opening is dropped, as you asked. Card E has the new frames of shot 4, with his parents a few steps behind him.']
 CUTCOMING = []
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
@@ -257,7 +257,7 @@ CUTLIST = [
  ('0:15', 'He wakes \u2192 out the door', 'fine', 'His look, then what he sees.', None),
  ('0:26', 'Out the door \u2192 the village', 'kept', 'Stays as it is: your call (the new shot 3 is dropped).', None),
  ('0:39', 'The village \u2192 the boy walks', 'kept', 'Stays as it is: your call. His torch appears here without our seeing him get it; it reads as time passing.', None),
- ('0:51', 'The boy walks \u2192 his mother', 'weak', 'You: he is alone, then his parents are suddenly beside him. D mends it, and his father\u2019s look. The draft is on card D.', 'd'),
+ ('0:51', 'The boy walks \u2192 his mother', 'weak', 'You: he is alone, then his parents are suddenly beside him. E mends it in shot 4: they walk just behind him.', 'e'),
  ('1:14', 'The march \u2192 he senses it', 'fine', 'Wide to close.', None),
  ('1:25', 'He senses it \u2192 black shapes', 'fine', 'His look, then what he sees.', None),
  ('1:36', 'Black shapes \u2192 the torches go out', 'small', 'They stand, then already kneel at the water. A small jump in time. I would leave it.', None),
@@ -272,13 +272,26 @@ CUTLIST = [
 CUTWORD = {'fine': 'Fine', 'small': 'Small', 'weak': 'Weak', 'kept': 'Kept'}
 # a fix card: (letter, title, where in the film, state, the note, [(label, picture, or (poster source, seconds, clip))], [(button, the exact answer it sends)], the last exchange)
 CUTFIX = [
- ('d', 'His parents step in beside him', '0:51', 'ok',
-  'Your idea. The take opens on his feet alone. His mother\u2019s feet walk in from the left and his father\u2019s from the right, the camera staying as it is. Then the take goes on as it is, '
-  'two seconds later throughout: 25 seconds. His father looks as in draft C. A new draft is a new take, so small things may shift. Draft $1.23. Finishing it would be $4.93 more.',
-  [('0:51. Shot 4: its last frame', R9+'/cut_out_04.jpg'), ('NEW. The take: its first frame, his feet alone', R9+'/m5s_a.jpg'), ('Now. The take: its first frame', R9+'/cut_in_05.jpg')],
-  [('Run a 25-second draft, $1.23', 'Yes, run a 25-second draft of the mother take (shot 5) opening on the boy\u2019s feet alone, with his mother\u2019s and his father\u2019s feet stepping in from each side, and his father looking as in the rest of the film, on Kling 4.5 Preview, $1.23.')],
-  [('you', 'Mom and dad suddenly appear beside him. At the beginning the camera stays the same, but we see their feet stepping toward the boy from their sides, and then the shot continues as it is.'),
-   ('claude', 'Agreed. The new first frame and the wording are ready.')]),
+ # 21 Dec, 4:48 PM EST, the user on the step-in draft (card D, now gone): "it's a little weird actually seeing them walk in like that at the start of the shot, it feels like they're
+ # intimidating him. let's try changing the previous shot instead, the low angle shot of the boy walking with the stars above him. Have his father and mother slightly behind him so that
+ # ... we are still fully focussed on him, but his parents are there just a little behind him, so that when we cut to the rear low angle shot of all their feet it doesn't seem odd."
+ ('e', 'Shot 4: his parents walk just behind him', '0:39 to 0:51', 'ok',
+  'Your idea. The step-in opening is dropped. Shot 4 keeps its low angle and its move; the boy leads, in front and brightest, and his father and mother follow a few steps behind. '
+  'His father\u2019s hands are empty: the boy carries the torch now. Then the cut to all their feet follows. My pick keeps them a few steps back; the closer option is the fourth picture. '
+  'A draft is a new take of the shot, so the boy\u2019s walk will differ a little from the film\u2019s. Draft $0.59; finishing it would be $2.36 more.',
+  [('NEW. 0:39. Shot 4: its first frame', R9+'/s4p_s_b.jpg'), ('NEW. 0:51. Shot 4: its last frame', R9+'/s4p_e_d.jpg'), ('0:51. The next shot: its first frame (no change)', R9+'/cut_in_05.jpg'),
+   ('The closer option: the last frame', R9+'/s4p_e_c.jpg')],
+  [('Run a 12-second draft, parents a few steps behind, $0.59', 'Yes, run a 12-second draft of the new shot 4 (the boy under the stars with his father and mother a few steps behind him), on Kling 4.5 Preview, $0.59.'),
+   ('Run it with his parents closer, $0.59', 'Yes, run a 12-second draft of the new shot 4 with his father and mother close behind him (the closer option), on Kling 4.5 Preview, $0.59.')],
+  [('you', 'Seeing them walk in feels like they are intimidating him. Change the previous shot instead: his father and mother slightly behind him under the stars, still fully focused on him.'),
+   ('claude', 'Agreed. The new first and last frames are here.')]),
+ ('f', 'The mother take: his father\u2019s look, her hint of a smile', '0:51 to 1:14', 'ok',
+  'Still to mend in the take that is in the film: his father\u2019s white hair and fur cape, and her smile, which you want as the barest hint. The take opens on the three pairs of feet, as now. '
+  'The wording uses what the last two drafts taught: his father in long sleeves with darker hair, her smile only a softening. A new draft is a new take, so small things may shift. '
+  'Draft $1.13; finishing it would be $4.53 more.',
+  [('1:00. In the film now: white hair, fur cape', R9+'/cut_father_5.jpg'), ('2:49. Shot 14: how he should look', R9+'/cut_father_14.jpg'), ('The last draft: her smile was more than a hint', R9+'/join_smile.jpg')],
+  [('Run a 23-second draft, $1.13', 'Yes, run a new 23-second draft of the mother take (shot 5), opening on the three pairs of feet as in the film, with his father in the plain long-sleeved tunic and darker hair, and his mother giving only the barest hint of a smile, on Kling 4.5 Preview, $1.13.')],
+  []),
 ]
 def cutfig(k, j, lab, src):
     cap = f'<figcaption>{e(lab)}</figcaption>'
@@ -290,19 +303,7 @@ def cutfig(k, j, lab, src):
     im = thumb(src, f'cuts_{k}{j}')
     return f'<figure><button class="zoom" type="button" data-cap="{e(lab)}" aria-label="Enlarge: {e(lab)}"><img src="{im}" data-full="{full(im)}" alt="{e(lab)}" width="640" height="360" loading="lazy" decoding="async"></button>{cap}</figure>'
 # where each fix stands now: letter -> the fields of its card that have changed since it was first shown (state, note, figs, acts, log). Updated every time the user answers.
-CUTNOW = {
- # 21 Dec, 4:11 to 4:13 PM EST. The user on B: "I don't think we need it ... so let's leave this shot out" (card B is gone). On C: "i agree the mom not smiling isn't great. although remember
- # i like just the barest hint of a smile, a 'serious smile'" (card C is gone: both drafts' finishing windows had closed, and D carries its fix). On D: the button, $1.23: the draft ran.
- 'd': dict(state='check',
-           note='The draft is here. The opening works: he walks alone for two seconds, then his mother\u2019s legs come in from the left and his father\u2019s from the right. No cut, everyone walks, '
-                'and the end matches the film. Two things I would fix. Her smile (9 to 11 s) is a clear, warm one, more than a hint. And his father has the plain tunic now, '
-                'but short sleeves and lighter, wavier hair than in the rest of the film. A new draft is a new take, so other small things may shift. This draft can be finished until 5:20 PM EST.',
-           figs=[('The draft, 25 seconds (low resolution)', (CL+'/shot05_r9_draftJOIN.mp4', 3.4)), ('Her smile in the draft: more than a hint', R9+'/join_smile.jpg'),
-                 ('His father: the draft beside the film', R9+'/join_father.jpg'), ('0:51. Shot 4: its last frame, just before this take', R9+'/cut_out_04.jpg')],
-           acts=[('New draft: fainter smile, father in long sleeves, $1.23', 'Yes, run a new 25-second draft of the mother take (shot 5): the same opening, with his mother\u2019s smile only the barest hint, and his father in long sleeves with darker hair as in the rest of the film, on Kling 4.5 Preview, $1.23.'),
-                 ('Finish this draft as it is, $4.93', 'Yes, the 25-second draft of the mother take (shot 5) is right as it is. Finish it at full quality, $4.93.')],
-           log=[('you', 'Run the 25-second draft, $1.23. And: the mother not smiling isn\u2019t great; just the barest hint of a smile, a serious smile.'), ('claude', 'Done: the draft is on this card.')]),
-}
+CUTNOW = {}
 _F = ('k', 'title', 'tc', 'state', 'note', 'figs', 'acts', 'log')
 CUTFIX = [tuple({**dict(zip(_F, c)), **CUTNOW.get(c[0], {})}[f] for f in _F) for c in CUTFIX]
 cutcards = []
