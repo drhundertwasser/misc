@@ -26,6 +26,8 @@ W['J']=dict(title='J: she comes to him in the march; the camera rises',secs=(3,4
 # shots really work together, I don't feel like you're trying that hard to make a good continuity cut from the previous shot (boy walking with stars above) to the shot where the mother enters").
 # The first moment is the reverse angle of the last frame of the shot before: the same stars, torch, smoke and tunic, and the boy's look up to his right is answered by his father's back there.
 W['K']=dict(title='K: the reverse of the shot before; she comes to him; the camera rises',secs=(3,4,3,5),beats=[('m5k_1x','He looks up at his father; she looks back and comes over'),('m5k_2z','She draws him to her side; he looks up at her'),('m5k_3x','His father looks back: he and she share a look'),('m5k_4b','The camera rises: the great march opens out')])
+# L: K reframed (the user: "the boy and the family should be perfectly centered, not off to the right side, and I think the camera should be closer to their backs so they fill the frame more. The low angle is nice.")
+W['L']=dict(title='L: K with the family centred and the camera closer',secs=(3,4,3,5),beats=[('m5l_1d','He looks up at his father; she looks back and comes over'),('m5l_2x','She draws him to her side; he looks up at her'),('m5l_3b','His father looks back: he and she share a look'),('m5l_4','The camera rises: the great march opens out')])
 BEFORE='Shot before ends: he walks with his torch'; AFTER='Shot after starts: on his father\u2019s shoulders'
 
 def frames(ss,t,w=1280,h=720):

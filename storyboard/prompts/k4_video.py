@@ -341,6 +341,12 @@ MWALKK=("0 to 15 seconds, one continuous shot with no cut. Deep night under a bl
         "10 TO 15 SECONDS: THE CAMERA RISES straight up, smoothly and steadily, like a drone lifting off: it climbs from behind the boy's knees to high above everyone's heads and tilts down a little, while the three of them walk on below and grow smaller at the bottom of the frame. "
         "As it rises the view ahead opens out: the walkers and torches we saw low in the distance become hundreds of villagers and hundreds of torches, a long, dense procession walking away across the dark plain to the black horizon under the stars. The shot ends high above the march, exactly as @image_2. "
         "THROUGHOUT: the boy holds one torch only, in his left hand, in the air, and it never touches the ground. The flames and the smoke always stream the same way. Nobody talks and nobody smiles: every mouth is closed. The sleeping child does not wake.")
+# storyboard L = K with the family centred and the camera closer (the user: "the boy and the family should be perfectly centered, not off to the right side, and I think the camera should be closer to their backs so they fill the frame more. The low angle is nice.")
+MWALKL=(MWALKK.replace("close behind him and looking up","CLOSE behind his back and looking up, so he and his parents fill the frame")
+        .replace("walks away from us right of centre","walks away from us IN THE EXACT CENTRE OF THE FRAME")
+        .replace("A few steps ahead at the left walks his mother","Two steps ahead on his LEFT, filling the left third of the frame, walks his mother")
+        .replace("THROUGHOUT: ","THROUGHOUT: the boy stays in the exact centre of the frame from the first frame to the last, his mother on his left and his father on his right, and until the camera rises the three of them fill the frame. "))
+assert MWALKL.count("EXACT CENTRE OF THE FRAME")==1 and "CLOSE behind his back" in MWALKL and "Two steps ahead on his LEFT" in MWALKL and "stays in the exact centre" in MWALKL
 MWALKE=("0 to 10 seconds, one continuous shot, exactly the people and the framing of @image_1: at night we follow close behind a mother and her ten-year-old son as they walk away from us across dark grass, side by side, seen from the knees up. "
         "At the start she walks close beside him without touching him. Her small blond daughter sleeps on her back in a hide sling, her face toward us. Far ahead the procession walks toward the black horizon with small torches. "
         "0 TO 2.5 SECONDS: they walk side by side with the others, she close at his side, both facing the way ahead. "
@@ -469,6 +475,7 @@ J={
 'motherR9b':dict(out='shot05_r9_draftB',dur=10,draft=True,start=B+'/stills/r9/m5b2.jpg',p=MKNEEL,style=STYLENIGHT),
 'motherR9d':dict(out='shot05_r9_draftD',dur=10,draft=True,start=B+'/stills/r9/m5d.jpg',p=MHOLD,style=STYLENIGHT),
 # round 9: four walking moments for the mother, cheap drafts (10 seconds, 480p, $0.49 each)
+'motherR9l':dict(out='shot05_r9_draftL',dur=15,draft=True,start=B+'/stills/r9/m5l_1d.jpg',end=B+'/stills/r9/m5l_4.jpg',p=MWALKL+PINS,style=STYLENIGHT),      # storyboard L (not run: needs the user's yes)
 'motherR9k':dict(out='shot05_r9_draftK',dur=15,draft=True,start=B+'/stills/r9/m5k_1x.jpg',end=B+'/stills/r9/m5k_4b.jpg',p=MWALKK+PINS,style=STYLENIGHT),      # storyboard K (not run: needs the user's yes)
 'motherR9j':dict(out='shot05_r9_draftJ',dur=15,draft=True,start=B+'/stills/r9/m5j_1m.jpg',end=B+'/stills/r9/m5j_4b.jpg',p=MWALKJ+PINS,style=STYLENIGHT),      # storyboard J; m5j_1m: its first moment with the film's own mother
 'sunriseR9t':dict(out='shot13_r9_test5',edit=B+'/clips/kling_l/shot13_glow09_first5.mp4',res='720p',start=B+'/stills/r9/s13_moon_f000.jpg',end=B+'/stills/r9/s13_moon_f119.jpg',p=MOON13,style=''),   # the 5-second test, about $1

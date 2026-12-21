@@ -20,9 +20,9 @@ SHOTS = [
  (2, '0:15',  18, 'Out the door',               'done', '', []),
  (3, '0:26',  30, 'The village sets off',       'done', '', []),
  (4, '0:39',  43, 'The boy walks',              'done', '', []),
- (5, '0:51',  54, 'His mother and sister',      'ok', 'Storyboard K, rebuilt from the cut. The new shot opens as the reverse of the last frame before it: the same very low camera (as low as the shot in the film starts, a little wider), the same stars, smoke and torch in his left hand. The shot before ends with him looking up to his right; now we see who is there: his father. His mother, a few steps ahead, looks back and drops back to him. The march is already there, low in the distance, from the first frame, so the rise shows its size instead of inventing it. The end picture is the view the next shot starts on. 15 seconds: 5 longer than the shot now.',
-     [('Storyboard K', R9+'/storyboard5_K.jpg'), ('Storyboard K in time, 15 seconds', CL+'/storyboard5_K.mp4'), ('The cut: the shot before, then the new shot', R9+'/storyboard5_K_cut.jpg'),
-      ('1: he looks up at his father; she looks back', R9+'/m5k_1x.jpg'), ('2: she draws him to her side', R9+'/m5k_2z.jpg'), ('3: his father looks back; they share a look', R9+'/m5k_3x.jpg'), ('4: the camera has risen', R9+'/m5k_4b.jpg')]),
+ (5, '0:51',  54, 'His mother and sister',      'ok', 'Storyboard L: K with the boy exactly in the centre, his mother on his left and his father on his right, and the camera closer to their backs so the three of them fill the frame. The low angle is the same. The cut from the shot before works as in K: the reverse of its last frame, same stars, smoke and torch hand. Closer in, less of the march shows behind them in the middle of the shot; it is there in the first frame and opens out in the rise. 15 seconds: 5 longer than the shot now.',
+     [('Storyboard L', R9+'/storyboard5_L.jpg'), ('Storyboard L in time, 15 seconds', CL+'/storyboard5_L.mp4'), ('The cut: the shot before, then the new shot', R9+'/storyboard5_L_cut.jpg'),
+      ('1: he looks up at his father; she looks back', R9+'/m5l_1d.jpg'), ('2: she draws him to her side', R9+'/m5l_2x.jpg'), ('3: his father looks back; they share a look', R9+'/m5l_3b.jpg'), ('4: the camera has risen', R9+'/m5l_4.jpg')]),
  (6, '1:01',  65, 'On his father\u2019s shoulders', 'done', 'Quiet walking sound is in.', []),
  (7, '1:14',  78, 'He senses it',               'done', '', []),
  (8, '1:25',  89, 'Black shapes',               'done', 'Wind in hair fixed.', []),
@@ -30,22 +30,23 @@ SHOTS = [
  (10,'1:56', 120, 'Cold stone',                 'done', '', []),
  (11,'2:06', 131, 'Father points',              'done', 'Dawn light at half brightness is in.', []),
  (12,'2:19', 153.5, 'Light in his eyes',        'done', 'New version is in (20 Dec): the band of sun spreads across his whole face, and the same spread grows on the people behind him.', []),
- (13,'2:34', 155, 'Sunrise',                    'working', 'You said yes to the whole shot at full quality. It is rendering now: one pass of all 15 seconds on Kling 4.0 Video Editing. I will check it frame by frame and put it here, beside the film, before anything goes into the cut.',
-     [('The 5-second test, beside the film', CL+'/shot13_r9_test5_sbs.mp4')]),
+ (13,'2:34', 155, 'Sunrise',                    'check', 'The full-quality render is here, beside the film. What I see in its frames: it reads as real footage. The people have shape now: the standing man\u2019s tunic, the hair on the heads in front, and the grass shows the long shadows of the stones as the glow grows. The framing, the sun and the dawn glow held. Two things changed that you did not ask for: the people in front are sharp where the film has them soft and out of focus, and the middle lintel came out paler and smoother than its neighbours. The lintel I can fix by putting the film\u2019s own lintel back over it (plain compositing, no new light); I am making that now.',
+     [('Side by side: the film (left), the new render (right)', CL+'/shot13_r9_moon_sbs.mp4'), ('The new render on its own', CL+'/shot13_r9_moon.mp4')]),
  (14,'2:49', 173, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
- (15,'3:01', 187, 'Hands raised',              'working', 'You said yes to the fixed draft. It runs as soon as the sunrise render finishes (one render at a time). It ends on the new last frame, every arm at full stretch, and the wording makes the rise one movement that never turns back. I will check the arms frame by frame from 7 seconds to the end before showing it.',
-     [('New last frame: every arm at full stretch', R9+'/t15n3_high.jpg'), ('First frame: arms down', R9+'/t15n3_start.jpg'), ('Draft D, where the arms sank', CL+'/shot15_r9_draftD.mp4')]),
+ (15,'3:01', 187, 'Hands raised',              'check', 'The fixed draft is here. I went through it frame by frame: the arms start to rise at about 5 seconds, reach the top at about 10, and stay at full stretch to the last frame. They do not sink. This is a low-resolution draft; it can be finished at full quality until about 11:05 PM EST, when the draft expires.',
+     [('The fixed draft', CL+'/shot15_r9_draftD2.mp4'), ('Draft D, where the arms sank', CL+'/shot15_r9_draftD.mp4')]),
  (16,'3:16', 200, 'His father',                 'done', 'New take is in (20 Dec): draft 4\u2019s movement and smile on the film\u2019s side-lit picture, steadied, the light growing.', []),
  (17,'3:26', 211, 'End card',                   'done', 'Credits updated (20 Dec): Kling 3.0, 4.0 & 4.5 Preview.', []),
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 # The latest cut of the film always plays from the top of the board (the user: "if you could always provide a link to the latest version of the film"): republish after every rebuild of the film.
 NEEDS = [
- (5,  'ok', 'His mother: storyboard K is here, built from the cut. Run a 15-second draft ($0.74)?'),
+ (5,  'ok', 'His mother: storyboard L is here, centred and closer. Run a 15-second draft ($0.74)?'),
+ (13, 'check', 'Sunrise: the full-quality render is here, beside the film. Does it feel right?'),
+ (15, 'check', 'Hands raised: the fixed draft is here, the arms stay up. Finish it at full quality ($2.96)?'),
 ]
 COMING = [
- (13, 'Sunrise: the whole shot at full quality is rendering.'),
- (15, 'Hands raised: the fixed draft, next in line after the sunrise render.'),
+ (13, 'Sunrise: the same render with the film\u2019s own middle lintel put back.'),
 ]
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
@@ -53,17 +54,20 @@ LATER = []
 RECENT = ['Shot 12, light in his eyes: the version with the band on the boy and on the people behind him is in the film.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
- 5:  [('you', 'The camera should be lower at the start, similar to the way the shot in the film starts, but slightly wider. And work hard to make these shots really work together: a good continuity cut from the shot before (the boy walking with stars above) to the shot where the mother enters.'), ('claude', 'Storyboard K is here: the new shot is the reverse of the last frame of the shot before.')],
+ 5:  [('you', 'The boy and the family should be perfectly centred, not off to the right side, and the camera closer to their backs so they fill the frame more. The low angle is nice.'), ('claude', 'Storyboard L is here: centred and closer, same low angle.')],
  12: [('you', 'Put the version with the band spreading on the boy and on the people behind him in the film.'), ('claude', 'Done. It is in the film.')],
- 13: [('you', 'Yes, run one pass of the whole sunrise shot at full quality, $4.23 to $4.71. The test doesn\u2019t look great, but maybe because it\u2019s low res, so let\u2019s look at the full res and see how it feels.'), ('claude', 'Running now at full resolution. The result comes here first, not into the film.')],
- 15: [('you', 'Yes, run the fixed draft, $0.74.'), ('claude', 'It runs right after the sunrise render. The draft comes here first.')],
+ 13: [('you', 'Yes, run the whole sunrise shot at full quality. The test doesn\u2019t look great, but maybe because it\u2019s low res, so let\u2019s look at the full res and see how it feels.'), ('claude', 'The full-quality render is here, beside the film.')],
+ 15: [('you', 'Yes, run the fixed draft, $0.74.'), ('claude', 'The draft is here. The arms rise once and stay up to the end.')],
 }
-POSTER = {5: 4.5, 13: 2.5, 15: 8.0}   # shot -> seconds into its clip for the still shown before it plays
+POSTER = {5: 4.5, 13: 7.5, 15: 12.0}   # shot -> seconds into its clip for the still shown before it plays
 FILMCLIP = {5: (51.0, 10.0), 13: (154.0, 15.0), 15: (181.0, 15.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
 AFTER = {}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
- 5:  [('Run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the mother shot (shot 5) following storyboard K (the reverse of the shot before, she comes to him, the camera rises), on Kling 4.5 Preview, $0.74.'), ('Keep the film as it is', 'Shot 5, his mother: keep the shot as it is in the film.')],
+ 5:  [('Run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the mother shot (shot 5) following storyboard L (the family centred and closer, she comes to him, the camera rises), on Kling 4.5 Preview, $0.74.'), ('Keep the film as it is', 'Shot 5, his mother: keep the shot as it is in the film.')],
+ 13: [('It feels right: put it in the film with the lintel fixed', 'Shot 13, sunrise: the full-quality render feels right. Put it in the film with the film\u2019s own middle lintel put back.'), ('Leave the film as it is', 'Shot 13, sunrise: keep the shot as it is in the film, without the new render.')],
+ 15: [('Draft is right: finish it, $2.96', 'Yes, the fixed hands-raised draft (shot 15) is right. Finish it at full quality, $2.96.'), ('Keep the film as it is', 'Shot 15, hands raised: keep the shot as it is in the film.')],
+#5:  [('Run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the mother shot (shot 5) following storyboard K (the reverse of the shot before, she comes to him, the camera rises), on Kling 4.5 Preview, $0.74.'), ('Keep the film as it is', 'Shot 5, his mother: keep the shot as it is in the film.')],
 # 5:  [('Run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the mother shot (shot 5) following storyboard J (she comes to him in the march, the camera rises), on Kling 4.5 Preview, $0.74.'), ('Storyboard it with the lift', 'Shot 5: storyboard J again with his father lifting him onto his shoulders as the camera rises.'), ('Keep the film as it is', 'Shot 5, his mother: keep the shot as it is in the film.')],
 # 15: [('Run the fixed draft, $0.74', 'Yes, run a new 15-second draft of the hands-raised shot (shot 15) with the arms rising once to full stretch and staying there, on Kling 4.5 Preview, $0.74.'), ('Keep the film as it is', 'Shot 15, hands raised: keep the shot as it is in the film.')],
 # 5:  [('E is right: finish it, $1.97', 'Yes, the mother draft E (shot 5) is right. Finish it at full quality, $1.97.'), ('E again: a new draft, $0.49', 'Yes, run a new 10-second draft of the mother shot (shot 5) following storyboard E, on Kling 4.5 Preview, $0.49.'), ('F: run a draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) following storyboard F (she kisses his hair in mid-stride), on Kling 4.5 Preview, $0.49.'), ('G: run a draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) following storyboard G (walking toward us, her fear shows over his head and she puts it away), on Kling 4.5 Preview, $0.49.'), ('H: run a draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) following storyboard H (wide, she takes his hand and they come nearer), on Kling 4.5 Preview, $0.49.')],   # E was clicked on 20 Dec (its draft is running); the 'all four' button went with it
