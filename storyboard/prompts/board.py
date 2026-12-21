@@ -20,29 +20,29 @@ SHOTS = [
  (2, '0:15',  18, 'Out the door',               'done', '', []),
  (3, '0:26',  30, 'The village sets off',       'done', '', []),
  (4, '0:39',  43, 'The boy walks',              'done', '', []),
- (5, '0:51',  54, 'His mother and sister',      'check', 'The draft of storyboard N. From its frames: his walking feet until 2 seconds; the tilt up his back until 4; his mother comes in from the left at about 4.5 and puts her arm round him by 5.5; she looks down and he looks up at 6 to 7; his father looks back and they share the look at 7 to 9; both look ahead at 9.5 to 10.5; then the camera rises over the march to the end. No cut. One flaw I see: the torch flame is hidden behind her from about 5.5 to 7 seconds, then shows again. I cannot watch it play, so the walking and the feel are yours to judge. It can be finished at full quality until about 11:40 PM EST. In the film the shot would be 15 seconds instead of 10.',
-     [('The draft: opens on his feet, tilts up, she joins them, the look, the rise', CL+'/shot05_r9_draftN.mp4'), ('The draft between the shots before and after it (no sound)', CL+'/shot05_r9_draftN_context.mp4'), ('Storyboard N', R9+'/storyboard5_N.jpg')]),
+ (5, '0:51',  54, 'His mother and sister',      'ok', 'Her feet are in the opening now: hers at his left, his in the centre, his father\u2019s at the right. The camera tilts up from them to her. The rest is storyboard N, unchanged. It needs a new draft ($0.74). The earlier draft below has no mother\u2019s feet; it can be finished as it is only until about 11:40 PM EST.',
+     [('New first frame: three pairs of walking feet', R9+'/m5o_2a.jpg'), ('Storyboard O', R9+'/storyboard5_O.jpg'), ('Storyboard O, timed (stills, not a render)', CL+'/storyboard5_O.mp4'), ('Earlier draft, for reference: only his and his father\u2019s feet at the start', CL+'/shot05_r9_draftN.mp4')]),
  (6, '1:01',  65, 'On his father\u2019s shoulders', 'done', 'Quiet walking sound is in.', []),
  (7, '1:14',  78, 'He senses it',               'done', '', []),
  (8, '1:25',  89, 'Black shapes',               'done', 'Wind in hair fixed.', []),
  (9, '1:36',  98, 'The torches go out',         'done', 'New torch dunk is in.', []),
  (10,'1:56', 120, 'Cold stone',                 'done', '', []),
  (11,'2:06', 131, 'Father points',              'done', 'Dawn light at half brightness is in.', []),
- (12,'2:19', 153.5, 'Light in his eyes',        'ok', 'For a real render in place of my code-made band. Start picture: no warm light on anyone, the whole face in cool shade. End picture: a real band of sun across his eyes, temple to temple, in the shape of the film\u2019s. The wording: at about 4 seconds a hair-thin line of sun touches the bridge of his nose, then widens steadily into the band by 12 seconds and holds; never light over light, nothing fades in; the same on the people behind him. It would be a new take of the boy, made from these pictures.',
-     [('Start: before the sun, no warm light', R9+'/l12_start_a.jpg'), ('End: the band of sun across his eyes', R9+'/l12_end_a.jpg')]),
+ (12,'2:19', 153.5, 'Light in his eyes',        'check', 'The draft is here. Up to 4 s his face is in cool shade, with no warm light. At about 4 s a thin line of sun appears across the bridge of his nose and widens steadily into the band by 13 s. Nothing fades in over other light, and he holds his look. One thing to judge: the people behind get bright bands across their eyes too, and on their blurred faces they glow a little. If that bothers you, send a note and I will soften them in the end picture (a new draft, $0.74). The draft can be finished until about 11:55 PM EST. I cannot watch it play.',
+     [('The draft: the sun arrives as a thin line and widens', CL+'/shot12_r9_draftA.mp4')]),
  (13,'2:34', 155, 'Sunrise',                    'done', 'Stays as it is in the film (your choice, 20 Dec). The new render is not used.', []),
  (14,'2:49', 173, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
- (15,'3:01', 187, 'Hands raised',              'ok', 'A new last frame with faint shafts of shadow and light in the haze, cast by the raised arms and heads. I kept it subtle, at half the strength of the first try. The wording: the shafts appear only as the arms rise above the shoulders, fan out from the sun, and stay faint. It needs a new draft; a finished copy of the draft below would not have the shafts. That draft (arms out from the sides, held in a wide V) can still be finished as it is until about 11:35 PM EST.',
-     [('New last frame: faint shadows of the arms in the sunlit haze', R9+'/t15n3_vol.jpg'), ('The same frame without them', R9+'/t15n3_v2.jpg'), ('The draft you have: arms out from the sides into a wide V', CL+'/shot15_r9_draftD3.mp4')]),
+ (15,'3:01', 187, 'Hands raised',              'check', 'The draft with shadows is here. The arms are right: down until 3.5 s, out from the sides, level at about 7 s, a wide V by 11 s, held to the end. The shafts begin at about 8 s, as the arms pass the shoulders, and are clear by 12 s. They came out stronger than \u201cvery subtle\u201d: soft rays fanning out from the sun. The sun\u2019s glare also grows into a tall bright patch between the far stones. Either draft can be finished: without shadows until about 11:35 PM EST, with shadows until about 11:55 PM EST. I cannot watch them play.',
+     [('New draft: shadows of the arms in the sunlit haze', CL+'/shot15_r9_draftD4.mp4'), ('Earlier draft: without them', CL+'/shot15_r9_draftD3.mp4'), ('Both at 13 s: without (left), with (right)', R9+'/h15_D3_D4_13s.jpg')]),
  (16,'3:16', 200, 'His father',                 'done', 'New take is in (20 Dec): draft 4\u2019s movement and smile on the film\u2019s side-lit picture, steadied, the light growing.', []),
  (17,'3:26', 211, 'End card',                   'done', 'Credits updated (20 Dec): Kling 3.0, 4.0 & 4.5 Preview.', []),
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 # The latest cut of the film always plays from the top of the board (the user: "if you could always provide a link to the latest version of the film"): republish after every rebuild of the film.
 NEEDS = [
- (5, 'check', 'His mother: the draft of storyboard N is here. Is it right?'),
- (12, 'ok', 'Light in his eyes: start and end pictures for a real render. Run a draft ($0.74)?'),
- (15, 'ok', 'Hands raised: a last frame with faint shadows in the haze. Run a draft ($0.74), or finish the one you have ($2.96)?'),
+ (5, 'ok', 'His mother: her feet are in the opening now. Run a new draft ($0.74)?'),
+ (12, 'check', 'Light in his eyes: the draft is here. Is it right?'),
+ (15, 'check', 'Hands raised: the draft with shadows is here. Finish it, or the one without ($2.96 each)?'),
 ]
 COMING = []
 # agreed, but to be done last, when nothing else will change (one line each)
@@ -51,19 +51,21 @@ LATER = []
 RECENT = ['Shot 13, sunrise: stays as it is in the film; the new render is not used.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
- 5:  [('you', 'Yes, run a 15-second draft following storyboard N (opening on his walking feet, tilting up to his mother joining them), $0.74.'), ('claude', 'The draft is here. It follows the storyboard closely.')],
- 12: [('you', 'The close-up of the boy, where the band of sunlight appears on his eyes, really looks fake: like he already has light on the eye at the right of the frame, then new light appears on top of it, and the way it expands looks fake. I like the shape of the light. What do you think?'), ('claude', 'I agree, and it is my code-made band. Start and end pictures for a real render are here.')],
+ 5:  [('you', 'The mother\u2019s feet obviously need to be present in the first shot of the feet on the ground.'), ('claude', 'Done: her feet are in the first frame, at his left. A new draft is ready to run.')],
+ 12: [('you', 'Yes, run a 15-second draft from the new start and end pictures (no warm light at first, then a thin line of sun widening into the band), $0.74.'), ('claude', 'The draft is here: the line of sun appears at about 4 s and widens into the band.')],
  13: [('you', 'Keep the shot as it is in the film, without the new render.'), ('claude', 'Done. Nothing changes in the film.')],
- 15: [('you', 'Could the arms cast shadows in the air in the sunlight, just a little, very subtle, to make the sunlight even more present in the scene?'), ('claude', 'Yes. A last frame with faint shadow shafts is here, ready for a new draft.')],
+ 15: [('you', 'Yes, run a new draft with faint shadows of the raised arms in the sunlit haze, $0.74.'), ('claude', 'The draft is here. The shafts came out stronger than very subtle.')],
 }
 POSTER = {5: 8.0, 12: 9.0, 15: 12.0}   # shot -> seconds into its clip for the still shown before it plays
 FILMCLIP = {5: (51.0, 10.0), 12: (139.0, 15.0), 15: (181.0, 15.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
 AFTER = {}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
- 5:  [('Draft is right: finish it, $2.96', 'Yes, the mother draft N (shot 5), opening on his walking feet, is right. Finish it at full quality, $2.96.'), ('Keep the film as it is', 'Shot 5, his mother: keep the shot as it is in the film.')],
- 12: [('Run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the light-in-his-eyes shot (shot 12) from the new start and end pictures (no warm light at first, then a thin line of sun widening into the band), on Kling 4.5 Preview, $0.74.'), ('Keep the film as it is', 'Shot 12, light in his eyes: keep the shot as it is in the film.')],
- 15: [('Run a draft with the shadows, $0.74', 'Yes, run a new 15-second draft of the hands-raised shot (shot 15) with faint shadows of the raised arms in the sunlit haze, on Kling 4.5 Preview, $0.74.'), ('Finish the draft as it is, $2.96', 'Yes, the hands-raised draft (shot 15) with the arms rising out from the sides is right. Finish it at full quality, $2.96.'), ('Keep the film as it is', 'Shot 15, hands raised: keep the shot as it is in the film.')],
+#5:  [('Draft is right: finish it, $2.96', 'Yes, the mother draft N (shot 5), opening on his walking feet, is right. Finish it at full quality, $2.96.'), ('Keep the film as it is', 'Shot 5, his mother: keep the shot as it is in the film.')],
+#12: [('Run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the light-in-his-eyes shot (shot 12) from the new start and end pictures (no warm light at first, then a thin line of sun widening into the band), on Kling 4.5 Preview, $0.74.'), ('Keep the film as it is', 'Shot 12, light in his eyes: keep the shot as it is in the film.')],
+ 5:  [('Run a new 15-second draft, $0.74', 'Yes, run a new 15-second draft of the mother shot (shot 5) following storyboard O (opening on three pairs of walking feet, his mother\u2019s too, tilting up to her), on Kling 4.5 Preview, $0.74.'), ('Keep the film as it is', 'Shot 5, his mother: keep the shot as it is in the film.')],
+ 12: [('Draft is right: finish it, $2.96', 'Yes, the light-in-his-eyes draft (shot 12), with the sun arriving as a thin line and widening into the band, is right. Finish it at full quality, $2.96.'), ('Keep the film as it is', 'Shot 12, light in his eyes: keep the shot as it is in the film.')],
+ 15: [('Finish the draft with shadows, $2.96', 'Yes, the hands-raised draft (shot 15) with the shadows of the arms in the haze is right. Finish it at full quality, $2.96.'), ('Finish the draft without shadows, $2.96', 'Yes, the hands-raised draft (shot 15) with the arms rising out from the sides is right. Finish it at full quality, $2.96.'), ('Keep the film as it is', 'Shot 15, hands raised: keep the shot as it is in the film.')],
 #5:  [('Run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the mother shot (shot 5) following storyboard N (opening on his walking feet, tilting up to his mother joining them), on Kling 4.5 Preview, $0.74.'), ('Keep the film as it is', 'Shot 5, his mother: keep the shot as it is in the film.')],
 #13: [('Leave the film as it is', 'Shot 13, sunrise: keep the shot as it is in the film, without the new render.'), ('Use the new render anyway', 'Shot 13, sunrise: put the new full-quality render in the film.')],
 #5:  [('Run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the mother shot (shot 5) following storyboard M (tighter, they look ahead, the camera rises), on Kling 4.5 Preview, $0.74.'), ('Keep the film as it is', 'Shot 5, his mother: keep the shot as it is in the film.')],

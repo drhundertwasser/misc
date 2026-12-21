@@ -414,6 +414,15 @@ MWALKN=(MWALKM[:_m0]+
         "The three of them fill the frame from the left edge to the right edge: her shoulder at the left edge, his father's shoulder at the right edge, no empty sky or empty space beside them. The camera stays that close until it rises. "
         +MWALKM[_m1:].replace("3 TO 6 SECONDS:","4 TO 7 SECONDS:").replace("6 TO 9 SECONDS:","7 TO 10 SECONDS:").replace("9 TO 11 SECONDS:","10 TO 12 SECONDS:").replace("11 TO 15 SECONDS:","12 TO 15 SECONDS:"))
 assert MWALKN.count("SECONDS:")==6 and "12 TO 15 SECONDS: as if to see" in MWALKN and "TILTS UP" in MWALKN and "0 TO 3 SECONDS" not in MWALKN
+# storyboard O = N with the mother's feet in the opening frame too (the user: "The mother's feet obviously need to be present in the first shot of the feet on the ground.").
+_n0="at the right, one step ahead, his father's bigger boots walk too. The camera follows them at walking pace. "
+_n1="and, the surprise of the tilt, HIS MOTHER on his LEFT, her small blond daughter asleep in a hide sling on her back. She has dropped back from a step ahead and is coming to his side, looking back over her shoulder at him. She is not touching him yet. "
+assert _n0 in MWALKN and _n1 in MWALKN
+MWALKO=(MWALKN.replace(_n0,"at the right, one step ahead, his father's bigger boots walk too; and at the left, close beside him and half a step ahead, HIS MOTHER'S FEET walk in step with his: hide boots bound with thongs, dark leggings, "
+                           "the ragged fur-edged hem of her long tan hide coat swinging at her knees. Three pairs of feet, hers, his and his father's, walk on side by side; hers drift a little closer to his. The camera follows them at walking pace. ")
+               .replace(_n1,"and close on his LEFT, half a step ahead, the woman whose feet we have been watching: HIS MOTHER, in her long tan hide coat, her small blond daughter asleep in a hide sling on her back. "
+                            "She is looking back over her shoulder at him and letting him come level with her. She is not touching him yet. "))
+assert "HIS MOTHER'S FEET" in MWALKO and "whose feet we have been watching" in MWALKO and MWALKO.count("SECONDS:")==6
 MWALKE=("0 to 10 seconds, one continuous shot, exactly the people and the framing of @image_1: at night we follow close behind a mother and her ten-year-old son as they walk away from us across dark grass, side by side, seen from the knees up. "
         "At the start she walks close beside him without touching him. Her small blond daughter sleeps on her back in a hide sling, her face toward us. Far ahead the procession walks toward the black horizon with small torches. "
         "0 TO 2.5 SECONDS: they walk side by side with the others, she close at his side, both facing the way ahead. "
@@ -545,6 +554,7 @@ J={
 'motherR9b':dict(out='shot05_r9_draftB',dur=10,draft=True,start=B+'/stills/r9/m5b2.jpg',p=MKNEEL,style=STYLENIGHT),
 'motherR9d':dict(out='shot05_r9_draftD',dur=10,draft=True,start=B+'/stills/r9/m5d.jpg',p=MHOLD,style=STYLENIGHT),
 # round 9: four walking moments for the mother, cheap drafts (10 seconds, 480p, $0.49 each)
+'motherR9o':dict(out='shot05_r9_draftO',dur=15,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5l_4.jpg',p=MWALKO+PINS,style=STYLENIGHT),      # storyboard O: N with the mother's feet in the first frame (not run: needs the user's yes)
 'motherR9n':dict(out='shot05_r9_draftN',dur=15,draft=True,start=B+'/stills/r9/m5n_1c.jpg',end=B+'/stills/r9/m5l_4.jpg',p=MWALKN+PINS,style=STYLENIGHT),      # storyboard N: opens on his feet, tilts up (not run: needs the user's yes)
 'motherR9m':dict(out='shot05_r9_draftM',dur=15,draft=True,start=B+'/stills/r9/m5l_1d.jpg',end=B+'/stills/r9/m5l_4.jpg',p=MWALKM+PINS,style=STYLENIGHT),      # storyboard M (not run: needs the user's yes)
 'motherR9l':dict(out='shot05_r9_draftL',dur=15,draft=True,start=B+'/stills/r9/m5l_1d.jpg',end=B+'/stills/r9/m5l_4.jpg',p=MWALKL+PINS,style=STYLENIGHT),      # storyboard L (not run: needs the user's yes)
