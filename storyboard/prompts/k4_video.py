@@ -650,6 +650,13 @@ MWALKZ=(MWALKU.replace(_z0,_z0+" THE BOY AND HIS PARENTS WALK IN THE THICK OF TH
  .replace(_z5,"with dark empty grassland only at the far left and the far right, beside the procession. From 14 to 16 seconds the camera HOLDS this very wide view: it does not rise any more and it does NOT zoom yet.")
  .replace(_z6,"16 TO 23 SECONDS: THE ZOOM IN. The zoom begins at 16 seconds, not before, out of the held wide view, and from its first moment to the last frame it runs at ONE EVEN SPEED for all seven seconds. Holding its height,"))
 assert "TIED BACK" in MWALKZ and "HIS FATHER STAYS CLOSE" in MWALKZ and MWALKZ.count("SECONDS:")==8 and "IN THE THICK OF THIS CROWD" in MWALKZ and "ONE EVEN SPEED" in MWALKZ
+# MWALKZ2 (21 Dec): MWALKZ again, prepared for a retry (runs only on the user's yes): in draft Z the gap was closed, but his mother smiled at the boy (7 to 10 s) and the zoom
+# began about a second later than the film's (6 s before the end instead of 7).
+_z7="She does not smile."
+_z8="The zoom begins at 16 seconds, not before,"
+assert MWALKZ.count(_z7)==1 and MWALKZ.count(_z8)==1
+MWALKZ2=(MWALKZ.replace(_z7,"SHE DOES NOT SMILE, not even faintly: her mouth stays closed and level, its corners never lift, her cheeks never rise; the warmth is only in her eyes and in her arm round him. When she looks up at his father her face is just as grave.")
+ .replace(_z8,"The zoom begins at 16 seconds exactly, not before and not later, and it is already at its full speed by 17 seconds;"))
 # MWALKY (21 Dec): the same take as MWALKU, but ONE take of 32 seconds, with no join: the zoom carries on at the film's speed and pans left to end on the farthest torch (stills/r9/m5w_far_a.jpg).
 # From the very wide view to that picture is about 5.3 times closer in 16 seconds = 10.4 % a second, the film's speed (10.2). Prepared for the board's second button; not run.
 _y0="16 TO 23 SECONDS: THE ZOOM IN."; _y1=" UNTIL THE CAMERA RISES the boy stays"
@@ -775,6 +782,7 @@ J={
 'motherR9q4':dict(out='shot05_r9_draftQ4',dur=15,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5p_4b.jpg',p=MWALKQ['4']+PINS,style=STYLENIGHT),      # up, then pushing in on the far torches
 'motherR9r':dict(out='shot05_r9_draftR',dur=15,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5p_3a.jpg',p=MWALKR+PINS,style=STYLENIGHT),      # version 2's rise, the family's looks pinned (not run: needs the user's yes)
 'motherR9t':dict(out='shot05_r9_draftT',dur=15,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5p_4b.jpg',p=MWALKT+PINS,style=STYLENIGHT),      # draft 4 again: father close, everybody walking to the last frame, looks pinned (not run: needs the user's yes)
+'motherR9z2':dict(out='shot05_r9_draftZ2',dur=23,draft=True,start=B+'/stills/r9/m5z_c.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKZ2+PINS,style=STYLENIGHT),      # draft Z again without the mother's smile, the zoom a second earlier (prepared 21 Dec; runs only on the user's yes)
 'motherR9z':dict(out='shot05_r9_draftZ',dur=23,draft=True,start=B+'/stills/r9/m5z_c.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKZ+PINS,style=STYLENIGHT),      # the 23-second take again with the family in the thick of the crowd and the zoom held until 16 s (prepared 21 Dec; runs only on the user's yes)
 'motherR9u':dict(out='shot05_r9_draftU',dur=23,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKU+PINS,style=STYLENIGHT),      # one 23-second take replacing the mother shot and the march shot; ends on the film's own last frame of the zoom (not run: needs the user's yes)
 'motherR9s':dict(out='shot05_r9_draftS',dur=20,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5p_5c.jpg',p=MWALKS+PINS,style=STYLENIGHT),      # one new 20-second take: draft 1's wording, then they drop out and a slight zoom (not run: needs the user's yes)
