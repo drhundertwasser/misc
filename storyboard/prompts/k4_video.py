@@ -806,6 +806,21 @@ _s1='Real-time natural motion, no slow motion.'; _s2='People are weathered, grav
 assert STYLENIGHT.count(_s1)==1 and STYLENIGHT.count(_s2)==1
 STYLEGRAVE=STYLENIGHT.replace(_s1,'Real-time motion at normal playback speed: people walk briskly.').replace(_s2,'People are weathered, solemn and stern.')
 
+# 21 Dec, 5:51 PM EST, the user on draft ZH: "mom now has no smile, give her just a little bit more", then "give me 4 versions to choose from so we don't have to keep running these slow tests".
+# Four wordings between ZH (no smile) and ZG ("way too happy"), all on the quiet side because the model jumps from none to a clear smile; his father stays solemn in all; the pace as in ZH.
+_i0=("we see both faces in profile, lit by the torch. HER FACE IS SOLEMN AND CAREWORN: she is afraid for this night and hides it from him behind a calm, stern face, her brows a little drawn, her lips pressed together in a straight line. "
+     "She holds his eyes, steady and sure, and gives him one small nod of courage. Her face stays solemn the whole time. ")
+assert MWALKH.count(_i0)==1
+_iA="we see both faces in profile, lit by the torch. She is afraid for this night and hides it from him. "
+MSMILE={1:_iA+("HER FACE IS GRAVE, AND HER EYES ARE KIND: as she looks down at him her brow eases and her eyes soften and warm for him, while her mouth stays closed and still. She holds his eyes, steady and sure, and gives him one small nod of courage. "
+               "The warmth is all in her eyes. As she lifts her head her face is solemn again. "),
+        2:_iA+("HER FACE IS SOLEMN AND CAREWORN, her brows a little drawn, her lips closed. She holds his eyes, steady and sure, and gives him one small nod of courage; with the nod her face softens for one second, her eyes warm and the corners of her closed lips ease, barely, "
+               "the ghost of a smile that is gone at once. Then her face is solemn again. "),
+        3:_iA+("HER FACE IS GRAVE AND TIRED, BUT TENDER FOR HIM: her brows stay a little drawn, her eyes are soft, her lips are closed and their corners are lifted only a little, a serious, quiet half-smile meant to give him courage, the smile of a worried mother. "
+               "She holds his eyes and gives him one small nod. As she lifts her head from him her face is solemn again. "),
+        4:_iA+("She holds his eyes and gives him a small, closed-mouth smile of courage with one small nod: a mother's brave little smile, with the worry still in her eyes and her brows. It lasts two seconds and fades as she lifts her head; then her face is solemn again. ")}
+MWALKI={k:MWALKH.replace(_i0,v) for k,v in MSMILE.items()}
+
 # BOYN (21 Dec, 5:35 PM EST; prepared, runs only on the user's yes). The user on shot 4: "why is the camera so far from him and not the great shot we already had. the size and position and angle
 # of the boy should be *identical* to how he is in the first frame of the current film. in that first frame ... there are two people on either side of him but they're walking or facing the wrong
 # way. simply make those the feet of the father (left) and mother (right) and we're done. we don't see the faces of the parents, and the continuity problem at the end of the shot will be solved
@@ -816,7 +831,7 @@ def BOYN(end):
     "just ahead of three people who walk straight toward us side by side: a ten-year-old boy in the centre and his two parents, one at each side of him and a step nearer the camera than he is. "
     "THE BOY: tousled brown hair, a pale tan hide tunic tied with a thong, dark leggings, soft hide boots with cuffs of pale fur. In his left hand, at the right of the frame, he carries one burning torch of bound sticks; "
     "its flame, smoke and sparks stream sideways in the wind. We see him whole, from his boots to his head, sharp and bright in his own torchlight. "
-    "HIS FATHER walks at the LEFT edge of the frame and HIS MOTHER at the RIGHT edge, so near the camera that we see only their legs, from the hips down, huge, dark and soft: his father's dark leggings and laced hide boots "
+    "HIS FATHER walks at the LEFT edge of the frame and HIS MOTHER at the RIGHT edge, so near the camera that we see them only from the hips down, huge and a little soft, BOTH FROM THE FRONT, as the boy is: kneecaps, shins and the toes of their boots toward the lens: his father's dark leggings and laced hide boots "
     "under the frayed hem of a plain brown hide tunic, his big hand hanging beside his thigh; his mother's long tan hide coat with its ragged fur-edged hem, her dark leggings and hide boots. "
     "Their heads and faces are above the top of the frame for the whole shot. "
     "BOTH PARENTS WALK THE SAME WAY AS THE BOY, TOWARD THE CAMERA, at his pace: knee after knee swings forward toward the lens, each boot comes down toe first toward us in the grass, and the camera keeps backing away just in front of them, "
@@ -956,11 +971,15 @@ J={
 'motherR9zf':dict(out='shot05_r9_draftZF',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKF+PINS,style=STYLENIGHT),      # the mother take with the father as in the rest of the film (prepared 21 Dec; runs only on the user's yes)
 'boyR9p':dict(out='shot04_r9_draftP',dur=12,draft=True,start=B+'/stills/r9/s4q_s_b.jpg',end=B+'/stills/r9/s4r_e_b.jpg',p=BOYP("three steps back","clearly smaller in the picture than he is")+PINS,style=STYLENIGHT),      # new shot 4: his parents a few steps behind him (prepared 21 Dec; runs only on the user's yes)
 'boyR9q':dict(out='shot04_r9_draftQ',dur=12,draft=True,start=B+'/stills/r9/s4q_s_n.jpg',end=B+'/stills/r9/s4r_e_d.jpg',p=BOYP("one step back","each partly hidden behind his shoulder or his torch")+PINS,style=STYLENIGHT),      # new shot 4: his parents close behind him (prepared 21 Dec; runs only on the user's yes)
-'boyR9n1':dict(out='shot04_r9_draftN1',dur=12,draft=True,start=B+'/stills/r9/s5b_s_1.jpg',end=B+'/stills/r9/s5b_e_1a.jpg',p=BOYN('rise')+PINS,style=STYLEGRAVE),      # shot 4, version 1 (rise): prepared 21 Dec; runs only on the user's yes
-'boyR9n2':dict(out='shot04_r9_draftN2',dur=12,draft=True,start=B+'/stills/r9/s5b_s_2.jpg',end=B+'/stills/r9/s5b_e_2a.jpg',p=BOYN('low')+PINS,style=STYLEGRAVE),      # shot 4, version 2 (low): prepared 21 Dec; runs only on the user's yes
-'boyR9n3':dict(out='shot04_r9_draftN3',dur=12,draft=True,start=B+'/stills/r9/s5b_s_3.jpg',end=B+'/stills/r9/s5b_e_3a.jpg',p=BOYN('knee')+PINS,style=STYLEGRAVE),      # shot 4, version 3 (knee): prepared 21 Dec; runs only on the user's yes
-'boyR9n4':dict(out='shot04_r9_draftN4',dur=12,draft=True,start=B+'/stills/r9/s5b_s_4.jpg',end=B+'/stills/r9/s5b_e_4a.jpg',p=BOYN('low')+PINS,style=STYLEGRAVE),      # shot 4, version 4 (low): prepared 21 Dec; runs only on the user's yes
+'boyR9n1':dict(out='shot04_r9_draftN1',dur=12,draft=True,start=B+'/stills/r9/s5d_s_4.jpg',end=B+'/stills/r9/s5d_e_1a.jpg',p=BOYN('rise')+PINS,style=STYLEGRAVE),      # shot 4, version 1 (rise): prepared 21 Dec; runs only on the user's yes
+'boyR9n2':dict(out='shot04_r9_draftN2',dur=12,draft=True,start=B+'/stills/r9/s5d_s_2.jpg',end=B+'/stills/r9/s5d_e_2a.jpg',p=BOYN('low')+PINS,style=STYLEGRAVE),      # shot 4, version 2 (low): prepared 21 Dec; runs only on the user's yes
+'boyR9n3':dict(out='shot04_r9_draftN3',dur=12,draft=True,start=B+'/stills/r9/s5d_s_3.jpg',end=B+'/stills/r9/s5d_e_3a.jpg',p=BOYN('knee')+PINS,style=STYLEGRAVE),      # shot 4, version 3 (knee): prepared 21 Dec; runs only on the user's yes
+'boyR9n4':dict(out='shot04_r9_draftN4',dur=12,draft=True,start=B+'/stills/r9/s5d_s_1fix.jpg',end=B+'/stills/r9/s5d_e_4c.jpg',p=BOYN('low')+PINS,style=STYLEGRAVE),      # shot 4, version 4 (low): prepared 21 Dec; runs only on the user's yes
 'boyR9t':dict(out='shot04_r9_draftT',dur=12,draft=True,start=B+'/stills/r9/s4y_s_c.jpg',end=B+'/stills/r9/s4z_e_a.jpg',p=BOYT,style=STYLENIGHT),
+'motherR9zi1':dict(out='shot05_r9_draftZI1',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKI[1]+PINS,style=STYLEGRAVE),      # the mother take with smile amount 1 of 4: prepared 21 Dec; runs only on the user's yes
+'motherR9zi2':dict(out='shot05_r9_draftZI2',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKI[2]+PINS,style=STYLEGRAVE),      # the mother take with smile amount 2 of 4: prepared 21 Dec; runs only on the user's yes
+'motherR9zi3':dict(out='shot05_r9_draftZI3',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKI[3]+PINS,style=STYLEGRAVE),      # the mother take with smile amount 3 of 4: prepared 21 Dec; runs only on the user's yes
+'motherR9zi4':dict(out='shot05_r9_draftZI4',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKI[4]+PINS,style=STYLEGRAVE),      # the mother take with smile amount 4 of 4: prepared 21 Dec; runs only on the user's yes
 'motherR9zh':dict(out='shot05_r9_draftZH',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKH+PINS,style=STYLEGRAVE),
 'motherR9zg':dict(out='shot05_r9_draftZG',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKG+PINS,style=STYLEJOIN),      # the film's take again (three pairs of feet): father in long sleeves with darker hair, her smile only a softening (prepared 21 Dec; runs only on the user's yes)
 'motherR9join2':dict(out='shot05_r9_draftJOIN2',dur=25,draft=True,start=B+'/stills/r9/m5s_a.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKJOIN2+PINS,style=STYLEJOIN),      # draft JOIN again: her smile only a softening, his father in long sleeves with darker hair (prepared 21 Dec; runs only on the user's yes)

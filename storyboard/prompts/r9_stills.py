@@ -717,6 +717,33 @@ J.update({'s5b_e_1a':([R+'/cut_out_04.jpg',R+'/s5b_s_1.jpg'],S5E1),'s5b_e_1b':([
           's5b_e_2a':([R+'/s5b_s_2.jpg'],S5E2),'s5b_e_2b':([R+'/s5b_s_2.jpg'],S5E2),
           's5b_e_3a':([R+'/s5b_s_3.jpg',R+'/cut_out_04.jpg'],S5E3),'s5b_e_3b':([R+'/s5b_s_3.jpg',R+'/cut_out_04.jpg'],S5E3),
           's5b_e_4a':([R+'/s5b_s_4.jpg'],S5E4),'s5b_e_4b':([R+'/s5b_s_4.jpg'],S5E4)})
+# 21 Dec, 5:51 PM EST, the user on the four versions: "in the first frame of all versions someone is walking the wrong way. all feet should be walking the same direction as the boy is walking".
+# In s5a/s5b the legs at the right (and a small villager behind) still read as seen from behind. New first frames: both parents plainly FROM THE FRONT (kneecaps, shins, toe-caps toward the lens,
+# belt knots at the front, a little front light). Also a clean plate of the film's frame without the two big figures, in case the legs have to be added in a second step.
+_c0=("Keep image 1 exactly as it is: the same framing, the same very low camera in the grass, THE SAME BOY, IDENTICAL in size, position, pose, face, clothes and torch, the same stars, smoke, sparks, small fire, colours and film grain. "
+     "Change only the two huge dark figures at the left and right edges. Replace them with the boy's two parents, who walk WITH him, in the same direction as he does: STRAIGHT TOWARD THE CAMERA. "
+     "This is a front tracking shot: the camera is ahead of the family and looks back at them, and all three approach the lens. The parents are a step nearer the camera than the boy, so the frame cuts them off at the hips: no heads, no faces. "
+     "BOTH PARENTS ARE SEEN FROM THE FRONT, exactly as the boy is seen from the front: we look at their kneecaps, their shins and the toe-caps of their boots. Every boot points at the camera, toe toward us, the lacing across the instep facing us. ")
+_c1=("Each of them has one foot flat on the grass, toe toward the lens, and the other leg swinging forward with the knee bent and lifted toward the lens, the foot hanging under its knee. ")
+_c1b=("Each of them is caught in mid-stride with the nearer leg straight and planted, its boot flat on the grass with the toe toward the lens, and the other leg a little behind it, also toe toward the lens, as people look when they walk straight at a camera. ")
+_c2=("LEFT EDGE, HIS FATHER: dark hide leggings bound with thongs, laced hide boots, and above them the front hem of a plain brown hide tunic, belted, the knot of the belt at the front; his big hands hang at his sides. "
+     "RIGHT EDGE, HIS MOTHER: a long tan hide coat wrapped across her front and tied at the waist with a thong knotted at the front, its fur-edged front hem at her knees, dark leggings and laced hide boots under it. "
+     "Dim warm torchlight from the marchers ahead of them, behind the camera, falls on the fronts of their legs, so that the knees, shins and boot toes are readable; they are a little soft with nearness to the lens. "
+     "The few small dim villagers far behind the boy also face us and walk toward us: we see their faces and chests. EVERYBODY IN THE PICTURE WALKS THE SAME WAY, TOWARD THE CAMERA. Nothing modern.")
+S5CN=("Keep image 1 exactly as it is: the same framing, the same very low camera in the grass, THE SAME BOY, IDENTICAL in size, position, pose, face, clothes and torch, the same stars, smoke, sparks, small fire, colours and film grain. "
+      "REMOVE the two huge dark figures at the left and right edges completely. Where they were we now see what lies behind them: the night sky crowded with stars, drifting torch smoke, the dark grass, and far back a few small dim villagers "
+      "with torches who face us and walk toward us. The boy walks alone toward the camera in the centre. Nothing modern.")
+J.update({'s5c_s_1':([R+'/cut_in_04.jpg'],_c0+_c1+_c2),'s5c_s_2':([R+'/cut_in_04.jpg'],_c0+_c1+_c2),'s5c_s_3':([R+'/cut_in_04.jpg'],_c0+_c1b+_c2),'s5c_s_4':([R+'/cut_in_04.jpg'],_c0+_c1b+_c2),
+          's5c_n_1':([R+'/cut_in_04.jpg'],S5CN),'s5c_n_2':([R+'/cut_in_04.jpg'],S5CN)})
+# First frames s5d_s_1..4 = s5c_s_1..4 lined up on the film's boy (both parents from the front). Their last frames, and a fix for the one small villager in s5d_s_1 who still walks away.
+S5DFIX=("Keep image 1 exactly as it is: every person, every leg, the boy, the torch, the stars, the smoke, the colours and the film grain stay IDENTICAL. Change ONE small thing: the small dim villager in pale clothes far behind, "
+        "half hidden beside the woman's coat at the right of the picture. He now faces us and walks toward us like everybody else: we see his face and chest, small and dim in the smoke. Nothing else changes.")
+J.update({'s5d_e_1a':([R+'/cut_out_04.jpg',R+'/s5d_s_4.jpg'],S5E1),'s5d_e_1b':([R+'/cut_out_04.jpg',R+'/s5d_s_4.jpg'],S5E1),
+          's5d_e_2a':([R+'/s5d_s_2.jpg'],S5E2),'s5d_e_2b':([R+'/s5d_s_2.jpg'],S5E2),
+          's5d_e_3a':([R+'/s5d_s_3.jpg',R+'/cut_out_04.jpg'],S5E3),'s5d_e_3b':([R+'/s5d_s_3.jpg',R+'/cut_out_04.jpg'],S5E3),
+          's5d_s_1fix':([R+'/s5d_s_1.jpg'],S5DFIX),'s5c_s_5':([R+'/cut_in_04.jpg'],_c0+_c1b+_c2),
+          's5d_e_4a':([R+'/s5d_s_1.jpg'],S5E2),'s5d_e_4b':([R+'/s5d_s_1.jpg'],S5E2)})
+J.update({'s5d_e_4c':([R+'/s5d_s_1fix.jpg'],S5E2+' Every small villager far behind faces us and walks toward us, as in image 1.'),'s5d_e_4d':([R+'/s5d_s_1fix.jpg'],S5E2+' Every small villager far behind faces us and walks toward us, as in image 1.')})
 def run(n):
     imgs,p=J[n]; open(f'{R}/{n}.txt','w').write(p)
     for t in range(3):
