@@ -49,7 +49,7 @@ COMING = [
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
-RECENT = ['The step-in opening is dropped, as you asked. Card E has the new frames of shot 4, with his parents a few steps behind him.']
+RECENT = ['Card E has the corrected frames of shot 4: his mother faces forward, and the village walks behind them.']
 CUTCOMING = []
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
@@ -303,7 +303,18 @@ def cutfig(k, j, lab, src):
     im = thumb(src, f'cuts_{k}{j}')
     return f'<figure><button class="zoom" type="button" data-cap="{e(lab)}" aria-label="Enlarge: {e(lab)}"><img src="{im}" data-full="{full(im)}" alt="{e(lab)}" width="640" height="360" loading="lazy" decoding="async"></button>{cap}</figure>'
 # where each fix stands now: letter -> the fields of its card that have changed since it was first shown (state, note, figs, acts, log). Updated every time the user answers.
-CUTNOW = {}
+CUTNOW = {
+ # 21 Dec, 4:55 PM EST, the user on the new frames of shot 4: "There should be a lot of people not just them. And the mother shouldn't be turned in the wrong direction"
+ 'e': dict(state='ok',
+           note='Corrected. His mother now faces forward and walks toward us like the boy and his father; the child is a small head at her shoulder. The village walks behind them with its torches. '
+                'The shot stays on the boy: same low angle, same move, and at the end the crowd sits low along the bottom of the frame, under the stars. My pick keeps his parents a few steps back; '
+                'the closer option is the fourth picture. A draft is a new take of the shot, so his walk will differ a little from the film\u2019s. Draft $0.59; finishing it would be $2.36 more.',
+           figs=[('NEW. 0:39. Shot 4: its first frame', R9+'/s4q_s_b.jpg'), ('NEW. 0:51. Shot 4: its last frame', R9+'/s4r_e_b.jpg'), ('0:51. The next shot: its first frame (no change)', R9+'/cut_in_05.jpg'),
+                 ('The closer option: the last frame', R9+'/s4r_e_d.jpg')],
+           acts=[('Run a 12-second draft, parents a few steps behind, $0.59', 'Yes, run a 12-second draft of the new shot 4 (the boy under the stars, his father and mother a few steps behind him, the village walking behind them), on Kling 4.5 Preview, $0.59.'),
+                 ('Run it with his parents closer, $0.59', 'Yes, run a 12-second draft of the new shot 4 with his father and mother close behind him (the closer option) and the village walking behind them, on Kling 4.5 Preview, $0.59.')],
+           log=[('you', 'There should be a lot of people, not just them. And the mother shouldn\u2019t be turned in the wrong direction.'), ('claude', 'Done: the corrected frames are here.')]),
+}
 _F = ('k', 'title', 'tc', 'state', 'note', 'figs', 'acts', 'log')
 CUTFIX = [tuple({**dict(zip(_F, c)), **CUTNOW.get(c[0], {})}[f] for f in _F) for c in CUTFIX]
 cutcards = []

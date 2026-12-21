@@ -570,6 +570,46 @@ S4FAR="a little way behind him, three steps back, one at each side of him, clear
 J.update({'s4p_s_a':([R+'/cut_in_04.jpg',R+'/c3_ref_father.jpg',R+'/ref_mother_film.jpg'],S4P(_ks,S4NEAR)),'s4p_s_b':([R+'/cut_in_04.jpg',R+'/c3_ref_father.jpg',R+'/ref_mother_film.jpg'],S4P(_ks,S4FAR)),
           's4p_e_a':([R+'/cut_out_04.jpg',R+'/c3_ref_father.jpg',R+'/ref_mother_film.jpg'],S4P(_ke,S4NEAR)),'s4p_e_b':([R+'/cut_out_04.jpg',R+'/c3_ref_father.jpg',R+'/ref_mother_film.jpg'],S4P(_ke,S4FAR)),
           's4p_e_c':([R+'/cut_out_04.jpg',R+'/c3_ref_father.jpg',R+'/ref_mother_film.jpg'],S4P(_ke,S4NEAR)),'s4p_e_d':([R+'/cut_out_04.jpg',R+'/c3_ref_father.jpg',R+'/ref_mother_film.jpg'],S4P(_ke,S4FAR))})
+# 21 Dec, 4:55 PM EST, the user on those frames: "There should be a lot of people not just them. And the mother shouldn't be turned in the wrong direction" (to show the child on her
+# back the first pictures turned her sideways). Edits of the picked frames: his mother faces us and walks straight toward us, the child only a head at her shoulder; and the village
+# walks behind and beside them, as in the take that follows, where the family is in the thick of the crowd.
+S4QFIX=("Change TWO things. "
+        "ONE: THE MOTHER, the woman behind the boy at the right of the picture. She now FACES US SQUARELY and walks straight toward the camera, exactly as the boy and the man do: her chest, both her shoulders and her whole face "
+        "are turned to the front, her eyes look ahead over the boy's head, her arms hang at her sides. Her small blond daughter still sleeps in the hide sling on her back, so of the child we see only "
+        "the small blond head resting on the mother's shoulder beside her neck, and the sling's hide strap crossing her chest. Her face, her tied-back dark hair and her long tan hide coat stay the same. "
+        "TWO: THEY ARE NOT ALONE. Add a great crowd of Neolithic villagers walking toward us BEHIND the three of them and at both sides of them, the whole village on the move: dozens of men, women and old people in hide tunics and coats, "
+        "row behind row, right across the width of the picture, the nearest only a few steps behind the parents, the farthest small in the darkness. Many of them carry burning torches of bound sticks, "
+        "so the crowd is a scatter of small warm flames and half-lit faces and shoulders, with smoke drifting above it. They all walk the same way as the boy, toward us; they look ahead, grave, mouths closed; nobody looks at the camera. "
+        "The crowd is darker and more out of focus than the parents, and the parents are dimmer than the boy: THE BOY stays the nearest, sharpest and brightest figure, exactly where he is in image 1. ")
+S4QS=("Keep image 1 exactly as it is: the same very low camera in the grass looking up, the same boy walking toward us in the centre with his burning torch in his left hand, the same father behind him at the left, "
+      "the same huge dark blurred legs of passing adults in the foreground at the left and right edges, the same starry sky, colours, film grain, sparks and darkness. "+S4QFIX+
+      "The stars still fill the sky above the crowd. Nothing modern.")
+S4QE=("Keep image 1 exactly as it is: the same low camera looking up at the same boy from the waist up, his face, his hair, his pale hide tunic, the burning torch in his left hand at the right of the frame, "
+      "the same father behind him at the left, the same sky crowded with stars, the same colours, film grain and darkness. "+S4QFIX+
+      "Because the camera looks up from below, the crowd shows low in the picture, as heads, shoulders and torch flames behind and between the three of them and out to both edges of the frame; "
+      "the top half of the picture is still the sky full of stars. Nothing modern.")
+J.update({'s4q_s_a':([R+'/s4p_s_b.jpg'],S4QS),'s4q_s_b':([R+'/s4p_s_b.jpg'],S4QS),'s4q_e_a':([R+'/s4p_e_d.jpg'],S4QE),'s4q_e_b':([R+'/s4p_e_d.jpg'],S4QE),
+          's4q_s_n':([R+'/s4p_s_a.jpg'],S4QS),'s4q_e_n':([R+'/s4p_e_c.jpg'],S4QE)})
+# The first-frame edits (s4q_s_*) are right. The last-frame edits zoomed out to show the crowd, so the boy shrank: wrong, the shot must stay on him. From a camera this low the crowd
+# can only show along the bottom of the frame, and that is how it is asked for now; the framing is pinned in words.
+_one=S4QFIX[S4QFIX.index("ONE: THE MOTHER"):S4QFIX.index("TWO: THEY ARE NOT ALONE")]
+S4RBAND=("TWO: THEY ARE NOT ALONE. The whole village walks behind them, toward us. Because the camera is so low and looks up, that crowd shows only ALONG THE BOTTOM of the picture: "
+         "a band of heads, shoulders and small torch flames across the bottom quarter of the frame, from the left edge to the right edge, behind and between the three of them, lower than the parents' shoulders, "
+         "dim, out of focus, half-lit by their own torches, with thin smoke above them; a few torch flames on their sticks rise a little higher. Dozens of people: men, women, the old, in hide tunics and coats, "
+         "all walking the same way as the boy, looking ahead, grave, mouths closed. Above that band nothing changes: the boy, his parents and the sky crowded with stars, which still fills the upper two thirds of the picture. Nothing modern.")
+S4RE=("Keep image 1 exactly as it is, and above all KEEP ITS FRAMING. The camera is very low and looks up. The boy stays exactly as large as he is in image 1 and exactly where he is: he fills the frame from his waist to his head, "
+      "his head high in the frame against the stars, the burning torch in his left hand at the right of the frame. His father stays where he is, behind him at the left, smaller. The camera does not move back and the picture does not get wider. "
+      "Change TWO things. "+_one+S4RBAND)
+S4RF=("Keep image 1 exactly as it is, and above all KEEP ITS FRAMING: the same very low camera looking up at the same ten-year-old boy, exactly as large as he is in image 1 and exactly where he is, from his waist to his head, "
+      "his face, his tousled hair, his pale hide tunic, the burning torch of bound sticks in his left hand at the right of the frame, the sky crowded with stars above him, the same colours, film grain and darkness. "
+      "The camera does not move back and the picture does not get wider. Add TWO things. ONE: his two parents, walking toward us a little way behind him, three steps back, one at each side of him, clearly smaller in the picture than he is, "
+      "dimmer than he is and a little out of focus, lit only by his torch. Behind his right shoulder, at the LEFT of the picture: his FATHER, the man of image 2: the same weathered face, tangled shoulder-length brown hair going grey, "
+      "grey-brown beard, a plain worn long-sleeved brown hide tunic belted with a thong, his hands empty. Behind his left shoulder, at the RIGHT of the picture, beyond the torch: his MOTHER, the woman of image 3: the same face, "
+      "dark brown hair tied back, a long tan hide coat. SHE FACES US SQUARELY and walks straight toward the camera as the boy does: her chest, both shoulders and her whole face are turned to the front. Her small blond daughter sleeps "
+      "in a hide sling on her back, so of the child we see only the small blond head resting on her mother's shoulder beside her neck, and the sling's strap across her chest. Both parents look ahead over the boy's head, grave, mouths closed. "
+      +S4RBAND)
+_r3=[R+'/cut_out_04.jpg',R+'/c3_ref_father.jpg',R+'/ref_mother_film.jpg']
+J.update({'s4r_e_a':([R+'/s4p_e_d.jpg'],S4RE),'s4r_e_b':([R+'/s4p_e_d.jpg'],S4RE),'s4r_e_c':(_r3,S4RF),'s4r_e_d':(_r3,S4RF),'s4r_e_e':(_r3,S4RF)})
 def run(n):
     imgs,p=J[n]; open(f'{R}/{n}.txt','w').write(p)
     for t in range(3):
