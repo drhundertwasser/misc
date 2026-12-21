@@ -15,6 +15,14 @@ import time, json
 os.environ['TZ'] = 'America/New_York'; time.tzset()
 UPDATED = time.strftime('%-d %b, %-I:%M %p') + ' EST'
 BUILD = time.strftime('%Y%m%d-%H%M%S')
+# The user, 21 Dec, 6:40 PM EST: "don't play a sound notification if there's nothing for me to check. only play it when there's something new for me to check."
+# So the chime no longer follows the build. Each card that is waiting on him gets a token made from what it shows; the sound plays only when a token appears that his browser has not seen.
+import hashlib
+WAITING = []
+def waits(*parts): WAITING.append(hashlib.md5('|'.join(str(x) for x in parts).encode()).hexdigest()[:12])
+def _sz(src):
+    f = src[0] if isinstance(src, tuple) else src
+    return os.path.getsize(f) if isinstance(f, str) and os.path.exists(f) else 0
 
 # state: done | working (Claude is on it) | pick (the user chooses a picture) | ok (a paid render needs the user's yes) | check (the user looks at a result)
 # (number, time in the film, seconds into the film for the thumbnail, title, state, one line, [(label, picture or .mp4 clip)] shown beside the film frame)
@@ -231,6 +239,7 @@ for n, tc, sec, title, state, note, extra in SHOTS:
         acts = f'<div class="acts opts three">{tiles}<p class="sent" role="status" aria-live="polite"></p></div>'
     # a box for a typed note to Claude: open on a card that is waiting on the user, behind a small button on the others
     key = num.lower(); what = 'the end card' if n == 17 else f'shot {n}'; waiting = state in ('pick', 'ok', 'check')
+    if waiting: waits('shot', n, state, note, acts)
     ask = ('Or tell Claude something else about ' if acts else 'Your note to Claude about ')+what
     more = '' if waiting else f'<button class="more" type="button" aria-expanded="false" aria-controls="sayform-{key}">Note to Claude</button>'
     say = (f'<div class="say">{more}<form class="sayform" id="sayform-{key}" data-where="{e(what.capitalize())} ({e(title)})"{"" if waiting else " hidden"}>'
@@ -359,6 +368,7 @@ CUTFIX = [tuple({**dict(zip(_F, c)), **CUTNOW.get(c[0], {})}[f] for f in _F) for
 cutcards = []
 for k, title, tc, state, note, figs, acts, log in CUTFIX:
     K = k.upper(); waiting = state in ('pick', 'ok', 'check')
+    if waiting: waits('cut', k, state, note, acts, [(lab, src, _sz(src)) for lab, src in figs])
     fg = ''.join(cutfig(k, j, lab, src) for j, (lab, src) in enumerate(figs))
     lg = '<div class="log">'+''.join(f'<p class="{w}"><b>{"You" if w == "you" else "Claude"}</b>{e(t)}</p>' for w, t in log)+'</div>' if log else ''
     ac = ('<div class="acts">'+''.join(f'<button class="act {"go" if j == 0 else "alt"}" type="button" data-say="{e(say)}">{e(lab)}</button>' for j, (lab, say) in enumerate(acts))
@@ -382,14 +392,16 @@ coming += ''.join(f'<li><a href="#cuts-{k}"><span class="num">{k.upper()}</span>
 tally = ''.join(f'<span class="chip {k}">{count[k]} {LABEL[k].lower()}</span>' for k in ('done', 'working', 'pick', 'ok', 'check') if count[k])
 
 # Puts back what was typed in the note boxes when a new version of the board reloads the page (the platform's own snippet, unchanged).
-# When this version of the board is one this browser has not shown yet, three soft notes play (the user: the sound is perfect, no strip needed).
+# Three soft notes play only when a card has something new for the user to check (he asked: no sound when there is nothing to check).
 # (A browser may refuse sound until the page has been clicked. Nothing else depends on this.)
 CHIME = r"""<script>
 (() => {
-  const BUILD = __BUILD__, KEY = 'first-light-board-build';
-  let seen = null;
-  try { seen = localStorage.getItem(KEY); localStorage.setItem(KEY, BUILD); } catch (e) {}
-  if (seen === BUILD) return;                      // this version was already shown here: no strip, no sound
+  const NOW = __WAITING__, KEY = 'first-light-board-waiting';   // one token per card that is waiting on you
+  let seen = [];
+  try { seen = JSON.parse(localStorage.getItem(KEY) || '[]'); localStorage.setItem(KEY, JSON.stringify(NOW)); } catch (e) {}
+  const fresh = NOW.some(x => !seen.includes(x));   // something to check that this browser has not shown yet
+  document.documentElement.dataset.newToCheck = String(fresh);
+  if (!fresh) return;                              // nothing new for you to check: no sound
   try {
     const A = new (window.AudioContext || window.webkitAudioContext)();
     const ring = () => [[880, 0], [1174.66, 0.2], [1318.5, 0.4]].forEach(([f, t]) => {
@@ -402,7 +414,7 @@ CHIME = r"""<script>
     else { let late = false; setTimeout(() => { late = true; if (A.state !== 'running') A.close(); }, 2500); A.resume().then(() => { if (!late) ring(); }, () => {}); }
   } catch (e) {}
 })();
-</script>""".replace('__BUILD__', json.dumps(BUILD))
+</script>""".replace('__WAITING__', json.dumps(WAITING))
 HOT = r"""<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>"""
 
 page = f'''<!DOCTYPE html>
