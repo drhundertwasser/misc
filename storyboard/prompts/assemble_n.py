@@ -55,7 +55,12 @@ if 'audio' not in sys.argv:
     if ti=='His father':
         src=f'{C}/shot16_mc_v2_film.mp4'     # the new take (the user's pick, 20 Dec): draft 4's movement and closed-mouth smile on the film's side-lit picture, rendered from the code-made movement, then made film-ready by r8_father_mc.py (24 fps, 10.0 s, the side-to-side rocking near the end taken out, the sunlight growing as in version B). Before it: shot16_sunB.mp4
         vf='scale=1920:-2,crop=1920:1080,fps=24,setsar=1'     # already 1920x1080, 24 fps, 10.0 s: nothing is changed here. The shot's sound is unchanged
-    if ti=='He takes it all in': vf='setpts=1.23*PTS,'+base      # stop before the arms start to come down: hands stay up to the cut
+    if ti=='He takes it all in':
+        # the user's pick (20 Dec): the new hands-raised shot. Individuals only, people larger against the great arch; the arms rise out from the sides into a wide V and stay there,
+        # and the raised arms cast faint shadow shafts in the sunlit haze (the stones cast none: 'too many shadows when we included the stones'). Approved as a draft, finished at full quality.
+        # Before it: shot15.mp4 slowed with setpts=1.23*PTS so the cut came before the arms started down.
+        src=f'{C}/shot15_r9_draftD4_full.mp4'
+        vf='scale=1920:-2,crop=1920:1080,fps=24,setsar=1'     # 1888x1072 render: fill the frame without stretching. The sound of this shot is the film's layered mix, unchanged
     if ti=='Light in his eyes':
         # the user's pick (20 Dec): the band of sun spreads across the boy's whole face, and the same spread grows on the people behind him.
         # Made by prompts/r9_grades.py spread2 from shot12.mp4; the film's own grade (the sunlit skin held back at first, then released) is already in it.
