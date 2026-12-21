@@ -20,7 +20,7 @@ SHOTS = [
  (2, '0:15',  18, 'Out the door',               'done', '', []),
  (3, '0:26',  30, 'The village sets off',       'done', '', []),
  (4, '0:39',  43, 'The boy walks',              'done', '', []),
- (5, '0:51',  54, 'His mother and sister',      'ok', 'Storyboard N. The shot opens on his walking feet, his father\u2019s beside them, then tilts up: his mother is coming over. After that it is storyboard M: she draws him to her side, the look, both look ahead, the camera rises. Good for the cut too: his face under the stars, then his feet. One caution: six moments in 15 seconds is tight, and the rise gets 3 seconds. The shot would be 15 seconds (it is 10 in the film now).',
+ (5, '0:51',  54, 'His mother and sister',      'working', 'Your yes is in: the draft of storyboard N is rendering now ($0.74). It opens on his walking feet and tilts up to his mother coming over. I will check it frame by frame before showing it.',
      [('Storyboard N', R9+'/storyboard5_N.jpg'), ('N in time, between the shots before and after (still pictures)', CL+'/storyboard5_N.mp4'), ('Panel 2: the new opening, his walking feet', R9+'/m5n_1c.jpg'), ('Panel 3: the tilt up shows her coming over', R9+'/m5l_1d.jpg')]),
  (6, '1:01',  65, 'On his father\u2019s shoulders', 'done', 'Quiet walking sound is in.', []),
  (7, '1:14',  78, 'He senses it',               'done', '', []),
@@ -32,19 +32,19 @@ SHOTS = [
  (13,'2:34', 155, 'Sunrise',                    'check', 'Here is the new render between the shots before and after it, and the same stretch of the film as it is. I think you are right, and I would leave the film as it is. Why it reads as painted: the film\u2019s shot has soft focus on the people in front and a little haze, like a real lens; the render makes everything equally sharp, puts a pale edge on the heads and gives the stones a cleaner, more even surface. It has as much grain as the film, so grain is not the cause. And the gain is small: the people have only a little more shape than in the film.',
      [('The new render between the shots before and after it', CL+'/shot13_r9_context.mp4'), ('The same stretch of the film as it is', CL+'/shot13_film_context.mp4'), ('Side by side: the film (left), the new render (right)', CL+'/shot13_r9_moon_lintel_sbs.mp4')]),
  (14,'2:49', 173, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
- (15,'3:01', 187, 'Hands raised',              'working', 'Your yes is in: the new draft is rendering now ($0.74), from the first frame to the new wide-V last frame. I will check the arm path frame by frame before showing it.',
-     [('New last frame: every arm in a wide V', R9+'/t15n3_v2.jpg'), ('First frame', R9+'/t15n3_start.jpg'), ('The draft you saw: the arms come forward', CL+'/shot15_r9_draftD2.mp4'), ('The draft before: from the sides, but they sink at the end', CL+'/shot15_r9_draftD.mp4')]),
+ (15,'3:01', 187, 'Hands raised',              'check', 'The new draft. Arms down until 3 seconds, then they open out to the sides, are level with the shoulders at about 7 seconds, and go on up into a wide V by about 11 seconds, held to the cut. No forward reach, no bent elbows, no sinking at the end. Two things for your eye: everyone moves together at the same speed, and for about a second and a half around 7 seconds the arms are level, a T shape. It can be finished at full quality until about 11:35 PM EST.',
+     [('The new draft: arms out from the sides into a wide V', CL+'/shot15_r9_draftD3.mp4'), ('The draft before: the arms come forward', CL+'/shot15_r9_draftD2.mp4')]),
  (16,'3:16', 200, 'His father',                 'done', 'New take is in (20 Dec): draft 4\u2019s movement and smile on the film\u2019s side-lit picture, steadied, the light growing.', []),
  (17,'3:26', 211, 'End card',                   'done', 'Credits updated (20 Dec): Kling 3.0, 4.0 & 4.5 Preview.', []),
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 # The latest cut of the film always plays from the top of the board (the user: "if you could always provide a link to the latest version of the film"): republish after every rebuild of the film.
 NEEDS = [
- (5, 'ok', 'His mother: storyboard N, opening on his walking feet. Run a draft ($0.74)?'),
  (13, 'check', 'Sunrise: the new render between its neighbours. Keep the film as it is?'),
+ (15, 'check', 'Hands raised: the new draft, arms out from the sides. Is it right?'),
 ]
 COMING = [
- (15, 'Hands raised: the new draft is rendering.'),
+ (5, 'His mother: the draft of storyboard N is rendering.'),
 ]
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
@@ -52,17 +52,18 @@ LATER = []
 RECENT = ['Shot 12, light in his eyes: the version with the band on the boy and on the people behind him is in the film.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
- 5:  [('you', 'How about this: start the shot on the boy\u2019s walking feet and tilt up to reveal the mother is joining them.'), ('claude', 'Storyboard N is here: it opens on his feet and tilts up to her.')],
+ 5:  [('you', 'Yes, run a 15-second draft following storyboard N (opening on his walking feet, tilting up to his mother joining them), $0.74.'), ('claude', 'Running now.')],
  12: [('you', 'Put the version with the band spreading on the boy and on the people behind him in the film.'), ('claude', 'Done. It is in the film.')],
  13: [('you', 'Show me the new render with the shots before and after it, too. For some reason I think the new render still looks like a painting or something weird.'), ('claude', 'Both are here. I agree it reads as painted, and I would leave the film as it is.')],
- 15: [('you', 'Yes, run the new draft with the arms rising out from the sides into a high wide V and staying there, $0.74.'), ('claude', 'Running now.')],
+ 15: [('you', 'Yes, run the new draft with the arms rising out from the sides into a high wide V and staying there, $0.74.'), ('claude', 'The draft is here: the arms rise out from the sides and stay up.')],
 }
 POSTER = {5: 4.0, 13: 13.0, 15: 12.0}   # shot -> seconds into its clip for the still shown before it plays
 FILMCLIP = {5: (51.0, 10.0), 13: (154.0, 15.0), 15: (181.0, 15.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
 AFTER = {}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
- 5:  [('Run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the mother shot (shot 5) following storyboard N (opening on his walking feet, tilting up to his mother joining them), on Kling 4.5 Preview, $0.74.'), ('Keep the film as it is', 'Shot 5, his mother: keep the shot as it is in the film.')],
+ 15: [('Draft is right: finish it, $2.96', 'Yes, the hands-raised draft (shot 15) with the arms rising out from the sides is right. Finish it at full quality, $2.96.'), ('Keep the film as it is', 'Shot 15, hands raised: keep the shot as it is in the film.')],
+#5:  [('Run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the mother shot (shot 5) following storyboard N (opening on his walking feet, tilting up to his mother joining them), on Kling 4.5 Preview, $0.74.'), ('Keep the film as it is', 'Shot 5, his mother: keep the shot as it is in the film.')],
  13: [('Leave the film as it is', 'Shot 13, sunrise: keep the shot as it is in the film, without the new render.'), ('Use the new render anyway', 'Shot 13, sunrise: put the new full-quality render in the film.')],
 #5:  [('Run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the mother shot (shot 5) following storyboard M (tighter, they look ahead, the camera rises), on Kling 4.5 Preview, $0.74.'), ('Keep the film as it is', 'Shot 5, his mother: keep the shot as it is in the film.')],
 #15: [('Run the new draft, $0.74', 'Yes, run a new 15-second draft of the hands-raised shot (shot 15) with the arms rising out from the sides into a high wide V and staying there, on Kling 4.5 Preview, $0.74.'), ('Keep the film as it is', 'Shot 15, hands raised: keep the shot as it is in the film.')],
