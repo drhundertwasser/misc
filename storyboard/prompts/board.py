@@ -49,7 +49,8 @@ COMING = [
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
-RECENT = ['Every cut checked: 8 are fine, 2 have a small jump, 4 are weak. Three suggested fixes, A, B and C, are below.']
+RECENT = ['Fix A is in the film: the sunrise now comes before the light in his eyes.', 'Drafts B (the new shot 3) and C (his father in the mother take) are here to check.']
+CUTCOMING = []
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
  5:  [('you', 'Put the finished 23-second take in the film.'), ('claude', 'Done: it is in the film.')],
@@ -250,45 +251,45 @@ count = {k: sum(1 for s in SHOTS if s[4] == k) for k in LABEL}
 # (time of the cut, the two shots, verdict: fine | small | weak, a few words, the fix card it links to)
 CUTLIST = [
  ('0:15', 'He wakes \u2192 out the door', 'fine', 'His look, then what he sees.', None),
- ('0:26', 'Out the door \u2192 the village', 'weak', 'The same view from behind his father twice, and open grass turns into a village street.', 'b'),
- ('0:39', 'The village \u2192 the boy walks', 'weak', 'He holds his father\u2019s hand and has no torch; one frame later he walks alone with a burning torch.', 'b'),
- ('0:51', 'The boy walks \u2192 his mother', 'small', 'The cut works. But his father looks like a different man here: see C.', 'c'),
+ ('0:26', 'Out the door \u2192 the village', 'weak', 'The same view from behind his father twice, and open grass turns into a village street. See B.', 'b'),
+ ('0:39', 'The village \u2192 the boy walks', 'weak', 'He holds his father\u2019s hand and has no torch; one frame later he walks alone with a burning torch. See B.', 'b'),
+ ('0:51', 'The boy walks \u2192 his mother', 'weak', 'You: he is alone, then his parents are suddenly beside him. See D.', 'd'),
  ('1:14', 'The march \u2192 he senses it', 'fine', 'Wide to close.', None),
  ('1:25', 'He senses it \u2192 black shapes', 'fine', 'His look, then what he sees.', None),
  ('1:36', 'Black shapes \u2192 the torches go out', 'small', 'They stand, then already kneel at the water. A small jump in time. I would leave it.', None),
  ('1:56', 'The torches go out \u2192 cold stone', 'fine', '', None),
  ('2:06', 'Cold stone \u2192 father points', 'fine', '', None),
- ('2:19', 'Father points \u2192 light in his eyes', 'weak', 'He sits alone with his father in the dark; then he stands in a crowd in brighter light, his father gone.', 'a'),
- ('2:34', 'Light in his eyes \u2192 sunrise', 'weak', 'The worst one. Gold sunlight is on his face; then the sun has not risen yet. Time runs backwards.', 'a'),
- ('2:49', 'Sunrise \u2192 his family in the sun', 'fine', 'A jump in brightness, but it reads as time passing.', None),
+ ('2:19', 'Father points \u2192 sunrise', 'fine', 'Mended by the swap: he points at the glow, and the sun rises.', None),
+ ('2:34', 'Sunrise \u2192 light in his eyes', 'fine', 'Mended by the swap: the sun is up, and its light reaches his face.', None),
+ ('2:49', 'Light in his eyes \u2192 his family in the sun', 'fine', '', None),
  ('3:01', 'His family \u2192 he takes it all in', 'fine', '', None),
  ('3:16', 'He takes it all in \u2192 his father', 'fine', '', None),
 ]
 CUTWORD = {'fine': 'Fine', 'small': 'Small', 'weak': 'Weak'}
 # a fix card: (letter, title, where in the film, state, the note, [(label, picture, or (poster source, seconds, clip))], [(button, the exact answer it sends)], the last exchange)
-SWAPCLIP = CL+'/cuts_swap_preview.mp4'
 CUTFIX = [
- ('a', 'Sunrise first, then the light in his eyes', '2:19 to 2:49', 'ok',
-  'Swap shots 12 and 13. Free, no render. His father points at the glow, the sun rises, its light reaches the boy\u2019s face, then his family in the sun. Mends the cuts at 2:19 and 2:34. '
-  'Play the preview, or flip through the six frames in their new order.',
-  [('Preview: 2:02 to 3:05 in the new order, with sound', (SWAPCLIP, 17.5)),
-   ('1. Father points: its last frame', R9+'/cut_out_11.jpg'), ('2. Sunrise: its first frame (moved up)', R9+'/cut_in_13.jpg'), ('3. Sunrise: its last frame', R9+'/cut_out_13.jpg'),
-   ('4. Light in his eyes: its first frame', R9+'/cut_in_12.jpg'), ('5. Light in his eyes: its last frame', R9+'/cut_out_12.jpg'), ('6. His family in the sun: its first frame', R9+'/cut_in_14.jpg')],
-  [('Swap them in the film (free)', 'Cuts, fix A: swap shots 12 and 13 in the film, so the sunrise comes before the light in his eyes. Free.'),
-   ('Leave the order', 'Cuts, fix A: leave shots 12 and 13 in the order they are in.')], []),
- ('b', 'A new shot 3: his father lights the boy\u2019s torch', '0:26 and 0:39', 'ok',
-  'One new 13-second shot mends both cuts. It is seen from the side, at the edge of the village, so it no longer jumps from the same view. His father lights the boy\u2019s own torch; '
-  'the boy walks on with it; the village streams out behind them. He then has his torch when shot 4 starts. Shot 4 itself does not change. Draft $0.64. Finishing it would be $2.56 more.',
-  [('0:26. Shot 2: its last frame', R9+'/cut_out_02.jpg'), ('NEW. Shot 3: its first frame', R9+'/c3_f.jpg'), ('NEW. Shot 3: its last frame', R9+'/c3_out_c.jpg'),
-   ('0:39. Shot 4: its first frame (no change)', R9+'/cut_in_04.jpg'), ('Now. Shot 3: its first frame', R9+'/cut_in_03.jpg'), ('Now. Shot 3: its last frame', R9+'/cut_out_03.jpg')],
-  [('Run a 13-second draft, $0.64', 'Yes, run a 13-second draft of the new shot 3 (his father lights the boy\u2019s torch at the edge of the village, then the village streams out after them), on Kling 4.5 Preview, $0.64.'),
-   ('Leave shot 3 as it is', 'Cuts, fix B: leave shot 3 as it is.')], []),
- ('c', 'His father in the mother take', '0:51 to 1:14', 'ok',
-  'Not a cut, but it shows across one. In the mother take his father has long white hair and a fur cape. Everywhere else he has brown hair going grey and a plain hide tunic. '
-  'My wording for that take asked for grey hair and fur: my mistake. A new draft is a new take, so other details may shift a little. Draft $1.13. Finishing it would be $4.53 more.',
-  [('0:20. Shot 2', R9+'/cut_father_2.jpg'), ('1:00. The mother take', R9+'/cut_father_5.jpg'), ('2:49. Shot 14', R9+'/cut_father_14.jpg')],
-  [('Run a 23-second draft, $1.13', 'Yes, run a new 23-second draft of the mother take (shot 5) with his father looking as he does in the rest of the film (brown hair going grey, a plain hide tunic, no fur cape), on Kling 4.5 Preview, $1.13.'),
-   ('Leave him as he is', 'Cuts, fix C: leave his father as he is in the mother take.')], []),
+ ('b', 'A new shot 3: his father lights the boy\u2019s torch', '0:26 and 0:39', 'check',
+  'The draft is here. No cut, and everyone moves: his father lights the torch, the boy walks on with it, the village follows. One fault: the boy\u2019s tunic darkens and grows a hood in the second half. '
+  'My last-frame picture drew it that way; the corrected picture is ready. This draft can be finished until about 2:40 PM EST.',
+  [('The draft, 13 seconds (low resolution)', (CL+'/shot03_r9_draftA.mp4', 6.5)), ('0:26. Shot 2: its last frame', R9+'/cut_out_02.jpg'), ('0:39. Shot 4: its first frame (no change)', R9+'/cut_in_04.jpg'),
+   ('The corrected last frame: his tunic stays the same', R9+'/c3_out_e.jpg')],
+  [('New draft with his tunic fixed, $0.64', 'Yes, run a new 13-second draft of the new shot 3 with the boy\u2019s tunic staying the same pale tan, without a hood, to the end, on Kling 4.5 Preview, $0.64.'),
+   ('Finish this draft as it is, $2.56', 'Yes, the draft of the new shot 3 is right as it is. Finish it at full quality, $2.56.')],
+  [('you', 'Run the 13-second draft, $0.64.'), ('claude', 'Done: the draft is on this card.')]),
+ ('c', 'His father in the mother take', '0:51 to 1:14', 'check',
+  'The draft is here. His father now wears the plain tunic: no fur, no white hair (his hair still reads a little greyer than in shot 14). The rest is the same take: no cut, the zoom starts at 16 seconds, '
+  'the last frame matches the film. One difference: his mother does not smile in this one. Because of your note about 0:51 I would not finish this draft: D has the same fix and your new opening. '
+  'It can be finished until about 2:40 PM EST.',
+  [('The draft, 23 seconds (low resolution)', (CL+'/shot05_r9_draftZF.mp4', 9.5)), ('2:49. Shot 14: how he should look', R9+'/cut_father_14.jpg'), ('1:00. In the film now', R9+'/cut_father_5.jpg')],
+  [('Finish this draft anyway, $4.53', 'Yes, the mother take draft with his father\u2019s look put right is right. Finish it at full quality, $4.53.')],
+  [('you', 'Run the 23-second draft, $1.13.'), ('claude', 'Done: the draft is on this card.')]),
+ ('d', 'His parents step in beside him', '0:51', 'ok',
+  'Your idea. The take opens on his feet alone. His mother\u2019s feet walk in from the left and his father\u2019s from the right, the camera staying as it is. Then the take goes on as it is, '
+  'two seconds later throughout: 25 seconds. His father looks as in draft C. A new draft is a new take, so small things may shift. Draft $1.23. Finishing it would be $4.93 more.',
+  [('0:51. Shot 4: its last frame', R9+'/cut_out_04.jpg'), ('NEW. The take: its first frame, his feet alone', R9+'/m5s_a.jpg'), ('Now. The take: its first frame', R9+'/cut_in_05.jpg')],
+  [('Run a 25-second draft, $1.23', 'Yes, run a 25-second draft of the mother take (shot 5) opening on the boy\u2019s feet alone, with his mother\u2019s and his father\u2019s feet stepping in from each side, and his father looking as in the rest of the film, on Kling 4.5 Preview, $1.23.')],
+  [('you', 'Mom and dad suddenly appear beside him. At the beginning the camera stays the same, but we see their feet stepping toward the boy from their sides, and then the shot continues as it is.'),
+   ('claude', 'Agreed. The new first frame and the wording are ready.')]),
 ]
 def cutfig(k, j, lab, src):
     cap = f'<figcaption>{e(lab)}</figcaption>'
@@ -299,6 +300,10 @@ def cutfig(k, j, lab, src):
         return f'<figure><button class="vopen" type="button" data-vid="{v}" data-name="{e(lab)}" aria-label="Play large: {e(lab)}"><img src="{im}" alt="{e(lab)}" width="640" height="360" loading="lazy" decoding="async"><span class="tri" aria-hidden="true"></span></button>{cap}</figure>'
     im = thumb(src, f'cuts_{k}{j}')
     return f'<figure><button class="zoom" type="button" data-cap="{e(lab)}" aria-label="Enlarge: {e(lab)}"><img src="{im}" data-full="{full(im)}" alt="{e(lab)}" width="640" height="360" loading="lazy" decoding="async"></button>{cap}</figure>'
+# where each fix stands now: letter -> the fields of its card that have changed since it was first shown (state, note, figs, acts, log). Updated every time the user answers.
+CUTNOW = {}
+_F = ('k', 'title', 'tc', 'state', 'note', 'figs', 'acts', 'log')
+CUTFIX = [tuple({**dict(zip(_F, c)), **CUTNOW.get(c[0], {})}[f] for f in _F) for c in CUTFIX]
 cutcards = []
 for k, title, tc, state, note, figs, acts, log in CUTFIX:
     K = k.upper(); waiting = state in ('pick', 'ok', 'check')
@@ -321,6 +326,7 @@ cutneeds = ''.join(f'<li><a href="#cuts-{k}"><span class="num">{k.upper()}</span
                    for k, title, tc, state, note, figs, acts, log in CUTFIX if state in ('pick', 'ok', 'check'))
 needs = ''.join(f'<li><a href="#shot-{"end" if n == 17 else n}"><span class="num">{"End" if n == 17 else n}</span><span class="chip {st}">{LABEL[st]}</span><span class="ask">{e(a)}</span></a></li>' for n, st, a in sorted(NEEDS))
 coming = ''.join(f'<li><a href="#{"cuts" if n == "cuts" else "shot-end" if n == 17 else f"shot-{n}"}"><span class="num">{"Cuts" if n == "cuts" else "End" if n == 17 else n}</span><span class="chip working">{LABEL["working"]}</span><span class="ask">{e(a)}</span></a></li>' for n, a in COMING)
+coming += ''.join(f'<li><a href="#cuts-{k}"><span class="num">{k.upper()}</span><span class="chip working">{LABEL["working"]}</span><span class="ask">{e(a)}</span></a></li>' for k, a in CUTCOMING)
 tally = ''.join(f'<span class="chip {k}">{count[k]} {LABEL[k].lower()}</span>' for k in ('done', 'working', 'pick', 'ok', 'check') if count[k])
 
 # Puts back what was typed in the note boxes when a new version of the board reloads the page (the platform's own snippet, unchanged).
@@ -504,7 +510,7 @@ a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-r
 </div>
 <section class="lists cutsec" id="cuts"><section class="cutlist"><h2>Every cut, checked</h2><ul>{cutlist}</ul></section></section>
 <section>
-  <h2>Suggested fixes</h2>
+  <h2>The fixes</h2>
   <div class="grid">
 {chr(10).join(cutcards)}
   </div>

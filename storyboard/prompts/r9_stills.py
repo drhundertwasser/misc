@@ -543,6 +543,11 @@ M5SOLO=("Keep this photograph exactly as it is: the same very low camera just ab
  "only the trampled grass and, beyond it, the out-of-focus legs and hems of the crowd walking ahead, continuing right across the frame where the two adults were. "
  "Only one pair of legs is in the foreground: the boy's. Night. No faces, no heads and no upper bodies in the frame. Nothing modern.")
 J.update({'m5s_a':([R+'/m5zf_start.jpg'],M5SOLO),'m5s_b':([R+'/m5zf_start.jpg'],M5SOLO),'m5s_c':([R+'/m5zf_start.jpg'],M5SOLO)})
+# c3_out_d (21 Dec): the new shot 3's last frame with the boy dressed as in its first frame. In draft A his tunic darkened and grew a hood half way through, because c3_out_c had drawn it so.
+C3TUNIC=("Keep image 1 exactly as it is: the same village of round thatched huts, the same stream of villagers with torches, the same father walking in the middle, the same boy walking at the right with his burning torch, "
+ "the same camera, colours, film grain and darkness. CHANGE ONLY THE BOY'S CLOTHES: he wears exactly the clothes he wears in image 2: a PALE TAN hide tunic with a short light shoulder piece, belted with a strip of hide, "
+ "bare-headed, with NO hood and no dark collar, dark hide leggings and fur-cuffed boots. His tousled light-brown hair, his face, his pose, his place in the frame and his burning torch do not change. Nothing modern.")
+J.update({'c3_out_d':([R+'/c3_out_c.jpg',R+'/c3_f.jpg'],C3TUNIC),'c3_out_e':([R+'/c3_out_c.jpg',R+'/c3_f.jpg'],C3TUNIC)})
 def run(n):
     imgs,p=J[n]; open(f'{R}/{n}.txt','w').write(p)
     for t in range(3):
