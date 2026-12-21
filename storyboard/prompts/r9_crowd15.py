@@ -45,6 +45,18 @@ ROWS['d'] = [
  (0.455, 1.030, 'child', 'out',  0.62, 0.90),
  (0.018, 1.165, 'fur',   'up',   1.03, 1.20), (0.978, 1.195, 'tunic', 'wide', 0.98, 0.95),
 ]
+# 'e' (the user: "it must not seem like the family in the centre are the main characters of our film ... no family, just individuals throughout"):
+# the same crowd with no child on anyone's shoulders and no children; every figure a separate adult, and everyone raises both arms.
+ROWS['e'] = [
+ (0.452, 0.792, 'cloak', 'bent', 1.00, 1.00), (0.549, 0.797, 'tunic', 'up',   0.93, 0.90),
+ (0.146, 0.801, 'hood',  'up',   0.96, 1.05), (0.240, 0.808, 'tunic', 'wide', 1.05, 0.95), (0.770, 0.800, 'fur',  'up',   1.04, 1.20), (0.862, 0.808, 'cloak', 'bent', 0.90, 1.00),
+ (0.196, 0.852, 'fur',   'wide', 1.07, 1.25), (0.306, 0.866, 'cloak', 'up',   0.94, 1.05), (0.421, 0.846, 'tunic', 'up',   0.90, 0.85),
+ (0.585, 0.855, 'cloak', 'wide', 1.02, 1.10), (0.690, 0.862, 'tunic', 'bent', 0.94, 0.90), (0.803, 0.845, 'hood',  'up',   1.06, 1.00),
+ (0.060, 0.900, 'tunic', 'out',  0.97, 0.95), (0.158, 0.908, 'tunic', 'up',   0.87, 0.85), (0.848, 0.902, 'tunic', 'wide', 0.89, 0.85), (0.948, 0.895, 'cloak', 'up',   1.00, 1.10),
+ (0.112, 0.955, 'cloak', 'up',   0.95, 1.05), (0.252, 0.932, 'tunic', 'bent', 1.08, 1.00), (0.372, 0.966, 'hood',  'wide', 0.91, 1.00),
+ (0.630, 0.946, 'fur',   'up',   1.08, 1.30), (0.742, 0.962, 'tunic', 'wide', 0.88, 0.85), (0.890, 0.938, 'tunic', 'bent', 1.02, 1.00),
+ (0.018, 1.165, 'fur',   'up',   1.03, 1.20), (0.978, 1.195, 'tunic', 'wide', 0.98, 0.95),
+]
 im = Image.open(f'{R}/p15a.jpg').convert('RGB'); W, H = im.size; d = ImageDraw.Draw(im); rnd = random.Random(7); col = (10, 8, 8)
 def arm(X, ys, w, h, sgn, style, thick):
     sx = X+sgn*w*0.42
@@ -71,8 +83,8 @@ def person(x, yb, kind='tunic', arms='up', hs=1.0, ws=1.0):
         return
     styles = (arms, arms) if arms != 'one' else rnd.choice([('up', 'down'), ('down', 'up')])
     for sgn, st in zip((-1, 1), styles): arm(X, ys, w, h, sgn, st, thick)
-if name == 'd':
-    for q in sorted(ROWS['d'], key=lambda q: q[1]): person(*q)
+if name in ('d', 'e'):
+    for q in sorted(ROWS[name], key=lambda q: q[1]): person(*q)
     im.save(f'{R}/crowd15_{name}.jpg', quality=95); print('crowd15_'+name, len(ROWS[name]), 'people'); sys.exit()
 for x, yb in sorted(ROWS[name], key=lambda p: p[1]):       # far to near, so that nearer people cover farther ones
     h = K*(yb-HORIZON)*H*rnd.uniform(0.95, 1.04); X = x*W; yf = yb*H; yt = yf-h; w = h*0.26

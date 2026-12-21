@@ -160,6 +160,13 @@ REAL15C=("Keep this photograph exactly, pixel for pixel: every stone in the same
          "with haze and thin smoke drifting between them, and their long shadows fall on the grass toward the camera. The nearest ones are large, dark and close to the camera, cut off by the bottom of the frame. "
          "Do NOT add any other people, and there are no tiny or distant figures anywhere, not in the gap of the great arch, not between the stones, not on the horizon. "
          "A raw documentary photograph on grainy 16mm film: nothing flat, graphic or drawn remains.")
+# fourth wording (the user: "it's very important that it not seem like the family in the center are the main characters of our film (they are not). So let's not have a family, just individuals throughout"): for r9_crowd15.py e
+REAL15D=(REAL15C.replace("the small figures are children of six to ten; a figure with a small figure on its shoulders is a father carrying a little child who lifts its arms; ","")
+         .replace("This is a whole Neolithic village on a cold dawn at midsummer, and NO TWO PEOPLE ARE ALIKE.",
+                  "This is a crowd of Neolithic villagers on a cold dawn at midsummer, and NO TWO PEOPLE ARE ALIKE. They are all ADULTS and each one stands ALONE: there are no children, no families, no couples and no groups. "
+                  "Nobody carries a child, nobody holds a hand, nobody touches or leans on anyone; each person is a separate individual, a step apart from the others, and no one of them is more important than the rest.")
+         .replace("some raise only one arm, ","").replace("ARMS, all different, as drawn:","ARMS: every single person holds BOTH arms raised, nobody has an arm down; all different, as drawn:"))
+assert "They are all ADULTS" in REAL15D and "father carrying" not in REAL15D
 # second wording: the first tries turned two people to face the camera and gave everyone short skirts and bare legs
 REAL15B=REAL15.replace("They are Neolithic villagers seen from behind, men and women, in rough hide clothes with long matted hair,",
         "They are Neolithic villagers, men and women. EVERY one of them is seen from behind: we see only the backs of their heads, never a face, because they all look at the sun. It is a cold dawn at midsummer: "
@@ -174,7 +181,32 @@ BG12=("Keep this photograph exactly, pixel for pixel: the same boy in the same b
       "both eyes, the bridge of the nose, both temples and the tops of both cheekbones are lit; the forehead above the band and the nose tip, cheeks, mouth, beard and chin below it stay in the same cool blue shadow as before. "
       "The band has soft edges and is a little dimmer on the more distant faces. The people behind stay EXACTLY as blurred and out of focus as they are now, in exactly the same places, the same size, with the same faces, hair and clothes: they do not get sharper. "
       "Nothing else changes: no new light on the boy, on the clothes, on the hair or on the sky.")
-J={**{k:(MREFS,MWHO+v+MEND) for k,v in M5.items()},
+# ---- shot 5, the new idea (the user: "have E tighter behind the boy. The father is on the right. They are in the huge march, but the camera stays low so we don't see the
+# full extent of the march yet. At the start, the mother is not touching the boy ... she is coming over to the boy. She comforts the boy and she and the father share a look
+# of connection. The camera RISES UP like a drone shot ... the view becomes that of the massive march into the distance that is already in the film ... Storyboard it first.")
+# The torch is in his LEFT hand (as in the shots before and after), so from behind it is at the left; his father holds his right hand.
+M5JREFS=MREFS+[CAST+'/father.jpg']
+M5JWHO=MWHO+("THE FATHER is the man in reference image 6: tall and lean, with long, tangled, greying brown hair to his shoulders, a greying beard, and a heavy coat of hide and fur. ")
+M5JSET=("THE CAMERA walks close behind the boy and LOW, at the height of the middle of his back, tilted a little upward. The boy is in the centre of the frame, seen from behind from the hips up, walking away from us: "
+        "we see the back of his tousled head and his narrow shoulders in the pale hide tunic. He is in the middle of a DENSE CROWD ON THE MARCH: the backs and shoulders of other villagers in hide and fur walk close in front of him "
+        "and at both edges of the frame, an arm's length away, a few of them holding burning torches up above their heads. Their dark bodies and the torch smoke fill the frame and hide everything beyond them: "
+        "we cannot see the ground ahead or how far the march goes. "
+        "On the boy's RIGHT walks his FATHER, seen from behind, towering above the boy, his head near the top of the frame: his big left hand holds the boy's small right hand, low between them. "
+        "The boy carries his own burning torch, a plain bundle of bound sticks, in his LEFT hand, held low and a little out in front of him, so that its flame burns ahead of him at the left of centre. ")
+M5JEND=("LIGHT: the only light is warm orange torchlight; everything it does not reach is black; black night sky with a few stars above the heads. Every torch in the picture is a plain bundle of bound sticks held in somebody's hand: "
+        "NO pole torch, no torch standing in the ground, no campfire, no glass, no metal, nothing modern. Nobody smiles; nobody talks; every mouth is closed. Shallow depth of field, slight motion blur, imperfect hand-held framing, no text.")
+M5JKEY=("THE MOMENT: on the boy's LEFT walks his MOTHER, close against his side, the sleeping girl on her back. She has just come to him through the crowd. Her right hand is laid on the back of his head, her fingers in his hair, gentle and firm. "
+        "Her face is turned down toward him and we see it in three-quarter profile, lit warm by his torch: soft, worried and tender. The boy has turned his face up toward her, so that we see his cheek and one eye. His father looks straight ahead. ")
+# second wording: in the first tries she had turned round to face him (and us), as if she had stopped; she must be walking the same way as everyone else
+M5JKEY2=("THE MOMENT: on the boy's LEFT walks his MOTHER, close against his side. Like everybody else she walks AWAY from the camera, in step with the boy: we see her from behind and a little from the side, "
+         "and the small blond girl asleep in the hide sling on her back is toward us. She has just come to him through the crowd. Her right arm is round his shoulders, her hand closed on his far shoulder, gentle and firm, drawing him to her side. "
+         "ONLY HER HEAD is turned, to her right and down toward him, so that we see her face in profile, lit warm by his torch: soft, worried and tender. The boy has turned his face up toward her, so that we see his cheek and one eye. "
+         "His father looks straight ahead; we see only the back of his head. Nobody has stopped: all of them are in mid-stride. ")
+KEEPJ=("Keep this photograph exactly, pixel for pixel: the same boy seen from behind in the centre, the same father on his right holding his hand, the same crowd walking close all round, the same torches, flames, smoke and sparks in the same places, "
+       "the same night, colours, framing and film grain. ")
+J={**{k:(M5JREFS,M5JWHO+M5JSET+M5JKEY+M5JEND) for k in ('m5j_a','m5j_b','m5j_c')},
+ **{k:(M5JREFS,M5JWHO+M5JSET+M5JKEY2+M5JEND) for k in ('m5j_d','m5j_e','m5j_f')},
+ **{k:(MREFS,MWHO+v+MEND) for k,v in M5.items()},
  **{k:(MREFS,MWHO+v+(MEND.replace("Far behind them, small and out of focus, other villagers walk with torches: a few dim figures and a line of small flames.",MAHEAD) if k=='m5e' else MEND)) for k,v in M5W.items()},
  # picture B as the first frame of a draft: the bundle of sticks and the flame at the bottom edge taken out, so no torch is near the lens (torches near the lens went wrong in every earlier draft of this shot)
  'm5b2':([R+'/m5b.jpg'],"Keep this photograph exactly: the same woman on the left in profile with the same face and expression, the same sleeping blond child on her back, the same boy on the right in profile with the same face, her two hands tying the cord at his throat in exactly the same place, "
@@ -204,7 +236,7 @@ J={**{k:(MREFS,MWHO+v+MEND) for k,v in M5.items()},
  **{'n13'+k:([R+'/ref_sunrise13_mid.jpg',R+'/ref_moon9.jpg'],MOON13.format(v)) for k,v in MOONS.items()},     # a to f: far too strong, and they redrew the picture (not shown)
  **{'n13'+k:([R+'/ref_sunrise13_mid.jpg'],MOON13K.format(v)) for k,v in MOONSK.items()},     # g to j: from the exact frame, kept pixel for pixel, only the light added
  # shot 15, a first frame for a draft of each picture: the same picture with every arm down (in the film the arms rise during the first seconds and then stay up)
- **{f't15{k}_down':([R+f'/t15{k}.jpg'],DOWN15) for k in ('a','b','d','j2','m2')},
+ **{f't15{k}_down':([R+f'/t15{k}.jpg'],DOWN15) for k in ('a','b','d','j2','m2','n3')},
  'm5f2':([R+'/m5f.jpg'],KEEPF+"Change ONLY one thing: remove the hand that lies on the boy's far shoulder beside his neck, at the right of his collar. In its place show the shoulder of his pale hide tunic and the dark night behind it. "
           "Her other hand, the big one spread on his chest and near shoulder in the middle of the picture, stays exactly as it is: it is the only hand of hers we see, the hand of the one arm she has round his shoulders as they walk. Nothing else changes."),
  **{k:([im],pr) for k,(im,pr) in SB5.items()},
@@ -216,6 +248,7 @@ J={**{k:(MREFS,MWHO+v+MEND) for k,v in M5.items()},
  **{'t15'+k:([R+'/crowd15_c.jpg'],REAL15B) for k in ('j','j2')},                                            # the fuller crowd, the second wording, two tries
  't15k':([R+'/crowd15_a.jpg'],REAL15B),                                                                   # the first crowd, the second wording
  **{'t15'+k:([R+'/crowd15_d.jpg'],REAL15C) for k in ('m','m2','m3')},                                      # the varied crowd, three tries
+ **{'t15'+k:([R+'/crowd15_e.jpg'],REAL15D) for k in ('n','n2','n3')},                                      # individuals only, three tries
  't15a':([R8+'/layout_hands15p14.jpg',R8+'/shot15_frame_late.jpg'],L15("only about three times","reach a third of the way up it")),
  't15b':([R8+'/layout_hands15p17.jpg',R8+'/shot15_frame_late.jpg'],L15("only about two and a half times","reach nearly half way up it")),
 }

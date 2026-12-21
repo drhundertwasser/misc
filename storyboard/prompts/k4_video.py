@@ -415,7 +415,7 @@ J={
 # round 9, hands raised with people nearer the size of the stones (the user: "the people seem comically small"): cheap drafts (15 seconds, 480p, $0.74 each).
 # start: the picture with every arm down, 6 percent closer; end: the picture itself (A: the arch three times a person; B: two and a half times; C: B with the film's wide gap)
 # picture D (the user: "use the wide angle view that's in the film ... the people closest to the stones are too tiny" and "make the lintel twice as thick"): the film's own stones, a larger crowd (r9_crowd15.py, r9_stills.py t15j2)
-'handsR9w':dict(out='shot15_r9_draftD',dur=15,draft=True,start=B+'/stills/r9/t15m2_start.jpg',end=B+'/stills/r9/t15m2.jpg',p=HANDS15+PINS,style=STYLEHANDS),   # t15m2: the varied crowd (the user: "everyone looks like an exact twin of each other. We need massive variety")
+'handsR9w':dict(out='shot15_r9_draftD',dur=15,draft=True,start=B+'/stills/r9/t15n3_start.jpg',end=B+'/stills/r9/t15n3.jpg',p=HANDS15+PINS,style=STYLEHANDS),   # t15n3: individuals only, no family (the user: "let's not have a family, just individuals throughout"); before it t15m2: the varied crowd (the user: "everyone looks like an exact twin of each other. We need massive variety")
 **{'handsR9'+k:dict(out='shot15_r9_draft'+k.upper(),dur=15,draft=True,start=B+f'/stills/r9/t15{f}_start.jpg',end=B+f'/stills/r9/t15{f}.jpg',p=HANDS15+PINS,style=STYLEHANDS) for k,f in (('a','a'),('b','b'),('c','d'))},
 # round 9: two new moments for the mother, cheap drafts (10 seconds, 480p, $0.49 each)
 'motherR9b':dict(out='shot05_r9_draftB',dur=10,draft=True,start=B+'/stills/r9/m5b2.jpg',p=MKNEEL,style=STYLENIGHT),
