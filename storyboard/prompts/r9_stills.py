@@ -218,7 +218,10 @@ M5J4=("Keep this photograph exactly, pixel for pixel: the same great procession 
       "three people walk side by side in the crowd, away from us: on the left a woman in a hide and fur coat with a small blond child asleep in a hide sling on her back, her right arm round the shoulders of the boy beside her; "
       "in the middle a ten-year-old boy with tousled brown hair in a pale hide tunic, a burning torch of bound sticks in his left hand; on the right a tall man in a hide and fur coat with long, tangled, greying hair, who holds the boy's right hand. "
       "They are no bigger than the other people near the bottom of the frame, and the camera looks down on them from above. Nothing else changes.")
-J={'m5j_1':([R+'/m5j_d.jpg'],M5J1),'m5j_1b':([R+'/m5j_d.jpg'],M5J1),'m5j_3':([R+'/m5j_d.jpg'],M5J3),
+# the first picture of a draft: the same picture with the film's own mother (in the storyboard she looks a little young)
+M5J1M=("Keep the first picture exactly, pixel for pixel: the same boy seen from behind with his torch, the same tall father holding his hand, the same woman in the same place and the same pose with the same sleeping blond child on her back, the same crowd, torches, smoke, night, framing, colours and film grain. "
+       "Change ONLY the woman's face and hair: she is the woman of reference images 2 and 3: the same broad, weathered face of a woman of about thirty-five, the same eyes, nose and mouth, the same lank brown hair hanging loose. Her eyes are on the boy; her face is worried and tender. "+NOSM+"Nothing else changes.")
+J={'m5j_1':([R+'/m5j_d.jpg'],M5J1),'m5j_1m':([R+'/m5j_1.jpg',R+'/ref_mother_film.jpg',CAST+'/mother.jpg'],M5J1M),'m5j_1m2':([R+'/m5j_1.jpg',R+'/ref_mother_film.jpg',CAST+'/mother.jpg'],M5J1M),'m5j_1b':([R+'/m5j_d.jpg'],M5J1),'m5j_3':([R+'/m5j_d.jpg'],M5J3),
    'm5j_3b':([R+'/m5j_d.jpg',CAST+'/father.jpg'],M5J3+" The father's face is the face of the man in reference image 2 (use image 2 only for his face)."),
    'm5j_4':([R+'/sb5_after.jpg'],M5J4),'m5j_4b':([R+'/sb5_after.jpg'],M5J4),
  **{k:(M5JREFS,M5JWHO+M5JSET+M5JKEY+M5JEND) for k in ('m5j_a','m5j_b','m5j_c')},

@@ -296,6 +296,29 @@ WALKON=(" THE WALK NEVER STOPS: for all ten seconds both of them keep walking at
         "She does not cry and she does not smile. The child on her back sleeps on throughout. ")
 TORCHSTEADY=(" The boy carries his torch in his outer hand at the same height for the whole shot: it does not swing, bounce or come toward the camera, and it is the only torch near them. "
              "The other villagers' torches are far off, small and out of focus, each carried by a walking person; their number does not change.")
+# Shot 13, the sunrise: a real render of the hint of moonlight (the user: "The moonlight looks terrible, it suddenly looks like a painted illustration. I don't think any of your 'free fixes'
+# really work ... I think they need to be full video model renders, yeah?" and then "is a draft render an option?"). The editing model has no draft mode, so the cheap look is a
+# 5-second piece at 720p; the first and last pictures are frames of the code-made version, only as a guide to how faint the light is.
+MOON13=("Keep @Video1 exactly as it is: the same ring of great standing stones and lintels, the same villagers standing still with their backs to us, the same dark blue sky before dawn, the same band of red and orange light low on the horizon "
+        "between the stones, growing exactly as it grows now, the same slow camera move, the same timing, the same film grain. It is real documentary film footage and it stays that: photographic, never painted, never smoothed. "
+        "Change ONLY the light that lies on the dark people and on the dark stones: add a very, very faint, cool, blue-silver moonlight from straight above, like the glow of a moonlit sky, as in the first frame picture. "
+        "It just catches the tops of the people's heads, the tops of their shoulders and the upper folds of their hide clothes, and the top edges of the lintels and the upper parts of the standing stones; lower down it fades away. "
+        "It gives them a little roundness and shape, so that they are no longer flat black cut-outs. It is barely there: the people and the stones stay dark, and it is still night, just before dawn. "
+        "There is NO moon in the picture, no new glow, beam or haze anywhere in the sky; the grass stays as dark as it is. The moonlight does not flicker or move. Nothing else changes. No music, no voices, no text.")
+# Shot 5, the mother, the user's new idea, storyboard J (the user: "have E tighter behind the boy. The father is on the right. They are in the huge march, but the camera stays low so we don't see the
+# full extent of the march yet. At the start, the mother is not touching the boy ... she is coming over to the boy. She comforts the boy and she and the father share a look of connection.
+# The camera RISES UP like a drone shot as the march continues and as the camera rises the view becomes that of the massive march into the distance that is already in the film")
+MWALKJ=("0 to 15 seconds, one continuous shot with no cut. Deep night. A great crowd of Neolithic villagers walks away from us across dark grassland, many of them carrying burning torches. Everybody walks for the whole shot: nobody stops, nobody turns round. "
+        "We are close behind a ten-year-old boy in a pale hide tunic, the camera LOW, at the height of the middle of his back. He carries one burning torch of bound sticks in his LEFT hand. His tall father, in a heavy coat of hide and fur, "
+        "walks on his RIGHT and holds the boy's right hand in his big left hand for the whole shot. Other walkers are close all round and hide the view ahead. "
+        "0 TO 3 SECONDS: exactly @image_1. The camera follows low and close behind the boy. From the left his mother, her small blond daughter asleep in a hide sling on her back, makes her way through the walkers toward his side. She is not touching him yet; her eyes are on him. The boy looks ahead. "
+        "3 TO 7 SECONDS: she reaches him and, without breaking her stride, lays her right arm round his shoulders and draws him against her side. She looks down at him and he turns his face up to her: we see both faces in profile in the torchlight. "
+        "She is afraid for this night and hides it from him: her eyes are warm, steady and sure. She does not smile. "
+        "7 TO 10 SECONDS: the boy, grave, faces forward again. Over his head his mother looks up at his father, and his father turns his head and looks down at her: their eyes meet and hold for a moment, a quiet, steady look of trust between a husband and a wife. "
+        "Neither of them smiles. Then both look ahead again. Her arm stays round the boy. "
+        "10 TO 15 SECONDS: THE CAMERA RISES straight up, smoothly and steadily, like a drone lifting off: it climbs from the boy's back to high above everyone's heads and tilts down a little, while the three of them walk on below and grow smaller at the bottom of the frame. "
+        "As it rises the view ahead opens out: hundreds of villagers and hundreds of torches, a long, dense procession walking away across the dark plain to the black horizon under the stars. The shot ends high above the march, exactly as @image_2. "
+        "THROUGHOUT: the boy holds one torch only, in his left hand, in the air, and it never touches the ground. His father never lets go of his hand. Nobody talks and nobody smiles: every mouth is closed. The sleeping child does not wake.")
 MWALKE=("0 to 10 seconds, one continuous shot, exactly the people and the framing of @image_1: at night we follow close behind a mother and her ten-year-old son as they walk away from us across dark grass, side by side, seen from the knees up. "
         "At the start she walks close beside him without touching him. Her small blond daughter sleeps on her back in a hide sling, her face toward us. Far ahead the procession walks toward the black horizon with small torches. "
         "0 TO 2.5 SECONDS: they walk side by side with the others, she close at his side, both facing the way ahead. "
@@ -421,6 +444,9 @@ J={
 'motherR9b':dict(out='shot05_r9_draftB',dur=10,draft=True,start=B+'/stills/r9/m5b2.jpg',p=MKNEEL,style=STYLENIGHT),
 'motherR9d':dict(out='shot05_r9_draftD',dur=10,draft=True,start=B+'/stills/r9/m5d.jpg',p=MHOLD,style=STYLENIGHT),
 # round 9: four walking moments for the mother, cheap drafts (10 seconds, 480p, $0.49 each)
+'motherR9j':dict(out='shot05_r9_draftJ',dur=15,draft=True,start=B+'/stills/r9/m5j_1m.jpg',end=B+'/stills/r9/m5j_4b.jpg',p=MWALKJ+PINS,style=STYLENIGHT),      # storyboard J; m5j_1m: its first moment with the film's own mother
+'sunriseR9t':dict(out='shot13_r9_test5',edit=B+'/clips/kling_l/shot13_glow09_first5.mp4',res='720p',start=B+'/stills/r9/s13_moon_f000.jpg',end=B+'/stills/r9/s13_moon_f119.jpg',p=MOON13,style=''),   # the 5-second test, about $1
+'sunriseR9m':dict(out='shot13_r9_moon',edit=B+'/clips/kling_l/shot13_glow09.mp4',start=B+'/stills/r9/s13_moon_f000.jpg',end=B+'/stills/r9/s13_moon_f359.jpg',p=MOON13,style=''),                       # the whole shot at full quality
 'motherR9e':dict(out='shot05_r9_draftE',dur=10,draft=True,start=B+'/stills/r9/m5e_1.jpg',p=MWALKE,style=STYLENIGHT),
 'motherR9f':dict(out='shot05_r9_draftF',dur=10,draft=True,start=B+'/stills/r9/m5f_1.jpg',p=MWALKF,style=STYLENIGHT),
 'motherR9g':dict(out='shot05_r9_draftG',dur=10,draft=True,start=B+'/stills/r9/m5g_1.jpg',p=MWALKG,style=STYLENIGHT),
@@ -451,7 +477,7 @@ for k in sys.argv[1:]:
     if j.get('mid'): d['middle_image_urls']=[uri(m,f'{k}m{i}') for i,m in enumerate(j['mid'])]
     if j.get('end'): d['end_image_url']=uri(j['end'],k+'e')
     if j.get('edit'):     # edit an existing clip: the clip itself is sent along, its own sound is kept, the length stays the clip's length
-        d={'prompt':p,'video_url':'data:video/mp4;base64,'+base64.b64encode(open(j['edit'],'rb').read()).decode(),'start_image_url':uri(j['start'],k+'s'),'keep_audio':True,'resolution':'1080p'}
+        d={'prompt':p,'video_url':'data:video/mp4;base64,'+base64.b64encode(open(j['edit'],'rb').read()).decode(),'start_image_url':uri(j['start'],k+'s'),'keep_audio':True,'resolution':j.get('res','1080p')}   # res='720p': the cheaper rate ($0.094 a billable second instead of $0.141)
         if j.get('end'): d['end_image_url']=uri(j['end'],k+'e')
     if j.get('motion'):   # movement transfer: the reference clip cut to exactly 10 seconds, without sound
         assert len(p)<=2500,(k,len(p))
