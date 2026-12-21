@@ -782,10 +782,29 @@ BOYS=_bp.replace(_b1,"THIS IS ONE MARCH AND EVERYBODY IN IT WALKS THE SAME WAY, 
     "walk toward us too, seen from the front from the hips down, huge, dark and out of focus: knees and the toes of their hide boots coming at the lens. ").replace(_b2,"Within the first two seconds those two near marchers stride toward the lens and pass out of the frame at its left and right edges, "
     "leaving the boy in front, his parents behind him, the village behind them and the stars above, all coming toward us together. ")
 
-# 21 Dec: draft ZG gave his father the right look, but his mother's smile was as clear as the film's. Next try: her mouth stays still and the warmth is in her eyes and a small nod.
-_m7=("Her face stays grave and composed and her mouth stays closed and still; as he looks up at her, only her eyes change: they soften and hold his, steady and sure, and she gives him one slow, small nod. ")
-assert MWALKG.count(_m4)==1
-MWALKH=MWALKG.replace(_m4,_m7)
+# 5:18 PM EST, the user: "the people shouldn't be so far behind him, and the parents should be evenly on either side of him and behind him, as they are in the last frame."
+# New first frame s4y_s_c (parents one at each shoulder, the village two steps behind) and last frame s4z_e_a (the same family, the village close behind).
+_b3="BEHIND AND BESIDE THE THREE OF THEM WALKS THE WHOLE VILLAGE, toward us, row behind row across the width of the frame"
+_b4="the heads and torches of the village low along the bottom of the frame"
+_b5="THEY STAY BEHIND HIM FOR THE WHOLE SHOT, one step back, one at each side, walking at his pace"
+assert BOYR.count(_b3)==1 and BOYR.count(_b4)==1 and BOYR.count(_b5)==1
+BOYT=(BOYR.replace(_b3,"CLOSE BEHIND AND BESIDE THE THREE OF THEM, ONLY TWO OR THREE STEPS BACK, WALKS THE WHOLE VILLAGE, toward us, shoulder to shoulder, row behind row across the width of the frame")
+          .replace(_b4,"the heads, shoulders and torches of the village close behind them across the lower third of the frame")
+          .replace(_b5,"THEY STAY BEHIND HIM FOR THE WHOLE SHOT, one step back, ONE AT EACH SHOULDER, EVENLY, a matched pair, walking at his pace, and the village stays close behind them the whole time, never falling back"))
+# 21 Dec, 5:20 PM EST, the user on draft ZG: "it's in slow motion for some reason, which is wrong. also mom and dad are waaaaaay tooooooo happpppy".
+# Measured: ZG walks about 1.3 steps a second (1.1 in the opening feet); the take in the film walks 1.5 to 1.6. The pace wording was the same in both, so the next wording sets the pace outright.
+# Each wording that asked for a hint of a smile gave a real one, so this one asks for solemn faces, described without the word, and puts the comfort in her arm, her eyes and a nod.
+_p1="at the same steady pace from the first frame to the last"
+_h1=("we see both faces in profile, warm in the torchlight. She is afraid for this night and hides it from him: "+_m4)   # _m4 itself begins "her eyes are warm, steady and sure."
+_h2="their eyes meet and hold, a quiet, steady look of trust between a husband and a wife. Neither of them smiles. "
+assert MWALKG.count(_p1)==1 and MWALKG.count(_h1)==1 and MWALKG.count(_h2)==1
+MWALKH=(MWALKG.replace(_p1,"at the same brisk, purposeful walking pace from the first frame to the last, two steps every second, in real time")
+    .replace(_h1,"we see both faces in profile, lit by the torch. HER FACE IS SOLEMN AND CAREWORN: she is afraid for this night and hides it from him behind a calm, stern face, her brows a little drawn, her lips pressed together in a straight line. "
+                 "She holds his eyes, steady and sure, and gives him one small nod of courage. Her face stays solemn the whole time. ")
+    .replace(_h2,"their eyes meet and hold: a grave, steady look between a husband and a wife on a night they both fear. Both faces are solemn and still, brows heavy, mouths closed in straight lines. "))
+_s1='Real-time natural motion, no slow motion.'; _s2='People are weathered, grave and unsmiling.'
+assert STYLENIGHT.count(_s1)==1 and STYLENIGHT.count(_s2)==1
+STYLEGRAVE=STYLENIGHT.replace(_s1,'Real-time motion at normal playback speed: people walk briskly.').replace(_s2,'People are weathered, solemn and stern.')
 
 J={
 # cheap draft of the mother shot, 10 seconds like the shot in the film
@@ -904,8 +923,8 @@ J={
 'motherR9zf':dict(out='shot05_r9_draftZF',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKF+PINS,style=STYLENIGHT),      # the mother take with the father as in the rest of the film (prepared 21 Dec; runs only on the user's yes)
 'boyR9p':dict(out='shot04_r9_draftP',dur=12,draft=True,start=B+'/stills/r9/s4q_s_b.jpg',end=B+'/stills/r9/s4r_e_b.jpg',p=BOYP("three steps back","clearly smaller in the picture than he is")+PINS,style=STYLENIGHT),      # new shot 4: his parents a few steps behind him (prepared 21 Dec; runs only on the user's yes)
 'boyR9q':dict(out='shot04_r9_draftQ',dur=12,draft=True,start=B+'/stills/r9/s4q_s_n.jpg',end=B+'/stills/r9/s4r_e_d.jpg',p=BOYP("one step back","each partly hidden behind his shoulder or his torch")+PINS,style=STYLENIGHT),      # new shot 4: his parents close behind him (prepared 21 Dec; runs only on the user's yes)
-'boyR9r':dict(out='shot04_r9_draftR',dur=12,draft=True,start=B+'/stills/r9/s4w_s_d.jpg',end=B+'/stills/r9/s4r_e_d.jpg',p=BOYR,style=STYLENIGHT),
-'motherR9zh':dict(out='shot05_r9_draftZH',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKH+PINS,style=STYLEJOIN),
+'boyR9t':dict(out='shot04_r9_draftT',dur=12,draft=True,start=B+'/stills/r9/s4y_s_c.jpg',end=B+'/stills/r9/s4z_e_a.jpg',p=BOYT,style=STYLENIGHT),
+'motherR9zh':dict(out='shot05_r9_draftZH',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKH+PINS,style=STYLEGRAVE),
 'motherR9zg':dict(out='shot05_r9_draftZG',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKG+PINS,style=STYLEJOIN),      # the film's take again (three pairs of feet): father in long sleeves with darker hair, her smile only a softening (prepared 21 Dec; runs only on the user's yes)
 'motherR9join2':dict(out='shot05_r9_draftJOIN2',dur=25,draft=True,start=B+'/stills/r9/m5s_a.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKJOIN2+PINS,style=STYLEJOIN),      # draft JOIN again: her smile only a softening, his father in long sleeves with darker hair (prepared 21 Dec; runs only on the user's yes)
 'motherR9join':dict(out='shot05_r9_draftJOIN',dur=25,draft=True,start=B+'/stills/r9/m5s_a.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKJOIN+PINS,style=STYLEJOIN),      # the mother take opening on the boy's feet alone, his parents' feet stepping in, his mother with the barest hint of a smile (the user's yes: 21 Dec, 4:13 PM EST)

@@ -648,6 +648,27 @@ S4XADD=("Keep image 1 exactly as it is: the same very low camera in the grass, t
         "both knees pointing at us, one knee lifted toward the lens in mid-stride, the rounded toes of their hide boots pointing straight at the camera. The boy's torch rims their legs with warm light from behind. "
         "They leave the middle of the picture open: the boy, his father and his mother stay fully visible between them. Nothing else changes. Nothing modern.")
 J.update({'s4x_s_a':([R+'/s4u_s_b.jpg'],S4XLEG),'s4x_s_b':([R+'/s4u_s_b.jpg'],S4XLEG),'s4x_s_c':([R+'/s4w_s_d.jpg'],S4XADD),'s4x_s_d':([R+'/s4w_s_d.jpg'],S4XADD)})
+# 21 Dec, 5:18 PM EST, the user on the first frame of shot 4: "the people shouldn't be so far behind him, and the parents should be evenly on either side of him and behind him, as they are in the last frame."
+_y0=("Keep image 1 exactly as it is: the same very low camera in the grass looking up, the same boy at the same size and in the same place, walking toward us in the centre of the picture with his burning torch in his left hand "
+     "(at the right of the picture), the same starry sky, smoke, sparks, colours, film grain and darkness. Everybody faces us and walks toward us. Change TWO things. ")
+_y1=("ONE, HIS PARENTS: they walk just behind the boy, ONE AT EACH SHOULDER, EVENLY, a matched pair, both the same single step behind him and both the same distance to the side, so that the three of them make a tight, even triangle with the boy at its point. "
+     "His FATHER stays where he is, close behind the boy's right shoulder, at the LEFT of the picture. His MOTHER moves in: she now walks close behind the boy's left shoulder, at the RIGHT of the picture, as near to the boy as his father is and at the same depth, "
+     "her head at the same height in the picture as his father's head, her body partly hidden behind the boy's arm and his torch, the same woman in the same long tan hide coat, facing us, her small blond daughter's head resting at her shoulder. "
+     "Nobody stands off on their own to the right any more. ")
+_y2=("TWO, THE VILLAGE: the crowd is CLOSE behind them, not far away. The first row of villagers walks only two steps behind the parents, large in the picture: their heads reach as high as the boy's chest or shoulders, "
+     "they fill the whole width of the picture on both sides of the family, shoulder to shoulder, faces half-lit by the torches they carry, with more rows packed close behind them. There is no empty ground between the family and the village: "
+     "the boy and his parents walk at the very front of one dense, close crowd. The crowd stays dimmer and softer than the boy. Nothing else changes. Nothing modern.")
+_y3=("Image 2 shows how the three of them are arranged at the end of the shot: his father close behind his right shoulder at the left, his mother close behind his left shoulder at the right, evenly. Arrange them the same way here, seen full length from the low camera of image 1. ")
+J.update({'s4y_s_a':([R+'/s4w_s_d.jpg'],_y0+_y1+_y2),'s4y_s_b':([R+'/s4w_s_d.jpg'],_y0+_y1+_y2),'s4y_s_c':([R+'/s4w_s_d.jpg'],_y0+_y1+_y2),
+          's4y_s_d':([R+'/s4w_s_d.jpg',R+'/s4r_e_d.jpg'],_y0+_y3+_y1+_y2),'s4y_s_e':([R+'/s4w_s_d.jpg',R+'/s4r_e_d.jpg'],_y0+_y3+_y1+_y2),'s4y_s_f':([R+'/s4w_s_a.jpg'],_y0+_y1+_y2)})
+# The same note applies to the last frame: there the village sits small along the bottom, as if far behind. Bring it close, and leave the family and the framing alone.
+S4ZE=("Keep image 1 exactly as it is: the same framing and the same low camera looking up, the same boy from the waist up, large in the centre, at the same size and in the same place, the same burning torch at the right, "
+      "his father behind his right shoulder at the left and his mother behind his left shoulder at the right, exactly where they are and at the same size, the same faces and clothes, the same sky crowded with stars, colours, film grain and darkness. "
+      "Change ONE thing, the crowd behind them: the village walks CLOSE behind the family, only two or three steps back, not far away. The villagers are therefore larger: their heads and shoulders rise as high as the father's elbows and the boy's belt, "
+      "a dense band of people across the lower third of the picture, at the left of the father, at the right of the mother and in the gaps between the three of them, shoulder to shoulder, every one of them facing us and walking toward us, "
+      "faces half-lit by the torches they carry, several small torch flames rising among them to the height of the father's chest. They stay dimmer and softer than the boy and his parents and never cover them. "
+      "The upper two thirds of the picture stay as they are: the three faces and the stars. Nothing else changes. Nothing modern.")
+J.update({'s4z_e_a':([R+'/s4r_e_d.jpg'],S4ZE),'s4z_e_b':([R+'/s4r_e_d.jpg'],S4ZE),'s4z_e_c':([R+'/s4r_e_d.jpg'],S4ZE),'s4z_e_d':([R+'/s4r_e_d.jpg'],S4ZE)})
 def run(n):
     imgs,p=J[n]; open(f'{R}/{n}.txt','w').write(p)
     for t in range(3):
