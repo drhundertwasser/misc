@@ -145,9 +145,24 @@ REAL15=("Keep this photograph exactly, pixel for pixel: every stone in the same 
         "with haze and thin smoke drifting between them, and their long shadows fall on the grass toward the camera. The nearest ones are large, dark and close to the camera, cut off by the bottom of the frame. "
         "Do NOT add any other people: there are exactly as many people as there are black figures, and there are no tiny or distant figures anywhere, not in the gap of the great arch, not between the stones, not on the horizon. "
         "A raw documentary photograph on grainy 16mm film: nothing flat, graphic or drawn remains.")
+# (The film is set at the midsummer sunrise. t15j, j2, k, m, m2 and m3 were made with the words "cold midwinter dawn" by mistake; their .txt files keep the wording used. Corrected below for later tries.)
+# third wording (the user: "D is good now but notice that everyone looks like an exact twin of each other. We need massive variety"): for the varied figures of r9_crowd15.py d
+REAL15C=("Keep this photograph exactly, pixel for pixel: every stone in the same place with the same outline and the same size, the same low sun in the same place, the same sky, haze, smoke and light, the same grass, the same framing, colours and film grain. "
+         "Change ONLY the flat black figures: turn each one into a real person, standing exactly where its figure is drawn and exactly as large as its figure is drawn, with the arms as its figure has them. Do NOT make anyone smaller and do NOT move anyone. "
+         "This is a whole Neolithic village on a cold dawn at midsummer, and NO TWO PEOPLE ARE ALIKE. Every person differs plainly from every other in height, build, age, hair and dress, following the shape of each figure: "
+         "the small figures are children of six to ten; a figure with a small figure on its shoulders is a father carrying a little child who lifts its arms; the broad figures are heavy men with shaggy furs across their shoulders; "
+         "the figures that widen toward the ground wear long hide cloaks to the calf; the figures with a pointed head wear hide hoods. Among them are old people with grey and white hair, one bald old man, broad-backed men, slight young women, a tall thin youth, a stooped old woman with a shawl. "
+         "HAIR, all different: long and matted; cropped short; one thick plait down the back; two plaits; a knot tied on top of the head; a shaved head; wild grey curls; thin white hair; hair hidden under a hood or a fur cap. "
+         "CLOTHES, all different in cut and in colour: pale undyed hide, dark brown leather, grey wolf fur, tan deerskin, black sheepskin, russet wool; long tunics, short tunics over leggings, capes, cloaks, shawls, a fur wrapped over one shoulder; "
+         "some with a cord belt, some with a pouch or a knife at the belt, one with a necklace of bone beads. Everyone has covered legs (hide leggings bound with cord) and hide boots. "
+         "ARMS, all different, as drawn: some reach straight up with open hands, some spread in a broad V, some have bent elbows with the hands beside the head, some raise only one arm, some stretch both arms forward toward the sun. "
+         "EVERY one of them is seen from behind: we see only the backs of their heads, never a face, because they all look at the sun. They are dark against the light, their hair, arms and shoulders rimmed with gold by the low sun, "
+         "with haze and thin smoke drifting between them, and their long shadows fall on the grass toward the camera. The nearest ones are large, dark and close to the camera, cut off by the bottom of the frame. "
+         "Do NOT add any other people, and there are no tiny or distant figures anywhere, not in the gap of the great arch, not between the stones, not on the horizon. "
+         "A raw documentary photograph on grainy 16mm film: nothing flat, graphic or drawn remains.")
 # second wording: the first tries turned two people to face the camera and gave everyone short skirts and bare legs
 REAL15B=REAL15.replace("They are Neolithic villagers seen from behind, men and women, in rough hide clothes with long matted hair,",
-        "They are Neolithic villagers, men and women. EVERY one of them is seen from behind: we see only the backs of their heads, never a face, because they all look at the sun. It is a cold midwinter dawn: "
+        "They are Neolithic villagers, men and women. EVERY one of them is seen from behind: we see only the backs of their heads, never a face, because they all look at the sun. It is a cold dawn at midsummer: "
         "they wear rough hide tunics down to the knee, hide leggings bound with cord on their legs and hide boots; nobody has bare legs. Their hair is long and matted,").replace(
         "each holding both arms raised high toward the sun with open hands.","each holding both arms raised toward the sun with open hands, some straight up, some spread wide, no two quite alike.")
 DOWN15=("Keep this photograph exactly, pixel for pixel: the same stones in the same places and at the same size, the same low sun in the same place, the same sky, smoke and light, the same crowd seen from behind, every person in the same place and at the same size, the same framing, colours and film grain. "
@@ -189,7 +204,7 @@ J={**{k:(MREFS,MWHO+v+MEND) for k,v in M5.items()},
  **{'n13'+k:([R+'/ref_sunrise13_mid.jpg',R+'/ref_moon9.jpg'],MOON13.format(v)) for k,v in MOONS.items()},     # a to f: far too strong, and they redrew the picture (not shown)
  **{'n13'+k:([R+'/ref_sunrise13_mid.jpg'],MOON13K.format(v)) for k,v in MOONSK.items()},     # g to j: from the exact frame, kept pixel for pixel, only the light added
  # shot 15, a first frame for a draft of each picture: the same picture with every arm down (in the film the arms rise during the first seconds and then stay up)
- **{f't15{k}_down':([R+f'/t15{k}.jpg'],DOWN15) for k in ('a','b','d','j2')},
+ **{f't15{k}_down':([R+f'/t15{k}.jpg'],DOWN15) for k in ('a','b','d','j2','m2')},
  'm5f2':([R+'/m5f.jpg'],KEEPF+"Change ONLY one thing: remove the hand that lies on the boy's far shoulder beside his neck, at the right of his collar. In its place show the shoulder of his pale hide tunic and the dark night behind it. "
           "Her other hand, the big one spread on his chest and near shoulder in the middle of the picture, stays exactly as it is: it is the only hand of hers we see, the hand of the one arm she has round his shoulders as they walk. Nothing else changes."),
  **{k:([im],pr) for k,(im,pr) in SB5.items()},
@@ -200,6 +215,7 @@ J={**{k:(MREFS,MWHO+v+MEND) for k,v in M5.items()},
  't15i':([R+'/crowd15_b.jpg'],REAL15),                                                                    # the same without the two people in the gap
  **{'t15'+k:([R+'/crowd15_c.jpg'],REAL15B) for k in ('j','j2')},                                            # the fuller crowd, the second wording, two tries
  't15k':([R+'/crowd15_a.jpg'],REAL15B),                                                                   # the first crowd, the second wording
+ **{'t15'+k:([R+'/crowd15_d.jpg'],REAL15C) for k in ('m','m2','m3')},                                      # the varied crowd, three tries
  't15a':([R8+'/layout_hands15p14.jpg',R8+'/shot15_frame_late.jpg'],L15("only about three times","reach a third of the way up it")),
  't15b':([R8+'/layout_hands15p17.jpg',R8+'/shot15_frame_late.jpg'],L15("only about two and a half times","reach nearly half way up it")),
 }
