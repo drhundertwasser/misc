@@ -115,6 +115,41 @@ MOONSK={
  'j':"It comes from high behind the camera, on the right: it lies softly on the backs of the people (their hair, shoulders and the folds of their hide clothes) and on the faces of the standing stones that look toward the camera, a little more on the right side of each than on the left, so that each person and each stone looks round and solid.",
 }
 GAP15=" The gap between the two uprights of the great arch is a broad doorway of sky, about as wide as one of the uprights, exactly as drawn: keep the uprights exactly as wide as drawn and the gap exactly as wide as drawn. The sun is low in the gap."
+# shot 15 (the user: "C is ok but use the wide angle view that's in the film and the people that are in the distance and closest to the stones are too tiny, the perspective is off" and "Also make the lintel in C twice as thick").
+# Two ways. W15: a new to-scale drawing with the film's low wide-angle camera, every person 1.75 times life size, the gap as wide as in the film, the lintel 1.6 m instead of 0.8 m, nobody far away
+# (WIDE=1 PEOPLE=1.75 LINTEL=1.6 UPRIGHT=6.0 python3 prompts/r8_scale15.py hands15w1 2.5). BIG15: the film's own frame, only the crowd made larger.
+W15=(S8.LAYOUT15.replace("about four times the height of the people standing at its foot","only about two and a half times the height of the people standing at its foot: it is big, but it is NOT gigantic")
+     .replace("Its lintel is just inside the top of the frame with dark blue sky above it.","Its lintel is a massive, thick, heavy block, exactly as thick as drawn: about two thirds as thick as an upright is wide. There is dark blue sky above it.")
+     .replace("reach a quarter of the way up it","reach two fifths of the way up it, and their raised hands reach half way up it")
+     .replace("and far beyond, low on the horizon, is the far side of a ring of smaller stones with lintels. ","and far beyond, low on the horizon, is the far side of a ring of smaller stones with lintels. This is a low, wide-angle view looking up at the great arch from chest height in the middle of the crowd, like reference image 2. ")
+     +GAP15+" Every person is exactly as large as drawn. There are NO tiny or distant people anywhere: the two people standing in the gap, just beyond the arch, are only a little smaller than the people at its foot, as drawn. "
+     "A clear lane of grass runs from the camera up the middle of the crowd to the gap, so that the low sun is seen between the people.")
+BIG15=("Keep this photograph exactly: the same stones in the same places, with the same outlines and at the same size; the same great arch in the middle with its thick lintel; the same arches to its left and right; the same low sun in the same place between the two uprights; "
+       "the same sky, haze, smoke and golden light; the same low wide-angle view looking up; the same framing, colours and film grain. "
+       "Change ONLY the crowd: the people stand nearer to us and are much larger in the frame, so that the great arch is only about two and a half times as tall as a person. "
+       "A row of people stands right at the foot of the great arch, in front of its two uprights, seen from behind from the knees up: their heads reach two fifths of the way up the uprights and their raised hands reach half way up them. "
+       "Nearer to the camera stand two more loose rows of people, each row larger than the row behind it; the nearest people are cut off at the waist by the bottom of the frame and their raised arms reach high into the picture at its left and right edges. "
+       "NOBODY in the picture is small: there are no tiny or distant figures anywhere, not in the gap, not between the stones, not on the horizon. "
+       "A clear lane runs up the middle of the crowd to the gap of the great arch, so that the low sun is seen between the people; two people stand in the gap just beyond the arch, only a little smaller than the people at its foot, dark against the glowing haze. "
+       "Everyone is a Neolithic villager seen from behind, in rough hide clothes with long matted hair, holding both arms raised high toward the sun with open hands, their arms, hair and shoulders rimmed with gold light. Nothing else changes.")
+# Third way (the one that keeps the film's own stones): PLATE15 removes every person from the film's frame; prompts/r9_crowd15.py then draws black figures of the right sizes on that plate;
+# REAL15 turns the figures into real people. Each step is a single-picture edit, so the stones stay as they are in the film.
+PLATE15=("Keep this photograph exactly, pixel for pixel: every stone in the same place with the same outline and the same size, the same great arch with its thick lintel, the same low sun in the same place between the two uprights, "
+         "the same sky, the same golden haze and thin smoke, the same light, the same low wide-angle view, the same framing, colours and film grain. "
+         "Change ONLY this: remove every person. There are no people, no heads, no arms and no hands anywhere in the picture, including at the bottom and at the edges of the frame. "
+         "Where the people were, show what was behind them: the lower parts of the standing stones, each standing straight down into the ground; the open ground inside the stones, short trampled grass lit by the low golden sun, with the long shadows of the stones falling toward the camera; "
+         "golden haze and thin smoke glowing low around the sun; and the far stones on the horizon. Nothing else changes.")
+REAL15=("Keep this photograph exactly, pixel for pixel: every stone in the same place with the same outline and the same size, the same low sun in the same place, the same sky, haze, smoke and light, the same grass, the same framing, colours and film grain. "
+        "Change ONLY the flat black figures: turn each one into a real person, standing exactly where its figure is drawn and exactly as large as its figure is drawn, with its head and its raised hands exactly where they are drawn. Do NOT make anyone smaller and do NOT move anyone. "
+        "They are Neolithic villagers seen from behind, men and women, in rough hide clothes with long matted hair, each holding both arms raised high toward the sun with open hands. They are dark against the light, their hair, arms and shoulders rimmed with gold by the low sun, "
+        "with haze and thin smoke drifting between them, and their long shadows fall on the grass toward the camera. The nearest ones are large, dark and close to the camera, cut off by the bottom of the frame. "
+        "Do NOT add any other people: there are exactly as many people as there are black figures, and there are no tiny or distant figures anywhere, not in the gap of the great arch, not between the stones, not on the horizon. "
+        "A raw documentary photograph on grainy 16mm film: nothing flat, graphic or drawn remains.")
+# second wording: the first tries turned two people to face the camera and gave everyone short skirts and bare legs
+REAL15B=REAL15.replace("They are Neolithic villagers seen from behind, men and women, in rough hide clothes with long matted hair,",
+        "They are Neolithic villagers, men and women. EVERY one of them is seen from behind: we see only the backs of their heads, never a face, because they all look at the sun. It is a cold midwinter dawn: "
+        "they wear rough hide tunics down to the knee, hide leggings bound with cord on their legs and hide boots; nobody has bare legs. Their hair is long and matted,").replace(
+        "each holding both arms raised high toward the sun with open hands.","each holding both arms raised toward the sun with open hands, some straight up, some spread wide, no two quite alike.")
 DOWN15=("Keep this photograph exactly, pixel for pixel: the same stones in the same places and at the same size, the same low sun in the same place, the same sky, smoke and light, the same crowd seen from behind, every person in the same place and at the same size, the same framing, colours and film grain. "
         "Change ONLY the people's arms: every person now stands still with both arms hanging down at their sides, hands low by their hips. Nobody raises an arm or a hand; there is no hand or arm anywhere above shoulder height, including at the edges of the frame and in the foreground. "
         "Their heads are tipped up toward the light. Where a raised arm used to hide the sky, the stones or the people beyond, show what was behind it. Nothing else changes.")
@@ -154,10 +189,17 @@ J={**{k:(MREFS,MWHO+v+MEND) for k,v in M5.items()},
  **{'n13'+k:([R+'/ref_sunrise13_mid.jpg',R+'/ref_moon9.jpg'],MOON13.format(v)) for k,v in MOONS.items()},     # a to f: far too strong, and they redrew the picture (not shown)
  **{'n13'+k:([R+'/ref_sunrise13_mid.jpg'],MOON13K.format(v)) for k,v in MOONSK.items()},     # g to j: from the exact frame, kept pixel for pixel, only the light added
  # shot 15, a first frame for a draft of each picture: the same picture with every arm down (in the film the arms rise during the first seconds and then stay up)
- **{f't15{k}_down':([R+f'/t15{k}.jpg'],DOWN15) for k in 'abd'},
+ **{f't15{k}_down':([R+f'/t15{k}.jpg'],DOWN15) for k in ('a','b','d','j2')},
  'm5f2':([R+'/m5f.jpg'],KEEPF+"Change ONLY one thing: remove the hand that lies on the boy's far shoulder beside his neck, at the right of his collar. In its place show the shoulder of his pale hide tunic and the dark night behind it. "
           "Her other hand, the big one spread on his chest and near shoulder in the middle of the picture, stays exactly as it is: it is the only hand of hers we see, the hand of the one arm she has round his shoulders as they walk. Nothing else changes."),
  **{k:([im],pr) for k,(im,pr) in SB5.items()},
+ **{'t15'+k:([R8+'/layout_hands15w1.jpg',R8+'/shot15_frame_late.jpg'],W15) for k in ('e','e2')},      # the wide to-scale drawing, two tries
+ **{'t15'+k:([R8+'/shot15_frame_late.jpg'],BIG15) for k in ('f','f2')},                                   # the film's own frame, the crowd made larger, two tries
+ **{'p15'+k:([R8+'/shot15_frame_late.jpg'],PLATE15) for k in ('a','b')},                                   # the film's frame with nobody in it, two tries
+ **{'t15'+k:([R+'/crowd15_a.jpg'],REAL15) for k in ('h','h2')},                                             # the drawn crowd (prompts/r9_crowd15.py a) made real, two tries
+ 't15i':([R+'/crowd15_b.jpg'],REAL15),                                                                    # the same without the two people in the gap
+ **{'t15'+k:([R+'/crowd15_c.jpg'],REAL15B) for k in ('j','j2')},                                            # the fuller crowd, the second wording, two tries
+ 't15k':([R+'/crowd15_a.jpg'],REAL15B),                                                                   # the first crowd, the second wording
  't15a':([R8+'/layout_hands15p14.jpg',R8+'/shot15_frame_late.jpg'],L15("only about three times","reach a third of the way up it")),
  't15b':([R8+'/layout_hands15p17.jpg',R8+'/shot15_frame_late.jpg'],L15("only about two and a half times","reach nearly half way up it")),
 }
@@ -169,13 +211,13 @@ def run(n):
             urllib.request.urlretrieve(r['images'][0]['url'],f'{R}/{n}.jpg'); return n,'ok'
         except Exception as e: err=str(e)[:200]
     return n,'ERR '+err
-def starts15(zoom=1.06):
+def starts15(zoom=1.06,names='abd'):
     # first frames for the shot 15 drafts: each arms-down picture, 6 percent closer, so that the shot eases back a little as the arms rise (as it does in the film)
     from PIL import Image
-    for k in 'abd':
+    for k in names:
         im=Image.open(f'{R}/t15{k}_down.jpg').convert('RGB'); w,h=im.size; cw,ch=round(w/zoom/2)*2,round(h/zoom/2)*2
         im.crop(((w-cw)//2,(h-ch)//2,(w+cw)//2,(h+ch)//2)).resize((w,h),Image.LANCZOS).save(f'{R}/t15{k}_start.jpg',quality=95); print(f't15{k}_start ok')
 if __name__=='__main__':
-    if sys.argv[1:]==['starts15']: starts15(); sys.exit()
+    if sys.argv[1:2]==['starts15']: starts15(names=sys.argv[2:] or 'abd'); sys.exit()      # python3 prompts/r9_stills.py starts15 j2
     with ThreadPoolExecutor(8) as ex:
         for n,s in ex.map(run,sys.argv[1:] or list(J)): print(n,s,flush=True)

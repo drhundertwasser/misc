@@ -414,6 +414,8 @@ J={
 'torch25':dict(out='shot09_k4',dur=25,start=B+'/stills/k/shot13.jpg',mid=[B+'/stills/r8/k1a.jpg'],end=B+'/stills/r8/k2c.jpg',p=TORCH),
 # round 9, hands raised with people nearer the size of the stones (the user: "the people seem comically small"): cheap drafts (15 seconds, 480p, $0.74 each).
 # start: the picture with every arm down, 6 percent closer; end: the picture itself (A: the arch three times a person; B: two and a half times; C: B with the film's wide gap)
+# picture D (the user: "use the wide angle view that's in the film ... the people closest to the stones are too tiny" and "make the lintel twice as thick"): the film's own stones, a larger crowd (r9_crowd15.py, r9_stills.py t15j2)
+'handsR9w':dict(out='shot15_r9_draftD',dur=15,draft=True,start=B+'/stills/r9/t15j2_start.jpg',end=B+'/stills/r9/t15j2.jpg',p=HANDS15+PINS,style=STYLEHANDS),
 **{'handsR9'+k:dict(out='shot15_r9_draft'+k.upper(),dur=15,draft=True,start=B+f'/stills/r9/t15{f}_start.jpg',end=B+f'/stills/r9/t15{f}.jpg',p=HANDS15+PINS,style=STYLEHANDS) for k,f in (('a','a'),('b','b'),('c','d'))},
 # round 9: two new moments for the mother, cheap drafts (10 seconds, 480p, $0.49 each)
 'motherR9b':dict(out='shot05_r9_draftB',dur=10,draft=True,start=B+'/stills/r9/m5b2.jpg',p=MKNEEL,style=STYLENIGHT),
