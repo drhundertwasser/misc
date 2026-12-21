@@ -287,6 +287,21 @@ LIGHT12=("0 to 15 seconds, one continuous shot. Close-up of a ten-year-old boy i
 STYLE12=(" STYLE: documentary footage on grainy 16mm film, one single continuous take with no cut. The camera is completely static and locked off for the whole shot: no pan, no tilt, no zoom, no push in, no pull back, no drift, no shake. "
          "Real-time natural motion, no slow motion. Neolithic Britain 2500 BC, the moment of the midsummer sunrise: cool blue light before dawn, then the first hard gold sunlight. Thin woodsmoke, steaming breath in the cold. "
          "People are weathered, grave and unsmiling, in awe; nobody speaks. Faces stay exactly as in the first frame. SOUND: natural only: wind, breathing, distant birds. No music, no voices, no speech.")
+# draft A read as "a door opening or even a little bit electronic" (the user): hard edges, a slit that widens, and the man at the left got no light.
+# LIGHT12B: the same shot, but the light has no edge and grows in strength and colour (deep red, orange, gold) where it is, on every face.
+LIGHT12B=(LIGHT12[:LIGHT12.index("0 TO 4 SECONDS:")]+
+         "0 TO 4 SECONDS: exactly @image_1. Before sunrise: his whole face is in cool, soft blue-grey shade. There is NO warm light anywhere on him or on anyone. "
+         "4 TO 8 SECONDS: THE SUN BEGINS TO RISE IN FRONT OF HIM. The faintest warmth begins to show across his eyes and the bridge of his nose: at first a dim, deep red-orange light, barely there, with no edge at all, like the first colour of dawn. "
+         "At the same moment the same faint warmth begins on the upper face of EVERY person behind him: all of them together, the bearded man at the left as well, nobody left out. "
+         "8 TO 13 SECONDS: THE SUN CLIMBS. The light slowly grows stronger and its colour turns from deep red to orange to gold, steadily, with no flicker and no jump, the way daylight grows. As it strengthens it reaches gently outward toward his temples. "
+         "Its edges stay soft and feathered the whole time. His irises catch it, one tiny point of reflected sun appears in each eye and his pupils shrink. The light on the people behind him grows with it, at the same rate. "
+         "13 TO 15 SECONDS: exactly as @image_2, and it holds there, steady, to the last frame. He does not squint, blink hard or look away. "
+         "THE LIGHT IS A SUNRISE, NOT A LAMP AND NOT A DOOR OPENING: it never appears as a line, a slit, a bar or a beam; it has no hard edge at any time; it never opens, slides, sweeps or wipes across a face; it never glows like a screen or an ember. "
+         "It only grows brighter and warmer where it falls. Everywhere else the faces stay in the cool blue shade.")
+assert "0 TO 4 SECONDS:" in LIGHT12 and "hair-thin" not in LIGHT12B and LIGHT12B.count("SECONDS:")==4
+_s12="then the first hard gold sunlight"
+assert _s12 in STYLE12
+STYLE12B=STYLE12.replace(_s12,"then the first soft, warm sunlight of the day, deep red turning to gold")
 STYLEHANDS=STYLEFAM.replace('low warm sunlight from the left, deep blue sky','the low sun is straight ahead, seen through the great stone arch, so the people are dark shapes rimmed with gold against it, under a deep blue sky')
 STYLEFATHER=STYLEFAM.replace('People are weathered, grave and unsmiling, in awe of their gods.','People are weathered and grave, in awe of their gods; only the father looks at the camera.')
 # The mother shot with NO ZOOM (the user: "is there a zoom in the middle? we don't want a zoom"): the last picture (m11a) is the first picture (m10a) with only her head turned, so the camera, her size and the boy's shoulder are identical at both ends.
@@ -423,6 +438,21 @@ MWALKO=(MWALKN.replace(_n0,"at the right, one step ahead, his father's bigger bo
                .replace(_n1,"and close on his LEFT, half a step ahead, the woman whose feet we have been watching: HIS MOTHER, in her long tan hide coat, her small blond daughter asleep in a hide sling on her back. "
                             "She is looking back over her shoulder at him and letting him come level with her. She is not touching him yet. "))
 assert "HIS MOTHER'S FEET" in MWALKO and "whose feet we have been watching" in MWALKO and MWALKO.count("SECONDS:")==6
+# draft O brought a SECOND woman in from the left edge at 4 s to do the embrace (two mothers for a second), and hid his torch from 4.5 to 8 s.
+# Same pictures, firmer wording: she is level with him from the first frame, she is the only woman, nobody enters the frame, the torch stays in view.
+_p0="at the left, close beside him and half a step ahead, HIS MOTHER'S FEET"
+_p1="and close on his LEFT, half a step ahead, the woman whose feet we have been watching: HIS MOTHER, in her long tan hide coat, her small blond daughter asleep in a hide sling on her back. She is looking back over her shoulder at him and letting him come level with her. She is not touching him yet. "
+_p2="4 TO 7 SECONDS: walking close beside him on his LEFT, she lays her right arm round his shoulders"
+_p3="The boy holds one torch only, in his left hand, in the air, and it never touches the ground."
+assert all(x in MWALKO for x in (_p0,_p1,_p2,_p3))
+MWALKP=(MWALKO.replace(_p0,"at the left, close beside him and level with him, HIS MOTHER'S FEET")
+               .replace(_p1,"and close on his LEFT, shoulder to shoulder with him, the woman whose feet we have been watching: HIS MOTHER, in her long tan hide coat, her small blond daughter asleep in a hide sling on her back. "
+                            "She has been beside him all along. She walks level with him, so close that her coat brushes his arm, her face turned down toward him. She is not touching him yet. ")
+               .replace(_p2,"4 TO 7 SECONDS: the same woman, still walking close beside him on his LEFT, lays her right arm round his shoulders")
+               .replace(_p3,"There is only ONE woman beside the boy in this shot: his mother, the woman whose feet walk at his left in the first frame. She stays at his left side from the first frame to the last and is never out of the frame once the camera has tilted up. "
+                            "NOBODY ENTERS THE FRAME FROM ITS LEFT OR RIGHT EDGE at any time: no arm, hand or shoulder ever reaches in from outside the frame, and nobody walks between the boy and his mother. "
+                            "The boy holds one torch only, upright in his left hand, a little out in front of him, so that its flame burns in front of them both and stays in view; it is never hidden behind her, and it never touches the ground."))
+assert "level with him, HIS MOTHER'S FEET" in MWALKP and "NOBODY ENTERS THE FRAME" in MWALKP and "the same woman" in MWALKP and MWALKP.count("SECONDS:")==6
 MWALKE=("0 to 10 seconds, one continuous shot, exactly the people and the framing of @image_1: at night we follow close behind a mother and her ten-year-old son as they walk away from us across dark grass, side by side, seen from the knees up. "
         "At the start she walks close beside him without touching him. Her small blond daughter sleeps on her back in a hide sling, her face toward us. Far ahead the procession walks toward the black horizon with small torches. "
         "0 TO 2.5 SECONDS: they walk side by side with the others, she close at his side, both facing the way ahead. "
@@ -544,6 +574,8 @@ J={
 # picture D (the user: "use the wide angle view that's in the film ... the people closest to the stones are too tiny" and "make the lintel twice as thick"): the film's own stones, a larger crowd (r9_crowd15.py, r9_stills.py t15j2)
 # draft D2 (the user, of draft D: "the arms go up but then at the very top they go back down a bit. they should only go to the top and stay there. we don't want the intensity dropping even a little bit"):
 # the last frame now has every arm at full stretch (t15n3_high), and the words make the rise one single movement that never turns back
+'eyesR9b':dict(out='shot12_r9_draftB',dur=15,draft=True,start=B+'/stills/r9/l12_start_a.jpg',end=B+'/stills/r9/l12_soft_h.jpg',p=LIGHT12B+PINS,style=STYLE12B),   # picture A: softer edge, everyone lit (not run: needs the user's yes)
+'eyesR9c':dict(out='shot12_r9_draftC',dur=15,draft=True,start=B+'/stills/r9/l12_start_a.jpg',end=B+'/stills/r9/l12_soft_fh.jpg',p=LIGHT12B+PINS,style=STYLE12B),  # picture B: softest, no edge (not run: needs the user's yes)
 'eyesR9a':dict(out='shot12_r9_draftA',dur=15,draft=True,start=B+'/stills/r9/l12_start_a.jpg',end=B+'/stills/r9/l12_end_a.jpg',p=LIGHT12+PINS,style=STYLE12),   # a real render of the sun arriving on his face (not run: needs the user's yes)
 'handsR9z':dict(out='shot15_r9_draftD4',dur=15,draft=True,start=B+'/stills/r9/t15n3_start.jpg',end=B+'/stills/r9/t15n3_vol.jpg',p=HANDS15D+PINS,style=STYLEHANDS),   # D3 with faint shadow shafts in the haze (not run: needs the user's yes)
 'handsR9y':dict(out='shot15_r9_draftD3',dur=15,draft=True,start=B+'/stills/r9/t15n3_start.jpg',end=B+'/stills/r9/t15n3_v2.jpg',p=HANDS15C+PINS,style=STYLEHANDS),   # the arms rise out from the sides into a high wide V (not run: needs the user's yes)
@@ -554,6 +586,7 @@ J={
 'motherR9b':dict(out='shot05_r9_draftB',dur=10,draft=True,start=B+'/stills/r9/m5b2.jpg',p=MKNEEL,style=STYLENIGHT),
 'motherR9d':dict(out='shot05_r9_draftD',dur=10,draft=True,start=B+'/stills/r9/m5d.jpg',p=MHOLD,style=STYLENIGHT),
 # round 9: four walking moments for the mother, cheap drafts (10 seconds, 480p, $0.49 each)
+'motherR9p':dict(out='shot05_r9_draftP',dur=15,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5l_4.jpg',p=MWALKP+PINS,style=STYLENIGHT),      # O again with one mother only (not run: needs the user's yes)
 'motherR9o':dict(out='shot05_r9_draftO',dur=15,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5l_4.jpg',p=MWALKO+PINS,style=STYLENIGHT),      # storyboard O: N with the mother's feet in the first frame (not run: needs the user's yes)
 'motherR9n':dict(out='shot05_r9_draftN',dur=15,draft=True,start=B+'/stills/r9/m5n_1c.jpg',end=B+'/stills/r9/m5l_4.jpg',p=MWALKN+PINS,style=STYLENIGHT),      # storyboard N: opens on his feet, tilts up (not run: needs the user's yes)
 'motherR9m':dict(out='shot05_r9_draftM',dur=15,draft=True,start=B+'/stills/r9/m5l_1d.jpg',end=B+'/stills/r9/m5l_4.jpg',p=MWALKM+PINS,style=STYLENIGHT),      # storyboard M (not run: needs the user's yes)
