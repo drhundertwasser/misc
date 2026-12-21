@@ -20,8 +20,8 @@ SHOTS = [
  (2, '0:15',  18, 'Out the door',               'done', '', []),
  (3, '0:26',  30, 'The village sets off',       'done', '', []),
  (4, '0:39',  43, 'The boy walks',              'done', '', []),
- (5, '0:51',  54, 'His mother and sister',      'pick', 'The four drafts are here. In all four there is one mother only, nobody reaches in from the edge, and the camera goes straight up without falling behind. 1 is the cleanest: the mother and the boy look as they do in the film, his torch is always in view, and the family stays along the bottom edge as the camera lifts. In 2, 3 and 4 the family drops out of the frame and the camera ends high over the march, but there the model made up their looks: her hair is long and loose (red-brown in 2, blond in 3, dark in 4), and his hair grows into a bob in 3 and 4. 3 also has a stray flame behind her head. I would finish 1; or, for the higher rise, run 2 again with their looks pinned in the wording. Finish before 12:25 AM EST.',
-     [('1: the family sinks to the bottom edge', CL+'/shot05_r9_draftQ1.mp4'), ('2: they drop out of the frame', CL+'/shot05_r9_draftQ2.mp4'), ('3: up and drifting ahead of them', CL+'/shot05_r9_draftQ3.mp4'), ('4: up, then pushing in on the far torches', CL+'/shot05_r9_draftQ4.mp4')]),
+ (5, '0:51',  54, 'His mother and sister',      'ok', 'Your two notes point the same way: 1\u2019s tight framing, 4\u2019s move. 4 already does what you wanted added to 1: they drop out of the frame and the camera pushes toward the distant marchers. So the next step is 4 again, with three fixes: his father close and fully in frame from the tilt up; everybody walking to the last frame; the mother and the boy looking as they do in draft 1 and in the film. $0.74, on your click. You are right about the walking: in 4 the marchers in the high view keep their places and barely move. I missed that in the still frames. Draft 1 can be finished until 12:27 AM EST if you want to keep it as well.',
+     [('Draft 4: up, then pushing in on the far torches', CL+'/shot05_r9_draftQ4.mp4'), ('Draft 1: the family sinks to the bottom edge', CL+'/shot05_r9_draftQ1.mp4')]),
  (6, '1:01',  65, 'On his father\u2019s shoulders', 'done', 'Quiet walking sound is in.', []),
  (7, '1:14',  78, 'He senses it',               'done', '', []),
  (8, '1:25',  89, 'Black shapes',               'done', 'Wind in hair fixed.', []),
@@ -32,37 +32,34 @@ SHOTS = [
      [('New draft: soft light, deep red growing to gold', CL+'/shot12_r9_draftC.mp4'), ('The draft before, for reference: hard edge, opens like a door', CL+'/shot12_r9_draftA.mp4')]),
  (13,'2:34', 155, 'Sunrise',                    'done', 'Stays as it is in the film (your choice, 20 Dec). The new render is not used.', []),
  (14,'2:49', 173, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
- (15,'3:01', 187, 'Hands raised',              'working', 'Your pick is in: the shadows from the arms only, no stone shadows. No new draft is needed: that shot is already finished at full quality (below). I am cutting it into the film now.',
-     [('Arms only, full quality: the bare shot', CL+'/shot15_r9_draftD4_full.mp4'), ('Arms only, between the shots before and after it', CL+'/shot15_r9_full_context.mp4')]),
+ (15,'3:01', 187, 'Hands raised',              'done', 'New shot is in (20 Dec): arms rise from the sides into a wide V, with their faint shadows in the haze.', []),
  (16,'3:16', 200, 'His father',                 'done', 'New take is in (20 Dec): draft 4\u2019s movement and smile on the film\u2019s side-lit picture, steadied, the light growing.', []),
  (17,'3:26', 211, 'End card',                   'done', 'Credits updated (20 Dec): Kling 3.0, 4.0 & 4.5 Preview.', []),
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 # The latest cut of the film always plays from the top of the board (the user: "if you could always provide a link to the latest version of the film"): republish after every rebuild of the film.
 NEEDS = [
- (5, 'pick', 'His mother: four drafts of the camera rise. Finish one ($2.96), or run 2 again with their looks pinned ($0.74)?'),
+ (5, 'ok', 'His mother: run draft 4 again with his father close and everybody walking ($0.74)? Draft 1 can be kept until 12:27 AM EST ($2.96).'),
  (12, 'check', 'Light in his eyes: the soft-light draft. Finish it ($2.96), or run it again without the red rings ($0.74)?'),
 ]
-COMING = [
- (15, 'Hands raised: the arms-only shot is going into the film.'),
-]
+COMING = []
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
-RECENT = ['Shot 13, sunrise: stays as it is in the film; the new render is not used.']
+RECENT = ['Shot 15, hands raised: the new shot (shadows from the arms only) is in the film.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
- 5:  [('you', 'Yes, we obviously need a corrected draft. The drone should not fall behind them: straight up, staying above them; they may even fall out of the bottom of the frame. It might move slightly ahead, or zoom in on the distance. I\u2019d render four drafts.'), ('claude', 'All four are here ($2.96 in all). 1 is the cleanest.')],
+ 5:  [('you', 'Draft 1\u2019s timing and framing is perfect; continue its move so they drop out, with a little zoom. Then: number 4 is really great, except the father begins a little out of frame to the right; and the people aren\u2019t walking, they\u2019re standing still.'), ('claude', 'A corrected run of 4 is ready: $0.74, on your click.')],
  12: [('you', 'Yes, run a draft ending on picture B (softest, no edge), the light growing from deep red to gold on every face, $0.74.'), ('claude', 'The draft is here ($0.74): soft and smooth, but with red rings round his eyes at the start.')],
  13: [('you', 'Keep the shot as it is in the film, without the new render.'), ('claude', 'Done. Nothing changes in the film.')],
- 15: [('you', 'That was too many shadows when we included the stones, but let\u2019s go with the shadows from the arms. I\u2019m not sure if I need to render a new draft.'), ('claude', 'No new draft needed: the arms-only shot is already finished at full quality. I am putting it in the film.')],
+ 15: [('you', 'That was too many shadows when we included the stones, but let\u2019s go with the shadows from the arms.'), ('claude', 'Done: it is in the film. No new render was needed.')],
 }
 POSTER = {5: 8.0, 12: 12.0, 15: 12.0}   # shot -> seconds into its clip for the still shown before it plays
-FILMCLIP = {5: (51.0, 10.0), 12: (139.0, 15.0), 15: (181.0, 15.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
+FILMCLIP = {5: (51.0, 10.0), 12: (139.0, 15.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
 AFTER = {}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
- 5:  [('Finish draft 1, $2.96', 'Yes, the mother draft 1 (shot 5), where the family sinks to the bottom edge as the camera rises, is right. Finish it at full quality, $2.96.'), ('Finish draft 2, $2.96', 'Yes, the mother draft 2 (shot 5), where they drop out of the frame, is right. Finish it at full quality, $2.96.'), ('Finish draft 3, $2.96', 'Yes, the mother draft 3 (shot 5), where the camera drifts ahead of them, is right. Finish it at full quality, $2.96.'), ('Finish draft 4, $2.96', 'Yes, the mother draft 4 (shot 5), where the camera pushes in on the far torches, is right. Finish it at full quality, $2.96.'), ('Run 2 again with their looks pinned, $0.74', 'Yes, run a new 15-second draft of the mother shot (shot 5): the rise of draft 2 (they drop out of the frame) with the mother and the boy looking as they do in draft 1 and in the film, on Kling 4.5 Preview, $0.74.'), ('Keep the film as it is', 'Shot 5, his mother: keep the shot as it is in the film.')],
+ 5:  [('Run 4 again, corrected, $0.74', 'Yes, run a new 15-second draft of the mother shot (shot 5): draft 4 again with his father close and fully in frame, everybody walking to the last frame, and the mother and the boy looking as in draft 1, on Kling 4.5 Preview, $0.74.'), ('Also keep draft 1: finish it, $2.96', 'Yes, finish the mother draft 1 (shot 5), where the family sinks to the bottom edge, at full quality so that it is kept, $2.96.'), ('Draft 1 made longer instead: a 20-second take, $0.98', 'Yes, run a 20-second draft of the mother shot (shot 5): draft 1\u2019s wording, then the camera keeps rising until they drop out of the frame and zooms slightly toward the distant marchers, on Kling 4.5 Preview, $0.98.'), ('Keep the film as it is', 'Shot 5, his mother: keep the shot as it is in the film.')],
  12: [('Run it again without the red rings, $0.74', 'Yes, run a new 15-second draft of the light-in-his-eyes shot (shot 12) with the first warmth spread evenly over his brow and cheeks instead of red rings round his eyes, on Kling 4.5 Preview, $0.74.'), ('This draft is right: finish it, $2.96', 'Yes, the light-in-his-eyes draft (shot 12) with the soft light growing from deep red to gold is right. Finish it at full quality, $2.96.'), ('Keep the film as it is', 'Shot 12, light in his eyes: keep the shot as it is in the film.')],
 #5:  [('Draft is right: finish it, $2.96', 'Yes, the mother draft N (shot 5), opening on his walking feet, is right. Finish it at full quality, $2.96.'), ('Keep the film as it is', 'Shot 5, his mother: keep the shot as it is in the film.')],
 #12: [('Run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the light-in-his-eyes shot (shot 12) from the new start and end pictures (no warm light at first, then a thin line of sun widening into the band), on Kling 4.5 Preview, $0.74.'), ('Keep the film as it is', 'Shot 12, light in his eyes: keep the shot as it is in the film.')],
@@ -168,7 +165,8 @@ for n, tc, sec, title, state, note, extra in SHOTS:
         cap = "<figcaption>"+e(lab)+"</figcaption>" if lab else ""
         name = e(title)+(": "+e(lab) if lab else "")
         if vid:
-            return f'<figure><video controls playsinline preload="none" poster="{src}" src="{vid}" width="640" height="360" aria-label="{name}, the clip"></video>{cap}</figure>'
+            # a clip is shown as its poster with a play mark: a click opens it in the large view and plays it there from the start (the user: the small players were too tiny to watch)
+            return f'<figure><button class="vopen" type="button" data-vid="{vid}" data-name="{e(lab) if lab else "In the film"}" aria-label="Play large: {name}"><img src="{src}" alt="{name}" width="640" height="360" loading="lazy" decoding="async"><span class="tri" aria-hidden="true"></span></button>{cap}</figure>'
         return f'<figure><button class="zoom" type="button" data-cap="{e(lab) if lab else "In the film"}" aria-label="Enlarge: {name}"><img src="{src}" data-full="{full(src)}" alt="{name}" width="640" height="360" loading="lazy" decoding="async"></button>{cap}</figure>'
     figs = ''.join(fig(*x) for x in pics)
     acts = ''
@@ -271,7 +269,12 @@ h2 {{ font: 600 13px/1 var(--body); letter-spacing: .12em; text-transform: upper
 figure {{ margin: 0; position: relative; min-width: 0; }}
 img, video {{ display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }}
 video {{ background: #000; }}
-figure:has(video) figcaption {{ pointer-events: none; }}
+figure:has(.vopen) figcaption {{ pointer-events: none; }}
+.vopen {{ position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }}
+.vopen:focus-visible {{ outline: 2px solid var(--gold); outline-offset: -2px; }}
+.vopen .tri {{ position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(15, 20, 29, .78); border: 1.5px solid rgba(255, 255, 255, .75); }}
+.vopen .tri::after {{ content: ""; position: absolute; left: 21px; top: 15px; border-style: solid; border-width: 12px 0 12px 19px; border-color: transparent transparent transparent #fff; }}
+.vopen:hover .tri {{ background: rgba(15, 20, 29, .95); }}
 .zoom {{ display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }}
 .zoom:focus-visible {{ outline: 2px solid var(--gold); outline-offset: -2px; }}
 #big {{ position: fixed; inset: 0; background: rgba(8, 11, 16, .96); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; z-index: 10; }}
@@ -334,7 +337,7 @@ figcaption {{ position: absolute; left: 8px; top: 8px; background: rgba(15, 20, 
 .sayform .send {{ justify-self: start; }}
 .sayform .sent {{ grid-column: 1 / -1; }}
 .lists section.tell {{ padding-bottom: 18px; }}
-.lists section.film {{ padding-bottom: 14px; }} .lists section.film video {{ border-radius: 6px; }} .lists section.film p {{ margin: 10px 0 0; color: var(--dim); font-size: 14px; }}
+.lists section.film {{ padding-bottom: 14px; }} .lists section.film figure {{ margin: 0; border-radius: 6px; overflow: hidden; }} .lists section.film p {{ margin: 10px 0 0; color: var(--dim); font-size: 14px; }}
 .sent:empty {{ display: none; }}
 .sent.copy {{ color: var(--ink); }}
 .sent .quote {{ display: block; margin-top: 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--night); user-select: all; -webkit-user-select: all; }}
@@ -352,8 +355,8 @@ a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-r
 </header>
 <div class="lists">
   <section class="film"><h2>The film, latest cut</h2>
-    <video controls playsinline preload="none" poster="{FILMPOSTER}" src="{FILMSRC}" width="640" height="360" aria-label="First Light, the latest cut of the whole film"></video>
-    <p>Cut of {e(FILMWHEN)} EST. 3:38, with sound. Small copy, {FILMMB:.0f} MB: nothing loads until you press Play.</p>
+    <figure><button class="vopen" type="button" data-vid="{FILMSRC}" data-name="First Light, the latest cut" aria-label="Play large: First Light, the latest cut of the whole film"><img src="{FILMPOSTER}" alt="First Light, the latest cut of the whole film" width="640" height="360"><span class="tri" aria-hidden="true"></span></button></figure>
+    <p>Cut of {e(FILMWHEN)} EST. 3:38, with sound. Small copy, {FILMMB:.0f} MB: nothing loads until you press Play. It opens large and starts from the beginning.</p>
   </section>
   <section class="you"><h2>Waiting on you</h2><ul>{needs or ('<li><span class="ask">Nothing right now. Claude is working on the shots below.</span></li>' if coming else '<li><span class="ask">Nothing. Every shot is in the film.</span></li>')}</ul></section>
   {'<section><h2>Coming to you next</h2><ul>'+coming+'</ul></section>' if coming else ''}
@@ -377,7 +380,7 @@ a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-r
 <div id="bigv" hidden role="dialog" aria-modal="true" aria-label="A version of the shot, playing large">
   <video controls playsinline loop></video>
   <div class="vbar"><button type="button" class="play" id="vprev">&#9664; Previous</button><span id="vname" aria-live="polite"></span><button type="button" class="play" id="vnext">Next &#9654;</button>
-  <button type="button" class="act go mini" id="vpick">Put this one in the film</button><button type="button" class="play" id="vclose">Close</button></div>
+  <button type="button" class="act go mini" id="vpick">Put this one in the film</button><button type="button" class="play" id="vfull">Full screen</button><button type="button" class="play" id="vclose">Close</button></div>
 </div>
 <script>
 // A click on a picture shows it large. Left and right arrows (or Previous / Next) flip through the pictures of the same card.
@@ -408,19 +411,30 @@ big.addEventListener('touchend', e => {{
 }});
 
 // The versions of a shot play large, one at a time. Previous and Next (or the arrow keys) swap versions at the same moment in the shot, to compare them.
-const bigv = document.getElementById('bigv'), vv = bigv.querySelector('video'), plays = [...document.querySelectorAll('.play[data-vid]')], $v = i => document.getElementById(i); let vi = -1, vfrom = null;
-const pickOf = b => b.parentElement.querySelector('.act');
+const bigv = document.getElementById('bigv'), vv = bigv.querySelector('video'), plays = [...document.querySelectorAll('.play[data-vid], .vopen[data-vid]')], $v = i => document.getElementById(i); let vi = -1, vfrom = null, grp = [];
+// .vopen: a clip on a card, or the film. It opens here and plays from the start; Previous and Next go through the clips of the same card, each from its beginning.
+const isClip = b => b.classList.contains('vopen'), pickOf = b => isClip(b) ? null : b.parentElement.querySelector('.act');
 const show = (i, keep) => {{
-  const t = keep ? vv.currentTime : 0; vi = (i + plays.length) % plays.length; const b = plays[vi];
-  vv.src = b.dataset.vid; $v('vname').textContent = b.dataset.name; $v('vpick').disabled = pickOf(b).disabled; $v('vpick').textContent = pickOf(b).textContent;
+  const t = keep ? vv.currentTime : 0; vi = (i + grp.length) % grp.length; const b = grp[vi], pk = pickOf(b);
+  vv.src = b.dataset.vid; vv.loop = !b.closest('section.film'); $v('vname').textContent = b.dataset.name + (grp.length > 1 ? ' (' + (vi + 1) + ' of ' + grp.length + ')' : '');
+  $v('vpick').hidden = !pk; if (pk) {{ $v('vpick').disabled = pk.disabled; $v('vpick').textContent = pk.textContent; }}
+  $v('vprev').hidden = $v('vnext').hidden = grp.length < 2;
   vv.addEventListener('loadedmetadata', () => {{ if (t) vv.currentTime = Math.min(t, Math.max(0, vv.duration - .2)); vv.play().catch(() => {{}}); }}, {{ once: true }});
 }};
-const vshut = () => {{ vv.pause(); vv.removeAttribute('src'); vv.load(); bigv.hidden = true; if (vfrom) vfrom.focus(); }};
-plays.forEach((b, i) => b.addEventListener('click', () => {{ vfrom = b; bigv.hidden = false; show(i, false); $v('vclose').focus(); }}));
-$v('vprev').addEventListener('click', () => show(vi - 1, true)); $v('vnext').addEventListener('click', () => show(vi + 1, true)); $v('vclose').addEventListener('click', vshut);
-$v('vpick').addEventListener('click', () => {{ const b = pickOf(plays[vi]); vshut(); b.click(); b.scrollIntoView({{ block: 'center' }}); }});
+const vshut = () => {{ if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {{}}); vv.pause(); vv.removeAttribute('src'); vv.load(); bigv.hidden = true; if (vfrom) vfrom.focus(); }};
+const home = b => b.closest('.card, section.film'), same = () => !isClip(grp[0]);   // the versions of a shot swap at the same moment; clips start at their beginning
+plays.forEach(b => b.addEventListener('click', () => {{
+  vfrom = b; grp = isClip(b) ? plays.filter(x => isClip(x) && home(x) === home(b)) : plays.filter(x => !isClip(x));
+  bigv.hidden = false; show(grp.indexOf(b), false); $v('vclose').focus();
+}}));
+$v('vprev').addEventListener('click', () => show(vi - 1, same())); $v('vnext').addEventListener('click', () => show(vi + 1, same())); $v('vclose').addEventListener('click', vshut);
+$v('vpick').addEventListener('click', () => {{ const b = pickOf(grp[vi]); if (!b) return; vshut(); b.click(); b.scrollIntoView({{ block: 'center' }}); }});
+$v('vfull').addEventListener('click', () => {{   // the whole screen, available before and during play
+  const f = vv.requestFullscreen || vv.webkitRequestFullscreen;
+  try {{ if (f) {{ const r = f.call(vv); if (r && r.catch) r.catch(() => {{}}); }} else if (vv.webkitEnterFullscreen) vv.webkitEnterFullscreen(); }} catch (err) {{}}
+}});
 bigv.addEventListener('click', e => {{ if (e.target === bigv) vshut(); }});
-addEventListener('keydown', e => {{ if (bigv.hidden) return; if (e.key === 'Escape') vshut(); else if (e.key === 'ArrowLeft') show(vi - 1, true); else if (e.key === 'ArrowRight') show(vi + 1, true); }});
+addEventListener('keydown', e => {{ if (bigv.hidden) return; if (e.key === 'Escape') vshut(); else if (grp.length < 2) return; else if (e.key === 'ArrowLeft') show(vi - 1, same()); else if (e.key === 'ArrowRight') show(vi + 1, same()); }});
 
 // The answer buttons. A click sends the button's sentence to Claude as a comment on its card, which wakes the chat.
 // Where that is not possible in this view, the sentence is copied instead, to paste in the chat.

@@ -491,6 +491,40 @@ MWALKR=(MWALKQ['2']+" THEIR LOOKS, from the moment the camera tilts up: his moth
         "The boy has SHORT, tousled, reddish-brown hair cut above his ears, never a long bob. The little girl asleep in the sling on her mother's back is about two years old, small, with fair hair. "
         "His father has long grey-brown hair and a heavy fur collar. Nobody's hair or face changes during the shot.")
 assert "TIED BACK" in MWALKR and MWALKR.count("SECONDS:")==6
+# The user on the four drafts: "The timing of everything and the framing of everything in draft number 1 ... is perfect. ... use number 1, but simply continue the move a little bit longer so that they drop out of the frame
+# and we see longer into the distance. ... a little bit of a zoom towards the distance, towards the marchers in the distance. ... It's also okay if this shot ends up being longer."
+# Two ways. MWALKS: one new 20-second take, draft 1's wording to 15 s and then the move goes on (no join, but a new roll of the dice).
+# MWALKX: a 5-second continuation that starts on the last frame of the finished draft 1 (keeps draft 1 exactly; joined at 15 s, where the rise in draft 1 has come to rest).
+_s0="0 to 15 seconds, one continuous shot with no cut."; _s1=_ends['1']
+assert MWALKQ['1'].startswith(_s0) and MWALKQ['1'].count(_s1)==1
+_looks=(" THEIR LOOKS, from the moment the camera tilts up: his mother has dark brown hair TIED BACK in a braid at the nape of her neck, never loose and never blond; she is about thirty-five, weathered and grave. "
+        "The boy has SHORT, tousled brown hair cut above his ears, never a long bob. The little girl asleep in the sling on her mother's back is about two years old, small, with fair hair. "
+        "His father has long grey hair and a heavy fur collar. Nobody's hair or face changes during the shot.")
+MWALKS=(MWALKQ['1'].replace(_s0,"0 to 20 seconds, one continuous shot with no cut.").replace(_s1,
+        "By 15 seconds only their heads and shoulders are left along the very bottom edge of the frame: the sleeping child, his mother's head, the flame of his torch, his head and his father's fur shoulders, with the whole march ahead of them. "
+        "15 TO 18 SECONDS: THE CAMERA KEEPS RISING, without a pause, at the same steady speed, still keeping pace with the walkers and still looking ahead: the family slides down out of the bottom of the frame and is gone, "
+        "and the walkers in front of them, seen from a little above, fill the bottom of the frame. We see further and further along the procession toward the horizon. "
+        "18 TO 20 SECONDS: as the rise comes gently to rest THE CAMERA ZOOMS IN A LITTLE, slowly, toward the distant marchers and their torches far ahead: only a slight zoom. The shot ends exactly as @image_2. ")+_looks)
+assert MWALKS.count("SECONDS:")==8 and "0 to 15 seconds" not in MWALKS and "TIED BACK" in MWALKS
+MWALKX=("0 to 5 seconds, one continuous shot with no cut: the last five seconds of a longer take, so everybody is ALREADY WALKING in the first frame. Deep night under a blue-black sky with stars. "
+        "A great torch-lit procession of Neolithic villagers walks away from us across dark open grassland to the black horizon. EVERYBODY WALKS FOR THE WHOLE SHOT at the same steady pace: heads and shoulders rise and fall with every step. Nobody stops, stands still or turns round. "
+        "The shot begins exactly as @image_1: the camera is high, close behind a family seen from behind along the very bottom edge of the frame: a small fair-haired child asleep in a sling on her mother's back, the mother with her arm round her ten-year-old son, "
+        "the flame of the torch he carries, and his grey-haired father in a heavy fur collar, with the whole march ahead of them. "
+        "0 TO 3 SECONDS: THE CAMERA RISES STRAIGHT UP, smoothly and slowly, starting gently, still travelling forward at the walkers' pace and looking ahead toward the horizon, not down. The family does not shrink into the distance: "
+        "they slide down out of the bottom of the frame and are gone, and the walkers in front of them, seen from a little above, fill the bottom of the frame. We see further along the procession. "
+        "3 TO 5 SECONDS: as the rise comes gently to rest THE CAMERA ZOOMS IN A LITTLE, slowly, toward the distant marchers and their torches far ahead: only a slight zoom. The shot ends exactly as @image_2. "
+        "As they leave the frame the family keep walking and keep looking ahead: nobody turns, nobody looks at the camera, and the mother's arm stays round the boy. The flames and the smoke always stream the same way. "
+        "Nobody talks. No cut, no fade, no flash, and no change of light, colour or grain at any time.")
+assert MWALKX.count("SECONDS:")==2
+# The user on draft 4: "Number 4 is really great, except the father begins a little bit out of frame to the right. He's not as close as he is in the others. Let's make sure he's close.
+# Otherwise, the movement of everything is fantastic, but the people aren't walking. They're standing still, which is very weird, so obviously, we want the people walking."
+# (In draft 4 the marchers in the high view keep their places and postures from 12 s on.) MWALKT: draft 4's wording with the father close, the whole march walking to the last frame, and the looks pinned.
+MWALKT=(MWALKQ['4']+" HIS FATHER IS CLOSE: from the moment the camera tilts up his whole head and both his shoulders are inside the frame, right beside the boy on the right, their arms almost touching. "
+        "He is never cut off by the right edge of the frame and he never drifts away to the right. "
+        "THE WHOLE PROCESSION IS WALKING, TO THE VERY LAST FRAME, in the high view as well: every marcher strides forward away from us, legs stepping, heads and shoulders bobbing with each step, cloaks swinging, "
+        "torches swaying and moving forward with the people who carry them. People overtake one another and fall behind a little, and the whole column visibly advances across the grass. "
+        "Nobody stands still, the crowd never freezes into a still picture while the camera moves over it, and the last frame is a moment caught in mid-stride."+_looks)
+assert MWALKT.count("SECONDS:")==6 and "PUSHES IN" in MWALKT and "TIED BACK" in MWALKT
 MWALKE=("0 to 10 seconds, one continuous shot, exactly the people and the framing of @image_1: at night we follow close behind a mother and her ten-year-old son as they walk away from us across dark grass, side by side, seen from the knees up. "
         "At the start she walks close beside him without touching him. Her small blond daughter sleeps on her back in a hide sling, her face toward us. Far ahead the procession walks toward the black horizon with small torches. "
         "0 TO 2.5 SECONDS: they walk side by side with the others, she close at his side, both facing the way ahead. "
@@ -630,6 +664,9 @@ J={
 'motherR9q3':dict(out='shot05_r9_draftQ3',dur=15,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5p_3b.jpg',p=MWALKQ['3']+PINS,style=STYLENIGHT),      # up and drifting ahead of them
 'motherR9q4':dict(out='shot05_r9_draftQ4',dur=15,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5p_4b.jpg',p=MWALKQ['4']+PINS,style=STYLENIGHT),      # up, then pushing in on the far torches
 'motherR9r':dict(out='shot05_r9_draftR',dur=15,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5p_3a.jpg',p=MWALKR+PINS,style=STYLENIGHT),      # version 2's rise, the family's looks pinned (not run: needs the user's yes)
+'motherR9t':dict(out='shot05_r9_draftT',dur=15,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5p_4b.jpg',p=MWALKT+PINS,style=STYLENIGHT),      # draft 4 again: father close, everybody walking to the last frame, looks pinned (not run: needs the user's yes)
+'motherR9s':dict(out='shot05_r9_draftS',dur=20,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5p_5c.jpg',p=MWALKS+PINS,style=STYLENIGHT),      # one new 20-second take: draft 1's wording, then they drop out and a slight zoom (not run: needs the user's yes)
+'motherR9x':dict(out='shot05_r9_draftX',dur=5,draft=True,start=B+'/stills/r9/m5q1_last.jpg',end=B+'/stills/r9/m5p_5c.jpg',p=MWALKX+PINS,style=STYLENIGHT),      # the extra move as a continuation from the last frame of the finished draft 1 (not run: needs the user's yes, and draft 1 finished first)
 'eyesR9d':dict(out='shot12_r9_draftD',dur=15,draft=True,start=B+'/stills/r9/l12_start_a.jpg',end=B+'/stills/r9/l12_soft_fh.jpg',p=LIGHT12C+PINS,style=STYLE12B),  # picture B, the first warmth without red rings (not run: needs the user's yes)
 'motherR9p':dict(out='shot05_r9_draftP',dur=15,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5l_4.jpg',p=MWALKP+PINS,style=STYLENIGHT),      # O again with one mother only (not run: needs the user's yes)
 'motherR9o':dict(out='shot05_r9_draftO',dur=15,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5l_4.jpg',p=MWALKO+PINS,style=STYLENIGHT),      # storyboard O: N with the mother's feet in the first frame (not run: needs the user's yes)
