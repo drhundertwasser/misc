@@ -29,7 +29,8 @@ SHOTS = [
  (10,'1:56', 120, 'Cold stone',                 'done', '', []),
  (11,'2:06', 131, 'Father points',              'done', 'Dawn light at half brightness is in.', []),
  (12,'2:19', 153.5, 'Light in his eyes',        'done', 'New version is in (20 Dec): the band of sun spreads across his whole face, and the same spread grows on the people behind him.', []),
- (13,'2:34', 155, 'Sunrise',                    'check', 'Fixed. The flicker was thin white streaks of light on the top corners of two lintels on the right, which kept switching on and off. The switching is gone, and the streaks are toned down to a faint hint (steady, they read as chalk marks). Everything else in 8 is as you saw it. I can\u2019t watch it play, so please look at the top right.', [('8, fixed: moonlight from above, a hint', CL+'/shot13_moon_i16.mp4')]),
+ (13,'2:34', 155, 'Sunrise',                    'check', 'The glow: on 19 Dec you saw 21 glows that grow as the sun rises, and you put 9 (very wide sky glow, strong) in the film. Moonlight 8 sits on top of that same glow 9, so nothing was lost. The sheet below shows all 21 again (9 in the film also brightens the whole sky, added after these stills). Want another glow under the moonlight? Send its number: it is made in code, free.',
+     [('8, fixed: moonlight from above, a hint (on glow 9)', CL+'/shot13_moon_i16.mp4'), ('The 21 glows from 19 Dec; 9 is in the film', R9+'/glows13_sheet.jpg')]),
  (14,'2:49', 173, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
  (15,'3:01', 187, 'Hands raised',              'ok', 'Picture D. The stones and the wide view are the film\u2019s own, untouched. Only the crowd is new: the people at the foot of the great arch now reach two fifths of the way up it (the arch is about two and a half people tall, as in C), and nobody is tiny. The lintel is the film\u2019s, about twice as thick as C\u2019s. A draft would start with the arms down, as the shot does now.',
      [('D: the film\u2019s stones and wide view, larger people', R9+'/t15j2.jpg'), ('D, first frame of a draft: arms down', R9+'/t15j2_start.jpg'), ('C as you saw it', R9+'/t15d.jpg')]),
@@ -39,7 +40,7 @@ SHOTS = [
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 # The latest cut of the film always plays from the top of the board (the user: "if you could always provide a link to the latest version of the film"): republish after every rebuild of the film.
 NEEDS = [
- (13, 'check', 'Sunrise: moonlight 8 with the flicker fixed. Put it in the film?'),
+ (13, 'check', 'Sunrise: moonlight 8 is fixed. It sits on glow 9, your pick. Put it in the film, or send another glow number?'),
  (15, 'ok', 'Hands raised: picture D (the film\u2019s wide view, larger people). Run a draft, $0.74?'),
 ]
 COMING = [
@@ -53,7 +54,7 @@ RECENT = ['Shot 12, light in his eyes: the version with the band on the boy and 
 LOG = {
  5:  [('you', 'E: run a draft, $0.49.'), ('claude', 'Running the draft of storyboard E now.')],
  12: [('you', 'Put the version with the band spreading on the boy and on the people behind him in the film.'), ('claude', 'Done. It is in the film.')],
- 13: [('you', '8 is great but fix the bad flickering on the lintels in the upper right.'), ('claude', 'Fixed. Play it below and check the top right.')],
+ 13: [('you', '8 is fixed and good, but I forgot I\u2019d asked for, and you\u2019d given me, some variations on the glow of the sun as it brightens.'), ('claude', 'You picked glow 9 from those; it is in the film and under moonlight 8. All 21 are below again.')],
  15: [('you', 'C is ok but use the wide angle view that\u2019s in the film, and the people in the distance closest to the stones are too tiny, the perspective is off. Also make the lintel in C twice as thick.'), ('claude', 'Done: picture D below.')],
 }
 POSTER = {5: 4.5}   # shot -> seconds into its clip for the still shown before it plays
