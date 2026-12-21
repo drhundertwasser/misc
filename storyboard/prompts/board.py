@@ -33,8 +33,8 @@ SHOTS = [
  (13,'2:34', 155, 'Sunrise',                    'working', 'You said yes to the whole shot at full quality. It is rendering now: one pass of all 15 seconds on Kling 4.0 Video Editing. I will check it frame by frame and put it here, beside the film, before anything goes into the cut.',
      [('The 5-second test, beside the film', CL+'/shot13_r9_test5_sbs.mp4')]),
  (14,'2:49', 173, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
- (15,'3:01', 187, 'Hands raised',              'ok', 'You are right. In draft D the arms reach full stretch at 8 seconds, then sink into a wider V by 10 seconds and stay there. The cause: the draft ends on picture D, where many arms are in that wider V, so the take overshoots and settles back. The fix: a new last frame with every arm at full stretch, and wording that makes the rise one movement that never turns back and keeps reaching to the end. That needs a new draft.',
-     [('Draft D as you saw it', CL+'/shot15_r9_draftD.mp4'), ('New last frame: every arm at full stretch', R9+'/t15n3_high.jpg'), ('First frame: arms down', R9+'/t15n3_start.jpg')]),
+ (15,'3:01', 187, 'Hands raised',              'working', 'You said yes to the fixed draft. It runs as soon as the sunrise render finishes (one render at a time). It ends on the new last frame, every arm at full stretch, and the wording makes the rise one movement that never turns back. I will check the arms frame by frame from 7 seconds to the end before showing it.',
+     [('New last frame: every arm at full stretch', R9+'/t15n3_high.jpg'), ('First frame: arms down', R9+'/t15n3_start.jpg'), ('Draft D, where the arms sank', CL+'/shot15_r9_draftD.mp4')]),
  (16,'3:16', 200, 'His father',                 'done', 'New take is in (20 Dec): draft 4\u2019s movement and smile on the film\u2019s side-lit picture, steadied, the light growing.', []),
  (17,'3:26', 211, 'End card',                   'done', 'Credits updated (20 Dec): Kling 3.0, 4.0 & 4.5 Preview.', []),
 ]
@@ -42,10 +42,10 @@ SHOTS = [
 # The latest cut of the film always plays from the top of the board (the user: "if you could always provide a link to the latest version of the film"): republish after every rebuild of the film.
 NEEDS = [
  (5,  'ok', 'His mother: storyboard K is here, built from the cut. Run a 15-second draft ($0.74)?'),
- (15, 'ok', 'Hands raised: the arms sink after the top. Run the fixed draft ($0.74)?'),
 ]
 COMING = [
  (13, 'Sunrise: the whole shot at full quality is rendering.'),
+ (15, 'Hands raised: the fixed draft, next in line after the sunrise render.'),
 ]
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
@@ -56,7 +56,7 @@ LOG = {
  5:  [('you', 'The camera should be lower at the start, similar to the way the shot in the film starts, but slightly wider. And work hard to make these shots really work together: a good continuity cut from the shot before (the boy walking with stars above) to the shot where the mother enters.'), ('claude', 'Storyboard K is here: the new shot is the reverse of the last frame of the shot before.')],
  12: [('you', 'Put the version with the band spreading on the boy and on the people behind him in the film.'), ('claude', 'Done. It is in the film.')],
  13: [('you', 'Yes, run one pass of the whole sunrise shot at full quality, $4.23 to $4.71. The test doesn\u2019t look great, but maybe because it\u2019s low res, so let\u2019s look at the full res and see how it feels.'), ('claude', 'Running now at full resolution. The result comes here first, not into the film.')],
- 15: [('you', 'The arms go up but then at the very top they go back down a bit. They should only go to the top and stay there. We don\u2019t want the intensity dropping even a little bit.'), ('claude', 'Right: they sink between 8 and 10 seconds. The fix is ready; it needs a new draft.')],
+ 15: [('you', 'Yes, run the fixed draft, $0.74.'), ('claude', 'It runs right after the sunrise render. The draft comes here first.')],
 }
 POSTER = {5: 4.5, 13: 2.5, 15: 8.0}   # shot -> seconds into its clip for the still shown before it plays
 FILMCLIP = {5: (51.0, 10.0), 13: (154.0, 15.0), 15: (181.0, 15.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
@@ -65,7 +65,7 @@ AFTER = {}       # shot -> the shot whose card it follows on the board
 ACTS = {
  5:  [('Run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the mother shot (shot 5) following storyboard K (the reverse of the shot before, she comes to him, the camera rises), on Kling 4.5 Preview, $0.74.'), ('Keep the film as it is', 'Shot 5, his mother: keep the shot as it is in the film.')],
 # 5:  [('Run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the mother shot (shot 5) following storyboard J (she comes to him in the march, the camera rises), on Kling 4.5 Preview, $0.74.'), ('Storyboard it with the lift', 'Shot 5: storyboard J again with his father lifting him onto his shoulders as the camera rises.'), ('Keep the film as it is', 'Shot 5, his mother: keep the shot as it is in the film.')],
- 15: [('Run the fixed draft, $0.74', 'Yes, run a new 15-second draft of the hands-raised shot (shot 15) with the arms rising once to full stretch and staying there, on Kling 4.5 Preview, $0.74.'), ('Keep the film as it is', 'Shot 15, hands raised: keep the shot as it is in the film.')],
+# 15: [('Run the fixed draft, $0.74', 'Yes, run a new 15-second draft of the hands-raised shot (shot 15) with the arms rising once to full stretch and staying there, on Kling 4.5 Preview, $0.74.'), ('Keep the film as it is', 'Shot 15, hands raised: keep the shot as it is in the film.')],
 # 5:  [('E is right: finish it, $1.97', 'Yes, the mother draft E (shot 5) is right. Finish it at full quality, $1.97.'), ('E again: a new draft, $0.49', 'Yes, run a new 10-second draft of the mother shot (shot 5) following storyboard E, on Kling 4.5 Preview, $0.49.'), ('F: run a draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) following storyboard F (she kisses his hair in mid-stride), on Kling 4.5 Preview, $0.49.'), ('G: run a draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) following storyboard G (walking toward us, her fear shows over his head and she puts it away), on Kling 4.5 Preview, $0.49.'), ('H: run a draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) following storyboard H (wide, she takes his hand and they come nearer), on Kling 4.5 Preview, $0.49.')],   # E was clicked on 20 Dec (its draft is running); the 'all four' button went with it
 # 5:  [('Run both drafts, $0.98', 'Yes, run two 10-second drafts of the mother shot (shot 5), one from picture B (she kneels and ties his tunic) and one from picture D (she holds him and her fear shows), on Kling 4.5 Preview, $0.98 in all.'), ('Run B only, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) from picture B (she kneels and ties his tunic), on Kling 4.5 Preview, $0.49.'), ('Run D only, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) from picture D (she holds him and her fear shows), on Kling 4.5 Preview, $0.49.')],   # set aside while the walking options are made
 # 5:  [('E: run a draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) from picture E (seen from behind, her arm round his shoulders as they walk), on Kling 4.5 Preview, $0.49.'), ('F: run a draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) from picture F (she kisses his hair in mid-stride), on Kling 4.5 Preview, $0.49.'), ('G: run a draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) from picture G (walking toward us, her fear shows over his head), on Kling 4.5 Preview, $0.49.'), ('H: run a draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) from picture H (wide, she takes his hand as they walk), on Kling 4.5 Preview, $0.49.')],
