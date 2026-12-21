@@ -380,6 +380,18 @@ MWALKM=("0 to 15 seconds, one continuous shot with no cut. Deep night under a bl
         "As it rises the view ahead opens out: hundreds of villagers and hundreds of torches, a long, dense procession walking away across the dark plain to the black horizon under the stars. The shot ends high above the march, exactly as @image_2. "
         "THROUGHOUT: the boy stays in the exact centre of the frame from the first frame to the last, his mother on his left and his father on his right. The boy holds one torch only, in his left hand, in the air, and it never touches the ground. "
         "The flames and the smoke always stream the same way. Nobody talks and nobody smiles: every mouth is closed. The sleeping child does not wake.")
+# storyboard N = M opening on the boy's walking feet, tilting up to reveal his mother joining them (the user: "start the shot on the boys walking feet and tilt up to reveal the mother is joining them").
+_m0=MWALKM.index("0 TO 3 SECONDS:"); _m1=MWALKM.index("3 TO 6 SECONDS:")
+MWALKN=(MWALKM[:_m0]+
+        "0 TO 2 SECONDS: exactly @image_1. The camera is just above the grass, close behind the ten-year-old boy, looking at his FEET: his two feet in soft hide boots with cuffs of pale fur walk away from us in the exact centre of the frame, step after step, "
+        "on dark trampled grass lit by the torch he carries; at the right, one step ahead, his father's bigger boots walk too. The camera follows them at walking pace. "
+        "2 TO 4 SECONDS: without a cut THE CAMERA TILTS UP, smoothly, from his feet up his back. It stays very low and close behind him and ends looking up at the three of them from the waist up, with the starry sky filling the top of the frame. "
+        "The tilt shows the boy in his pale hide tunic IN THE EXACT CENTRE OF THE FRAME, carrying one burning torch of bound sticks in his LEFT hand, its flame streaming to the left, his right hand swinging free; "
+        "his tall father, long grey hair, a heavy coat of hide and fur, walking one step ahead on his RIGHT with his back to us; and, the surprise of the tilt, HIS MOTHER on his LEFT, her small blond daughter asleep in a hide sling on her back. "
+        "She has dropped back from a step ahead and is coming to his side, looking back over her shoulder at him. She is not touching him yet. "
+        "The three of them fill the frame from the left edge to the right edge: her shoulder at the left edge, his father's shoulder at the right edge, no empty sky or empty space beside them. The camera stays that close until it rises. "
+        +MWALKM[_m1:].replace("3 TO 6 SECONDS:","4 TO 7 SECONDS:").replace("6 TO 9 SECONDS:","7 TO 10 SECONDS:").replace("9 TO 11 SECONDS:","10 TO 12 SECONDS:").replace("11 TO 15 SECONDS:","12 TO 15 SECONDS:"))
+assert MWALKN.count("SECONDS:")==6 and "12 TO 15 SECONDS: as if to see" in MWALKN and "TILTS UP" in MWALKN and "0 TO 3 SECONDS" not in MWALKN
 MWALKE=("0 to 10 seconds, one continuous shot, exactly the people and the framing of @image_1: at night we follow close behind a mother and her ten-year-old son as they walk away from us across dark grass, side by side, seen from the knees up. "
         "At the start she walks close beside him without touching him. Her small blond daughter sleeps on her back in a hide sling, her face toward us. Far ahead the procession walks toward the black horizon with small torches. "
         "0 TO 2.5 SECONDS: they walk side by side with the others, she close at his side, both facing the way ahead. "
@@ -509,6 +521,7 @@ J={
 'motherR9b':dict(out='shot05_r9_draftB',dur=10,draft=True,start=B+'/stills/r9/m5b2.jpg',p=MKNEEL,style=STYLENIGHT),
 'motherR9d':dict(out='shot05_r9_draftD',dur=10,draft=True,start=B+'/stills/r9/m5d.jpg',p=MHOLD,style=STYLENIGHT),
 # round 9: four walking moments for the mother, cheap drafts (10 seconds, 480p, $0.49 each)
+'motherR9n':dict(out='shot05_r9_draftN',dur=15,draft=True,start=B+'/stills/r9/m5n_1c.jpg',end=B+'/stills/r9/m5l_4.jpg',p=MWALKN+PINS,style=STYLENIGHT),      # storyboard N: opens on his feet, tilts up (not run: needs the user's yes)
 'motherR9m':dict(out='shot05_r9_draftM',dur=15,draft=True,start=B+'/stills/r9/m5l_1d.jpg',end=B+'/stills/r9/m5l_4.jpg',p=MWALKM+PINS,style=STYLENIGHT),      # storyboard M (not run: needs the user's yes)
 'motherR9l':dict(out='shot05_r9_draftL',dur=15,draft=True,start=B+'/stills/r9/m5l_1d.jpg',end=B+'/stills/r9/m5l_4.jpg',p=MWALKL+PINS,style=STYLENIGHT),      # storyboard L (not run: needs the user's yes)
 'motherR9k':dict(out='shot05_r9_draftK',dur=15,draft=True,start=B+'/stills/r9/m5k_1x.jpg',end=B+'/stills/r9/m5k_4b.jpg',p=MWALKK+PINS,style=STYLENIGHT),      # storyboard K (not run: needs the user's yes)

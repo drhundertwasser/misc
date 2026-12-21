@@ -31,6 +31,8 @@ W['L']=dict(title='L: K with the family centred and the camera closer',secs=(3,4
 # M = L tighter still, with a look ahead before the rise (the user: "we don't want all that empty space on the left, so the shot can be even tighter. also after mom & dad connect with a look, they should then look ahead.
 # also remember *they are walking this whole time*. their look ahead is what motivates the rise in the drone shot"). Five moments, 15 seconds.
 W['M']=dict(title='M: tighter, and they look ahead before the rise',secs=(3,3,3,2,4),beats=[('m5l_1d','Walking: he looks up at his father; she comes over'),('m5m_2a','Still walking: she draws him to her side'),('m5m_3x','Still walking: his father looks back; he and she share a look'),('m5m_4a','Both look ahead, and so does he'),('m5l_4','The camera rises to see what they see: the great march')])
+# N = M opening on the boy's walking feet (the user: "start the shot on the boys walking feet and tilt up to reveal the mother is joining them"). Six moments, 15 seconds.
+W['N']=dict(title='N: opens on his walking feet, tilts up to her',secs=(2,2,3,3,2,3),beats=[('m5n_1c','His walking feet, his father\u2019s beside them'),('m5l_1d','The camera tilts up: his mother is coming over'),('m5m_2a','Still walking: she draws him to her side'),('m5m_3x','Still walking: his father looks back; he and she share a look'),('m5m_4a','Both look ahead, and so does he'),('m5l_4','The camera rises to see what they see: the great march')])
 BEFORE='Shot before ends: he walks with his torch'; AFTER='Shot after starts: on his father\u2019s shoulders'
 
 def frames(ss,t,w=1280,h=720):
