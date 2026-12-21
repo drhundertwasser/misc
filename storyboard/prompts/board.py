@@ -20,7 +20,7 @@ SHOTS = [
  (2, '0:15',  18, 'Out the door',               'done', '', []),
  (3, '0:26',  30, 'The village sets off',       'done', '', []),
  (4, '0:39',  43, 'The boy walks',              'done', '', []),
- (5, '0:51',  54, 'His mother and sister',      'ok', 'Her feet are in the opening now: hers at his left, his in the centre, his father\u2019s at the right. The camera tilts up from them to her. The rest is storyboard N, unchanged. It needs a new draft ($0.74). The earlier draft below has no mother\u2019s feet; it can be finished as it is only until about 11:40 PM EST.',
+ (5, '0:51',  54, 'His mother and sister',      'working', 'Your yes is in: the new draft is rendering now ($0.74), opening on three pairs of walking feet, hers at his left. I will check it frame by frame before showing it.',
      [('New first frame: three pairs of walking feet', R9+'/m5o_2a.jpg'), ('Storyboard O', R9+'/storyboard5_O.jpg'), ('Storyboard O, timed (stills, not a render)', CL+'/storyboard5_O.mp4'), ('Earlier draft, for reference: only his and his father\u2019s feet at the start', CL+'/shot05_r9_draftN.mp4')]),
  (6, '1:01',  65, 'On his father\u2019s shoulders', 'done', 'Quiet walking sound is in.', []),
  (7, '1:14',  78, 'He senses it',               'done', '', []),
@@ -40,18 +40,19 @@ SHOTS = [
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 # The latest cut of the film always plays from the top of the board (the user: "if you could always provide a link to the latest version of the film"): republish after every rebuild of the film.
 NEEDS = [
- (5, 'ok', 'His mother: her feet are in the opening now. Run a new draft ($0.74)?'),
  (12, 'check', 'Light in his eyes: the draft is here. Is it right?'),
  (15, 'check', 'Hands raised: the draft with shadows is here. Finish it, or the one without ($2.96 each)?'),
 ]
-COMING = []
+COMING = [
+ (5, 'His mother: the draft with her feet in the opening is rendering.'),
+]
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
 RECENT = ['Shot 13, sunrise: stays as it is in the film; the new render is not used.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
- 5:  [('you', 'The mother\u2019s feet obviously need to be present in the first shot of the feet on the ground.'), ('claude', 'Done: her feet are in the first frame, at his left. A new draft is ready to run.')],
+ 5:  [('you', 'Yes, run a new 15-second draft following storyboard O (three pairs of walking feet, his mother\u2019s too), $0.74.'), ('claude', 'Running now.')],
  12: [('you', 'Yes, run a 15-second draft from the new start and end pictures (no warm light at first, then a thin line of sun widening into the band), $0.74.'), ('claude', 'The draft is here: the line of sun appears at about 4 s and widens into the band.')],
  13: [('you', 'Keep the shot as it is in the film, without the new render.'), ('claude', 'Done. Nothing changes in the film.')],
  15: [('you', 'Yes, run a new draft with faint shadows of the raised arms in the sunlit haze, $0.74.'), ('claude', 'The draft is here. The shafts came out stronger than very subtle.')],
@@ -63,7 +64,7 @@ AFTER = {}       # shot -> the shot whose card it follows on the board
 ACTS = {
 #5:  [('Draft is right: finish it, $2.96', 'Yes, the mother draft N (shot 5), opening on his walking feet, is right. Finish it at full quality, $2.96.'), ('Keep the film as it is', 'Shot 5, his mother: keep the shot as it is in the film.')],
 #12: [('Run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the light-in-his-eyes shot (shot 12) from the new start and end pictures (no warm light at first, then a thin line of sun widening into the band), on Kling 4.5 Preview, $0.74.'), ('Keep the film as it is', 'Shot 12, light in his eyes: keep the shot as it is in the film.')],
- 5:  [('Run a new 15-second draft, $0.74', 'Yes, run a new 15-second draft of the mother shot (shot 5) following storyboard O (opening on three pairs of walking feet, his mother\u2019s too, tilting up to her), on Kling 4.5 Preview, $0.74.'), ('Keep the film as it is', 'Shot 5, his mother: keep the shot as it is in the film.')],
+#5:  [('Run a new 15-second draft, $0.74', 'Yes, run a new 15-second draft of the mother shot (shot 5) following storyboard O (opening on three pairs of walking feet, his mother\u2019s too, tilting up to her), on Kling 4.5 Preview, $0.74.'), ('Keep the film as it is', 'Shot 5, his mother: keep the shot as it is in the film.')],
  12: [('Draft is right: finish it, $2.96', 'Yes, the light-in-his-eyes draft (shot 12), with the sun arriving as a thin line and widening into the band, is right. Finish it at full quality, $2.96.'), ('Keep the film as it is', 'Shot 12, light in his eyes: keep the shot as it is in the film.')],
  15: [('Finish the draft with shadows, $2.96', 'Yes, the hands-raised draft (shot 15) with the shadows of the arms in the haze is right. Finish it at full quality, $2.96.'), ('Finish the draft without shadows, $2.96', 'Yes, the hands-raised draft (shot 15) with the arms rising out from the sides is right. Finish it at full quality, $2.96.'), ('Keep the film as it is', 'Shot 15, hands raised: keep the shot as it is in the film.')],
 #5:  [('Run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the mother shot (shot 5) following storyboard N (opening on his walking feet, tilting up to his mother joining them), on Kling 4.5 Preview, $0.74.'), ('Keep the film as it is', 'Shot 5, his mother: keep the shot as it is in the film.')],
