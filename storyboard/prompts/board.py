@@ -49,12 +49,12 @@ COMING = [
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
-RECENT = ['Card F: the draft does play slow, and a graver wording is ready.', 'Card E has the corrected frames of shot 4: his parents evenly at his shoulders, the village close behind.']
+RECENT = []
 CUTCOMING = []
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
 # their price per second, and the number of stills at about $0.03. Add every new paid render to the fix-round figure.
-SPENT = [('this round of fixes, since 17 Dec', 86.16), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 22.5)]
+SPENT = [('this round of fixes, since 17 Dec', 87.29), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 22.5)]
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
  5:  [('you', 'Put the finished 23-second take in the film.'), ('claude', 'Done: it is in the film.')],
@@ -308,25 +308,40 @@ CUTNOW = {
  # "Oh and the closer option is definitely better" (a pick, not a yes to a render: the closer frames are now the card's frames, with one draft button).
  # 5:00 PM EST: "In the first frame in the foreground there are people walking the wrong way. Remember we're in a march"
  # 5:18 PM EST: "the people shouldn't be so far behind him, and the parents should be evenly on either side of him and behind him, as they are in the last frame."
- 'e': dict(state='ok',
-           note='Corrected: his father and mother walk one at each shoulder, evenly, as in the last frame, and the village is close behind them. '
-                'I brought the village closer in the last frame as well, so the two ends of the shot agree; the family there is unchanged. Everyone walks toward us. '
-                'Draft $0.59; finishing it would be $2.36 more.',
-           figs=[('NEW. 0:39. Shot 4: its first frame', R9+'/s4y_s_c.jpg'), ('NEW. 0:51. Shot 4: its last frame', R9+'/s4z_e_a.jpg'), ('0:51. The next shot: its first frame (no change)', R9+'/cut_in_05.jpg')],
-           acts=[('Run a 12-second draft, $0.59', 'Yes, run a 12-second draft of the new shot 4 (his father and mother evenly at his shoulders, the whole village close behind them, everyone walking toward us), on Kling 4.5 Preview, $0.59.')],
-           log=[('you', 'The people shouldn\u2019t be so far behind him, and the parents should be evenly on either side of him and behind him, as they are in the last frame.'), ('claude', 'Done: the corrected frames are here.')]),
+ # 5:35 PM EST, the user: "they're ridiculously close to him and the shot is so darn boring. why is the camera so far from him and not the great shot we already had. the size and position and angle of
+ # the boy should be *identical* to how he is in the first frame of the current film. in that first frame ... there are two people on either side of him but they're walking or facing the wrong way.
+ # simply make those the feet of the father (left) and mother (right) and we're done. we don't see the faces of the parents, and the continuity problem at the end of the shot will be solved *as long as*
+ # those two pairs of feet on either side of the boy and close to the camera *stay in the shot* throughout. show me 4 versions of first frame and last frame of this new idea."
+ # 5:50 PM EST: four versions shown (first frames s5b_s_1..4 = the best of eight edits of the film's frame, lined up on the film's boy; last frames s5b_e_1a, 2a, 3a, 4a).
+ 'e': dict(state='pick', title='Shot 4: his parents\u2019 legs beside him',
+           note='Four versions of your idea. The boy is the film\u2019s own boy: same size, place and angle (measured against the film\u2019s frame). Left, his father\u2019s legs; right, his mother\u2019s; no faces. '
+                'Two honest notes. The legs are dark and soft, so which way they walk will read mostly from the movement in the draft. And only versions 2 and 4 keep their feet in the picture to the very end: '
+                'in 1 and 3 the camera rises to his face under the stars, as it does in the film, so his parents stay as hands, hems and hips at the edges. Each draft is 12 seconds, $0.59.',
+           figs=[('0:39. The frame before: shot 3 ends', R9+'/cut_out_03.jpg'), ('0:51. The frame after: the next shot opens (no change)', R9+'/cut_in_05.jpg'),
+                 ('Version 1: first frame', R9+'/s5b_s_1.jpg'), ('Version 1: last frame. The camera rises to him, as in the film', R9+'/s5b_e_1a.jpg'),
+                 ('Version 2: first frame', R9+'/s5b_s_2.jpg'), ('Version 2: last frame. The camera stays low; the feet stay', R9+'/s5b_e_2a.jpg'),
+                 ('Version 3: first frame', R9+'/s5b_s_3.jpg'), ('Version 3: last frame. The camera rises to knee height', R9+'/s5b_e_3a.jpg'),
+                 ('Version 4: first frame', R9+'/s5b_s_4.jpg'), ('Version 4: last frame. The camera stays low; the feet stay', R9+'/s5b_e_4a.jpg')],
+           acts=[('Draft version 1, $0.59', 'Yes, run a 12-second draft of shot 4 (the boy walks) from version 1 (his parents\u2019 legs beside him; the camera rises to him as in the film, their hands and sides at the edges), on Kling 4.5 Preview, $0.59.'),
+                 ('Draft version 2, $0.59', 'Yes, run a 12-second draft of shot 4 (the boy walks) from version 2 (his parents\u2019 legs beside him; the camera stays low and their feet stay in the picture to the end), on Kling 4.5 Preview, $0.59.'),
+                 ('Draft version 3, $0.59', 'Yes, run a 12-second draft of shot 4 (the boy walks) from version 3 (his parents\u2019 legs beside him; the camera rises to knee height, their hems and hands at the edges), on Kling 4.5 Preview, $0.59.'),
+                 ('Draft version 4, $0.59', 'Yes, run a 12-second draft of shot 4 (the boy walks) from version 4 (his parents\u2019 legs beside him, another first frame; the camera stays low and their feet stay in the picture to the end), on Kling 4.5 Preview, $0.59.')],
+           log=[('you', 'Too close to him, and boring. Keep the boy identical to the film\u2019s first frame. Make the two pairs of legs beside him his father\u2019s (left) and his mother\u2019s (right), and keep them in the shot throughout. No faces. Show me 4 versions of the first and last frame.'),
+                ('claude', 'Four versions, above.')]),
  # 21 Dec, 4:56 PM EST: the user clicked card F's button (twice; one draft): the 23-second draft, $1.13. Draft ZG landed 5:02 PM EST.
  # 5:20 PM EST, the user on draft ZG: "it's in slow motion for some reason, which is wrong. also mom and dad are waaaaaay tooooooo happpppy"
- 'f': dict(state='ok',
-           note='You are right on both. '
-                'Slow: measured, the draft walks about 1.3 steps a second; the take in the film walks 1.5 to 1.6. That is about a fifth slower, and slowest in the opening feet. '
-                'The wording for pace was the same as the film\u2019s, so the next wording sets the pace outright. I now measure the pace of every draft before I show it. '
-                'Too happy: agreed, both of them. Each time I asked for a hint of a smile the model gave a real one, so the next wording asks for solemn faces: '
-                'her lips closed in a straight line, the comfort in her arm, her eyes and one small nod; his father grave as well. '
-                'His father\u2019s look (plain long-sleeved tunic, darker hair) stays. This draft will not be finished.',
-           figs=[('The draft you saw, 23 seconds (low resolution)', (CL+'/shot05_r9_draftZG.mp4', 8.0)), ('Her smile: the film, then the draft', R9+'/zg_smile.jpg'), ('His father: the film, the draft, and how he looks later', R9+'/zg_father.jpg')],
-           acts=[('Run a new 23-second draft, $1.13', 'Yes, run a new 23-second draft of the mother take (shot 5): the same take at a normal walking pace, with his mother and his father both solemn (her mouth closed and still, the comfort in her arm, her eyes and one small nod), on Kling 4.5 Preview, $1.13.')],
-           log=[('you', 'It\u2019s in slow motion for some reason, which is wrong. Also mom and dad are way too happy.'), ('claude', 'Agreed on both. Measured, and the next wording is ready.')]),
+ # 5:35 PM EST: the user clicked card F's button: a new 23-second draft at a normal walking pace, both parents solemn, $1.13 (job motherR9zh). Draft ZH landed 5:40 PM EST.
+ # 5:38 PM EST, the user in chat: "whenever you show me drafts of a shot, always include the shot before and the shot after as well because we need to see the new shot in context"
+ # Measured on ZH: no cut; pace 1.45 to 1.55 steps a second (film 1.5 to 1.6; ZG 1.3); zoom starts about a second earlier than the film; last frame = the film's (diff 2.51); both parents solemn.
+ 'f': dict(state='check',
+           note='The new draft, in context: shot 4, then the draft, then shot 7, with the film\u2019s sound. Measured: walking pace 1.5 steps a second (the film 1.5 to 1.6; the last draft 1.3). No cut. '
+                'His mother is solemn, with no smile at all; her arm comes round him and she holds his look. His father is solemn too, in the plain tunic, his hair brown going grey. '
+                'The zoom starts about a second sooner than in the film and ends on the film\u2019s frame. It is low resolution: faces sharpen at full quality. '
+                'By its own record this draft can be finished until 6:38 PM EST (the model\u2019s page says 14 days; I go by the earlier).',
+           figs=[('In context: shot 4, then the new draft, then shot 7', (B+'/clips/ctx/shot05_draftZH_in_context.mp4', 20.5)), ('The new draft alone', (CL+'/shot05_r9_draftZH.mp4', 8.5)),
+                 ('Their faces in the draft', R9+'/zh_faces.jpg')],
+           acts=[('Finish at full quality, $4.53', 'Yes, the new 23-second mother draft (shot 5), at a normal walking pace with his mother and his father both solemn, is right. Finish it at full quality, $4.53.')],
+           log=[('you', 'Run the new 23-second draft, $1.13.'), ('claude', 'Done. It is above, in context.')]),
 }
 _F = ('k', 'title', 'tc', 'state', 'note', 'figs', 'acts', 'log')
 CUTFIX = [tuple({**dict(zip(_F, c)), **CUTNOW.get(c[0], {})}[f] for f in _F) for c in CUTFIX]
@@ -433,6 +448,7 @@ h2 {{ font: 600 13px/1 var(--body); letter-spacing: .12em; text-transform: upper
 .card:target {{ outline: 2px solid var(--gold); outline-offset: 2px; }}
 .pics {{ display: grid; gap: 2px; background: var(--night); }}
 .pics.n2 {{ grid-template-columns: repeat(2, 1fr); }} .pics.n3 {{ grid-template-columns: repeat(3, 1fr); }} .pics.n4 {{ grid-template-columns: repeat(4, 1fr); }} .pics.n5, .pics.n6, .pics.n7, .pics.n8, .pics.n9 {{ grid-template-columns: repeat(3, 1fr); }}
+.pics.n10 {{ grid-template-columns: repeat(4, 1fr); }} .pics.n10 figure:nth-child(-n+2) {{ grid-column: span 2; }}   /* the frame before and the frame after on top, then two rows of four */
 .pics.n11 {{ grid-template-columns: repeat(6, 1fr); }} .pics.n11 figure {{ grid-column: span 2; }} .pics.n11 figure:nth-child(-n+2) {{ grid-column: span 3; }}   /* two on top, then three rows of three */
 figure {{ margin: 0; position: relative; min-width: 0; }}
 img, video {{ display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }}
@@ -511,7 +527,7 @@ figcaption {{ position: absolute; left: 8px; top: 8px; background: rgba(15, 20, 
 .sent.copy {{ color: var(--ink); }}
 .sent .quote {{ display: block; margin-top: 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--night); user-select: all; -webkit-user-select: all; }}
 a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }}
-@media (max-width: 620px) {{ h1 {{ font-size: 32px; }} .tally {{ margin-left: 0; }} .pics.n2, .pics.n3, .pics.n4, .pics.n5, .pics.n6, .pics.n7, .pics.n8, .pics.n9, .pics.n11 {{ grid-template-columns: 1fr; }} .pics.n11 figure, .pics.n11 figure:nth-child(-n+2) {{ grid-column: auto; }} }}   /* phones: one picture or clip per row */
+@media (max-width: 620px) {{ h1 {{ font-size: 32px; }} .tally {{ margin-left: 0; }} .pics.n2, .pics.n3, .pics.n4, .pics.n5, .pics.n6, .pics.n7, .pics.n8, .pics.n9, .pics.n10, .pics.n11 {{ grid-template-columns: 1fr; }} .pics.n11 figure, .pics.n11 figure:nth-child(-n+2), .pics.n10 figure:nth-child(-n+2) {{ grid-column: auto; }} }}   /* phones: one picture or clip per row */
 @media (prefers-reduced-motion: reduce) {{ html {{ scroll-behavior: auto; }} }}
 </style>
 </head>

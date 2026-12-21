@@ -806,6 +806,39 @@ _s1='Real-time natural motion, no slow motion.'; _s2='People are weathered, grav
 assert STYLENIGHT.count(_s1)==1 and STYLENIGHT.count(_s2)==1
 STYLEGRAVE=STYLENIGHT.replace(_s1,'Real-time motion at normal playback speed: people walk briskly.').replace(_s2,'People are weathered, solemn and stern.')
 
+# BOYN (21 Dec, 5:35 PM EST; prepared, runs only on the user's yes). The user on shot 4: "why is the camera so far from him and not the great shot we already had. the size and position and angle
+# of the boy should be *identical* to how he is in the first frame of the current film. in that first frame ... there are two people on either side of him but they're walking or facing the wrong
+# way. simply make those the feet of the father (left) and mother (right) and we're done. we don't see the faces of the parents, and the continuity problem at the end of the shot will be solved
+# *as long as* those two pairs of feet on either side of the boy and close to the camera *stay in the shot* throughout." Four versions (stills s5b_*): the first frame is the film's frame with the
+# two pairs of legs made his parents', walking his way; the ending is 'rise' (to him, waist up, as in the film), 'knee' (the camera rises to knee height) or 'low' (it stays in the grass).
+def BOYN(end):
+    a=("0 to 12 seconds, one continuous shot with no cut. Deep night under a blue-black sky crowded with stars. 0 TO 1 SECOND: exactly @image_1. The camera is right down in the grass, travelling backwards at walking pace, "
+    "just ahead of three people who walk straight toward us side by side: a ten-year-old boy in the centre and his two parents, one at each side of him and a step nearer the camera than he is. "
+    "THE BOY: tousled brown hair, a pale tan hide tunic tied with a thong, dark leggings, soft hide boots with cuffs of pale fur. In his left hand, at the right of the frame, he carries one burning torch of bound sticks; "
+    "its flame, smoke and sparks stream sideways in the wind. We see him whole, from his boots to his head, sharp and bright in his own torchlight. "
+    "HIS FATHER walks at the LEFT edge of the frame and HIS MOTHER at the RIGHT edge, so near the camera that we see only their legs, from the hips down, huge, dark and soft: his father's dark leggings and laced hide boots "
+    "under the frayed hem of a plain brown hide tunic, his big hand hanging beside his thigh; his mother's long tan hide coat with its ragged fur-edged hem, her dark leggings and hide boots. "
+    "Their heads and faces are above the top of the frame for the whole shot. "
+    "BOTH PARENTS WALK THE SAME WAY AS THE BOY, TOWARD THE CAMERA, at his pace: knee after knee swings forward toward the lens, each boot comes down toe first toward us in the grass, and the camera keeps backing away just in front of them, "
+    "so that the two pairs of legs stay in their places at the left and right edges of the frame. They are his family and they walk WITH him: the three keep the same order and the same distance from one another the whole time. "
+    "Far behind them a few dim villagers with torches follow, walking toward us as well. ")
+    walk="the three of them keep walking toward us at the same brisk, steady pace, two steps every second, in real time, and the camera keeps retreating low in the grass just ahead of them. "
+    if end=='low':
+        b=("1 TO 12 SECONDS: "+walk+"Very slowly the boy gains on the camera and comes a little nearer between his parents' legs, until the frame is exactly @image_2: both pairs of his parents' legs still striding at the left and right edges, "
+           "their boots in the grass along the bottom of the frame, the boy a little larger between them, his head high against the stars. THE TWO PAIRS OF FEET ARE IN THE FRAME FROM THE FIRST FRAME TO THE LAST. ")
+    elif end=='knee':
+        b=("1 TO 6 SECONDS: "+walk+"6 TO 12 SECONDS: still retreating at their pace, the camera slowly RISES out of the grass to knee height and lets the boy come nearer, until it looks up at him from the knees up, exactly as @image_2: "
+           "the boy large in the centre under the stars, his torch burning at the right; his parents still walking beside him at the two edges of the frame, at the left the frayed hem of his father's tunic, his thigh and his hanging hand, "
+           "at the right his mother's long coat with its fur-edged hem and her hand; their feet are now just below the bottom of the frame and their heads above the top. HIS PARENTS ARE IN THE FRAME FROM THE FIRST FRAME TO THE LAST. ")
+    else:
+        b=("1 TO 6 SECONDS: "+walk+"6 TO 12 SECONDS: still retreating at their pace, the camera slowly RISES out of the grass, up past their boots and knees, and lets the boy come nearer, until it looks up at him from the waist up, exactly as @image_2: "
+           "the boy large in the centre under the stars, his torch burning at the right; his parents still walking beside him at the two edges of the frame, now seen from hip to chest: at the left his father's tunic, arm and hanging hand, "
+           "at the right his mother's coat, arm and hand, dark and soft; their heads stay above the top of the frame. HIS PARENTS ARE IN THE FRAME FROM THE FIRST FRAME TO THE LAST. ")
+    c=("The boy looks ahead and a little up, grave, eyes wide, taking in the night; he blinks once or twice; his mouth stays closed. THE BOY IS THE SUBJECT from the first frame to the last: the sharpest and the brightest figure, lit by his own torch. "
+       "Everybody walks the whole time, to the last frame: the boy's head and shoulders rise and fall with every step, his parents' knees and boots swing, the hems of the tunic and the coat sway, his father's hand swings a little at his side; "
+       "the flame streams and flickers, sparks fly, thin smoke drifts across the stars. His parents carry no torch: the boy's torch is the only one near the camera. Nobody talks. Nobody looks into the camera.")
+    return a+b+c
+
 J={
 # cheap draft of the mother shot, 10 seconds like the shot in the film
 'motherD10d':dict(out='shot05_k45_draftD',dur=10,draft=True,start=B+'/stills/r8/m6d.jpg',p=MOTHERPOV2,style=STYLENIGHT),
@@ -923,6 +956,10 @@ J={
 'motherR9zf':dict(out='shot05_r9_draftZF',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKF+PINS,style=STYLENIGHT),      # the mother take with the father as in the rest of the film (prepared 21 Dec; runs only on the user's yes)
 'boyR9p':dict(out='shot04_r9_draftP',dur=12,draft=True,start=B+'/stills/r9/s4q_s_b.jpg',end=B+'/stills/r9/s4r_e_b.jpg',p=BOYP("three steps back","clearly smaller in the picture than he is")+PINS,style=STYLENIGHT),      # new shot 4: his parents a few steps behind him (prepared 21 Dec; runs only on the user's yes)
 'boyR9q':dict(out='shot04_r9_draftQ',dur=12,draft=True,start=B+'/stills/r9/s4q_s_n.jpg',end=B+'/stills/r9/s4r_e_d.jpg',p=BOYP("one step back","each partly hidden behind his shoulder or his torch")+PINS,style=STYLENIGHT),      # new shot 4: his parents close behind him (prepared 21 Dec; runs only on the user's yes)
+'boyR9n1':dict(out='shot04_r9_draftN1',dur=12,draft=True,start=B+'/stills/r9/s5b_s_1.jpg',end=B+'/stills/r9/s5b_e_1a.jpg',p=BOYN('rise')+PINS,style=STYLEGRAVE),      # shot 4, version 1 (rise): prepared 21 Dec; runs only on the user's yes
+'boyR9n2':dict(out='shot04_r9_draftN2',dur=12,draft=True,start=B+'/stills/r9/s5b_s_2.jpg',end=B+'/stills/r9/s5b_e_2a.jpg',p=BOYN('low')+PINS,style=STYLEGRAVE),      # shot 4, version 2 (low): prepared 21 Dec; runs only on the user's yes
+'boyR9n3':dict(out='shot04_r9_draftN3',dur=12,draft=True,start=B+'/stills/r9/s5b_s_3.jpg',end=B+'/stills/r9/s5b_e_3a.jpg',p=BOYN('knee')+PINS,style=STYLEGRAVE),      # shot 4, version 3 (knee): prepared 21 Dec; runs only on the user's yes
+'boyR9n4':dict(out='shot04_r9_draftN4',dur=12,draft=True,start=B+'/stills/r9/s5b_s_4.jpg',end=B+'/stills/r9/s5b_e_4a.jpg',p=BOYN('low')+PINS,style=STYLEGRAVE),      # shot 4, version 4 (low): prepared 21 Dec; runs only on the user's yes
 'boyR9t':dict(out='shot04_r9_draftT',dur=12,draft=True,start=B+'/stills/r9/s4y_s_c.jpg',end=B+'/stills/r9/s4z_e_a.jpg',p=BOYT,style=STYLENIGHT),
 'motherR9zh':dict(out='shot05_r9_draftZH',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKH+PINS,style=STYLEGRAVE),
 'motherR9zg':dict(out='shot05_r9_draftZG',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKG+PINS,style=STYLEJOIN),      # the film's take again (three pairs of feet): father in long sleeves with darker hair, her smile only a softening (prepared 21 Dec; runs only on the user's yes)

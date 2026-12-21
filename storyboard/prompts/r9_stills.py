@@ -669,6 +669,54 @@ S4ZE=("Keep image 1 exactly as it is: the same framing and the same low camera l
       "faces half-lit by the torches they carry, several small torch flames rising among them to the height of the father's chest. They stay dimmer and softer than the boy and his parents and never cover them. "
       "The upper two thirds of the picture stay as they are: the three faces and the stars. Nothing else changes. Nothing modern.")
 J.update({'s4z_e_a':([R+'/s4r_e_d.jpg'],S4ZE),'s4z_e_b':([R+'/s4r_e_d.jpg'],S4ZE),'s4z_e_c':([R+'/s4r_e_d.jpg'],S4ZE),'s4z_e_d':([R+'/s4r_e_d.jpg'],S4ZE)})
+# 21 Dec, 5:35 PM EST, the user's new idea for shot 4: the film's own first frame, the boy IDENTICAL, and the two big pairs of legs beside him become his father's (left) and his mother's (right),
+# walking his way; no faces; the two pairs of feet stay in the shot to the end. "show me 4 versions of first frame and last frame of this new idea."
+_n0=("Keep image 1 exactly as it is: the same framing, the same very low camera in the grass looking up, and above all THE SAME BOY, IDENTICAL in size, position, pose, face, clothes and torch, walking toward us in the centre of the picture; "
+     "the same starry sky, smoke, sparks, small flames in the grass, colours, film grain and darkness. Change ONLY the two huge dark figures close to the camera at the LEFT and RIGHT edges of the picture: in image 1 they are seen from behind. ")
+_n1=("Replace them with the boy's FATHER (left edge) and MOTHER (right edge), who walk WITH the boy, the same way as he does: TOWARD the camera. They walk a few steps ahead of him, one each side of the lens, so close that we see each of them only "
+     "from the waist down, as large in the picture as the figures they replace and cut off by the top and the side of the frame: NO heads, NO faces. We see them FROM THE FRONT. "
+     "LEFT, HIS FATHER: the frayed hem of a plain brown hide tunic, a big hand hanging at his thigh, dark hide leggings, both KNEES pointing at the camera, and big hide boots bound with thongs whose rounded TOES point straight at the lens; "
+     "his front foot is planted flat in the grass, toes toward us, the thong bindings crossing the front of the boot plain to see. "
+     "RIGHT, HIS MOTHER: the fur-edged hem of her long tan hide coat swinging at her knees, dark leggings, hide boots bound with thongs, toes toward the lens, one knee lifted toward us in mid-stride. "
+     "Dim warm torchlight from the walkers ahead of them, behind the camera, falls on the FRONTS of their knees, shins and boots, so the fronts of their legs can be read clearly, while the boy's torch rims them with light from behind. "
+     "They are a little soft, slightly out of focus; the boy between them is the sharp one. ")
+_n2=("The two small dim figures in the background of image 1 also face us now and walk toward us, part of the same march. Nothing else changes. Nothing modern.")
+_n3=("Replace them with the LEGS of the boy's FATHER (left edge) and MOTHER (right edge). The camera travels backwards BETWEEN the two parents, at their feet: they walk one each side of the lens, a few steps ahead of the boy, "
+     "the same way as he walks, TOWARD the camera, as a family walking together. Each is seen only from the hips down, huge, cut off by the top and the side of the frame: no heads, no faces. Because they walk toward us we see the FRONT of each leg: "
+     "kneecaps, shins, the insteps and the rounded toes of their hide boots coming at the lens, the thongs that bind the boots crossed over the fronts. No heels and no backs of knees are visible anywhere. "
+     "LEFT, HIS FATHER: a plain brown hide tunic ending in a frayed hem above the knees, dark hide leggings, big boots; his near foot is planted in the grass with its toes toward us, the other swings forward. "
+     "RIGHT, HIS MOTHER: a long tan hide coat with a ragged fur-edged hem at her knees, dark leggings, smaller boots, one foot stepping toward the lens. "
+     "The fronts of their legs catch dim warm light from torches carried ahead of them, behind the camera, and the boy's torch rims their edges from behind. They are slightly soft; the boy between them is sharp. ")
+J.update({'s5a_s_1':([R+'/cut_in_04.jpg'],_n0+_n1+_n2),'s5a_s_2':([R+'/cut_in_04.jpg'],_n0+_n1+_n2),'s5a_s_3':([R+'/cut_in_04.jpg'],_n0+_n1+_n2),'s5a_s_4':([R+'/cut_in_04.jpg'],_n0+_n1+_n2),
+          's5a_s_5':([R+'/cut_in_04.jpg'],_n0+_n3+_n2),'s5a_s_6':([R+'/cut_in_04.jpg'],_n0+_n3+_n2),'s5a_s_7':([R+'/cut_in_04.jpg'],_n0+_n3+_n2),'s5a_s_8':([R+'/cut_in_04.jpg'],_n0+_n3+_n2)})
+# Four endings for the new shot 4 (first frames s5b_s_1..4 are the best s5a candidates, lined up so the boy sits exactly where he does in the film's frame).
+_e0="Deep night, torchlight only, stars, film grain, thin smoke, sparks. Nobody's face is shown except the boy's. Nothing modern."
+# 1: the film's own ending (the camera has risen to him, waist up, under the stars), with his parents still beside him at the edges
+S5E1=("Keep image 1 exactly as it is: the same framing and low camera looking up, THE SAME BOY, IDENTICAL in size, position, pose, face, clothes and torch, the same sky crowded with stars, the same colours and film grain. "
+      "ADD his two parents walking beside him, toward us, a little nearer the camera than he is, so that they are large, soft and out of focus at the two edges of the picture and cut off by the edges and by the top of the frame: NO heads, NO faces. "
+      "At the LEFT edge, HIS FATHER, the man whose legs are at the left of image 2: the side of his plain brown hide tunic from hip to chest, his arm hanging, his big hand, seen from the front, filling the left eighth of the picture. "
+      "At the RIGHT edge, HIS MOTHER, the woman whose legs are at the right of image 2: the side of her long tan hide coat from hip to chest, her arm and hand, seen from the front, filling the right eighth of the picture, beyond the torch. "
+      "The boy's torch lights their near sides warmly. The boy stays the sharp, bright centre of the picture. "+_e0)
+# 2: the camera never leaves the grass; the boy has come closer; both pairs of feet still stride at the edges
+S5E2=("Keep image 1 as it is: the same very low camera in the grass looking up, the same two pairs of legs close to the camera, his father's at the LEFT edge and his mother's at the RIGHT edge, the same size, the same clothes and boots, "
+      "still walking toward us, caught a few steps later with the other foot forward, the same starry sky, smoke, sparks, colours and film grain. Change ONE thing: THE BOY HAS COME CLOSER. The same boy, with the same face, hair, tunic and torch, "
+      "now walks just behind his parents, between them, about one and a half times as large in the picture as in image 1: his fur-cuffed boots near the bottom of the picture, his head high in the upper part of the picture against the stars, "
+      "his torch burning at the right. He looks ahead and a little up, grave, eyes wide. He stays the sharp, bright centre of the picture. "+_e0)
+# 3: the camera has risen to knee height
+S5E3=("The same scene as image 1, a few seconds later; THE CAMERA HAS RISEN from the grass to knee height and still looks up. THE BOY, the same boy with the same face, hair, pale tan hide tunic and burning torch in his left hand (at the right of the picture), "
+      "has come nearer: we see him from the knees up, large in the centre of the picture, his head in the upper third against a sky crowded with stars, looking ahead and a little up, grave, eyes wide, as he does in image 2. "
+      "His parents still walk beside him, toward us, nearer the camera than he is, large and soft at the two edges and cut off by the top of the frame at the waist: NO heads, NO faces. LEFT edge, his father: the frayed hem of his plain brown hide tunic, "
+      "his thigh in dark leggings, his big hand hanging beside it. RIGHT edge, his mother: her long tan hide coat with its ragged fur-edged hem at her knees, her hand. Their feet are below the bottom of the picture. "
+      "The grass is only a dark strip at the very bottom. "+_e0)
+# 4: he has caught up with them: three pairs of feet, seen from the front (the next shot opens on the same three pairs, from behind)
+S5E4=("Keep image 1 as it is: the same very low camera in the grass looking up, the same two pairs of legs close to the camera, his father's at the LEFT edge and his mother's at the RIGHT edge, the same clothes and boots, still walking toward us, "
+      "the same starry sky, smoke, sparks, colours and film grain. Change ONE thing: THE BOY HAS CAUGHT UP WITH HIS PARENTS and walks BETWEEN them, level with them, as near the camera as they are. The same boy, with the same face, hair, tunic and torch: "
+      "his own fur-cuffed hide boots stride toward the lens in the grass at the bottom centre of the picture, as large as his parents' boots, and from there we look steeply up the whole length of him, his knees, his belted tan tunic, "
+      "his torch burning at the right, to his face high at the top of the picture against the stars, looking ahead and a little up. THREE PAIRS OF FEET walk toward us side by side along the bottom of the picture: his father's, his, and his mother's. "+_e0)
+J.update({'s5b_e_1a':([R+'/cut_out_04.jpg',R+'/s5b_s_1.jpg'],S5E1),'s5b_e_1b':([R+'/cut_out_04.jpg',R+'/s5b_s_1.jpg'],S5E1),
+          's5b_e_2a':([R+'/s5b_s_2.jpg'],S5E2),'s5b_e_2b':([R+'/s5b_s_2.jpg'],S5E2),
+          's5b_e_3a':([R+'/s5b_s_3.jpg',R+'/cut_out_04.jpg'],S5E3),'s5b_e_3b':([R+'/s5b_s_3.jpg',R+'/cut_out_04.jpg'],S5E3),
+          's5b_e_4a':([R+'/s5b_s_4.jpg'],S5E4),'s5b_e_4b':([R+'/s5b_s_4.jpg'],S5E4)})
 def run(n):
     imgs,p=J[n]; open(f'{R}/{n}.txt','w').write(p)
     for t in range(3):
