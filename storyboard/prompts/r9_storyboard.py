@@ -18,6 +18,10 @@ W={'E':dict(title='E: seen from behind, her arm round him',beats=[('m5e_1','They
    'F':dict(title='F: a kiss on his hair in mid-stride',beats=[('m5f_1','Walking, she looks down at him, worried and tender'),('m5f2','Without breaking stride she kisses his hair'),('m5f_3','He looks up; she holds his eyes, steady and sure'),('m5f_4','Both look ahead and walk on, her arm round him')]),
    'G':dict(title='G: her fear shows where he can\u2019t see it',beats=[('m5g_1','Walking, her hand on his head; she looks down at him'),('m5g2','She looks to the dark ahead: her fear shows'),('m5g_3','He looks up; she has put the fear away'),('m5g_4','Both look ahead; he walks taller, she is calm')]),
    'H':dict(title='H: she takes his hand',zoom=(1.0,1.2,1.5,1.9),beats=[('m5h_1','They walk toward us; she reaches for his hand'),('m5h','Hand in hand: she looks down, he looks up'),('m5h_3','Nearer: he looks ahead, steadier; she still watches him'),('m5h_4','Nearer still: both look ahead, hand in hand')])}
+# J: the user's new idea ("have E tighter behind the boy. The father is on the right. They are in the huge march, but the camera stays low ... the mother is coming over to the boy. She comforts the boy
+# and she and the father share a look of connection. The camera RISES UP like a drone shot ... the view becomes that of the massive march into the distance that is already in the film ... Storyboard it first.")
+# secs: how long each moment is held (15 seconds in all, 5 more than the shot in the film); the last dissolve is long, to stand for the rise
+W['J']=dict(title='J: she comes to him in the march; the camera rises',secs=(3,4,3,5),beats=[('m5j_1','Low behind him, his father on his right; she comes over'),('m5j_d','She draws him to her side; he looks up at her'),('m5j_3b','She and his father share a look over his head'),('m5j_4b','The camera rises: the great march opens out')])
 BEFORE='Shot before ends: he walks with his torch'; AFTER='Shot after starts: on his father\u2019s shoulders'
 
 def frames(ss,t,w=1280,h=720):
@@ -54,29 +58,32 @@ def nearer(im,z,cx=0.49,top=0.04):
 def titlebar(w,h,text,sub):
     im=Image.new('RGB',(w,h),(14,14,16)); d=ImageDraw.Draw(im); f1=ImageFont.truetype(FONT,round(h*0.50)); f2=ImageFont.truetype(FONTR,round(h*0.36)); x=round(h*0.35)
     d.text((x,round(h*0.22)),text,font=f1,fill=(240,236,228)); d.text((x+d.textlength(text,font=f1)+round(h*0.6),round(h*0.34)),sub,font=f2,fill=(170,166,158)); return cv2.cvtColor(np.array(im),cv2.COLOR_RGB2BGR)
-def walk():
+def walk(only=None):
     ca=cut_near(51.0); cb=cut_near(61.0); before=frames(ca-3.0,3.0); after=frames(cb,3.0); hi=lambda ss: frames(ss,0.05,1920,1080)[0]; fb=hi(ca-2.5/FPS); fa=hi(cb+0.5/FPS)
     for k,v in W.items():
+        if only and k not in only: continue
+        secs=v.get('secs',(2.5,2.5,2.5,2.5)); T=sum(secs); ends=np.cumsum(secs); hw=[0.25,0.25,0.75 if 'secs' in v else 0.25]
         zs=v.get('zoom',(1,1,1,1)); st=[nearer(cv2.imread(f'{R}/{n}.jpg'),z) for (n,_),z in zip(v['beats'],zs)]
         cell=lambda im,num,text: caption(cv2.resize(im,(800,450),interpolation=cv2.INTER_AREA),num,text,24)
         top=[cell(fb,1,BEFORE)]+[cell(st[i],i+2,v['beats'][i][1]) for i in (0,1)]; bot=[cell(st[i],i+2,v['beats'][i][1]) for i in (2,3)]+[cell(fa,6,AFTER)]
         grid=np.vstack([np.hstack(top),np.hstack(bot)]); grid[448:452]=0; grid[:,798:802]=0; grid[:,1598:1602]=0
-        sheet=np.vstack([titlebar(2400,64,v['title'],'Panels 2 to 5 are the new shot, 10 seconds. Panels 1 and 6 are the film as it is.'),grid])
+        sheet=np.vstack([titlebar(2400,64,v['title'],'Panels 2 to 5 are the new shot, %g seconds. Panels 1 and 6 are the film as it is.'%T),grid])
         cv2.imwrite(f'{R}/storyboard5_{k}.jpg',sheet,[cv2.IMWRITE_JPEG_QUALITY,90])
         # the same in time: the film, the four stills (2.5 seconds each, half-second dissolves), the film
         s=[caption(cv2.resize(im,(1280,720),interpolation=cv2.INTER_AREA),'',f'Storyboard {k} (still pictures): '+t,30).astype(np.float32) for im,(_,t) in zip(st,v['beats'])]
         out=f'{B}/clips/kling_l/storyboard5_{k}.mp4'
         ff=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s','1280x720','-r',str(FPS),'-i','-','-c:v','libx264','-crf','20','-pix_fmt','yuv420p','-movflags','+faststart',out],stdin=subprocess.PIPE)
         for f in before: ff.stdin.write(f.tobytes())
-        for n in range(10*FPS):
-            t=n/FPS; i=min(3,int(t/2.5)); a=float(np.clip((t-(2.5*(i+1)-0.25))/0.5,0,1)) if i<3 else 0.0; b=float(np.clip((t-(2.5*i-0.25))/0.5,0,1)) if i>0 else 1.0
-            fr=s[i]*(1-a)+s[i+1]*a if a>0 else (s[i-1]*(1-b)+s[i]*b if b<1 else s[i])
+        for n in range(int(T*FPS)):
+            t=n/FPS; fr=s[0]
+            for j in range(3):      # a dissolve of 2*hw[j] seconds centred on the end of moment j
+                a=float(np.clip((t-(ends[j]-hw[j]))/(2*hw[j]),0,1)); fr=fr*(1-a)+s[j+1]*a
             ff.stdin.write(fr.astype(np.uint8).tobytes())
         for f in after: ff.stdin.write(f.tobytes())
-        ff.stdin.close(); ff.wait(); print('wrote',out,len(before)+10*FPS+len(after),'frames')
+        ff.stdin.close(); ff.wait(); print('wrote',out,len(before)+int(T*FPS)+len(after),'frames')
 
 if __name__=='__main__':
-    if sys.argv[1:]==['walk']: walk(); sys.exit()
+    if sys.argv[1:2]==['walk']: walk(sys.argv[2:]); sys.exit()      # python3 prompts/r9_storyboard.py walk J
     ca=cut_near(51.0); cb=cut_near(61.0); print('cuts at %.3f s and %.3f s'%(ca,cb))
     before=frames(ca-3.0,3.0); after=frames(cb,3.0); print('film frames',len(before),len(after))
     hi=lambda ss: frames(ss,0.05,1920,1080)[0]

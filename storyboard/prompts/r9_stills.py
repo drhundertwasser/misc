@@ -204,7 +204,24 @@ M5JKEY2=("THE MOMENT: on the boy's LEFT walks his MOTHER, close against his side
          "His father looks straight ahead; we see only the back of his head. Nobody has stopped: all of them are in mid-stride. ")
 KEEPJ=("Keep this photograph exactly, pixel for pixel: the same boy seen from behind in the centre, the same father on his right holding his hand, the same crowd walking close all round, the same torches, flames, smoke and sparks in the same places, "
        "the same night, colours, framing and film grain. ")
-J={**{k:(M5JREFS,M5JWHO+M5JSET+M5JKEY+M5JEND) for k in ('m5j_a','m5j_b','m5j_c')},
+# the storyboard's four moments: m5j_d is the second (she comforts him); 1 and 3 are made from it, 4 from the film's own first frame of the next shot
+KEEPJD=("Keep this photograph exactly, pixel for pixel: the same boy seen from behind in the centre with the same torch in his left hand, the same tall father on his right holding his hand, the same mother with the same sleeping blond child on her back, "
+        "the same crowd walking close all round, the same torches, flames, smoke and sparks in the same places, the same night, colours, framing and film grain. ")
+M5J1=(KEEPJD+"Change ONLY the mother's place and her arm, and the boy's head. It is a few seconds EARLIER: she has not reached him yet. She is a full step further to the LEFT, at the left of the frame, with a gap of dark crowd between her and the boy. "
+      "Her arm is NOT round him: both her arms are at her own sides, and nothing touches the boy's shoulders: where her arm and hand were, show his pale tunic and the dark crowd beyond. She is making her way toward him and her eyes are on him. "
+      "The boy does not see her yet: he looks straight ahead, away from the camera, so we see only the back of his head. "+NOSM+"Nothing else changes.")
+M5J3=(KEEPJD+"Her arm stays round the boy's shoulders exactly as it is. Change ONLY the heads of the three of them. It is a few seconds later. The mother has lifted her face: she looks up and across, over the boy's head, at the father. "
+      "The father has turned his head to his left and looks down and across at her, so that we see his weathered face and greying beard in profile, lit warm by the torch. Their eyes meet over the boy's head: a quiet, steady look between a husband and a wife, a look of trust. "
+      "Neither of them smiles; their mouths are closed. The boy looks straight ahead again, away from the camera, so we see only the back of his head. Nothing else changes.")
+M5J4=("Keep this photograph exactly, pixel for pixel: the same great procession of people with torches walking away from the camera across the dark plain to the horizon, the same torches, flames and smoke in the same places, the same night sky and stars, "
+      "the same high view, framing, colours and film grain. Change ONLY the nearest figure at the bottom centre: the large head and shoulders of the child at the bottom centre of the frame are gone. In their place, a little further from the camera and seen from above and behind, "
+      "three people walk side by side in the crowd, away from us: on the left a woman in a hide and fur coat with a small blond child asleep in a hide sling on her back, her right arm round the shoulders of the boy beside her; "
+      "in the middle a ten-year-old boy with tousled brown hair in a pale hide tunic, a burning torch of bound sticks in his left hand; on the right a tall man in a hide and fur coat with long, tangled, greying hair, who holds the boy's right hand. "
+      "They are no bigger than the other people near the bottom of the frame, and the camera looks down on them from above. Nothing else changes.")
+J={'m5j_1':([R+'/m5j_d.jpg'],M5J1),'m5j_1b':([R+'/m5j_d.jpg'],M5J1),'m5j_3':([R+'/m5j_d.jpg'],M5J3),
+   'm5j_3b':([R+'/m5j_d.jpg',CAST+'/father.jpg'],M5J3+" The father's face is the face of the man in reference image 2 (use image 2 only for his face)."),
+   'm5j_4':([R+'/sb5_after.jpg'],M5J4),'m5j_4b':([R+'/sb5_after.jpg'],M5J4),
+ **{k:(M5JREFS,M5JWHO+M5JSET+M5JKEY+M5JEND) for k in ('m5j_a','m5j_b','m5j_c')},
  **{k:(M5JREFS,M5JWHO+M5JSET+M5JKEY2+M5JEND) for k in ('m5j_d','m5j_e','m5j_f')},
  **{k:(MREFS,MWHO+v+MEND) for k,v in M5.items()},
  **{k:(MREFS,MWHO+v+(MEND.replace("Far behind them, small and out of focus, other villagers walk with torches: a few dim figures and a line of small flames.",MAHEAD) if k=='m5e' else MEND)) for k,v in M5W.items()},
