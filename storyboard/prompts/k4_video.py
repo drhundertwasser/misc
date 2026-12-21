@@ -854,6 +854,20 @@ def BOYN(end):
        "the flame streams and flickers, sparks fly, thin smoke drifts across the stars. His parents carry no torch: the boy's torch is the only one near the camera. Nobody talks. Nobody looks into the camera.")
     return a+b+c
 
+# 21 Dec, 6:13 PM EST, the user on draft N1: "lets see how it looks if the mom & dad's legs are in line with the boy (aka they are all walking side by side). the boy should be in the exact position he is already in,
+# simply move the parents legs so they are beside him instead of ahead. that will make a cleaner match to the next shot of the legs from behind."
+def BOYS(end):
+    t=BOYN(end)
+    for a,b in (("one at each side of him and a step nearer the camera than he is. ",
+                 "one at each side of him and IN LINE WITH HIM: the three walk abreast, shoulder to shoulder, in one row, all three the same distance from the camera. "),
+                ("so near the camera that we see them only from the hips down, huge and a little soft, BOTH FROM THE FRONT, as the boy is:",
+                 "exactly as far from the camera as the boy is, in the same scale and the same sharp focus as he is; they are taller than he is, so the top of the frame cuts them off at the shoulders. We see them BOTH FROM THE FRONT, as the boy is:"),
+                ("so that the two pairs of legs stay in their places at the left and right edges of the frame.",
+                 "so that the two pairs of legs stay in their places on either side of the boy, their boots coming down in the grass on the same line as his boots; nobody is nearer the camera than the boy, and the grass in front of the three stays open."),
+                ("his parents still walking beside him at the two edges of the frame, now seen from hip to chest: at the left his father's tunic, arm and hanging hand, at the right his mother's coat, arm and hand, dark and soft;",
+                 "his parents still walking shoulder to shoulder with him, in line with him, now seen from hip to chest: at the left his father's tunic, belt, arm and hanging hand, at the right his mother's coat, arm and hand, lit warmly by his torch;")):
+        assert t.count(a)==1, a[:40]; t=t.replace(a,b)
+    return t
 J={
 # cheap draft of the mother shot, 10 seconds like the shot in the film
 'motherD10d':dict(out='shot05_k45_draftD',dur=10,draft=True,start=B+'/stills/r8/m6d.jpg',p=MOTHERPOV2,style=STYLENIGHT),
@@ -972,6 +986,7 @@ J={
 'boyR9p':dict(out='shot04_r9_draftP',dur=12,draft=True,start=B+'/stills/r9/s4q_s_b.jpg',end=B+'/stills/r9/s4r_e_b.jpg',p=BOYP("three steps back","clearly smaller in the picture than he is")+PINS,style=STYLENIGHT),      # new shot 4: his parents a few steps behind him (prepared 21 Dec; runs only on the user's yes)
 'boyR9q':dict(out='shot04_r9_draftQ',dur=12,draft=True,start=B+'/stills/r9/s4q_s_n.jpg',end=B+'/stills/r9/s4r_e_d.jpg',p=BOYP("one step back","each partly hidden behind his shoulder or his torch")+PINS,style=STYLENIGHT),      # new shot 4: his parents close behind him (prepared 21 Dec; runs only on the user's yes)
 'boyR9n1':dict(out='shot04_r9_draftN1',dur=12,draft=True,start=B+'/stills/r9/s5d_s_4.jpg',end=B+'/stills/r9/s5d_e_1a.jpg',p=BOYN('rise')+PINS,style=STYLEGRAVE),      # shot 4, version 1 (rise): prepared 21 Dec; runs only on the user's yes
+'boyR9n5':dict(out='shot04_r9_draftN5',dur=12,draft=True,start=B+'/stills/r9/s5g_s_3.jpg',end=B+'/stills/r9/s5g_e_1.jpg',p=BOYS('rise')+PINS,style=STYLEGRAVE),      # shot 4, parents in line with the boy: the user asked to see it, 6:13 PM EST
 'boyR9n2':dict(out='shot04_r9_draftN2',dur=12,draft=True,start=B+'/stills/r9/s5d_s_2.jpg',end=B+'/stills/r9/s5d_e_2a.jpg',p=BOYN('low')+PINS,style=STYLEGRAVE),      # shot 4, version 2 (low): prepared 21 Dec; runs only on the user's yes
 'boyR9n3':dict(out='shot04_r9_draftN3',dur=12,draft=True,start=B+'/stills/r9/s5d_s_3.jpg',end=B+'/stills/r9/s5d_e_3a.jpg',p=BOYN('knee')+PINS,style=STYLEGRAVE),      # shot 4, version 3 (knee): prepared 21 Dec; runs only on the user's yes
 'boyR9n4':dict(out='shot04_r9_draftN4',dur=12,draft=True,start=B+'/stills/r9/s5d_s_1fix.jpg',end=B+'/stills/r9/s5d_e_4c.jpg',p=BOYN('low')+PINS,style=STYLEGRAVE),      # shot 4, version 4 (low): prepared 21 Dec; runs only on the user's yes

@@ -744,6 +744,25 @@ J.update({'s5d_e_1a':([R+'/cut_out_04.jpg',R+'/s5d_s_4.jpg'],S5E1),'s5d_e_1b':([
           's5d_s_1fix':([R+'/s5d_s_1.jpg'],S5DFIX),'s5c_s_5':([R+'/cut_in_04.jpg'],_c0+_c1b+_c2),
           's5d_e_4a':([R+'/s5d_s_1.jpg'],S5E2),'s5d_e_4b':([R+'/s5d_s_1.jpg'],S5E2)})
 J.update({'s5d_e_4c':([R+'/s5d_s_1fix.jpg'],S5E2+' Every small villager far behind faces us and walks toward us, as in image 1.'),'s5d_e_4d':([R+'/s5d_s_1fix.jpg'],S5E2+' Every small villager far behind faces us and walks toward us, as in image 1.')})
+# 21 Dec, 6:13 PM EST, the user on draft N1: "lets see how it looks if the mom & dad's legs are in line with the boy (aka they are all walking side by side). the boy should be in the exact position he is
+# already in, simply move the parents legs so they are beside him instead of ahead. that will make a cleaner match to the next shot of the legs from behind."
+_f0=("THE SAME BOY, IDENTICAL in size, position, pose, face, clothes and torch, the same very low camera in the grass, the same stars, smoke, sparks, small fire, colours and film grain. ")
+_f1=("HIS TWO PARENTS WALK IN LINE WITH HIM, SIDE BY SIDE, SHOULDER TO SHOULDER, the three of them abreast in one row: all three are the SAME distance from the camera, and all six feet come down on the same line in the grass. "
+     "They walk straight toward the camera, seen from the front like the boy. Because they are as far from the camera as he is, they are in the same scale and the same sharp focus as the boy, lit warmly from the side by his torch: "
+     "their boots are the same size in the picture as each other and level with his boots, their knees a little above his knees, their hips at the height of his chest. They are taller than he is, so the top of the frame cuts them off at the shoulders: "
+     "NO heads, NO faces. HIS FATHER, immediately at the boy's right hand (left of the picture, between the boy and the left edge): plain brown hide tunic belted with the knot at the front, dark leggings bound with thongs, laced hide boots, big hands at his sides. "
+     "HIS MOTHER, immediately at the boy's left, just beyond his torch (right of the picture, between the torch and the right edge): a long tan hide coat wrapped across her front and tied at the waist, its fur-edged hem at her knees, dark leggings, laced hide boots. "
+     "Nobody is nearer the camera than the boy: the grass in front of the three is open. The few small dim villagers far behind face us and walk toward us. Nothing modern.")
+S5FA="Keep image 1 as it is: "+_f0+"MOVE THE TWO PARENTS BACK, away from the camera, until they are beside the boy. "+_f1
+S5FB="Keep image 1 exactly as it is: "+_f0+"ADD the boy's two parents, the man and the woman of image 2, with the same clothes and boots as in image 2. "+_f1
+S5FE=("Keep image 1 exactly as it is: the same framing and low camera looking up, THE SAME BOY, IDENTICAL in size, position, pose, face, clothes and torch, the same sky crowded with stars, the same colours and film grain. "
+      "ADD his two parents, the man and the woman of image 2 with the same clothes, walking IN LINE WITH HIM, SIDE BY SIDE, shoulder to shoulder, the same distance from the camera as he is, straight toward us, seen from the front, "
+      "in the same scale and the same sharp focus as the boy and lit warmly from the side by his torch. They are taller than he is and the frame cuts them off: we see each of them from the hip to the chest or shoulder only: NO heads, NO faces. "
+      "HIS FATHER immediately at the boy's right hand, at the left of the picture: the front of his plain brown hide tunic with its belt knotted at the front, his arm and his big hand hanging beside the boy's shoulder. "
+      "HIS MOTHER immediately at the boy's left, at the right of the picture just beyond the torch: the front of her tan hide coat wrapped and tied at the waist, her arm and her hand. "
+      "Nobody is nearer the camera than the boy. Deep night, torchlight only, film grain, thin smoke, sparks. Nothing modern.")
+J.update({'s5f_s_1':([R+'/s5d_s_4.jpg'],S5FA),'s5f_s_2':([R+'/s5d_s_4.jpg'],S5FA),'s5f_s_3':([R+'/s5c_n_1.jpg',R+'/s5d_s_4.jpg'],S5FB),'s5f_s_4':([R+'/s5c_n_1.jpg',R+'/s5d_s_4.jpg'],S5FB),
+          's5f_e_1':([R+'/cut_out_04.jpg',R+'/s5d_s_4.jpg'],S5FE),'s5f_e_2':([R+'/cut_out_04.jpg',R+'/s5d_s_4.jpg'],S5FE),'s5f_e_3':([R+'/cut_out_04.jpg',R+'/s5d_s_4.jpg'],S5FE)})
 def run(n):
     imgs,p=J[n]; open(f'{R}/{n}.txt','w').write(p)
     for t in range(3):
