@@ -716,6 +716,30 @@ MWALKJOIN=(MWALKF[:_s0].replace("0 to 23 seconds","0 to 25 seconds").replace(_j0
  "Beyond their feet, only two or three paces ahead, walk the legs of the crowd: the three walk in the thick of the procession. The camera follows them at walking pace. "
  +_plus2(MWALKF[_s1:]))
 assert "4 TO 6 SECONDS: without a cut THE CAMERA" in MWALKJOIN and "18 TO 25 SECONDS: THE ZOOM IN" in MWALKJOIN and "begins at 18 seconds" in MWALKJOIN and "From 16 to 18 seconds" in MWALKJOIN
+# 21 Dec, 4:12 PM EST, the user on the draft with the father's look, in which his mother did not smile: "i agree the mom not smiling isn't great. although remember
+# i like just the barest hint of a smile, a 'serious smile' if that makes sense." So in this take she gives him the barest hint of a closed-mouth smile at the embrace
+# (8 to 9 s); the look between the parents stays grave. Said positively: "does not smile" has given both a warm smile (draft Z) and none at all (draft ZF).
+_m1="her eyes are warm, steady and sure. She does not smile. "
+_m2=("her eyes are warm, steady and sure, and as he looks up at her the corners of her closed mouth soften and lift by the smallest amount: the barest hint of a smile, "
+     "a grave, serious smile that lives more in her eyes than on her lips, so slight that it could be missed. Her lips stay closed and her face stays calm and composed. ")
+_m3="Nobody talks and nobody smiles: every mouth is closed. "
+assert MWALKJOIN.count(_m1)==1 and MWALKJOIN.count(_m3)==1
+MWALKJOIN=MWALKJOIN.replace(_m1,_m2).replace(_m3,"Nobody talks: every mouth is closed. ")
+STYLEJOIN=STYLENIGHT.replace('People are weathered, grave and unsmiling.','People are weathered and grave.')
+assert STYLEJOIN!=STYLENIGHT
+# MWALKJOIN2 (21 Dec, prepared; runs only on the user's yes). Draft JOIN: the opening works (he walks alone for two seconds, then his parents' legs come in from each side), but his
+# mother's smile is a clear, warm one from 9 to 11 s, more than "the barest hint", and his father, in the plain tunic now, has short sleeves and lighter, wavier hair than in shots 2, 3
+# and 14. So: the word "smile" is left out (naming it gives a full one), and his father gets long sleeves and darker, straighter hair.
+_m4=("her eyes are warm, steady and sure. Her face stays grave and composed; as he looks up at her, her closed lips ease for a moment, their corners lifting by a hair's breadth, "
+     "a softening so slight that it is felt more than seen, and it lives in her eyes. Then her face is grave again. ")
+_f3="a man of about forty-five with tangled shoulder-length BROWN hair going grey at the temples, a grey-brown beard and a plain worn brown hide tunic tied at the waist with a thong"
+_f4=("a man of about forty-five with straight, tangled, shoulder-length DARK brown hair streaked with grey, a short grey-brown beard and a plain worn brown hide tunic "
+     "with LONG SLEEVES down to his wrists, tied at the waist with a thong")
+_f5="His father is about forty-five: tangled shoulder-length brown hair going grey at the temples, a grey-brown beard, a plain worn brown hide tunic with bare hide shoulders."
+_f6=("His father is about forty-five: straight, tangled, shoulder-length DARK brown hair streaked with grey, which stays dark where the torchlight catches it, a short grey-brown beard, "
+     "and a plain worn brown hide tunic with LONG SLEEVES that cover his arms to the wrists.")
+assert MWALKJOIN.count(_m2)==1 and MWALKJOIN.count(_f3)==1 and MWALKJOIN.count(_f5)==1
+MWALKJOIN2=MWALKJOIN.replace(_m2,_m4).replace(_f3,_f4).replace(_f5,_f6)
 
 J={
 # cheap draft of the mother shot, 10 seconds like the shot in the film
@@ -832,7 +856,8 @@ J={
 'villageR9b':dict(out='shot03_r9_draftB',dur=13,draft=True,start=B+'/stills/r9/c3_f.jpg',end=B+'/stills/r9/c3_out_e.jpg',p=V3LIGHT.replace('a pale tan hide tunic, fur-cuffed boots','a pale tan hide tunic with a short shoulder piece, bare-headed, fur-cuffed boots; his clothes stay exactly the same from the first frame to the last')+PINS,style=STYLENIGHT),      # draft A again with the boy's tunic the same to the end (prepared 21 Dec; runs only on the user's yes)
 'villageR9a':dict(out='shot03_r9_draftA',dur=13,draft=True,start=B+'/stills/r9/c3_f.jpg',end=B+'/stills/r9/c3_out_c.jpg',p=V3LIGHT+PINS,style=STYLENIGHT),      # the new shot 3: his father lights the boy's torch, the village streams out (prepared 21 Dec; runs only on the user's yes)
 'motherR9zf':dict(out='shot05_r9_draftZF',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKF+PINS,style=STYLENIGHT),      # the mother take with the father as in the rest of the film (prepared 21 Dec; runs only on the user's yes)
-'motherR9join':dict(out='shot05_r9_draftJOIN',dur=25,draft=True,start=B+'/stills/r9/m5s_a.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKJOIN+PINS,style=STYLENIGHT),      # the mother take opening on the boy's feet alone, his parents' feet stepping in (prepared 21 Dec; runs only on the user's yes)
+'motherR9join2':dict(out='shot05_r9_draftJOIN2',dur=25,draft=True,start=B+'/stills/r9/m5s_a.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKJOIN2+PINS,style=STYLEJOIN),      # draft JOIN again: her smile only a softening, his father in long sleeves with darker hair (prepared 21 Dec; runs only on the user's yes)
+'motherR9join':dict(out='shot05_r9_draftJOIN',dur=25,draft=True,start=B+'/stills/r9/m5s_a.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKJOIN+PINS,style=STYLEJOIN),      # the mother take opening on the boy's feet alone, his parents' feet stepping in, his mother with the barest hint of a smile (the user's yes: 21 Dec, 4:13 PM EST)
 'motherR9z':dict(out='shot05_r9_draftZ',dur=23,draft=True,start=B+'/stills/r9/m5z_c.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKZ+PINS,style=STYLENIGHT),      # the 23-second take again with the family in the thick of the crowd and the zoom held until 16 s (prepared 21 Dec; runs only on the user's yes)
 'motherR9u':dict(out='shot05_r9_draftU',dur=23,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKU+PINS,style=STYLENIGHT),      # one 23-second take replacing the mother shot and the march shot; ends on the film's own last frame of the zoom (not run: needs the user's yes)
 'motherR9s':dict(out='shot05_r9_draftS',dur=20,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5p_5c.jpg',p=MWALKS+PINS,style=STYLENIGHT),      # one new 20-second take: draft 1's wording, then they drop out and a slight zoom (not run: needs the user's yes)

@@ -49,8 +49,12 @@ COMING = [
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
-RECENT = ['Fix A is in the film: the sunrise now comes before the light in his eyes.', 'Drafts B (the new shot 3) and C (his father in the mother take) are here to check.']
+RECENT = ['The 25-second draft of the mother take, with his parents stepping in, is on card D.', 'Shot 3 stays as it is in the film: the new shot 3 is dropped, as you asked.']
 CUTCOMING = []
+# the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
+# video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
+# their price per second, and the number of stills at about $0.03. Add every new paid render to the fix-round figure.
+SPENT = [('this round of fixes, since 17 Dec', 85.03), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 21.0)]
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
  5:  [('you', 'Put the finished 23-second take in the film.'), ('claude', 'Done: it is in the film.')],
@@ -251,9 +255,9 @@ count = {k: sum(1 for s in SHOTS if s[4] == k) for k in LABEL}
 # (time of the cut, the two shots, verdict: fine | small | weak, a few words, the fix card it links to)
 CUTLIST = [
  ('0:15', 'He wakes \u2192 out the door', 'fine', 'His look, then what he sees.', None),
- ('0:26', 'Out the door \u2192 the village', 'weak', 'The same view from behind his father twice, and open grass turns into a village street. See B.', 'b'),
- ('0:39', 'The village \u2192 the boy walks', 'weak', 'He holds his father\u2019s hand and has no torch; one frame later he walks alone with a burning torch. See B.', 'b'),
- ('0:51', 'The boy walks \u2192 his mother', 'weak', 'You: he is alone, then his parents are suddenly beside him. See D.', 'd'),
+ ('0:26', 'Out the door \u2192 the village', 'kept', 'Stays as it is: your call (the new shot 3 is dropped).', None),
+ ('0:39', 'The village \u2192 the boy walks', 'kept', 'Stays as it is: your call. His torch appears here without our seeing him get it; it reads as time passing.', None),
+ ('0:51', 'The boy walks \u2192 his mother', 'weak', 'You: he is alone, then his parents are suddenly beside him. D mends it, and his father\u2019s look. The draft is on card D.', 'd'),
  ('1:14', 'The march \u2192 he senses it', 'fine', 'Wide to close.', None),
  ('1:25', 'He senses it \u2192 black shapes', 'fine', 'His look, then what he sees.', None),
  ('1:36', 'Black shapes \u2192 the torches go out', 'small', 'They stand, then already kneel at the water. A small jump in time. I would leave it.', None),
@@ -265,24 +269,9 @@ CUTLIST = [
  ('3:01', 'His family \u2192 he takes it all in', 'fine', '', None),
  ('3:16', 'He takes it all in \u2192 his father', 'fine', '', None),
 ]
-CUTWORD = {'fine': 'Fine', 'small': 'Small', 'weak': 'Weak'}
+CUTWORD = {'fine': 'Fine', 'small': 'Small', 'weak': 'Weak', 'kept': 'Kept'}
 # a fix card: (letter, title, where in the film, state, the note, [(label, picture, or (poster source, seconds, clip))], [(button, the exact answer it sends)], the last exchange)
 CUTFIX = [
- ('b', 'A new shot 3: his father lights the boy\u2019s torch', '0:26 and 0:39', 'check',
-  'The draft is here. No cut, and everyone moves: his father lights the torch, the boy walks on with it, the village follows. One fault: the boy\u2019s tunic darkens and grows a hood in the second half. '
-  'My last-frame picture drew it that way; the corrected picture is ready. This draft can be finished until about 2:40 PM EST.',
-  [('The draft, 13 seconds (low resolution)', (CL+'/shot03_r9_draftA.mp4', 6.5)), ('0:26. Shot 2: its last frame', R9+'/cut_out_02.jpg'), ('0:39. Shot 4: its first frame (no change)', R9+'/cut_in_04.jpg'),
-   ('The corrected last frame: his tunic stays the same', R9+'/c3_out_e.jpg')],
-  [('New draft with his tunic fixed, $0.64', 'Yes, run a new 13-second draft of the new shot 3 with the boy\u2019s tunic staying the same pale tan, without a hood, to the end, on Kling 4.5 Preview, $0.64.'),
-   ('Finish this draft as it is, $2.56', 'Yes, the draft of the new shot 3 is right as it is. Finish it at full quality, $2.56.')],
-  [('you', 'Run the 13-second draft, $0.64.'), ('claude', 'Done: the draft is on this card.')]),
- ('c', 'His father in the mother take', '0:51 to 1:14', 'check',
-  'The draft is here. His father now wears the plain tunic: no fur, no white hair (his hair still reads a little greyer than in shot 14). The rest is the same take: no cut, the zoom starts at 16 seconds, '
-  'the last frame matches the film. One difference: his mother does not smile in this one. Because of your note about 0:51 I would not finish this draft: D has the same fix and your new opening. '
-  'It can be finished until about 2:40 PM EST.',
-  [('The draft, 23 seconds (low resolution)', (CL+'/shot05_r9_draftZF.mp4', 9.5)), ('2:49. Shot 14: how he should look', R9+'/cut_father_14.jpg'), ('1:00. In the film now', R9+'/cut_father_5.jpg')],
-  [('Finish this draft anyway, $4.53', 'Yes, the mother take draft with his father\u2019s look put right is right. Finish it at full quality, $4.53.')],
-  [('you', 'Run the 23-second draft, $1.13.'), ('claude', 'Done: the draft is on this card.')]),
  ('d', 'His parents step in beside him', '0:51', 'ok',
   'Your idea. The take opens on his feet alone. His mother\u2019s feet walk in from the left and his father\u2019s from the right, the camera staying as it is. Then the take goes on as it is, '
   'two seconds later throughout: 25 seconds. His father looks as in draft C. A new draft is a new take, so small things may shift. Draft $1.23. Finishing it would be $4.93 more.',
@@ -301,7 +290,19 @@ def cutfig(k, j, lab, src):
     im = thumb(src, f'cuts_{k}{j}')
     return f'<figure><button class="zoom" type="button" data-cap="{e(lab)}" aria-label="Enlarge: {e(lab)}"><img src="{im}" data-full="{full(im)}" alt="{e(lab)}" width="640" height="360" loading="lazy" decoding="async"></button>{cap}</figure>'
 # where each fix stands now: letter -> the fields of its card that have changed since it was first shown (state, note, figs, acts, log). Updated every time the user answers.
-CUTNOW = {}
+CUTNOW = {
+ # 21 Dec, 4:11 to 4:13 PM EST. The user on B: "I don't think we need it ... so let's leave this shot out" (card B is gone). On C: "i agree the mom not smiling isn't great. although remember
+ # i like just the barest hint of a smile, a 'serious smile'" (card C is gone: both drafts' finishing windows had closed, and D carries its fix). On D: the button, $1.23: the draft ran.
+ 'd': dict(state='check',
+           note='The draft is here. The opening works: he walks alone for two seconds, then his mother\u2019s legs come in from the left and his father\u2019s from the right. No cut, everyone walks, '
+                'and the end matches the film. Two things I would fix. Her smile (9 to 11 s) is a clear, warm one, more than a hint. And his father has the plain tunic now, '
+                'but short sleeves and lighter, wavier hair than in the rest of the film. A new draft is a new take, so other small things may shift. This draft can be finished until 5:20 PM EST.',
+           figs=[('The draft, 25 seconds (low resolution)', (CL+'/shot05_r9_draftJOIN.mp4', 3.4)), ('Her smile in the draft: more than a hint', R9+'/join_smile.jpg'),
+                 ('His father: the draft beside the film', R9+'/join_father.jpg'), ('0:51. Shot 4: its last frame, just before this take', R9+'/cut_out_04.jpg')],
+           acts=[('New draft: fainter smile, father in long sleeves, $1.23', 'Yes, run a new 25-second draft of the mother take (shot 5): the same opening, with his mother\u2019s smile only the barest hint, and his father in long sleeves with darker hair as in the rest of the film, on Kling 4.5 Preview, $1.23.'),
+                 ('Finish this draft as it is, $4.93', 'Yes, the 25-second draft of the mother take (shot 5) is right as it is. Finish it at full quality, $4.93.')],
+           log=[('you', 'Run the 25-second draft, $1.23. And: the mother not smiling isn\u2019t great; just the barest hint of a smile, a serious smile.'), ('claude', 'Done: the draft is on this card.')]),
+}
 _F = ('k', 'title', 'tc', 'state', 'note', 'figs', 'acts', 'log')
 CUTFIX = [tuple({**dict(zip(_F, c)), **CUTNOW.get(c[0], {})}[f] for f in _F) for c in CUTFIX]
 cutcards = []
@@ -393,7 +394,7 @@ h2 {{ font: 600 13px/1 var(--body); letter-spacing: .12em; text-transform: upper
 .lists li:first-child a {{ border-top: 0; }}
 .lists li a:hover .ask, .lists li a:focus-visible .ask {{ text-decoration: underline; }}
 .lists .ask {{ font-size: 16px; min-width: 0; }}
-.chip.fine {{ color: var(--done); }} .chip.small {{ color: var(--dim); }} .chip.weak {{ color: var(--night); background: var(--you); border-color: var(--you); }} .chip.weak::before {{ background: var(--night); }}
+.chip.fine {{ color: var(--done); }} .chip.small, .chip.kept {{ color: var(--dim); }} .chip.weak {{ color: var(--night); background: var(--you); border-color: var(--you); }} .chip.weak::before {{ background: var(--night); }}
 .cutsec {{ display: block; margin-top: 20px; }} .cutlist ul {{ columns: 2 420px; column-gap: 32px; }} .cutlist li {{ break-inside: avoid; }}
 .cutlist li a {{ grid-template-columns: 46px 62px 1fr; align-items: start; border-top: 1px solid var(--line); }} .lists .cutlist li:first-child a {{ border-top: 1px solid var(--line); }}
 .cutlist .num {{ font-size: 19px; padding-top: 3px; }} .cutlist .ask {{ font-size: 15px; }} .cutlist .ask b {{ font-weight: 600; }} .cutlist .chip {{ justify-self: start; }}
@@ -436,6 +437,7 @@ figcaption {{ position: absolute; left: 8px; top: 8px; background: rgba(15, 20, 
 .log b {{ font-weight: 600; margin-right: 8px; }}
 .log .you b {{ color: var(--you); }} .log .claude b {{ color: var(--working); }}
 .recent {{ flex-basis: 100%; margin: 0; color: var(--done); font-size: 15px; }}
+.spent {{ flex-basis: 100%; margin: 0; color: var(--dim); font-size: 12.5px; }}
 .acts.opts {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; align-items: start; }}
 .opt {{ border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--night); min-width: 0; }}
 .opt .row {{ display: flex; align-items: center; gap: 8px; padding: 8px 10px; }}
@@ -494,6 +496,7 @@ a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-r
   <h1>First Light</h1><span class="sub">Shot board, updated {UPDATED}. Film runs 3:38.</span>
   <div class="tally">{tally}</div>
   {''.join(f'<p class="recent">Just done: {e(x)}</p>' for x in RECENT)}
+  <p class="spent">Spent so far: about ${round(sum(v for _, v in SPENT), -1):.0f}. My estimate: {', '.join(f'${v:.0f} on {e(k)}' for k, v in SPENT)}. Your fal.ai billing page has the exact figure.</p>
 </header>
 <div class="lists">
   <section class="film"><h2>The film, latest cut</h2>
@@ -503,10 +506,6 @@ a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-r
   <section class="you"><h2>Waiting on you</h2><ul>{cutneeds}{needs or ('' if cutneeds else '<li><span class="ask">Nothing right now. Claude is working on the shots below.</span></li>' if coming else '<li><span class="ask">Nothing. Every shot is in the film.</span></li>')}</ul></section>
   {'<section><h2>Coming to you next</h2><ul>'+coming+'</ul></section>' if coming else ''}
   {'<section><h2>Saved for the end</h2><ul>'+''.join(f'<li><span class="ask">{e(x)}</span></li>' for x in LATER)+'</ul></section>' if LATER else ''}
-  <section class="tell"><h2>Anything else</h2>
-    <form class="sayform" id="sayform-all" data-where="About the whole film"><label for="note-all">A note to Claude about the whole film, or a finished shot</label><textarea id="note-all" rows="2" maxlength="3000"></textarea>
-    <button class="act alt send" type="submit" disabled>Send to Claude</button><p class="sent" role="status" aria-live="polite"></p></form>
-  </section>
 </div>
 <section class="lists cutsec" id="cuts"><section class="cutlist"><h2>Every cut, checked</h2><ul>{cutlist}</ul></section></section>
 <section>
