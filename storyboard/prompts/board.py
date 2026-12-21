@@ -20,8 +20,9 @@ SHOTS = [
  (2, '0:15',  18, 'Out the door',               'done', '', []),
  (3, '0:26',  30, 'The village sets off',       'done', '', []),
  (4, '0:39',  43, 'The boy walks',              'done', '', []),
- (5, '0:51',  54, 'His mother and sister',      'working', 'You asked for the camera lower at the start, like the start of the shot in the film now but slightly wider, and for a real continuity cut from the shot before (the boy walking under the stars). I am redoing storyboard J for that: matching his torch, the stars, the smoke, the camera height and where he looks across the cut.',
-     [('Storyboard J as you saw it', R9+'/storyboard5_J.jpg')]),
+ (5, '0:51',  54, 'His mother and sister',      'ok', 'Storyboard K, rebuilt from the cut. The new shot opens as the reverse of the last frame before it: the same very low camera (as low as the shot in the film starts, a little wider), the same stars, smoke and torch in his left hand. The shot before ends with him looking up to his right; now we see who is there: his father. His mother, a few steps ahead, looks back and drops back to him. The march is already there, low in the distance, from the first frame, so the rise shows its size instead of inventing it. The end picture is the view the next shot starts on. 15 seconds: 5 longer than the shot now.',
+     [('Storyboard K', R9+'/storyboard5_K.jpg'), ('Storyboard K in time, 15 seconds', CL+'/storyboard5_K.mp4'), ('The cut: the shot before, then the new shot', R9+'/storyboard5_K_cut.jpg'),
+      ('1: he looks up at his father; she looks back', R9+'/m5k_1x.jpg'), ('2: she draws him to her side', R9+'/m5k_2z.jpg'), ('3: his father looks back; they share a look', R9+'/m5k_3x.jpg'), ('4: the camera has risen', R9+'/m5k_4b.jpg')]),
  (6, '1:01',  65, 'On his father\u2019s shoulders', 'done', 'Quiet walking sound is in.', []),
  (7, '1:14',  78, 'He senses it',               'done', '', []),
  (8, '1:25',  89, 'Black shapes',               'done', 'Wind in hair fixed.', []),
@@ -40,11 +41,11 @@ SHOTS = [
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 # The latest cut of the film always plays from the top of the board (the user: "if you could always provide a link to the latest version of the film"): republish after every rebuild of the film.
 NEEDS = [
+ (5,  'ok', 'His mother: storyboard K is here, built from the cut. Run a 15-second draft ($0.74)?'),
  (13, 'ok', 'Sunrise: the 5-second test of a real render is here. Run the whole shot ($4.23 to $4.71), or leave it as it is?'),
  (15, 'ok', 'Hands raised: the arms sink after the top. Run the fixed draft ($0.74)?'),
 ]
 COMING = [
- (5, 'His mother: storyboard J again, the camera lower and the cut from the shot before worked out.'),
 ]
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
@@ -52,7 +53,7 @@ LATER = []
 RECENT = ['Shot 12, light in his eyes: the version with the band on the boy and on the people behind him is in the film.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
- 5:  [('you', 'The camera should be lower at the start, similar to the way the shot in the film starts, but slightly wider. And work hard to make these shots really work together: a good continuity cut from the shot before (the boy walking with stars above) to the shot where the mother enters.'), ('claude', 'On it. Redoing the storyboard with the cut worked out.')],
+ 5:  [('you', 'The camera should be lower at the start, similar to the way the shot in the film starts, but slightly wider. And work hard to make these shots really work together: a good continuity cut from the shot before (the boy walking with stars above) to the shot where the mother enters.'), ('claude', 'Storyboard K is here: the new shot is the reverse of the last frame of the shot before.')],
  12: [('you', 'Put the version with the band spreading on the boy and on the people behind him in the film.'), ('claude', 'Done. It is in the film.')],
  13: [('you', 'Yes, run the 5-second test, about $1.'), ('claude', 'The test is here, beside the film.')],
  15: [('you', 'The arms go up but then at the very top they go back down a bit. They should only go to the top and stay there. We don\u2019t want the intensity dropping even a little bit.'), ('claude', 'Right: they sink between 8 and 10 seconds. The fix is ready; it needs a new draft.')],
@@ -62,6 +63,7 @@ FILMCLIP = {5: (51.0, 10.0), 13: (154.0, 15.0), 15: (181.0, 15.0)}   # shot -> (
 AFTER = {}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
+ 5:  [('Run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the mother shot (shot 5) following storyboard K (the reverse of the shot before, she comes to him, the camera rises), on Kling 4.5 Preview, $0.74.'), ('Keep the film as it is', 'Shot 5, his mother: keep the shot as it is in the film.')],
 # 5:  [('Run a 15-second draft, $0.74', 'Yes, run a 15-second draft of the mother shot (shot 5) following storyboard J (she comes to him in the march, the camera rises), on Kling 4.5 Preview, $0.74.'), ('Storyboard it with the lift', 'Shot 5: storyboard J again with his father lifting him onto his shoulders as the camera rises.'), ('Keep the film as it is', 'Shot 5, his mother: keep the shot as it is in the film.')],
  15: [('Run the fixed draft, $0.74', 'Yes, run a new 15-second draft of the hands-raised shot (shot 15) with the arms rising once to full stretch and staying there, on Kling 4.5 Preview, $0.74.'), ('Keep the film as it is', 'Shot 15, hands raised: keep the shot as it is in the film.')],
 # 5:  [('E is right: finish it, $1.97', 'Yes, the mother draft E (shot 5) is right. Finish it at full quality, $1.97.'), ('E again: a new draft, $0.49', 'Yes, run a new 10-second draft of the mother shot (shot 5) following storyboard E, on Kling 4.5 Preview, $0.49.'), ('F: run a draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) following storyboard F (she kisses his hair in mid-stride), on Kling 4.5 Preview, $0.49.'), ('G: run a draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) following storyboard G (walking toward us, her fear shows over his head and she puts it away), on Kling 4.5 Preview, $0.49.'), ('H: run a draft, $0.49', 'Yes, run a 10-second draft of the mother shot (shot 5) following storyboard H (wide, she takes his hand and they come nearer), on Kling 4.5 Preview, $0.49.')],   # E was clicked on 20 Dec (its draft is running); the 'all four' button went with it

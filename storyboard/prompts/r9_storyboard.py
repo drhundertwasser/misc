@@ -21,7 +21,11 @@ W={'E':dict(title='E: seen from behind, her arm round him',beats=[('m5e_1','They
 # J: the user's new idea ("have E tighter behind the boy. The father is on the right. They are in the huge march, but the camera stays low ... the mother is coming over to the boy. She comforts the boy
 # and she and the father share a look of connection. The camera RISES UP like a drone shot ... the view becomes that of the massive march into the distance that is already in the film ... Storyboard it first.")
 # secs: how long each moment is held (15 seconds in all, 5 more than the shot in the film); the last dissolve is long, to stand for the rise
-W['J']=dict(title='J: she comes to him in the march; the camera rises',secs=(3,4,3,5),beats=[('m5j_1','Low behind him, his father on his right; she comes over'),('m5j_d','She draws him to her side; he looks up at her'),('m5j_3b','She and his father share a look over his head'),('m5j_4b','The camera rises: the great march opens out')])
+W['J']=dict(title='J: she comes to him in the march; the camera rises',secs=(3,4,3,5),beats=[('m5j_1','Low behind him, his father on his right; she comes over'),('m5j_d','She draws him to her side; he looks up at her'),('m5j_3b','She and his father share a look over his head'),('m5k_4b','The camera rises: the great march opens out')])
+# K: J rebuilt from the cut (the user: "the camera should be lower at the start, similar to the way the shot that's currently in the film starts, but slightly wider. also please work hard to make these
+# shots really work together, I don't feel like you're trying that hard to make a good continuity cut from the previous shot (boy walking with stars above) to the shot where the mother enters").
+# The first moment is the reverse angle of the last frame of the shot before: the same stars, torch, smoke and tunic, and the boy's look up to his right is answered by his father's back there.
+W['K']=dict(title='K: the reverse of the shot before; she comes to him; the camera rises',secs=(3,4,3,5),beats=[('m5k_1x','He looks up at his father; she looks back and comes over'),('m5k_2z','She draws him to her side; he looks up at her'),('m5k_3x','His father looks back: he and she share a look'),('m5k_4b','The camera rises: the great march opens out')])
 BEFORE='Shot before ends: he walks with his torch'; AFTER='Shot after starts: on his father\u2019s shoulders'
 
 def frames(ss,t,w=1280,h=720):
