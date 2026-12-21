@@ -629,6 +629,20 @@ MCONT=("0 to 9 seconds, one continuous shot with no cut: the continuation of a c
        "7 TO 9 SECONDS: the move eases gently to rest exactly as @image_2: the last, farthest torch of the procession is in the exact centre of the frame; left of it there is only dark empty grassland, the low black ridge of the horizon and the night sky; the line of torches leads in from the lower right. "
        "EVERYBODY KEEPS WALKING for the whole shot: small figures striding away from us, shoulders rocking with each step; the flames stream and flicker and the smoke drifts. Nobody stops, turns round or looks at the camera. "
        "No new torch or fire appears, and nothing lights up in the dark land on the left.")
+# MWALKY (21 Dec): the same take as MWALKU, but ONE take of 32 seconds, with no join: the zoom carries on at the film's speed and pans left to end on the farthest torch (stills/r9/m5w_far_a.jpg).
+# From the very wide view to that picture is about 5.3 times closer in 16 seconds = 10.4 % a second, the film's speed (10.2). Prepared for the board's second button; not run.
+_y0="16 TO 23 SECONDS: THE ZOOM IN."; _y1=" UNTIL THE CAMERA RISES the boy stays"
+assert MWALKU.count(_y0)==1 and MWALKU.count(_y1)==1
+MWALKY=("0 to 32 seconds, one continuous shot with no cut."+MWALKU[len("0 to 23 seconds, one continuous shot with no cut."):MWALKU.index(_y0)]+
+        "16 TO 32 SECONDS: THE LONG ZOOM IN. Holding its height, the camera glides slowly and steadily forward over the heads of the walkers and zooms in toward the distant walkers at the far head of the procession. "
+        "There is no hurry: it zooms at one calm, even speed from start to finish, about one tenth closer every second, and never speeds up. It gains on the walkers only slowly, because they are walking the same way. "
+        "The far-off line of torches grows larger and nearer; the smoke rising from the torches thickens in the picture; the nearest walkers slide away under the bottom edge one after another. "
+        "FROM ABOUT 22 SECONDS, still zooming at the same speed, THE CAMERA ALSO PANS SLOWLY AND SMOOTHLY TO THE LEFT, following the line of torches where the procession curves away to the left toward the horizon, "
+        "closing in on the far end of the line where it thins to single tiny points of flame. The walkers in the foreground slide out of the bottom and the right of the frame. "
+        "The move is smooth and even, it never stops, hesitates or jerks, and in the last two seconds it eases gently to rest exactly as @image_2: the last, farthest torch of the procession is in the exact centre of the frame; "
+        "left of it there is only dark empty grassland, the low black ridge of the horizon and the night sky; the line of torches leads in from the right. No new torch or fire appears, and nothing lights up in the dark land on the left."
+        +MWALKU[MWALKU.index(_y1):])
+assert MWALKY.count("SECONDS:")==8 and "0 to 23 seconds" not in MWALKY and "16 TO 23" not in MWALKY and "HIS FATHER STAYS CLOSE" in MWALKY and "THE WHOLE PROCESSION IS WALKING" in MWALKY
 J={
 # cheap draft of the mother shot, 10 seconds like the shot in the film
 'motherD10d':dict(out='shot05_k45_draftD',dur=10,draft=True,start=B+'/stills/r8/m6d.jpg',p=MOTHERPOV2,style=STYLENIGHT),
@@ -744,6 +758,7 @@ J={
 'motherR9s':dict(out='shot05_r9_draftS',dur=20,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5p_5c.jpg',p=MWALKS+PINS,style=STYLENIGHT),      # one new 20-second take: draft 1's wording, then they drop out and a slight zoom (not run: needs the user's yes)
 'motherR9x':dict(out='shot05_r9_draftX',dur=5,draft=True,start=B+'/stills/r9/m5q1_last.jpg',end=B+'/stills/r9/m5p_5c.jpg',p=MWALKX+PINS,style=STYLENIGHT),      # the extra move as a continuation from the last frame of the finished draft 1 (not run: needs the user's yes, and draft 1 finished first)
 'eyesR9f':dict(out='shot12_r9_draftF',dur=15,draft=True,start=B+'/stills/r9/l12_start_a.jpg',end=B+'/stills/r9/l12_soft_fh.jpg',p=LIGHT12B+LIFE12B+PINS,style=STYLE12B),  # draft E again, with the boy blinking only twice, at 3 s and 13 s as in the film (not run: needs the user's yes)
+'motherR9y':dict(out='shot05_r9_draftY',dur=32,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5w_far_a.jpg',p=MWALKY+PINS,style=STYLENIGHT),     # ONE 32-second take ending on the farthest torch (prepared, not run)
 'motherR9x':dict(out='shot05_r9_draftX',dur=9,draft=True,start=B+'/stills/r9/m5x_start.jpg',end=B+'/stills/r9/m5w_far_a.jpg',p=MCONT+PINS,style=STYLENIGHT),     # the longer ending, from the finished take's last frame (prepared, not run)
 'eyesR9g':dict(out='shot12_r9_draftG',dur=15,draft=True,start=B+'/stills/r9/l12_first_soft.jpg',end=B+'/stills/r9/l12_soft_fh.jpg',p=LIGHT12E+LIFE12B+PINS,style=STYLE12B),     # the light there from the first frame (prepared, not run)
 'eyesR9e':dict(out='shot12_r9_draftE',dur=15,draft=True,start=B+'/stills/r9/l12_start_a.jpg',end=B+'/stills/r9/l12_soft_fh.jpg',p=LIGHT12B+LIFE12+PINS,style=STYLE12B),  # draft C's light, with the people breathing, blinking and stirring (not run: needs the user's yes)
