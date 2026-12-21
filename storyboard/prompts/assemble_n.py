@@ -35,7 +35,11 @@ if 'audio' not in sys.argv:
     if ONLY and n not in ONLY: continue
     base='scale=1920:1080,fps=24,setsar=1'; vf=base; pre_in=[]
     if ti=='SUNRISE':
-        src=f'{C}/shot13_glow09.mp4'     # the picked sunrise (version 9): no lens flare; the sun on the horizon with a very wide glow, and the whole sky brightening with it
+        # the user's pick (21 Dec): a new render of the same shot in which four of the people shift their weight (the earlier one read as a still),
+        # finished at full quality, with the same sun and sky glow (version 9: no lens flare, the sun on the horizon, a very wide glow) laid over it by
+        # prompts/r8_sunglow.py. The glow's sky matte is fixed: it used to spill a thin bright line onto every stone edge ('outlined in crayon').
+        # Before it: shot13_glow09.mp4
+        src=f'{C}/shot13_r9_draftV_full_glow.mp4'
         vf='scale=1920:-2,crop=1920:1080,fps=24,setsar=1'     # 1888x1072: fill the frame without stretching
     if ti=='His family in the sun':
         src=f'{C}/shot14_k45_draft_full.mp4'     # the new family shot (mother, sister, father and the boy together in the first sun), approved as a draft and finished at full quality
@@ -65,7 +69,11 @@ if 'audio' not in sys.argv:
         # the user's pick (20 Dec): the band of sun spreads across the boy's whole face, and the same spread grows on the people behind him.
         # Made by prompts/r9_grades.py spread2 from shot12.mp4; the film's own grade (the sunlit skin held back at first, then released) is already in it.
         # 1920x1080, 24 fps, 15.0 s: nothing is changed here. The shot's sound is unchanged. Before it: the same grade done here in ffmpeg on shot12.mp4 (see the history of this file)
-        src=f'{C}/shot12_spread2.mp4'; vf=base
+        # Then the user's pick (21 Dec): a new render, finished at full quality: the light is faintly on his face from the first frame and grows from deep red
+        # to gold on every face, he blinks twice (about 3 and 12 s), and his pupils narrow a little as the light grows (prompts/r9_pupils.py moves the
+        # picture's own pixels inside each iris; nothing is painted). Before it: shot12_spread2.mp4 with vf=base. The shot's sound is unchanged (it still comes from shot12.mp4).
+        src=f'{C}/shot12_r9_draftG_full_pupils.mp4'
+        vf='scale=1920:-2,crop=1920:1080,fps=24,setsar=1'     # 1888x1072 render: fill the frame without stretching
     if i==0: vf+=f",fade=t=in:st=0:d={FADE_IN}"
     sh(pre_in+['-i',src,'-t',str(d),'-an','-filter_complex',f'[0:v]{vf},format=yuv420p[o]','-map','[o]','-c:v','libx264','-crf','18','-preset','medium',v])
 for x in L: vparts.append(f"{T}/v{x['n']:02d}.mp4")
