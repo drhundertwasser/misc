@@ -519,12 +519,19 @@ assert MWALKX.count("SECONDS:")==2
 # The user on draft 4: "Number 4 is really great, except the father begins a little bit out of frame to the right. He's not as close as he is in the others. Let's make sure he's close.
 # Otherwise, the movement of everything is fantastic, but the people aren't walking. They're standing still, which is very weird, so obviously, we want the people walking."
 # (In draft 4 the marchers in the high view keep their places and postures from 12 s on.) MWALKT: draft 4's wording with the father close, the whole march walking to the last frame, and the looks pinned.
-MWALKT=(MWALKQ['4']+" HIS FATHER IS CLOSE: from the moment the camera tilts up his whole head and both his shoulders are inside the frame, right beside the boy on the right, their arms almost touching. "
+# and, after seeing draft 4 again: "the father, near the end or in the middle of the shot, kind of moves away to the right, which isn't as strong. Keep him, keep them both close together.
+# The move up, drone up, and zoom forward is all great, but the people have to be walking. Very important."
+_t0="Then, holding its height, the camera slowly PUSHES IN toward the far head of the procession: "
+assert MWALKQ['4'].count(_t0)==1
+MWALKT=(MWALKQ['4'].replace(_t0,"Below the camera THE MARCH KEEPS WALKING: we look down on hundreds of people striding away from us, legs scissoring, feet lifting from the grass, shoulders rocking from side to side with every step. "
+        "Then, holding its height, the camera slowly PUSHES IN toward the far head of the procession, gaining on the walkers only slowly because they are walking the same way: ")
+        +" HIS FATHER STAYS CLOSE: from the moment the camera tilts up until it rises over them his whole head and both his shoulders are inside the frame, right beside the boy on the right, their arms almost touching. "
+        "Through the embrace and through the look between the parents he stays there, as close to the boy as the mother is on the other side: the three of them walk as one tight group. "
         "He is never cut off by the right edge of the frame and he never drifts away to the right. "
         "THE WHOLE PROCESSION IS WALKING, TO THE VERY LAST FRAME, in the high view as well: every marcher strides forward away from us, legs stepping, heads and shoulders bobbing with each step, cloaks swinging, "
         "torches swaying and moving forward with the people who carry them. People overtake one another and fall behind a little, and the whole column visibly advances across the grass. "
         "Nobody stands still, the crowd never freezes into a still picture while the camera moves over it, and the last frame is a moment caught in mid-stride."+_looks)
-assert MWALKT.count("SECONDS:")==6 and "PUSHES IN" in MWALKT and "TIED BACK" in MWALKT
+assert MWALKT.count("SECONDS:")==6 and "PUSHES IN" in MWALKT and "TIED BACK" in MWALKT and "THE MARCH KEEPS WALKING" in MWALKT
 MWALKE=("0 to 10 seconds, one continuous shot, exactly the people and the framing of @image_1: at night we follow close behind a mother and her ten-year-old son as they walk away from us across dark grass, side by side, seen from the knees up. "
         "At the start she walks close beside him without touching him. Her small blond daughter sleeps on her back in a hide sling, her face toward us. Far ahead the procession walks toward the black horizon with small torches. "
         "0 TO 2.5 SECONDS: they walk side by side with the others, she close at his side, both facing the way ahead. "
