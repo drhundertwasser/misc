@@ -68,6 +68,12 @@ if 'audio' not in sys.argv:
         # Before it: shot15.mp4 slowed with setpts=1.23*PTS so the cut came before the arms started down.
         src=f'{C}/shot15_r9_draftD4_full.mp4'
         vf='scale=1920:-2,crop=1920:1080,fps=24,setsar=1'     # 1888x1072 render: fill the frame without stretching. The sound of this shot is the film's layered mix, unchanged
+    if ti=='The boy walks':
+        # the user's pick (21 Dec): a new take of the same shot (the boy under the stars, the camera low in the grass and rising to him), in which his father (left) and his mother (right)
+        # walk in line with him, side by side, seen from the front and cut off at the shoulders, so that the cut to the three pairs of feet from behind (the next shot) follows.
+        # Approved as a draft, finished at full quality. The same 12 seconds; the shot's sound is unchanged. Before it: shot04.mp4.
+        src=f'{C}/shot04_r9_draftN5_full.mp4'
+        vf='scale=1920:-2,crop=1920:1080,fps=24,setsar=1'     # 1888x1072 render: fill the frame without stretching
     if n in (5,6):
         # the user's pick (21 Dec): ONE continuous 23-second take in place of the mother shot and the march shot: their walking feet in the thick of the crowd, the tilt up,
         # his mother's arm round him, his parents' look, the camera rising over them like a drone into the very wide view of the march, then the zoom, ending on the same last
