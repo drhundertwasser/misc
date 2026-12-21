@@ -491,6 +491,49 @@ M5CROWD=("Keep this photograph exactly: the same three pairs of walking legs and
  "lit warm orange from above by the torches they carry, their long shadows lying across the grass toward us. In the gaps between the three foreground walkers we see these other legs, close, not an empty dark field and not small far-off lights. "
  "No open ground between the three and the crowd ahead. The background legs are a little out of focus, as in a photograph with shallow depth of field. Night. No faces, no heads and no upper bodies in the frame: only legs, feet, hems and grass. Nothing modern.")
 J.update({'m5z_a':([R+'/m5o_2a.jpg'],M5CROWD),'m5z_b':([R+'/m5o_2a.jpg'],M5CROWD),'m5z_c':([R+'/m5o_2a.jpg'],M5CROWD)})
+# c3 (21 Dec): the cut review. The user: "work on the logic / continuity of the cuts ... suggest fixes by showing the current ending frame of the outgoing shot, and your
+# suggested NEW incoming frame for the incoming shot." Cut 2>3 (0:26) is a jump (both seen from behind the father, open grass then suddenly a village street) and cut 3>4 (0:39)
+# gives the boy a burning torch from nowhere. One new shot 3 mends both: the REVERSE angle at the edge of the village, in which his father lights the boy's own torch.
+C3PEOPLE=("THE FATHER is exactly the man of image 2: about forty-five, a weathered narrow face, a grey-brown beard, tangled shoulder-length brown hair going grey, a plain worn brown hide tunic tied at the waist with a thong, no fur cape; "
+ "he holds his big burning torch of bound reeds in his RIGHT hand. THE BOY is exactly the boy of image 3: about nine, a round face, tousled light-brown hair over his ears, a pale tan hide tunic belted with a strip of hide, hide leggings and fur-cuffed boots. "
+ "Neither of them smiles: their faces are serious and intent. ")
+C3LOOK=("Night, a black sky, no moon. The ONLY light is the warm orange light of the burning torches: faces and tunics glow orange on the side toward a flame and fall off into deep black shadow; thin smoke drifts. "
+ "The look, colours, lens, film grain and darkness of image 1 exactly: a photographed frame from a realistic film, 35 mm, shallow depth of field, nothing painted, nothing modern, no metal, no woven cloth.")
+C3REV=("Make a NEW frame from the same film as image 1: the same Neolithic village of low round huts with shaggy thatched roofs, the same night, the same torchlight and the same villagers in hide clothes, "
+ "but seen from the OPPOSITE side. The camera now stands on the trodden grass at the edge of the village, in FRONT of the father and the boy, at the height of the boy's chest, looking back at them and at the village behind them. "
+ +C3PEOPLE+
+ "THE MOMENT: they have stopped for a breath just outside their hut. The father stands at the LEFT of the frame, seen from the knees up, bending a little toward his son, and tips the flame of his torch down "
+ "to the head of a small UNLIT torch of bound reeds that the boy holds up to it with both hands. The boy stands at the RIGHT of the frame, seen from the knees up, his face turned up to the flame, lit bright orange by it, his eyes wide and solemn. "
+ "The two heads of reeds touch in the middle of the frame; the boy's torch has not caught yet. "
+ "BEHIND THEM, out of focus: the round thatched huts of the village on both sides, a dark doorway in the nearest one, and seven or eight villagers, men and women in hide coats and hoods, coming out of the huts with burning torches "
+ "and walking this way along the path, small in the distance. "+C3LOOK)
+C3END=("The same film frame as image 1, the same place, the same camera at the height of a boy's chest, the same village of round thatched huts behind, the same night and torchlight, a few seconds later. "
+ "CHANGE: the father and the boy have walked on past the camera and are gone from the picture, except that at the far RIGHT edge of the frame, very close and out of focus, we see the boy's back and shoulder leaving the frame and the bright flame of the small burning torch he now carries in his LEFT hand. "
+ "The path behind them is now FULL of villagers: twenty or more men and women in hide coats, hoods and furs, coming out of the huts and walking toward the camera in a loose stream that fills the width of the path, "
+ "each second or third one carrying a burning torch of bound reeds held up, their faces serious and unsmiling, lit orange from the side, the nearest ones seen from the waist up, sharp, the far ones small and soft among the huts. Smoke drifts over the roofs. "+C3LOOK)
+J.update({**{'c3_'+k:([R+'/c3_ref_village.jpg',R+'/c3_ref_father.jpg',R+'/c3_ref_boy.jpg'],C3REV) for k in 'abc'}})
+C3ONE=("Keep this photograph exactly as it is: the same village of round thatched huts, the same villagers with torches coming along the path, the same father bending at the left, the same boy at the right, the same camera, colours, film grain and darkness. "
+ "CHANGE ONLY THIS: the father holds only ONE torch. Remove the tall upright burning torch from his hand and its flame at the top of the frame completely. He holds a single torch of bound reeds in his right hand, tipped down and forward, "
+ "its burning head touching the head of the small torch that the boy holds up with both hands; the one flame burns where the two heads of reeds meet, and it is now the only light on the father and the boy: "
+ "it lights the boy's upturned face and chest and the father's hands, chest and bearded face from below, warm orange, and the sky above them is black. The father's other hand hangs free at his side. Nothing modern.")
+C3BOY=("Keep image 1 exactly as it is: the same village of round thatched huts, the same villagers with torches on the path, the same father bending at the left with his one torch tipped to the boy's torch, the same flame, the same camera, colours, film grain and darkness. "
+ "CHANGE ONLY THE BOY: he is the boy of image 2, about TEN years old, not a small child: taller, the top of his head level with his father's chest, a longer face with freckles, tousled light-brown hair over his ears, "
+ "the same pale tan hide tunic belted with a strip of hide, hide leggings and fur-cuffed boots as in image 2. He stands in the same place, holding his small torch of bound reeds up to his father's flame with both hands, "
+ "his face turned up to the flame, lit warm orange, serious and solemn, not smiling. Nothing modern.")
+J.update({'c3_d':([R+'/c3_a.jpg'],C3ONE),'c3_e':([R+'/c3_c.jpg',R+'/c3_ref_boy.jpg'],C3BOY),'c3_f':([R+'/c3_c.jpg',R+'/c3_ref_boy.jpg'],C3BOY)})
+C3OUT=("The same film frame as this photograph, the same place at the edge of the village of round thatched huts, the same camera, the same night, the same colours, film grain and darkness, about ten seconds later. "
+ "CHANGE: the boy's small torch of bound reeds is now burning with its own flame, and he carries it himself, held up in his LEFT hand. He has turned and is WALKING away toward the RIGHT edge of the frame, in mid-stride, seen in profile, "
+ "now at the right third of the frame, his face lit orange by his own flame, serious, looking ahead into the dark. His father has straightened up to his full height and walks one step behind him, in the middle of the frame, in profile, "
+ "his own burning torch held upright in his right hand, looking down at his son. "
+ "BEHIND THEM the villagers have come up: twenty or more men and women in hide coats, hoods and furs now fill the path and the grass between the huts, walking the same way, from left to right, in a loose stream, "
+ "every second or third one holding up a burning torch of bound reeds, their faces serious and unsmiling, the nearest ones a few paces behind the father, the far ones small among the huts. Smoke drifts over the thatch. "
+ "The only light is the orange torchlight; the sky is black. Nothing modern, no metal.")
+J.update({'c3_out_a':([R+'/c3_f.jpg'],C3OUT),'c3_out_b':([R+'/c3_f.jpg'],C3OUT),'c3_out_c':([R+'/c3_f.jpg'],C3OUT)})
+# m5zf (21 Dec): the mother take's first frame with the father's legs dressed as in the rest of the film (a plain hide tunic, no fur trim), for a possible re-draft with the father's look put right.
+M5FATHER=("Keep this photograph exactly as it is: the same three pairs of walking legs and feet seen from behind, the same crowd of legs walking ahead of them, the same very low camera just above the grass, the same warm torchlight, colours, film grain and darkness. "
+ "CHANGE ONLY THE MAN AT THE RIGHT: he wears a plain, worn, dark brown hide tunic whose bare ragged hem hangs at his knees, with no fur trim and no fur anywhere on him, dark hide leggings bound with thongs, and the same big plain hide boots. "
+ "The woman's legs at the left and the boy's legs in the centre do not change at all. Nothing modern.")
+J.update({'m5zf_a':([R+'/m5z_c.jpg'],M5FATHER),'m5zf_b':([R+'/m5z_c.jpg'],M5FATHER)})
 def run(n):
     imgs,p=J[n]; open(f'{R}/{n}.txt','w').write(p)
     for t in range(3):

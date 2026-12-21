@@ -671,6 +671,29 @@ MWALKY=("0 to 32 seconds, one continuous shot with no cut."+MWALKU[len("0 to 23 
         "left of it there is only dark empty grassland, the low black ridge of the horizon and the night sky; the line of torches leads in from the right. No new torch or fire appears, and nothing lights up in the dark land on the left."
         +MWALKU[MWALKU.index(_y1):])
 assert MWALKY.count("SECONDS:")==8 and "0 to 23 seconds" not in MWALKY and "16 TO 23" not in MWALKY and "HIS FATHER STAYS CLOSE" in MWALKY and "THE WHOLE PROCESSION IS WALKING" in MWALKY
+# ---- 21 Dec, the cut review ("work on the logic / continuity of the cuts"). Two jobs PREPARED here; each runs only on the user's own yes. ----
+# V3LIGHT: a new shot 3. Cut 2>3 was a jump (the father seen from behind twice, open grass then suddenly a village street) and cut 3>4 gave the boy a burning torch from nowhere.
+# The new shot is seen from the side at the edge of the village: his father lights the boy's own torch, the boy walks on with it, the village streams out behind them.
+V3LIGHT=("0 to 13 seconds, one continuous shot with no cut. Deep night at the edge of a Neolithic village of low round huts with shaggy thatched roofs. The only light is the orange light of burning torches of bound reeds. "
+ "A weathered father of about forty-five (tangled shoulder-length brown hair going grey, a grey-brown beard, a plain worn brown hide tunic, no fur) and his ten-year-old son (tousled light-brown hair, a pale tan hide tunic, fur-cuffed boots). Nobody smiles and nobody speaks: every mouth stays closed. "
+ "0 TO 1 SECOND: exactly @image_1. The father bends toward his son and holds the burning head of his torch against the head of the boy's own small torch, which the boy holds up to it with both hands. The boy watches the flame, solemn, his eyes wide. "
+ "In the background villagers with torches walk toward us along the path between the huts, at an unhurried walking pace, for the whole shot. "
+ "1 TO 4 SECONDS: THE BOY'S TORCH CATCHES. A small flame creeps over its reeds, grows, and stands up on its own, and the light on the boy's face grows brighter. The father lifts his own torch away and slowly straightens to his full height, looking down at his son. "
+ "The boy looks from the new flame up to his father's face for one beat, grave and proud, then takes his torch in his LEFT hand alone and lifts it. "
+ "4 TO 8 SECONDS: the boy turns to the RIGHT and sets off walking toward the right side of the frame, at a steady pace, holding his burning torch up in his left hand, looking ahead into the dark. "
+ "His father watches him go for one step, then walks after him, one step behind, his own torch upright in his right hand. The camera drifts slowly to the right with them, keeping them in the frame. "
+ "Behind them the villagers from the path arrive, and more men and women in hide coats, hoods and furs come out of the dark doorways of the huts carrying torches and fall in behind them. "
+ "8 TO 13 SECONDS: father and son walk on, in profile, the boy at the right third of the frame and his father in the middle, and the whole village now streams after them: twenty or more people fill the path and the grass between the huts, "
+ "all walking the same way, from left to right, at the same quiet pace, every second or third one holding up a burning torch, their faces grave. Heads and shoulders rise and fall with every step; flames stream back; smoke drifts over the thatch. "
+ "The boy's torch burns steadily in his left hand to the last frame. Nobody stops, nobody runs, nobody looks at the camera.")
+# MWALKF: the approved 23-second mother take (MWALKZ) with ONE change: the father looks as he does in the rest of the film. The old wording itself asked for "long grey hair, a heavy coat of hide and fur",
+# and the take gave him long white hair and a fur cape, unlike shots 2, 3, 14 and 16 (brown hair going grey, a grey-brown beard, a plain hide tunic).
+_f1="his tall father, long grey hair, a heavy coat of hide and fur, walking"; _f2="His father has long grey hair and a heavy fur collar."
+assert MWALKZ.count(_f1)==1 and MWALKZ.count(_f2)==1
+MWALKF=(MWALKZ.replace(_f1,"his tall father, a man of about forty-five with tangled shoulder-length BROWN hair going grey at the temples, a grey-brown beard and a plain worn brown hide tunic tied at the waist with a thong, walking")
+ .replace(_f2,"His father is about forty-five: tangled shoulder-length brown hair going grey at the temples, a grey-brown beard, a plain worn brown hide tunic with bare hide shoulders.")
+ .replace("a man's big hide boots and fur-trimmed coat at the right","a man's big hide boots, dark leggings and the plain hem of his brown hide tunic at the right"))      # (the last replace is a no-op unless that phrase is in the wording)
+
 J={
 # cheap draft of the mother shot, 10 seconds like the shot in the film
 'motherD10d':dict(out='shot05_k45_draftD',dur=10,draft=True,start=B+'/stills/r8/m6d.jpg',p=MOTHERPOV2,style=STYLENIGHT),
@@ -783,6 +806,8 @@ J={
 'motherR9r':dict(out='shot05_r9_draftR',dur=15,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5p_3a.jpg',p=MWALKR+PINS,style=STYLENIGHT),      # version 2's rise, the family's looks pinned (not run: needs the user's yes)
 'motherR9t':dict(out='shot05_r9_draftT',dur=15,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5p_4b.jpg',p=MWALKT+PINS,style=STYLENIGHT),      # draft 4 again: father close, everybody walking to the last frame, looks pinned (not run: needs the user's yes)
 'motherR9z2':dict(out='shot05_r9_draftZ2',dur=23,draft=True,start=B+'/stills/r9/m5z_c.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKZ2+PINS,style=STYLENIGHT),      # draft Z again without the mother's smile, the zoom a second earlier (prepared 21 Dec; runs only on the user's yes)
+'villageR9a':dict(out='shot03_r9_draftA',dur=13,draft=True,start=B+'/stills/r9/c3_f.jpg',end=B+'/stills/r9/c3_out_c.jpg',p=V3LIGHT+PINS,style=STYLENIGHT),      # the new shot 3: his father lights the boy's torch, the village streams out (prepared 21 Dec; runs only on the user's yes)
+'motherR9zf':dict(out='shot05_r9_draftZF',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKF+PINS,style=STYLENIGHT),      # the mother take with the father as in the rest of the film (prepared 21 Dec; runs only on the user's yes)
 'motherR9z':dict(out='shot05_r9_draftZ',dur=23,draft=True,start=B+'/stills/r9/m5z_c.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKZ+PINS,style=STYLENIGHT),      # the 23-second take again with the family in the thick of the crowd and the zoom held until 16 s (prepared 21 Dec; runs only on the user's yes)
 'motherR9u':dict(out='shot05_r9_draftU',dur=23,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKU+PINS,style=STYLENIGHT),      # one 23-second take replacing the mother shot and the march shot; ends on the film's own last frame of the zoom (not run: needs the user's yes)
 'motherR9s':dict(out='shot05_r9_draftS',dur=20,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5p_5c.jpg',p=MWALKS+PINS,style=STYLENIGHT),      # one new 20-second take: draft 1's wording, then they drop out and a slight zoom (not run: needs the user's yes)

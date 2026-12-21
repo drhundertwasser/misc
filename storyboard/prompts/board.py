@@ -49,7 +49,7 @@ COMING = [
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
-RECENT = ['Shot 5, his mother: the one continuous take is in the film, in place of the mother shot and the march shot.', 'Shots 12 and 13 (light in his eyes, sunrise): the new shots are in the film.']
+RECENT = ['Every cut checked: 8 are fine, 2 have a small jump, 4 are weak. Three suggested fixes, A, B and C, are below.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
  5:  [('you', 'Put the finished 23-second take in the film.'), ('claude', 'Done: it is in the film.')],
@@ -245,8 +245,82 @@ for n in cards:
     if AFTER.get(n) in cards: continue
     ordered.append(cards[n]); ordered += [cards[m] for m in cards if AFTER.get(m) == n]
 count = {k: sum(1 for s in SHOTS if s[4] == k) for k in LABEL}
+# ---- THE CUT REVIEW (21 Dec). The user: "Check every cut and note which one's seem badly discontinuous and suggest fixes by showing the current ending frame of the outgoing shot,
+# and your suggested NEW incoming frame for the incoming shot." Every cut is listed with a verdict; the weak ones link to a fix card (A, B, C) with the frames and its buttons.
+# (time of the cut, the two shots, verdict: fine | small | weak, a few words, the fix card it links to)
+CUTLIST = [
+ ('0:15', 'He wakes \u2192 out the door', 'fine', 'His look, then what he sees.', None),
+ ('0:26', 'Out the door \u2192 the village', 'weak', 'The same view from behind his father twice, and open grass turns into a village street.', 'b'),
+ ('0:39', 'The village \u2192 the boy walks', 'weak', 'He holds his father\u2019s hand and has no torch; one frame later he walks alone with a burning torch.', 'b'),
+ ('0:51', 'The boy walks \u2192 his mother', 'small', 'The cut works. But his father looks like a different man here: see C.', 'c'),
+ ('1:14', 'The march \u2192 he senses it', 'fine', 'Wide to close.', None),
+ ('1:25', 'He senses it \u2192 black shapes', 'fine', 'His look, then what he sees.', None),
+ ('1:36', 'Black shapes \u2192 the torches go out', 'small', 'They stand, then already kneel at the water. A small jump in time. I would leave it.', None),
+ ('1:56', 'The torches go out \u2192 cold stone', 'fine', '', None),
+ ('2:06', 'Cold stone \u2192 father points', 'fine', '', None),
+ ('2:19', 'Father points \u2192 light in his eyes', 'weak', 'He sits alone with his father in the dark; then he stands in a crowd in brighter light, his father gone.', 'a'),
+ ('2:34', 'Light in his eyes \u2192 sunrise', 'weak', 'The worst one. Gold sunlight is on his face; then the sun has not risen yet. Time runs backwards.', 'a'),
+ ('2:49', 'Sunrise \u2192 his family in the sun', 'fine', 'A jump in brightness, but it reads as time passing.', None),
+ ('3:01', 'His family \u2192 he takes it all in', 'fine', '', None),
+ ('3:16', 'He takes it all in \u2192 his father', 'fine', '', None),
+]
+CUTWORD = {'fine': 'Fine', 'small': 'Small', 'weak': 'Weak'}
+# a fix card: (letter, title, where in the film, state, the note, [(label, picture, or (poster source, seconds, clip))], [(button, the exact answer it sends)], the last exchange)
+SWAPCLIP = CL+'/cuts_swap_preview.mp4'
+CUTFIX = [
+ ('a', 'Sunrise first, then the light in his eyes', '2:19 to 2:49', 'ok',
+  'Swap shots 12 and 13. Free, no render. His father points at the glow, the sun rises, its light reaches the boy\u2019s face, then his family in the sun. Mends the cuts at 2:19 and 2:34. '
+  'Play the preview, or flip through the six frames in their new order.',
+  [('Preview: 2:02 to 3:05 in the new order, with sound', (SWAPCLIP, 17.5)),
+   ('1. Father points: its last frame', R9+'/cut_out_11.jpg'), ('2. Sunrise: its first frame (moved up)', R9+'/cut_in_13.jpg'), ('3. Sunrise: its last frame', R9+'/cut_out_13.jpg'),
+   ('4. Light in his eyes: its first frame', R9+'/cut_in_12.jpg'), ('5. Light in his eyes: its last frame', R9+'/cut_out_12.jpg'), ('6. His family in the sun: its first frame', R9+'/cut_in_14.jpg')],
+  [('Swap them in the film (free)', 'Cuts, fix A: swap shots 12 and 13 in the film, so the sunrise comes before the light in his eyes. Free.'),
+   ('Leave the order', 'Cuts, fix A: leave shots 12 and 13 in the order they are in.')], []),
+ ('b', 'A new shot 3: his father lights the boy\u2019s torch', '0:26 and 0:39', 'ok',
+  'One new 13-second shot mends both cuts. It is seen from the side, at the edge of the village, so it no longer jumps from the same view. His father lights the boy\u2019s own torch; '
+  'the boy walks on with it; the village streams out behind them. He then has his torch when shot 4 starts. Shot 4 itself does not change. Draft $0.64. Finishing it would be $2.56 more.',
+  [('0:26. Shot 2: its last frame', R9+'/cut_out_02.jpg'), ('NEW. Shot 3: its first frame', R9+'/c3_f.jpg'), ('NEW. Shot 3: its last frame', R9+'/c3_out_c.jpg'),
+   ('0:39. Shot 4: its first frame (no change)', R9+'/cut_in_04.jpg'), ('Now. Shot 3: its first frame', R9+'/cut_in_03.jpg'), ('Now. Shot 3: its last frame', R9+'/cut_out_03.jpg')],
+  [('Run a 13-second draft, $0.64', 'Yes, run a 13-second draft of the new shot 3 (his father lights the boy\u2019s torch at the edge of the village, then the village streams out after them), on Kling 4.5 Preview, $0.64.'),
+   ('Leave shot 3 as it is', 'Cuts, fix B: leave shot 3 as it is.')], []),
+ ('c', 'His father in the mother take', '0:51 to 1:14', 'ok',
+  'Not a cut, but it shows across one. In the mother take his father has long white hair and a fur cape. Everywhere else he has brown hair going grey and a plain hide tunic. '
+  'My wording for that take asked for grey hair and fur: my mistake. A new draft is a new take, so other details may shift a little. Draft $1.13. Finishing it would be $4.53 more.',
+  [('0:20. Shot 2', R9+'/cut_father_2.jpg'), ('1:00. The mother take', R9+'/cut_father_5.jpg'), ('2:49. Shot 14', R9+'/cut_father_14.jpg')],
+  [('Run a 23-second draft, $1.13', 'Yes, run a new 23-second draft of the mother take (shot 5) with his father looking as he does in the rest of the film (brown hair going grey, a plain hide tunic, no fur cape), on Kling 4.5 Preview, $1.13.'),
+   ('Leave him as he is', 'Cuts, fix C: leave his father as he is in the mother take.')], []),
+]
+def cutfig(k, j, lab, src):
+    cap = f'<figcaption>{e(lab)}</figcaption>'
+    if isinstance(src, tuple):   # a clip with its sound: it opens in the large view and plays there
+        cs, t = src; os.makedirs(OUT+'/vid', exist_ok=True); v = f'vid/cuts_{k}{j}.mp4'
+        if not os.path.exists(OUT+'/'+v) or os.path.getmtime(OUT+'/'+v) < os.path.getmtime(cs): shutil.copyfile(cs, OUT+'/'+v)
+        im = thumb(cs, f'cuts_{k}{j}', t)
+        return f'<figure><button class="vopen" type="button" data-vid="{v}" data-name="{e(lab)}" aria-label="Play large: {e(lab)}"><img src="{im}" alt="{e(lab)}" width="640" height="360" loading="lazy" decoding="async"><span class="tri" aria-hidden="true"></span></button>{cap}</figure>'
+    im = thumb(src, f'cuts_{k}{j}')
+    return f'<figure><button class="zoom" type="button" data-cap="{e(lab)}" aria-label="Enlarge: {e(lab)}"><img src="{im}" data-full="{full(im)}" alt="{e(lab)}" width="640" height="360" loading="lazy" decoding="async"></button>{cap}</figure>'
+cutcards = []
+for k, title, tc, state, note, figs, acts, log in CUTFIX:
+    K = k.upper(); waiting = state in ('pick', 'ok', 'check')
+    fg = ''.join(cutfig(k, j, lab, src) for j, (lab, src) in enumerate(figs))
+    lg = '<div class="log">'+''.join(f'<p class="{w}"><b>{"You" if w == "you" else "Claude"}</b>{e(t)}</p>' for w, t in log)+'</div>' if log else ''
+    ac = ('<div class="acts">'+''.join(f'<button class="act {"go" if j == 0 else "alt"}" type="button" data-say="{e(say)}">{e(lab)}</button>' for j, (lab, say) in enumerate(acts))
+          +'<p class="sent" role="status" aria-live="polite"></p></div>') if acts else ''
+    more = '' if waiting else f'<button class="more" type="button" aria-expanded="false" aria-controls="sayform-cuts{k}">Note to Claude</button>'
+    say = (f'<div class="say">{more}<form class="sayform" id="sayform-cuts{k}" data-where="Cuts, fix {K} ({e(title)})"{"" if waiting else " hidden"}>'
+           f'<label for="note-cuts{k}">{"Or tell Claude something else about fix " if acts else "Your note to Claude about fix "}{K}</label><textarea id="note-cuts{k}" rows="2" maxlength="3000"></textarea>'
+           f'<button class="act alt send" type="submit" disabled>Send to Claude</button><p class="sent" role="status" aria-live="polite"></p></form></div>')
+    cutcards.append(f'<article class="card {state} wide" id="cuts-{k}">\n  <div class="pics n{len(figs)}">{fg}</div>\n'
+                    f'  <div class="meta"><span class="num">{K}</span><h3>{e(title)}</h3><span class="tc">{tc}</span><span class="chip {state}">{LABEL[state]}</span></div>\n'
+                    f'  {lg}\n  <p class="note">{e(note)}</p>\n  {ac}\n  {say}\n</article>')
+def cutrow(tc, names, verdict, words, fix):
+    inner = f'<span class="num">{tc}</span><span class="chip {verdict}">{CUTWORD[verdict]}</span><span class="ask"><b>{e(names)}.</b> {e(words)}</span>'
+    return f'<li><a href="#cuts-{fix}">{inner}</a></li>' if fix else f'<li><a class="plain">{inner}</a></li>'
+cutlist = ''.join(cutrow(*c) for c in CUTLIST)
+cutneeds = ''.join(f'<li><a href="#cuts-{k}"><span class="num">{k.upper()}</span><span class="chip {state}">{LABEL[state]}</span><span class="ask">Cuts: {e(title)} ({tc}).</span></a></li>'
+                   for k, title, tc, state, note, figs, acts, log in CUTFIX if state in ('pick', 'ok', 'check'))
 needs = ''.join(f'<li><a href="#shot-{"end" if n == 17 else n}"><span class="num">{"End" if n == 17 else n}</span><span class="chip {st}">{LABEL[st]}</span><span class="ask">{e(a)}</span></a></li>' for n, st, a in sorted(NEEDS))
-coming = ''.join(f'<li><a href="#shot-{"end" if n == 17 else n}"><span class="num">{"End" if n == 17 else n}</span><span class="chip working">{LABEL["working"]}</span><span class="ask">{e(a)}</span></a></li>' for n, a in COMING)
+coming = ''.join(f'<li><a href="#{"cuts" if n == "cuts" else "shot-end" if n == 17 else f"shot-{n}"}"><span class="num">{"Cuts" if n == "cuts" else "End" if n == 17 else n}</span><span class="chip working">{LABEL["working"]}</span><span class="ask">{e(a)}</span></a></li>' for n, a in COMING)
 tally = ''.join(f'<span class="chip {k}">{count[k]} {LABEL[k].lower()}</span>' for k in ('done', 'working', 'pick', 'ok', 'check') if count[k])
 
 # Puts back what was typed in the note boxes when a new version of the board reloads the page (the platform's own snippet, unchanged).
@@ -313,6 +387,11 @@ h2 {{ font: 600 13px/1 var(--body); letter-spacing: .12em; text-transform: upper
 .lists li:first-child a {{ border-top: 0; }}
 .lists li a:hover .ask, .lists li a:focus-visible .ask {{ text-decoration: underline; }}
 .lists .ask {{ font-size: 16px; min-width: 0; }}
+.chip.fine {{ color: var(--done); }} .chip.small {{ color: var(--dim); }} .chip.weak {{ color: var(--night); background: var(--you); border-color: var(--you); }} .chip.weak::before {{ background: var(--night); }}
+.cutsec {{ display: block; margin-top: 20px; }} .cutlist ul {{ columns: 2 420px; column-gap: 32px; }} .cutlist li {{ break-inside: avoid; }}
+.cutlist li a {{ grid-template-columns: 46px 62px 1fr; align-items: start; border-top: 1px solid var(--line); }} .lists .cutlist li:first-child a {{ border-top: 1px solid var(--line); }}
+.cutlist .num {{ font-size: 19px; padding-top: 3px; }} .cutlist .ask {{ font-size: 15px; }} .cutlist .ask b {{ font-weight: 600; }} .cutlist .chip {{ justify-self: start; }}
+.lists li a.plain:hover .ask {{ text-decoration: none; }}
 .num {{ font: 600 26px/1 var(--display); color: var(--gold); font-variant-numeric: tabular-nums; }}
 .grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }}
 .card {{ background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; scroll-margin-top: 16px; }}
@@ -415,7 +494,7 @@ a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-r
     <figure><button class="vopen" type="button" data-vid="{FILMSRC}" data-name="First Light, the latest cut" aria-label="Play large: First Light, the latest cut of the whole film"><img src="{FILMPOSTER}" alt="First Light, the latest cut of the whole film" width="640" height="360"><span class="tri" aria-hidden="true"></span></button></figure>
     <p>Cut of {e(FILMWHEN)} EST. 3:38, with sound. {'720p' if HI else 'Small copy'}, {FILMMB:.0f} MB{', the largest the board can hold; the full-quality film is the file First_Light.mp4 in the project' if HI else ''}: nothing loads until you press Play. It opens large and starts from the beginning.</p>
   </section>
-  <section class="you"><h2>Waiting on you</h2><ul>{needs or ('<li><span class="ask">Nothing right now. Claude is working on the shots below.</span></li>' if coming else '<li><span class="ask">Nothing. Every shot is in the film.</span></li>')}</ul></section>
+  <section class="you"><h2>Waiting on you</h2><ul>{cutneeds}{needs or ('' if cutneeds else '<li><span class="ask">Nothing right now. Claude is working on the shots below.</span></li>' if coming else '<li><span class="ask">Nothing. Every shot is in the film.</span></li>')}</ul></section>
   {'<section><h2>Coming to you next</h2><ul>'+coming+'</ul></section>' if coming else ''}
   {'<section><h2>Saved for the end</h2><ul>'+''.join(f'<li><span class="ask">{e(x)}</span></li>' for x in LATER)+'</ul></section>' if LATER else ''}
   <section class="tell"><h2>Anything else</h2>
@@ -423,6 +502,13 @@ a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-r
     <button class="act alt send" type="submit" disabled>Send to Claude</button><p class="sent" role="status" aria-live="polite"></p></form>
   </section>
 </div>
+<section class="lists cutsec" id="cuts"><section class="cutlist"><h2>Every cut, checked</h2><ul>{cutlist}</ul></section></section>
+<section>
+  <h2>Suggested fixes</h2>
+  <div class="grid">
+{chr(10).join(cutcards)}
+  </div>
+</section>
 <section>
   {'<h2>Still in play</h2>' if cards else ''}
   <div class="grid">
