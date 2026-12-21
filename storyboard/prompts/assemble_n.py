@@ -65,6 +65,14 @@ if 'audio' not in sys.argv:
         # Before it: shot15.mp4 slowed with setpts=1.23*PTS so the cut came before the arms started down.
         src=f'{C}/shot15_r9_draftD4_full.mp4'
         vf='scale=1920:-2,crop=1920:1080,fps=24,setsar=1'     # 1888x1072 render: fill the frame without stretching. The sound of this shot is the film's layered mix, unchanged
+    if n in (5,6):
+        # the user's pick (21 Dec): ONE continuous 23-second take in place of the mother shot and the march shot: their walking feet in the thick of the crowd, the tilt up,
+        # his mother's arm round him, his parents' look, the camera rising over them like a drone into the very wide view of the march, then the zoom, ending on the same last
+        # frame as the march shot it replaces. Approved as a draft, finished at full quality. Shot 5 is its first 10 seconds and shot 6 the 13 seconds that follow, frame after
+        # frame, so the 'cut' between them is no cut. Before it: shot05.mp4 and shot06.mp4.
+        src=f'{C}/shot05_r9_draftZ_full.mp4'
+        vf='scale=1920:-2,crop=1920:1080,fps=24,setsar=1'     # 1888x1072 render: fill the frame without stretching
+        if n==6: pre_in=['-ss','10']     # the take from 10.0 s on (frame 240)
     if ti=='Light in his eyes':
         # the user's pick (20 Dec): the band of sun spreads across the boy's whole face, and the same spread grows on the people behind him.
         # Made by prompts/r9_grades.py spread2 from shot12.mp4; the film's own grade (the sunlit skin held back at first, then released) is already in it.
@@ -87,11 +95,14 @@ LAY={  # file: (target mean dB, extra filter, envelope over film time)
  'wind3':(-36,'',[(0,.6),(O,.6),(O+2,1),(TA,1),(TOTAL,1.5)]),
  'crickets2':(-36,'highpass=f=800,',[(0,0),(O-1,0),(O+2,.6),(BW-1,.6),(BW+1,1.7),(MS-1,1.7),(MS+1,.5),(DUNK-1,.5),(DUNK+0.5,.08),(DUNK+4.5,.08),(DUNK+10,1.1),(FP,1.0),(LE+3,0)]),     # a hush after the torches hiss out, then the night comes back as they stand and walk to the stones
  'torches2':(-32,'',[(0,.9),(DUNK-0.1,1),(DUNK+0.1,0)]),
- 'march':(-35,'lowpass=f=3500,',[(0,0),(BW-0.5,0),(BW+1.5,1),(MS-1.5,1),(MS+0.5,0)]),     # soft footsteps under the boy walking (the earlier ones)
- 'walk_opt_C':(-42.4,'',[(0,0),(SH-1.5,0),(SH+1.5,1.2),(SE-1,1.2),(SE+1.5,0)]),     # the big walk: many separate walkers layered, mostly the brush of grass, no beat and no single walker. Kept very low (9 dB under the level it was auditioned at)
- 'field3':(-28,'highpass=f=220,',[(0,0),(SH-1.5,0),(SH+1.5,.7),(SE-1,.7),(SE+2,.3),(BS,.3),(BS+4,0)]),            # and their torches (low rumble removed and 3 dB down: stacked on the near torches it made a roar)
+ 'march':(-35,'lowpass=f=3500,',[(0,0),(BW-0.5,0),(BW+1.5,1),(SH+1,1),(SH+4,0)]),     # soft footsteps under the boy walking (the earlier ones)
+ 'walk_opt_C':(-42.4,'',[(0,0),(MS-1,0),(MS+1.5,.5),(SH+1,.5),(SH+5,1.2),(SE-1,1.2),(SE+1.5,0)]),     # the big walk: many separate walkers layered, mostly the brush of grass, no beat and no single walker. Kept very low (9 dB under the level it was auditioned at)
+ 'field3':(-28,'highpass=f=220,',[(0,0),(MS-1,0),(MS+1.5,.3),(SH+1,.3),(SH+5,.7),(SE-1,.7),(SE+2,.3),(BS,.3),(BS+4,0)]),            # and their torches (low rumble removed and 3 dB down: stacked on the near torches it made a roar)
  'birds2':(-38,'',[(0,0),(FP,0),(LE,.4),(SR,.8),(TA,1.0),(TOTAL,1.8)]),
 }
+# 21 Dec, the one-take mother-and-march shot: the family is inside the crowd from its first frame, so the soft footsteps ('march') carry on under them until the camera rises (they used to
+# stop at the mother shot), the quiet crowd walk and the field's torches are there from the start, low, and come up to their old level as the camera reaches the wide view (5 s into shot 6).
+# The old mother shot's own sync sound (her breath, close) is gone with its picture: this shot is in the crowd, and no crowd sound is taken from the renders.
 ins=[]; fc=[]; mix=[]; k=0
 for name,(tg,flt,pts) in LAY.items():
     src=f'{SND}/{name}.mp3'; d0=dur(src); g=tg-vol(src); lp=f'{T}/{name}.wav'; one=f'{T}/{name}_loop.wav'
@@ -102,7 +113,7 @@ for name,(tg,flt,pts) in LAY.items():
     sh(['-f','concat','-safe','0','-i',f'{T}/{name}.txt','-t',str(TOTAL+CARD),'-af',f"{flt}volume={g:.1f}dB,volume='{env(pts)}':eval=frame",lp])
     ins+=['-i',lp]; mix.append(f'[{k}:a]'); k+=1
 ins+=['-i',f'{SND}/quench.mp3']; fc.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,volume=-5dB,afade=t=out:st=2.6:d=1.4,adelay={int(DUNK*1000)}:all=1[q]"); mix.append('[q]'); k+=1
-CLOSE={'The boy wakes':-27,'Out the door after his father':-27,'The village sets off':-27,'His mother and sister':-34,'He senses it':-29,'Cold stone':-29,'Father points':-30,'Light in his eyes':-31,'His family in the sun':-31,'His father':-31}   # sync sound from the shots, target mean dB (not the crowd shots; mother's breath kept low)
+CLOSE={'The boy wakes':-27,'Out the door after his father':-27,'The village sets off':-27,'He senses it':-29,'Cold stone':-29,'Father points':-30,'Light in his eyes':-31,'His family in the sun':-31,'His father':-31}   # sync sound from the shots, target mean dB (not the crowd shots; mother's breath kept low)
 for x in L:
     ti=x['title']
     if ti not in CLOSE: continue
