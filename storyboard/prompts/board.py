@@ -266,7 +266,7 @@ CUTLIST = [
  ('0:15', 'He wakes \u2192 out the door', 'fine', 'His look, then what he sees.', None),
  ('0:26', 'Out the door \u2192 the village', 'kept', 'Stays as it is: your call (the new shot 3 is dropped).', None),
  ('0:39', 'The village \u2192 the boy walks', 'kept', 'Stays as it is: your call. His torch appears here without our seeing him get it; it reads as time passing.', None),
- ('0:51', 'The boy walks \u2192 his mother', 'weak', 'You: he is alone, then his parents are suddenly beside him. E mends it in shot 4: they walk just behind him.', 'e'),
+ ('0:51', 'The boy walks \u2192 his mother', 'fine', 'Mended: his parents now walk beside him all through shot 4, so the cut to their feet from behind follows.', None),
  ('1:14', 'The march \u2192 he senses it', 'fine', 'Wide to close.', None),
  ('1:25', 'He senses it \u2192 black shapes', 'fine', 'His look, then what he sees.', None),
  ('1:36', 'Black shapes \u2192 the torches go out', 'small', 'They stand, then already kneel at the water. A small jump in time. I would leave it.', None),
@@ -284,16 +284,6 @@ CUTFIX = [
  # 21 Dec, 4:48 PM EST, the user on the step-in draft (card D, now gone): "it's a little weird actually seeing them walk in like that at the start of the shot, it feels like they're
  # intimidating him. let's try changing the previous shot instead, the low angle shot of the boy walking with the stars above him. Have his father and mother slightly behind him so that
  # ... we are still fully focussed on him, but his parents are there just a little behind him, so that when we cut to the rear low angle shot of all their feet it doesn't seem odd."
- ('e', 'Shot 4: his parents walk just behind him', '0:39 to 0:51', 'ok',
-  'Your idea. The step-in opening is dropped. Shot 4 keeps its low angle and its move; the boy leads, in front and brightest, and his father and mother follow a few steps behind. '
-  'His father\u2019s hands are empty: the boy carries the torch now. Then the cut to all their feet follows. My pick keeps them a few steps back; the closer option is the fourth picture. '
-  'A draft is a new take of the shot, so the boy\u2019s walk will differ a little from the film\u2019s. Draft $0.59; finishing it would be $2.36 more.',
-  [('NEW. 0:39. Shot 4: its first frame', R9+'/s4p_s_b.jpg'), ('NEW. 0:51. Shot 4: its last frame', R9+'/s4p_e_d.jpg'), ('0:51. The next shot: its first frame (no change)', R9+'/cut_in_05.jpg'),
-   ('The closer option: the last frame', R9+'/s4p_e_c.jpg')],
-  [('Run a 12-second draft, parents a few steps behind, $0.59', 'Yes, run a 12-second draft of the new shot 4 (the boy under the stars with his father and mother a few steps behind him), on Kling 4.5 Preview, $0.59.'),
-   ('Run it with his parents closer, $0.59', 'Yes, run a 12-second draft of the new shot 4 with his father and mother close behind him (the closer option), on Kling 4.5 Preview, $0.59.')],
-  [('you', 'Seeing them walk in feels like they are intimidating him. Change the previous shot instead: his father and mother slightly behind him under the stars, still fully focused on him.'),
-   ('claude', 'Agreed. The new first and last frames are here.')]),
  ('f', 'The mother take: his father\u2019s look, her hint of a smile', '0:51 to 1:14', 'ok',
   'Still to mend in the take that is in the film: his father\u2019s white hair and fur cape, and her smile, which you want as the barest hint. The take opens on the three pairs of feet, as now. '
   'The wording uses what the last two drafts taught: his father in long sleeves with darker hair, her smile only a softening. A new draft is a new take, so small things may shift. '
@@ -334,12 +324,7 @@ CUTNOW = {
  # the feet in frame until about 7 s, no faces of the parents. Its record: finishable until 7:22 PM EST (draft N1 until 7:06 PM EST).
  # 6:32 PM EST: the user clicked "Finish draft 2 (side by side), $2.36" (verified: owner, from the page, the button's exact words). The finish starts when the mother drafts' run ends: two runs cannot share the state file.
  # 6:42 PM EST: the full-quality shot landed (shot04_r9_draftN5_full, 1888x1072, 289 frames). Against its draft: mean difference 2.3, max 2.6 (it follows the draft closely); no cut; first frame vs its picture 1.9, last 2.5.
- 'e': dict(state='ok', title='Shot 4: his parents\u2019 legs beside him',
-           note='The full-quality shot, in context: shot 3, the new shot 4, then the next shot. It follows the draft you approved frame for frame, now sharp: no cut, the three abreast to the last frame, everyone walking his way, no faces of his parents. '
-                'It is the same length as the shot it replaces, so nothing else in the film moves. Say yes and I cut it in and show you the film.',
-           figs=[('The new shot 4 at full quality, in context: shot 3, the new shot, the next shot', (B+'/clips/ctx/shot04_N5_full_in_context.mp4', 15.0)), ('The new shot 4 alone, full quality', (CL+'/shot04_r9_draftN5_full.mp4', 2.0))],
-           acts=[('Put it in the film', 'Shot 4, the boy walks: put the full-quality shot with his parents in line with him, side by side, in the film.')],
-           log=[('you', 'Draft 2 (side by side) is right. Finish it at full quality, $2.36.'), ('claude', 'Done. The full-quality shot is above, in context.')]),
+ # 6:50 PM EST: shot 4 (his parents in line with him, shot04_r9_draftN5_full) is in the film. Card E is finished and off the board.
  # 21 Dec, 4:56 PM EST: the user clicked card F's button (twice; one draft): the 23-second draft, $1.13. Draft ZG landed 5:02 PM EST.
  # 5:20 PM EST, the user on draft ZG: "it's in slow motion for some reason, which is wrong. also mom and dad are waaaaaay tooooooo happpppy"
  # 5:35 PM EST: the user clicked card F's button: a new 23-second draft at a normal walking pace, both parents solemn, $1.13 (job motherR9zh). Draft ZH landed 5:40 PM EST.
@@ -358,7 +343,7 @@ CUTNOW = {
  # 6:38 PM EST: the four drafts ZJ1 to ZJ4 (A to D) landed. Measured on each: no cut; family 1.43 to 1.55 steps a second, the march 1.48 to 1.55 (the film 1.5 to 1.6); last frame = the film's (diff 2.5).
  # Seen in the frames: A = a small closed-mouth smile for about a second, clearly less than ZI2; B, C and D = as big as ZI2 to ZI4. His father solemn in all four. Records: finishable until 7:33 PM EST.
  'f': dict(state='pick',
-           note='Four new drafts, each in context: shot 4, then the draft, then shot 7. Her look comes about 7 seconds into each draft (0:19 in each clip). The picture puts the new four beside drafts 1 and 2. '
+           note='Four new drafts, each in context: the new shot 4 (now in the film), then the draft, then shot 7. Her look comes about 7 seconds into each draft (0:19 in each clip). The picture puts the new four beside drafts 1 and 2. '
                 'A is the one between them: a small closed-mouth smile for about a second as she nods, then her face is grave again. It is still a real smile, only a smaller one. '
                 'B, C and D came out as big as draft 2, even though none of the wordings mentions a smile. '
                 'His father is solemn in all four. Checked on each: no cut, the film\u2019s walking pace, the film\u2019s own last frame. Low resolution; it sharpens at full quality. '
@@ -372,6 +357,7 @@ CUTNOW = {
 }
 _F = ('k', 'title', 'tc', 'state', 'note', 'figs', 'acts', 'log')
 CUTFIX = [tuple({**dict(zip(_F, c)), **CUTNOW.get(c[0], {})}[f] for f in _F) for c in CUTFIX]
+waits('film', os.path.getsize(B+'/First_Light.mp4'))   # a new cut of the film is something new for the user to watch
 cutcards = []
 for k, title, tc, state, note, figs, acts, log in CUTFIX:
     K = k.upper(); waiting = state in ('pick', 'ok', 'check')
