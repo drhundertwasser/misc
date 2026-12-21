@@ -868,6 +868,15 @@ def BOYS(end):
                  "his parents still walking shoulder to shoulder with him, in line with him, now seen from hip to chest: at the left his father's tunic, belt, arm and hanging hand, at the right his mother's coat, arm and hand, lit warmly by his torch;")):
         assert t.count(a)==1, a[:40]; t=t.replace(a,b)
     return t
+# 21 Dec, 6:26 PM EST, the user on the four ZI drafts: "we want more than 1 but less than the others (2, 3 and 4 are WAY too big a smile)".
+# Lesson from ZI: draft 1 (no word "smile") gave the faintest softening; drafts 2 to 4 (each names a smile, however small) gave a clear one. So these four name only what her face does, and never the word.
+_jB="HER FACE IS GRAVE, AND HER EYES ARE KIND: as she looks down at him her brow eases and her eyes soften and warm for him. She holds his eyes, steady and sure, and gives him one small nod of courage; "
+_jE="Her lips stay together the whole time and her cheeks stay still. As she lifts her head her face is solemn again. "
+MSOFT={1:_iA+_jB+"with the nod the corners of her closed lips ease, barely, for one second; then her mouth is level again. "+_jE,
+       2:_iA+_jB+"with the nod ONE corner of her closed mouth, the corner nearest him, lifts a little for one second, a small wry tightening, while the rest of her face stays grave and her brows stay a little drawn; then her mouth is level again. "+_jE,
+       3:_iA+_jB+"with the nod her eyes narrow a little with warmth, fine creases at their outer corners, and her closed lips press together and widen by a hair: the look of a mother who is proud of her son and holds her feelings in. "+_jE,
+       4:_iA+_jB+"with the nod the corners of her closed lips lift slightly, only a few millimetres, and stay there for one second, her brows still a little drawn with worry; then her mouth is level again. "+_jE}
+MWALKSOFT={k:MWALKH.replace(_i0,v) for k,v in MSOFT.items()}
 J={
 # cheap draft of the mother shot, 10 seconds like the shot in the film
 'motherD10d':dict(out='shot05_k45_draftD',dur=10,draft=True,start=B+'/stills/r8/m6d.jpg',p=MOTHERPOV2,style=STYLENIGHT),
@@ -991,6 +1000,10 @@ J={
 'boyR9n3':dict(out='shot04_r9_draftN3',dur=12,draft=True,start=B+'/stills/r9/s5d_s_3.jpg',end=B+'/stills/r9/s5d_e_3a.jpg',p=BOYN('knee')+PINS,style=STYLEGRAVE),      # shot 4, version 3 (knee): prepared 21 Dec; runs only on the user's yes
 'boyR9n4':dict(out='shot04_r9_draftN4',dur=12,draft=True,start=B+'/stills/r9/s5d_s_1fix.jpg',end=B+'/stills/r9/s5d_e_4c.jpg',p=BOYN('low')+PINS,style=STYLEGRAVE),      # shot 4, version 4 (low): prepared 21 Dec; runs only on the user's yes
 'boyR9t':dict(out='shot04_r9_draftT',dur=12,draft=True,start=B+'/stills/r9/s4y_s_c.jpg',end=B+'/stills/r9/s4z_e_a.jpg',p=BOYT,style=STYLENIGHT),
+'motherR9zj1':dict(out='shot05_r9_draftZJ1',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKSOFT[1]+PINS,style=STYLEGRAVE),      # the mother take, between ZI1 and ZI2, wording 1 of 4: the user asked, 6:26 PM EST
+'motherR9zj2':dict(out='shot05_r9_draftZJ2',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKSOFT[2]+PINS,style=STYLEGRAVE),      # the mother take, between ZI1 and ZI2, wording 2 of 4: the user asked, 6:26 PM EST
+'motherR9zj3':dict(out='shot05_r9_draftZJ3',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKSOFT[3]+PINS,style=STYLEGRAVE),      # the mother take, between ZI1 and ZI2, wording 3 of 4: the user asked, 6:26 PM EST
+'motherR9zj4':dict(out='shot05_r9_draftZJ4',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKSOFT[4]+PINS,style=STYLEGRAVE),      # the mother take, between ZI1 and ZI2, wording 4 of 4: the user asked, 6:26 PM EST
 'motherR9zi1':dict(out='shot05_r9_draftZI1',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKI[1]+PINS,style=STYLEGRAVE),      # the mother take with smile amount 1 of 4: prepared 21 Dec; runs only on the user's yes
 'motherR9zi2':dict(out='shot05_r9_draftZI2',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKI[2]+PINS,style=STYLEGRAVE),      # the mother take with smile amount 2 of 4: prepared 21 Dec; runs only on the user's yes
 'motherR9zi3':dict(out='shot05_r9_draftZI3',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKI[3]+PINS,style=STYLEGRAVE),      # the mother take with smile amount 3 of 4: prepared 21 Dec; runs only on the user's yes
