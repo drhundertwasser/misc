@@ -23,9 +23,9 @@ SHOTS = [
  (2, '0:15',  18, 'Out the door',               'done', '', []),
  (3, '0:26',  30, 'The village sets off',       'done', '', []),
  (4, '0:39',  43, 'The boy walks',              'done', '', []),
- (5, '0:51',  54, 'His mother and sister',      'check', 'Finished at full quality ($4.53): one continuous 23-second take, the same as the draft move for move. Checked: no cut; the family in the thick of the crowd from the first frame; everyone walking to the last frame; the last frame is the film\u2019s, to the pixel. Now that it is sharp, his mother\u2019s look at him (7 to 10 seconds) reads as a warm, closed-mouth smile. The zoom starts a second later than the film\u2019s, as in the draft. It replaces the mother shot and the march shot (0:51 to 1:14), which are also 23 seconds together, so the film keeps its length. Sound, when it goes in: the soft footsteps carry on under the family, and the quiet walking of the crowd comes in as the camera rises. It is not in the film yet: that is the button.',
-     [('The finished shot, at full quality', CL+'/shot05_r9_draftZ_full.mp4'), ('The film (left) and the finished shot (right) at the same moments', R9+'/m5zf_vs_film.jpg')]),
- (6, '1:01',  65, 'On his father\u2019s shoulders', 'done', 'Quiet walking sound is in.', []),
+ (5, '0:51',  54, 'His mother and sister',      'done', 'New shot is in (21 Dec): one continuous take in place of the mother shot and the march shot: their feet in the crowd, his mother\u2019s arm round him, the rise, the wide view, the zoom.',
+     []),
+ (6, '1:01',  65, 'On his father\u2019s shoulders', 'done', 'Now the second half of shot 5\u2019s one take (21 Dec). Quiet walking sound is in.', []),
  (7, '1:14',  78, 'He senses it',               'done', '', []),
  (8, '1:25',  89, 'Black shapes',               'done', 'Wind in hair fixed.', []),
  (9, '1:36',  98, 'The torches go out',         'done', 'New torch dunk is in.', []),
@@ -43,23 +43,22 @@ SHOTS = [
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 # The latest cut of the film always plays from the top of the board (the user: "if you could always provide a link to the latest version of the film"): republish after every rebuild of the film.
 NEEDS = [
- (5, 'check', 'His mother: the finished shot is here, at full quality. Put it in the film?'),
 ]
 COMING = [
 ]
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
-RECENT = ['Shot 12, light in his eyes: the new shot, with the pupils reacting, is in the film.', 'Shot 13, sunrise: the new shot (four people shifting, no line round the stones) is in the film.']
+RECENT = ['Shot 5, his mother: the one continuous take is in the film, in place of the mother shot and the march shot.', 'Shots 12 and 13 (light in his eyes, sunrise): the new shots are in the film.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
- 5:  [('you', 'This draft is right. Finish it at full quality, $4.53.'), ('claude', 'Done: the finished shot is on the card.')],
+ 5:  [('you', 'Put the finished 23-second take in the film.'), ('claude', 'Done: it is in the film.')],
  12: [('you', 'Put the one with the pupils reacting in the film.'), ('claude', 'Done: it is in the film.')],
  13: [('you', 'It is right. Put it in the film.'), ('claude', 'Done: it is in the film.')],
  15: [('you', 'That was too many shadows when we included the stones, but let\u2019s go with the shadows from the arms.'), ('claude', 'Done: it is in the film. No new render was needed.')],
 }
 POSTER = {5: 14.0, 15: 12.0}   # (card 5's last clip is the march shot: its poster is taken at 8 s too)   # shot -> seconds into its clip for the still shown before it plays
-FILMCLIP = {5: (51.0, 23.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
+FILMCLIP = {}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
 AFTER = {}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
@@ -72,7 +71,7 @@ ACTS = {
 #5:  [('A: run the corrected draft, $1.13', 'Yes, run a new 23-second draft of the mother shot (shot 5): the same take from the new first frame with the family in the thick of the crowd, no empty ground when the camera rises, the wide view held, and the zoom starting 7 seconds before the end as in the film, on Kling 4.5 Preview, $1.13.'), ('B: put this version in the film', 'Shot 5, his mother: put version B in the film: the new take up to the look ahead (12 seconds), then a cut to the film\u2019s own march shot, untouched.'), ('Keep the film as it is', 'Shot 5, his mother: keep the shot as it is in the film.')],   # 21 Dec, 3:06 AM EST: the user does not want the cut (B)
 #5:  [('Run the corrected draft, $1.13', 'Yes, run a new 23-second draft of the mother shot (shot 5): the same take from the new first frame with the family in the thick of the crowd, no empty ground when the camera rises, the wide view held, and the zoom starting 7 seconds before the end as in the film, on Kling 4.5 Preview, $1.13.'), ('Use the take we have, as it is', 'Shot 5, his mother: put the 23-second full-quality take we have in the film as it is, in place of the mother shot and the march shot.'), ('Keep the film as it is', 'Shot 5, his mother: keep the shot as it is in the film.')],   # the first was clicked 21 Dec, 3:08 AM EST
 #5:  [('This draft is right: finish it, $4.53', 'Yes, the corrected 23-second mother draft (shot 5), with the family in the thick of the crowd, is right. Finish it at full quality, $4.53.'), ('Again, without her smile, $1.13', 'Yes, run a new 23-second draft of the mother shot (shot 5): the same again, with his mother not smiling and the zoom starting a second earlier, on Kling 4.5 Preview, $1.13.'), ('Keep the film as it is', 'Shot 5, his mother: keep the shot as it is in the film.')],   # the first was clicked 21 Dec, 3:16 AM EST
- 5:  [('Put it in the film', 'Shot 5, his mother: put the finished 23-second take, with the family in the thick of the crowd, in the film, in place of the mother shot and the march shot.'), ('Keep the film as it is', 'Shot 5, his mother: keep the shot as it is in the film.')],
+#5:  [('Put it in the film', 'Shot 5, his mother: put the finished 23-second take, with the family in the thick of the crowd, in the film, in place of the mother shot and the march shot.'), ('Keep the film as it is', 'Shot 5, his mother: keep the shot as it is in the film.')],   # the first was clicked 21 Dec, 3:26 AM EST
 #12: [('Put the one with the pupils reacting in the film', 'Shot 12, light in his eyes: put the full-quality shot with the pupils reacting to the light in the film.'), ('Put it in the film as rendered', 'Shot 12, light in his eyes: put the full-quality shot in the film as rendered, without the pupil change.'), ('Keep the film as it is', 'Shot 12, light in his eyes: keep the shot as it is in the film.')],   # the first was clicked 21 Dec, 2:09 AM EST
 #13: [('Put it in the film', 'Shot 13, sunrise: the full-quality shot with four people shifting, with the film\u2019s sun and glow and the line round the stones gone, is right. Put it in the film.'), ('Keep the film\u2019s shot, without the line', 'Shot 13, sunrise: keep the shot that is in the film, and take the line round the stones off it too.'), ('Keep the film as it is', 'Shot 13, sunrise: keep the shot as it is in the film.')],   # the first was clicked 21 Dec, 2:10 AM EST
 #5:  [('Finish the take with this ending, $4.53', 'Yes, the 23-second mother take (shot 5) is right, with the zoom turning left at the end added in the edit. Finish the take at full quality, $4.53.'), ('A new draft with the move in it, $1.13', 'Yes, run a new 23-second draft of the mother shot (shot 5): the same take again, with the zoom turning left near the end toward the far end of the path, on Kling 4.5 Preview, $1.13.'), ('Keep the film as it is', 'Shot 5, his mother: keep the shot as it is in the film.')],
