@@ -50,11 +50,11 @@ COMING = [
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
 RECENT = []
-CUTCOMING = [('f', 'The mother take: four new drafts between draft 1 and draft 2, shown in context.')]
+CUTCOMING = [('e', 'Shot 4: draft 2 (side by side) at full quality, shown in context.'), ('f', 'The mother take: four new drafts between draft 1 and draft 2, shown in context.')]
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
 # their price per second, and the number of stills at about $0.03. Add every new paid render to the fix-round figure.
-SPENT = [('this round of fixes, since 17 Dec', 97.51), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 22.5)]
+SPENT = [('this round of fixes, since 17 Dec', 99.87), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 22.5)]
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
  5:  [('you', 'Put the finished 23-second take in the film.'), ('claude', 'Done: it is in the film.')],
@@ -323,19 +323,13 @@ CUTNOW = {
  # 6:23 PM EST: draft N5 (parents in line with him) landed. Measured: no cut (max change 8.6); first frame = its picture (diff 2.5), last frame = its picture (2.9);
  # pace readings unsteady, mostly 1.3 to 1.5 steps a second (the film's shot 1.4 to 1.6). Seen in the frames: the three abreast to the last frame, everyone walking toward the camera,
  # the feet in frame until about 7 s, no faces of the parents. Its record: finishable until 7:22 PM EST (draft N1 until 7:06 PM EST).
- 'e': dict(state='pick', title='Shot 4: his parents\u2019 legs beside him',
-           note='Draft 2: his parents in line with him, side by side, shown in context (shot 3, the draft, the next shot). The boy starts the same size and in the same place as in the film. '
-                'Checked: no cut; the three stay abreast to the last frame, their boots landing on the same line as his; everyone walks his way; no faces of his parents. '
-                'Their feet leave the frame at about 7 seconds as the camera rises to him, so the cut to the three pairs of feet from behind follows closely. '
-                'Honest notes: side by side, his parents are as sharp and bright as he is and fill more of the picture, and his mother\u2019s pale coat pulls the eye a little. '
-                'The pace reads about 1.3 to 1.5 steps a second, a touch under the film\u2019s 1.4 to 1.6. Low resolution; it sharpens at full quality. '
-                'By their own records, draft 2 can be finished until 7:22 PM EST and draft 1 until 7:06 PM EST (the model\u2019s page says 14 days; I go by the earlier).',
-           figs=[('Draft 2, side by side, in context: shot 3, the draft, the next shot', (B+'/clips/ctx/shot04_draftN5_in_context.mp4', 15.0)), ('Draft 2 alone', (CL+'/shot04_r9_draftN5.mp4', 2.0)),
-                 ('Draft 1, parents a step ahead, in context', (B+'/clips/ctx/shot04_draftN1_in_context.mp4', 15.0)), ('Draft 1 alone', (CL+'/shot04_r9_draftN1.mp4', 2.0))],
-           acts=[('Finish draft 2 (side by side), $2.36', 'Yes, draft 2 of shot 4 (the boy walks, his parents in line with him, side by side) is right. Finish it at full quality, $2.36.'),
-                 ('Finish draft 1 (a step ahead), $2.36', 'Yes, draft 1 of shot 4 (the boy walks, his parents\u2019 legs a step ahead of him) is right. Finish it at full quality, $2.36.')],
-           log=[('you', 'Let\u2019s see how it looks if mom and dad\u2019s legs are in line with the boy, all walking side by side. The boy stays exactly where he is. A cleaner match to the next shot.'),
-                ('claude', 'Done: draft 2 is above, in context, beside draft 1 ($0.59).')]),
+ # 6:32 PM EST: the user clicked "Finish draft 2 (side by side), $2.36" (verified: owner, from the page, the button's exact words). The finish starts when the mother drafts' run ends: two runs cannot share the state file.
+ 'e': dict(state='working', title='Shot 4: his parents\u2019 legs beside him',
+           note='Finishing draft 2 (side by side) at full quality, $2.36. It starts the moment the four mother drafts finish rendering, in a few minutes, and takes a few minutes more; well inside its 7:22 PM EST limit. '
+                'Then I will check it against the draft and show it in context before it goes into the film.',
+           figs=[('Draft 2, side by side, in context: shot 3, the draft, the next shot', (B+'/clips/ctx/shot04_draftN5_in_context.mp4', 15.0)), ('Draft 2 alone', (CL+'/shot04_r9_draftN5.mp4', 2.0))],
+           acts=[],
+           log=[('you', 'Draft 2 (side by side) is right. Finish it at full quality, $2.36.'), ('claude', 'Finishing it now.')]),
  # 21 Dec, 4:56 PM EST: the user clicked card F's button (twice; one draft): the 23-second draft, $1.13. Draft ZG landed 5:02 PM EST.
  # 5:20 PM EST, the user on draft ZG: "it's in slow motion for some reason, which is wrong. also mom and dad are waaaaaay tooooooo happpppy"
  # 5:35 PM EST: the user clicked card F's button: a new 23-second draft at a normal walking pace, both parents solemn, $1.13 (job motherR9zh). Draft ZH landed 5:40 PM EST.
@@ -357,6 +351,7 @@ CUTNOW = {
                 'Drafts 1 and 2 stay here as the two ends; draft 1 can still be finished until 7:10 PM EST.',
            figs=[('Her look in the first four drafts: 1 too little; 2, 3 and 4 too much', R9+'/zi_smiles.jpg'),
                  ('Draft 1 in context: too little', (B+'/clips/ctx/shot05_draftZI1_in_context.mp4', 19.75)), ('Draft 2 in context: too much', (B+'/clips/ctx/shot05_draftZI2_in_context.mp4', 19.5))],
+           acts=[],
            log=[('you', 'We want more than 1 but less than the others (2, 3 and 4 are WAY too big a smile).'), ('claude', 'Making four new drafts between 1 and 2 now, $4.52.')]),
 }
 _F = ('k', 'title', 'tc', 'state', 'note', 'figs', 'acts', 'log')
