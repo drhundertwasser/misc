@@ -290,6 +290,25 @@ def mv_sway(fr,Ms,Mb):
         FP[n]=cv2.resize(cv2.GaussianBlur(fl*W[...,None],(0,0),30.0)/Wb[...,None],(480,270),interpolation=cv2.INTER_AREA)
     kk=np.exp(-0.5*(np.arange(-6,7)/2.0)**2); kk/=kk.sum(); P=np.pad(FP,((6,6),(0,0),(0,0),(0,0)),mode='edge'); FP=sum(kk[i]*P[i:i+N] for i in range(13)).astype(np.float32)
     os.makedirs(os.path.dirname(MV_CACHE),exist_ok=True); np.save(MV_CACHE,FP.astype(np.float16)); return FP
+MV_GUARD='/tmp/claude-0/s/493982551386/scratchpad/r9c/guard.npy'; MV_GX,MV_GY=96,56                        # the steady sky outline (worked out again when missing, about two minutes); its margin round the reference frame
+def mv_guard(fr,Ms,sig=12.0):
+    """Where the sky is on every frame, made steady. Found frame by frame, the outline of the sky flips on and off every few frames along the tops of the
+    lintels (worst on the lintel in the top right), and the light on those edges flickered with it (the user: "fix the bad flickering on the lintels in the
+    upper right"). So each frame's outline is brought back to the reference frame with the camera's motion, averaged there over about a second, and
+    carried forward again. Half size, 0..255, on a canvas a little larger than the reference frame (the shot starts wider than it)."""
+    import os
+    if os.path.exists(MV_GUARD): return np.load(MV_GUARD)
+    N=len(fr); cw,ch=1920+2*MV_GX,1080+2*MV_GY; A=np.zeros((N,ch//2,cw//2),np.float32); V=np.zeros((N,ch//2,cw//2),np.float32); one=np.ones((1080,1920),np.float32)
+    for n in range(N):
+        sk=cv2.resize(sky_of(fr[n],horizon_of(fr[n])).astype(np.float32),(1920,1080),interpolation=cv2.INTER_LINEAR)
+        Mc=Ms[n].copy(); Mc[:,2]-=Ms[n][:,:2]@np.float32([MV_GX,MV_GY])       # the same motion, into the larger canvas
+        w=lambda a: cv2.resize(cv2.warpAffine(a,Mc,(cw,ch),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_CONSTANT,borderValue=0),(cw//2,ch//2),interpolation=cv2.INTER_AREA)
+        V[n]=w(one); A[n]=w(sk)                                                # V: what this frame sees of the canvas
+    r=int(3*sig); k=(1,2*r+1); A=A.reshape(N,-1); V=V.reshape(N,-1); out=np.zeros(A.shape,np.uint8)
+    for c in range(0,A.shape[1],30000):                                        # average over time, counting only the frames that see the point
+        num=cv2.GaussianBlur(np.ascontiguousarray(A[:,c:c+30000]),k,0.1,sigmaY=sig,borderType=cv2.BORDER_REPLICATE); den=cv2.GaussianBlur(np.ascontiguousarray(V[:,c:c+30000]),k,0.1,sigmaY=sig,borderType=cv2.BORDER_REPLICATE)
+        out[:,c:c+30000]=(np.clip(num/np.maximum(den,1e-3),0,1)*255+0.5).astype(np.uint8)
+    out=out.reshape(N,ch//2,cw//2); os.makedirs(os.path.dirname(MV_GUARD),exist_ok=True); np.save(MV_GUARD,out); return out
 def mv_fill(D,keep):
     """Carry the stone and grass light in under the people, so that there is light where a person moves aside."""
     out=D*keep[...,None]; have=keep.copy()
@@ -297,14 +316,20 @@ def mv_fill(D,keep):
         num=cv2.GaussianBlur(out,(0,0),sig); den=cv2.GaussianBlur(have,(0,0),sig); f=num/np.maximum(den,1e-4)[...,None]
         need=(have<0.999)&(den>0.05); out[need]=f[need]; have=np.where(need,1.0,have).astype(np.float32)
     return out
+def mv_calm(D,ok,k=1.5,c=0.004,sig=10.0):
+    """Thin, hard streaks of light on the stones (in the look from above: on the top corners of the lintels) read as white chalk marks, and they were what
+    flickered. Hold the stone light to about one and a half times what its surroundings get; broad light is not touched. ok: where light is allowed (not sky)."""
+    Dm=D.mean(2); cur=Dm.copy(); den=np.maximum(cv2.GaussianBlur(ok,(0,0),sig),0.05)
+    for _ in range(4): cur=np.minimum(Dm,k*cv2.GaussianBlur(cur,(0,0),sig)/den+c)
+    return D*(cur/np.maximum(Dm,1e-6))[...,None]
 def moonmove(picks,small=None):
     """picks: names like 'h16' (look, then strength in hundredths). Full size -> clips/kling_l/shot13_moon_<pick>.mp4; with small=<folder>, 854x480 copies for the board go there instead."""
     R=B+'/stills/r9'; fr=[moon_to_film(f) for f in reader(C+'/shot13_glow09.mp4')][:360]; N=len(fr); ref=fr[MV_REF]
     sky0=cv2.resize(sky_of(ref,horizon_of(ref)).astype(np.float32),(1920,1080),interpolation=cv2.INTER_LINEAR)
     Mb=(cv2.imread(MV_PEOPLE,cv2.IMREAD_GRAYSCALE)>127).astype(np.float32); Mp=cv2.GaussianBlur(Mb,(0,0),2.0)
-    Ms=mv_camera(fr); FP=mv_sway(fr,Ms,Mb); keep=(1-cv2.dilate(Mb,np.ones((5,5),np.uint8))).astype(np.float32); L={}
+    Ms=mv_camera(fr); FP=mv_sway(fr,Ms,Mb); SK=mv_guard(fr,Ms); keep=(1-cv2.dilate(Mb,np.ones((5,5),np.uint8))).astype(np.float32); L={}
     for look in sorted({p[0] for p in picks}):
-        D=moon_light(ref,cv2.imread(f'{R}/n13{look}.jpg'),sky0); L[look]=(D,mv_fill(D,keep))
+        D=moon_light(ref,cv2.imread(f'{R}/n13{look}.jpg'),sky0); L[look]=(D,mv_calm(mv_fill(D,keep),np.clip(1-2.2*cv2.GaussianBlur(sky0,(0,0),2.0),0,1)))
     def out(p):
         if not small: return writer(f'{C}/shot13_moon_{p}.mp4',1920,1080)
         return subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s','1920x1080','-r','24','-i','-','-vf','scale=854:480:out_color_matrix=bt709:out_range=tv:flags='+ACC,
@@ -315,7 +340,7 @@ def moonmove(picks,small=None):
         f2=cv2.resize(FP[n],(1920,1080),interpolation=cv2.INTER_LINEAR)
         px=rx-cv2.remap(f2[...,0],rx,ry,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); py=ry-cv2.remap(f2[...,1],rx,ry,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)   # the same, for a point on a person
         mp_n=cv2.remap(Mp,px,py,cv2.INTER_LINEAR,borderMode=BR)[...,None]                                                  # where the people are on this frame
-        skyn=cv2.resize(sky_of(fr[n],horizon_of(fr[n])).astype(np.float32),(1920,1080),interpolation=cv2.INTER_LINEAR); wt=np.clip(1-2.2*cv2.GaussianBlur(skyn,(0,0),2.0),0,1)[...,None]
+        skyn=cv2.remap(SK[n].astype(np.float32)/255.0,(rx+MV_GX-0.5)/2,(ry+MV_GY-0.5)/2,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); wt=np.clip(1-2.2*cv2.GaussianBlur(skyn,(0,0),2.0),0,1)[...,None]
         base=lin(fr[n].astype(np.float32)/255.0); light={look:(cv2.remap(D,px,py,cv2.INTER_LINEAR,borderMode=BR)*mp_n+cv2.remap(Dbg,rx,ry,cv2.INTER_LINEAR,borderMode=BR)*(1-mp_n))*wt for look,(D,Dbg) in L.items()}
         for p,w in ws.items(): w.stdin.write((srgb(base+int(p[1:])/100.0*light[p[0]])*255+0.5).astype(np.uint8).tobytes())
     for w in ws.values(): w.stdin.close(); w.wait()
