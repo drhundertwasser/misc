@@ -297,29 +297,33 @@ WALKON=(" THE WALK NEVER STOPS: for all ten seconds both of them keep walking at
 TORCHSTEADY=(" The boy carries his torch in his outer hand at the same height for the whole shot: it does not swing, bounce or come toward the camera, and it is the only torch near them. "
              "The other villagers' torches are far off, small and out of focus, each carried by a walking person; their number does not change.")
 MWALKE=("0 to 10 seconds, one continuous shot, exactly the people and the framing of @image_1: at night we follow close behind a mother and her ten-year-old son as they walk away from us across dark grass, side by side, seen from the knees up. "
-        "Her arm lies along his shoulders, her hand closed on his far shoulder; her small blond daughter sleeps on her back in a hide sling, her face toward us. Far ahead the procession walks toward the black horizon with small torches. "
-        "0 TO 4 SECONDS: as they walk she looks down at him and he looks up at her. She is afraid for this night and hides it from him: her eyes are warm, steady and sure. Her hand tightens on his shoulder. "
-        "4 TO 7 SECONDS: she gives him one small, slow nod: you are ready. The boy, grave, gives the smallest nod back and turns his face forward again, walking a little taller. "
-        "7 TO 10 SECONDS: she watches him one step longer, then faces forward too and draws him closer against her side. They walk on together toward the distant torches, their backs to us. "
+        "At the start she walks close beside him without touching him. Her small blond daughter sleeps on her back in a hide sling, her face toward us. Far ahead the procession walks toward the black horizon with small torches. "
+        "0 TO 2.5 SECONDS: they walk side by side with the others, she close at his side, both facing the way ahead. "
+        "2.5 TO 5 SECONDS: still walking, she lays her arm along his shoulders and closes her hand on his far shoulder. She looks down at him and he looks up at her: we see both faces in profile. She is afraid for this night and hides it from him: her eyes are warm, steady and sure. "
+        "5 TO 7.5 SECONDS: the boy, grave, turns his face forward again and walks a little taller. She keeps watching him for two more steps. "
+        "7.5 TO 10 SECONDS: she faces forward too and draws him close against her side. They walk on together toward the distant torches, their backs to us. "
         "CAMERA: follows behind them at the same distance and the same height for the whole shot; no zoom; it does not pass them or swing round."+WALKON+TORCHSTEADY)
 MWALKF=("0 to 10 seconds, one continuous shot, exactly the people and the framing of @image_1: at night the camera walks beside a mother and her ten-year-old son and sees them from the side, from the waist up, both walking toward the right. "
-        "The boy is nearer the camera; she walks close at his far side with one arm round his shoulders, her hand on his chest. Her small blond daughter sleeps on her back in a hide sling. Far behind them other villagers walk with torches. "
-        "0 TO 3 SECONDS: without breaking her stride she keeps her mouth and nose pressed into the top of his hair for two more steps, her eyes closed. The boy walks on, his eyes ahead. "
-        "3 TO 6 SECONDS: she lifts her head and opens her eyes. She is afraid for this night and hides it from him: she looks at the side of his face, warm, steady and sure. He glances up at her. She gives one small nod toward the way ahead. "
-        "6 TO 10 SECONDS: he looks ahead again and walks a little taller. She looks ahead too, her arm still round his shoulders, and they walk on side by side. "
+        "The boy is nearer the camera; she walks close at his far side with ONE arm round his shoulders, that one hand resting on his chest; her other arm is never seen. Her small blond daughter sleeps on her back in a hide sling. Far behind them other villagers walk with torches. "
+        "0 TO 2.5 SECONDS: as they walk she looks down at the side of his face, worried and tender. The boy walks on, his eyes ahead. "
+        "2.5 TO 5 SECONDS: without breaking her stride she bends her head and presses her mouth and nose into the top of his hair for two steps, her eyes closed. "
+        "5 TO 7.5 SECONDS: she lifts her head. He looks up at her. She is afraid for this night and hides it from him: she holds his eyes, warm, steady and sure. "
+        "7.5 TO 10 SECONDS: he looks ahead again and walks a little taller. She looks ahead too, her arm still round his shoulders, and they walk on side by side. "
         "CAMERA: travels beside them in profile at the same distance for the whole shot; no zoom; both faces stay the same size."+WALKON+TORCHSTEADY)
 MWALKG=("0 to 10 seconds, one continuous shot, exactly the people and the framing of @image_1: at night a mother and her ten-year-old son walk side by side toward the camera, seen from the hips up, as the camera moves backward ahead of them. "
-        "She has one hand cupped round the back of his head. Her small blond daughter sleeps on her back in a hide sling. Far behind them other villagers walk with torches. "
-        "0 TO 4 SECONDS: the boy walks with his eyes on the ground ahead of his feet. Over his head she stares out past the camera at the black horizon, and here, where he cannot see it, her fear shows: the sun may not come back. Her brows are drawn together, her eyes wide and wet, her lips pressed tight; she swallows. "
-        "4 TO 7 SECONDS: he lifts his face and looks up at her. In the same moment she puts the fear away: her brow smooths and she looks down at him with warm, steady, sure eyes. Her thumb strokes his hair once. "
-        "7 TO 10 SECONDS: she gives him one small, slow nod. He looks ahead and walks a little taller. She looks ahead too, composed now, her hand still on the back of his head. "
+        "She has ONE hand cupped round the side of his head; her other arm hangs at her side. Her small blond daughter sleeps on her back in a hide sling. Far behind them other villagers walk with torches. "
+        "0 TO 2.5 SECONDS: they walk; she looks down at him tenderly. The boy walks with his eyes on the ground ahead of his feet. "
+        "2.5 TO 5 SECONDS: she lifts her eyes and stares out past the camera at the black horizon, and here, where he cannot see it, her fear shows: the sun may not come back. Her brows are drawn together, her eyes wide, her lips pressed tight; she swallows. The boy still looks down. "
+        "5 TO 7.5 SECONDS: he lifts his face and looks up at her. In the same moment she puts the fear away: her brow smooths and she looks down at him with warm, steady, sure eyes. "
+        "7.5 TO 10 SECONDS: he looks ahead and walks a little taller. She looks ahead too, calm and composed now, her hand still on his head. "
         "CAMERA: moves backward ahead of them at their pace, the same framing for the whole shot; no zoom; her face stays the same size. "
         "LIGHT: warm, flickering torchlight on both faces from below and from the right, from the boy's torch, which is BELOW THE FRAME and is never seen."+WALKON+NOFIRE)
-MWALKH=("0 to 10 seconds, one continuous shot, exactly the people and the framing of @image_1: at night, a wide shot from low in the grass: a mother and her ten-year-old son walk hand in hand toward the camera, full figures under a black sky full of stars. "
-        "Her small blond daughter sleeps on her back in a hide sling. Far behind them other villagers walk with torches. "
-        "0 TO 4 SECONDS: they walk toward us, her big hand closed round his small one. She looks down at him and he looks up at her. She is afraid for this night and hides it from him: her eyes are warm, steady and sure. "
-        "4 TO 7 SECONDS: she squeezes his hand and gives him one small, slow nod. The boy, grave, nods back and looks ahead, walking a little taller. "
-        "7 TO 10 SECONDS: she looks ahead too. They walk on hand in hand, nearer to us now, and we see them from the knees up. "
+MWALKH=("0 to 10 seconds, one continuous shot, exactly the people and the framing of @image_1: at night, a wide shot from low in the grass: a mother and her ten-year-old son walk side by side toward the camera, full figures under a black sky full of stars. "
+        "Her small blond daughter sleeps on her back in a hide sling. The boy carries a torch in his outer hand. Far behind them other villagers walk with torches. "
+        "0 TO 2.5 SECONDS: they walk toward us. Without slowing she reaches her hand down toward his and closes her big hand round his small one. "
+        "2.5 TO 5 SECONDS: hand in hand, she looks down at him and he looks up at her. She is afraid for this night and hides it from him: her eyes are warm, steady and sure. "
+        "5 TO 7.5 SECONDS: nearer to us now, the boy, grave, looks ahead and walks a little taller. She keeps watching him. "
+        "7.5 TO 10 SECONDS: she looks ahead too. They walk on hand in hand, nearer still, and we see them from the waist up. "
         "CAMERA: low, moving backward ahead of them a little more slowly than they walk, so that they come steadily nearer during the shot; no zoom and no cut."+WALKON+TORCHSTEADY)
 J={
 # cheap draft of the mother shot, 10 seconds like the shot in the film
@@ -415,10 +419,10 @@ J={
 'motherR9b':dict(out='shot05_r9_draftB',dur=10,draft=True,start=B+'/stills/r9/m5b2.jpg',p=MKNEEL,style=STYLENIGHT),
 'motherR9d':dict(out='shot05_r9_draftD',dur=10,draft=True,start=B+'/stills/r9/m5d.jpg',p=MHOLD,style=STYLENIGHT),
 # round 9: four walking moments for the mother, cheap drafts (10 seconds, 480p, $0.49 each)
-'motherR9e':dict(out='shot05_r9_draftE',dur=10,draft=True,start=B+'/stills/r9/m5e.jpg',p=MWALKE,style=STYLENIGHT),
-'motherR9f':dict(out='shot05_r9_draftF',dur=10,draft=True,start=B+'/stills/r9/m5f2.jpg',p=MWALKF,style=STYLENIGHT),
-'motherR9g':dict(out='shot05_r9_draftG',dur=10,draft=True,start=B+'/stills/r9/m5g2.jpg',p=MWALKG,style=STYLENIGHT),
-'motherR9h':dict(out='shot05_r9_draftH',dur=10,draft=True,start=B+'/stills/r9/m5h.jpg',p=MWALKH,style=STYLENIGHT),
+'motherR9e':dict(out='shot05_r9_draftE',dur=10,draft=True,start=B+'/stills/r9/m5e_1.jpg',p=MWALKE,style=STYLENIGHT),
+'motherR9f':dict(out='shot05_r9_draftF',dur=10,draft=True,start=B+'/stills/r9/m5f_1.jpg',p=MWALKF,style=STYLENIGHT),
+'motherR9g':dict(out='shot05_r9_draftG',dur=10,draft=True,start=B+'/stills/r9/m5g_1.jpg',p=MWALKG,style=STYLENIGHT),
+'motherR9h':dict(out='shot05_r9_draftH',dur=10,draft=True,start=B+'/stills/r9/m5h_1.jpg',p=MWALKH,style=STYLENIGHT),
 }
 def req(url,d=None):
     r=urllib.request.Request(url,data=json.dumps(d).encode() if d is not None else None,headers={'Authorization':'Key '+K,'Content-Type':'application/json'})

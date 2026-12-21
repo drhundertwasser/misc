@@ -4,13 +4,20 @@
 Free, made in code from the film and from stills. For each version it writes
   stills/r9/storyboard5_<V>.jpg         one sheet: the shot before, the three beats of the new shot, the shot after
   clips/kling_l/storyboard5_<V>.mp4     the same in time: 3 s of the film, the three stills for 10 s, 3 s of the film (no sound)
-Usage: python3 prompts/r9_storyboard.py"""
-import subprocess, numpy as np, cv2
+Usage: python3 prompts/r9_storyboard.py          (B and D, three beats each)
+       python3 prompts/r9_storyboard.py walk     (E to H, the walking options, four beats each: the user: "4 storyboarded moments, like before, starting and
+                                                  ending with the shots before and after, and 4 storyboard moments for each variation")"""
+import subprocess, sys, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 B='/home/user/misc/storyboard'; R=B+'/stills/r9'; FILM=B+'/First_Light.mp4'; FPS=24
 FONT='/usr/share/fonts/opentype/inter/Inter-SemiBold.otf'; FONTR='/usr/share/fonts/opentype/inter/Inter-Regular.otf'
 V={'B':dict(title='B: she kneels and ties his tunic',beats=[('m5b2','She kneels and ties his tunic'),('m5b_mid','Her hand on his cheek; she holds his eyes'),('m5b_end','One small nod; he stands straighter')]),
    'D':dict(title='D: she holds him; her fear shows where he can\u2019t see it',beats=[('m5d','She holds him; over his head her fear shows'),('m5d_mid','She shuts her eyes and steadies'),('m5d_end','Calm now, she looks down at him; he looks up')])}
+# the walking options: four beats each. zoom: how much nearer each beat is seen (H: they walk toward us and come nearer); 1 = the still as it is
+W={'E':dict(title='E: seen from behind, her arm round him',beats=[('m5e_1','They walk with the others; she is close beside him'),('m5e','Her arm comes round him; she looks down, he looks up'),('m5e_3','He faces forward, a little taller; she still watches him'),('m5e_4','She draws him close; they walk on toward the torches')]),
+   'F':dict(title='F: a kiss on his hair in mid-stride',beats=[('m5f_1','Walking, she looks down at him, worried and tender'),('m5f2','Without breaking stride she kisses his hair'),('m5f_3','He looks up; she holds his eyes, steady and sure'),('m5f_4','Both look ahead and walk on, her arm round him')]),
+   'G':dict(title='G: her fear shows where he can\u2019t see it',beats=[('m5g_1','Walking, her hand on his head; she looks down at him'),('m5g2','She looks to the dark ahead: her fear shows'),('m5g_3','He looks up; she has put the fear away'),('m5g_4','Both look ahead; he walks taller, she is calm')]),
+   'H':dict(title='H: she takes his hand',zoom=(1.0,1.2,1.5,1.9),beats=[('m5h_1','They walk toward us; she reaches for his hand'),('m5h','Hand in hand: she looks down, he looks up'),('m5h_3','Nearer: he looks ahead, steadier; she still watches him'),('m5h_4','Nearer still: both look ahead, hand in hand')])}
 BEFORE='Shot before ends: he walks with his torch'; AFTER='Shot after starts: on his father\u2019s shoulders'
 
 def frames(ss,t,w=1280,h=720):
@@ -40,7 +47,36 @@ def wrap(d,text,font,width):
         else: out.append(cur); cur=wd
     return out+[cur]
 
+def nearer(im,z,cx=0.49,top=0.04):
+    """The still seen z times nearer: a part of it, the heads kept in the frame."""
+    if z<=1: return im
+    h,w=im.shape[:2]; cw,ch=int(w/z),int(h/z); x0=int(np.clip(cx*w-cw/2,0,w-cw)); y0=int(np.clip(top*h,0,h-ch)); return cv2.resize(im[y0:y0+ch,x0:x0+cw],(w,h),interpolation=cv2.INTER_CUBIC)
+def titlebar(w,h,text,sub):
+    im=Image.new('RGB',(w,h),(14,14,16)); d=ImageDraw.Draw(im); f1=ImageFont.truetype(FONT,round(h*0.50)); f2=ImageFont.truetype(FONTR,round(h*0.36)); x=round(h*0.35)
+    d.text((x,round(h*0.22)),text,font=f1,fill=(240,236,228)); d.text((x+d.textlength(text,font=f1)+round(h*0.6),round(h*0.34)),sub,font=f2,fill=(170,166,158)); return cv2.cvtColor(np.array(im),cv2.COLOR_RGB2BGR)
+def walk():
+    ca=cut_near(51.0); cb=cut_near(61.0); before=frames(ca-3.0,3.0); after=frames(cb,3.0); hi=lambda ss: frames(ss,0.05,1920,1080)[0]; fb=hi(ca-2.5/FPS); fa=hi(cb+0.5/FPS)
+    for k,v in W.items():
+        zs=v.get('zoom',(1,1,1,1)); st=[nearer(cv2.imread(f'{R}/{n}.jpg'),z) for (n,_),z in zip(v['beats'],zs)]
+        cell=lambda im,num,text: caption(cv2.resize(im,(800,450),interpolation=cv2.INTER_AREA),num,text,24)
+        top=[cell(fb,1,BEFORE)]+[cell(st[i],i+2,v['beats'][i][1]) for i in (0,1)]; bot=[cell(st[i],i+2,v['beats'][i][1]) for i in (2,3)]+[cell(fa,6,AFTER)]
+        grid=np.vstack([np.hstack(top),np.hstack(bot)]); grid[448:452]=0; grid[:,798:802]=0; grid[:,1598:1602]=0
+        sheet=np.vstack([titlebar(2400,64,v['title'],'Panels 2 to 5 are the new shot, 10 seconds. Panels 1 and 6 are the film as it is.'),grid])
+        cv2.imwrite(f'{R}/storyboard5_{k}.jpg',sheet,[cv2.IMWRITE_JPEG_QUALITY,90])
+        # the same in time: the film, the four stills (2.5 seconds each, half-second dissolves), the film
+        s=[caption(cv2.resize(im,(1280,720),interpolation=cv2.INTER_AREA),'',f'Storyboard {k} (still pictures): '+t,30).astype(np.float32) for im,(_,t) in zip(st,v['beats'])]
+        out=f'{B}/clips/kling_l/storyboard5_{k}.mp4'
+        ff=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s','1280x720','-r',str(FPS),'-i','-','-c:v','libx264','-crf','20','-pix_fmt','yuv420p','-movflags','+faststart',out],stdin=subprocess.PIPE)
+        for f in before: ff.stdin.write(f.tobytes())
+        for n in range(10*FPS):
+            t=n/FPS; i=min(3,int(t/2.5)); a=float(np.clip((t-(2.5*(i+1)-0.25))/0.5,0,1)) if i<3 else 0.0; b=float(np.clip((t-(2.5*i-0.25))/0.5,0,1)) if i>0 else 1.0
+            fr=s[i]*(1-a)+s[i+1]*a if a>0 else (s[i-1]*(1-b)+s[i]*b if b<1 else s[i])
+            ff.stdin.write(fr.astype(np.uint8).tobytes())
+        for f in after: ff.stdin.write(f.tobytes())
+        ff.stdin.close(); ff.wait(); print('wrote',out,len(before)+10*FPS+len(after),'frames')
+
 if __name__=='__main__':
+    if sys.argv[1:]==['walk']: walk(); sys.exit()
     ca=cut_near(51.0); cb=cut_near(61.0); print('cuts at %.3f s and %.3f s'%(ca,cb))
     before=frames(ca-3.0,3.0); after=frames(cb,3.0); print('film frames',len(before),len(after))
     hi=lambda ss: frames(ss,0.05,1920,1080)[0]
