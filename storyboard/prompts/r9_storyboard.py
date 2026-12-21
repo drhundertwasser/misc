@@ -28,6 +28,9 @@ W['J']=dict(title='J: she comes to him in the march; the camera rises',secs=(3,4
 W['K']=dict(title='K: the reverse of the shot before; she comes to him; the camera rises',secs=(3,4,3,5),beats=[('m5k_1x','He looks up at his father; she looks back and comes over'),('m5k_2z','She draws him to her side; he looks up at her'),('m5k_3x','His father looks back: he and she share a look'),('m5k_4b','The camera rises: the great march opens out')])
 # L: K reframed (the user: "the boy and the family should be perfectly centered, not off to the right side, and I think the camera should be closer to their backs so they fill the frame more. The low angle is nice.")
 W['L']=dict(title='L: K with the family centred and the camera closer',secs=(3,4,3,5),beats=[('m5l_1d','He looks up at his father; she looks back and comes over'),('m5l_2x','She draws him to her side; he looks up at her'),('m5l_3b','His father looks back: he and she share a look'),('m5l_4','The camera rises: the great march opens out')])
+# M = L tighter still, with a look ahead before the rise (the user: "we don't want all that empty space on the left, so the shot can be even tighter. also after mom & dad connect with a look, they should then look ahead.
+# also remember *they are walking this whole time*. their look ahead is what motivates the rise in the drone shot"). Five moments, 15 seconds.
+W['M']=dict(title='M: tighter, and they look ahead before the rise',secs=(3,3,3,2,4),beats=[('m5l_1d','Walking: he looks up at his father; she comes over'),('m5m_2a','Still walking: she draws him to her side'),('m5m_3x','Still walking: his father looks back; he and she share a look'),('m5m_4a','Both look ahead, and so does he'),('m5l_4','The camera rises to see what they see: the great march')])
 BEFORE='Shot before ends: he walks with his torch'; AFTER='Shot after starts: on his father\u2019s shoulders'
 
 def frames(ss,t,w=1280,h=720):
@@ -68,12 +71,15 @@ def walk(only=None):
     ca=cut_near(51.0); cb=cut_near(61.0); before=frames(ca-3.0,3.0); after=frames(cb,3.0); hi=lambda ss: frames(ss,0.05,1920,1080)[0]; fb=hi(ca-2.5/FPS); fa=hi(cb+0.5/FPS)
     for k,v in W.items():
         if only and k not in only: continue
-        secs=v.get('secs',(2.5,2.5,2.5,2.5)); T=sum(secs); ends=np.cumsum(secs); hw=[0.25,0.25,0.75 if 'secs' in v else 0.25]
-        zs=v.get('zoom',(1,1,1,1)); st=[nearer(cv2.imread(f'{R}/{n}.jpg'),z) for (n,_),z in zip(v['beats'],zs)]
+        nb=len(v['beats']); secs=v.get('secs',(2.5,)*nb); T=sum(secs); ends=np.cumsum(secs); hw=[0.25]*(nb-2)+[0.75 if 'secs' in v else 0.25]
+        zs=v.get('zoom',(1,)*nb); st=[nearer(cv2.imread(f'{R}/{n}.jpg'),z) for (n,_),z in zip(v['beats'],zs)]
         cell=lambda im,num,text: caption(cv2.resize(im,(800,450),interpolation=cv2.INTER_AREA),num,text,24)
-        top=[cell(fb,1,BEFORE)]+[cell(st[i],i+2,v['beats'][i][1]) for i in (0,1)]; bot=[cell(st[i],i+2,v['beats'][i][1]) for i in (2,3)]+[cell(fa,6,AFTER)]
-        grid=np.vstack([np.hstack(top),np.hstack(bot)]); grid[448:452]=0; grid[:,798:802]=0; grid[:,1598:1602]=0
-        sheet=np.vstack([titlebar(2400,64,v['title'],'Panels 2 to 5 are the new shot, %g seconds. Panels 1 and 6 are the film as it is.'%T),grid])
+        cells=[cell(fb,1,BEFORE)]+[cell(st[i],i+2,v['beats'][i][1]) for i in range(nb)]+[cell(fa,nb+2,AFTER)]; nc=3 if nb==4 else 4
+        while len(cells)%nc: cells.append(np.full((450,800,3),14,np.uint8))
+        grid=np.vstack([np.hstack(cells[r:r+nc]) for r in range(0,len(cells),nc)])
+        for r in range(1,len(cells)//nc): grid[450*r-2:450*r+2]=0
+        for c in range(1,nc): grid[:,800*c-2:800*c+2]=0
+        sheet=np.vstack([titlebar(800*nc,64,v['title'],'Panels 2 to %d are the new shot, %g seconds. Panels 1 and %d are the film as it is.'%(nb+1,T,nb+2)),grid])
         cv2.imwrite(f'{R}/storyboard5_{k}.jpg',sheet,[cv2.IMWRITE_JPEG_QUALITY,90])
         # the same in time: the film, the four stills (2.5 seconds each, half-second dissolves), the film
         s=[caption(cv2.resize(im,(1280,720),interpolation=cv2.INTER_AREA),'',f'Storyboard {k} (still pictures): '+t,30).astype(np.float32) for im,(_,t) in zip(st,v['beats'])]
@@ -82,7 +88,7 @@ def walk(only=None):
         for f in before: ff.stdin.write(f.tobytes())
         for n in range(int(T*FPS)):
             t=n/FPS; fr=s[0]
-            for j in range(3):      # a dissolve of 2*hw[j] seconds centred on the end of moment j
+            for j in range(nb-1):      # a dissolve of 2*hw[j] seconds centred on the end of moment j
                 a=float(np.clip((t-(ends[j]-hw[j]))/(2*hw[j]),0,1)); fr=fr*(1-a)+s[j+1]*a
             ff.stdin.write(fr.astype(np.uint8).tobytes())
         for f in after: ff.stdin.write(f.tobytes())

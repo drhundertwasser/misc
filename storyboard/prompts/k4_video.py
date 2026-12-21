@@ -253,6 +253,18 @@ HANDS15B=(HANDS15.replace("2 TO 6 SECONDS: slowly, in awe, the people raise both
                    "until at the very last frame every arm is at its absolute highest, exactly as in @image_2. The feeling only grows. At no moment does any arm sink, relax, bend, spread out to the side or come down, not even by a hand's width: "
                    "nobody stretches up and then settles back. "))
 assert "KEEPS REACHING" in HANDS15B and "UP ONLY" in HANDS15B
+# draft D3: the arms rise OUT FROM THE SIDES (the user on D2: "they need to raise their arms from the side as before. in the current draft they are raising their arms forward which makes them look like zombies").
+# D2's last frame had the arms straight up and close together, and the take bent the elbows and reached forward to get there. The new last frame (t15n3_v2) has every arm in a high wide V.
+HANDS15C=(HANDS15.replace("2 TO 6 SECONDS: slowly, in awe, the people raise both arms toward the sun: first a few near the arch, then more, then everyone, arms rising all the way from their sides to high above their heads, palms open to the light. ",
+                          "2 TO 8 SECONDS: slowly, in awe, the people raise both arms: first a few near the arch, then more, then everyone. THE ARMS RISE OUT TO THE SIDES: each person's arms lift away from their sides like wings opening, "
+                          "straight at the elbow, sweeping outward and upward in one wide, slow arc. We see the people from behind, so each person's two hands move apart, one to the LEFT and one to the RIGHT of the frame: "
+                          "first the arms hang down, then they are level with the shoulders with the hands as far apart as they can be, then they go on up into a high, wide V above the head, palms open to the light. "
+                          "No hand is ever held out in front of the body; no arm reaches forward toward the arch; no elbow bends. The arms go UP ONLY, in one single movement that never turns back. ")
+          .replace("6 TO 15 SECONDS: EVERY ARM STAYS UP. For nine full seconds the whole crowd holds both arms high above their heads, swaying very slightly; no arm comes down, drops, bends or lowers before the last frame. ",
+                   "8 TO 15 SECONDS: EVERY ARM STAYS AT THE TOP AND KEEPS REACHING. The whole crowd holds both arms in the high, wide V, straight and stretched, and through these seven seconds they strain a little higher still, fingers spreading, "
+                   "until at the very last frame every arm is at its absolute highest, exactly as in @image_2. The feeling only grows. At no moment does any arm sink, relax, bend, swing forward, close in above the head or come down, not even by a hand's width: "
+                   "nobody stretches up and then settles back. "))
+assert "OUT TO THE SIDES" in HANDS15C and "KEEPS REACHING" in HANDS15C and "reaches forward" in HANDS15C
 STYLEHANDS=STYLEFAM.replace('low warm sunlight from the left, deep blue sky','the low sun is straight ahead, seen through the great stone arch, so the people are dark shapes rimmed with gold against it, under a deep blue sky')
 STYLEFATHER=STYLEFAM.replace('People are weathered, grave and unsmiling, in awe of their gods.','People are weathered and grave, in awe of their gods; only the father looks at the camera.')
 # The mother shot with NO ZOOM (the user: "is there a zoom in the middle? we don't want a zoom"): the last picture (m11a) is the first picture (m10a) with only her head turned, so the camera, her size and the boy's shoulder are identical at both ends.
@@ -347,6 +359,27 @@ MWALKL=(MWALKK.replace("close behind him and looking up","CLOSE behind his back 
         .replace("A few steps ahead at the left walks his mother","Two steps ahead on his LEFT, filling the left third of the frame, walks his mother")
         .replace("THROUGHOUT: ","THROUGHOUT: the boy stays in the exact centre of the frame from the first frame to the last, his mother on his left and his father on his right, and until the camera rises the three of them fill the frame. "))
 assert MWALKL.count("EXACT CENTRE OF THE FRAME")==1 and "CLOSE behind his back" in MWALKL and "Two steps ahead on his LEFT" in MWALKL and "stays in the exact centre" in MWALKL
+# storyboard M = L tighter still, with a look ahead before the rise (the user: "we don't want all that empty space on the left, so the shot can be even tighter. also after mom & dad connect with a look, they should then look ahead.
+# also remember *they are walking this whole time*. their look ahead is what motivates the rise in the drone shot"). Five beats: she comes over, comfort, the look, they look ahead, the rise.
+MWALKM=("0 to 15 seconds, one continuous shot with no cut. Deep night under a blue-black sky crowded with stars. A great crowd of Neolithic villagers walks away from us across dark open grassland, many of them carrying burning torches. "
+        "EVERYBODY WALKS FOR THE WHOLE SHOT, at the same steady pace from the first frame to the last: heads and shoulders rise and fall with every step, hair and clothes swing. Nobody ever stops, stands still or turns round to face us. "
+        "0 TO 3 SECONDS: exactly @image_1. The camera is VERY LOW, at the height of the boy's knees, CLOSE behind his back and looking up, so the starry sky fills the top of the frame; it follows him at walking pace. "
+        "The ten-year-old boy, in a pale hide tunic, walks away from us IN THE EXACT CENTRE OF THE FRAME. He carries one burning torch of bound sticks in his LEFT hand, its flame streaming to the left; his right hand swings free. "
+        "His tall father, long grey hair, a heavy coat of hide and fur, walks one step ahead of him on his RIGHT with his back to us, and the boy looks up at him. "
+        "Two steps ahead on his LEFT walks his mother, her small blond daughter asleep in a hide sling on her back. She has looked back over her shoulder at the boy: now she shortens her stride and lets him catch up, coming close to his left side. She is not touching him yet. "
+        "As she comes to him THE CAMERA EASES FORWARD, closer to their backs, until the three of them, seen from the waist up, fill the frame from the left edge to the right edge: her shoulder at the left edge, his father's shoulder at the right edge, "
+        "no empty sky or empty space beside them. It stays that close until the camera rises. "
+        "3 TO 6 SECONDS: walking close beside him on his LEFT, she lays her right arm round his shoulders and draws him against her side without breaking her stride. She looks down at him and he turns his face up to her: we see both faces in profile, warm in the torchlight. "
+        "She is afraid for this night and hides it from him: her eyes are warm, steady and sure. She does not smile. "
+        "6 TO 9 SECONDS: the boy, grave, faces forward again. His father, still walking, shortens his stride until he is shoulder to shoulder with the boy on the right, turns his head back over his left shoulder and looks down at the mother; she lifts her eyes to him: "
+        "over the boy's head their eyes meet and hold, a quiet, steady look of trust between a husband and a wife. Neither of them smiles. His father takes the boy's right hand in his big left hand. "
+        "9 TO 11 SECONDS: the look ends. Together, the father and the mother turn their heads to the front and LOOK AHEAD, chins lifted a little, at something far in front of them; the boy looks ahead too. "
+        "For two seconds we see only the backs of their three heads against the stars, still walking, all three looking the same way. Her arm stays round the boy. "
+        "11 TO 15 SECONDS: as if to see what they are looking at, THE CAMERA RISES straight up, smoothly and steadily, like a drone lifting off: it climbs from behind their backs to high above everyone's heads and tilts down a little, "
+        "while the three of them walk on below and grow smaller at the bottom centre of the frame. "
+        "As it rises the view ahead opens out: hundreds of villagers and hundreds of torches, a long, dense procession walking away across the dark plain to the black horizon under the stars. The shot ends high above the march, exactly as @image_2. "
+        "THROUGHOUT: the boy stays in the exact centre of the frame from the first frame to the last, his mother on his left and his father on his right. The boy holds one torch only, in his left hand, in the air, and it never touches the ground. "
+        "The flames and the smoke always stream the same way. Nobody talks and nobody smiles: every mouth is closed. The sleeping child does not wake.")
 MWALKE=("0 to 10 seconds, one continuous shot, exactly the people and the framing of @image_1: at night we follow close behind a mother and her ten-year-old son as they walk away from us across dark grass, side by side, seen from the knees up. "
         "At the start she walks close beside him without touching him. Her small blond daughter sleeps on her back in a hide sling, her face toward us. Far ahead the procession walks toward the black horizon with small torches. "
         "0 TO 2.5 SECONDS: they walk side by side with the others, she close at his side, both facing the way ahead. "
@@ -468,6 +501,7 @@ J={
 # picture D (the user: "use the wide angle view that's in the film ... the people closest to the stones are too tiny" and "make the lintel twice as thick"): the film's own stones, a larger crowd (r9_crowd15.py, r9_stills.py t15j2)
 # draft D2 (the user, of draft D: "the arms go up but then at the very top they go back down a bit. they should only go to the top and stay there. we don't want the intensity dropping even a little bit"):
 # the last frame now has every arm at full stretch (t15n3_high), and the words make the rise one single movement that never turns back
+'handsR9y':dict(out='shot15_r9_draftD3',dur=15,draft=True,start=B+'/stills/r9/t15n3_start.jpg',end=B+'/stills/r9/t15n3_v2.jpg',p=HANDS15C+PINS,style=STYLEHANDS),   # the arms rise out from the sides into a high wide V (not run: needs the user's yes)
 'handsR9x':dict(out='shot15_r9_draftD2',dur=15,draft=True,start=B+'/stills/r9/t15n3_start.jpg',end=B+'/stills/r9/t15n3_high.jpg',p=HANDS15B+PINS,style=STYLEHANDS),
 'handsR9w':dict(out='shot15_r9_draftD',dur=15,draft=True,start=B+'/stills/r9/t15n3_start.jpg',end=B+'/stills/r9/t15n3.jpg',p=HANDS15+PINS,style=STYLEHANDS),   # t15n3: individuals only, no family (the user: "let's not have a family, just individuals throughout"); before it t15m2: the varied crowd (the user: "everyone looks like an exact twin of each other. We need massive variety")
 **{'handsR9'+k:dict(out='shot15_r9_draft'+k.upper(),dur=15,draft=True,start=B+f'/stills/r9/t15{f}_start.jpg',end=B+f'/stills/r9/t15{f}.jpg',p=HANDS15+PINS,style=STYLEHANDS) for k,f in (('a','a'),('b','b'),('c','d'))},
@@ -475,6 +509,7 @@ J={
 'motherR9b':dict(out='shot05_r9_draftB',dur=10,draft=True,start=B+'/stills/r9/m5b2.jpg',p=MKNEEL,style=STYLENIGHT),
 'motherR9d':dict(out='shot05_r9_draftD',dur=10,draft=True,start=B+'/stills/r9/m5d.jpg',p=MHOLD,style=STYLENIGHT),
 # round 9: four walking moments for the mother, cheap drafts (10 seconds, 480p, $0.49 each)
+'motherR9m':dict(out='shot05_r9_draftM',dur=15,draft=True,start=B+'/stills/r9/m5l_1d.jpg',end=B+'/stills/r9/m5l_4.jpg',p=MWALKM+PINS,style=STYLENIGHT),      # storyboard M (not run: needs the user's yes)
 'motherR9l':dict(out='shot05_r9_draftL',dur=15,draft=True,start=B+'/stills/r9/m5l_1d.jpg',end=B+'/stills/r9/m5l_4.jpg',p=MWALKL+PINS,style=STYLENIGHT),      # storyboard L (not run: needs the user's yes)
 'motherR9k':dict(out='shot05_r9_draftK',dur=15,draft=True,start=B+'/stills/r9/m5k_1x.jpg',end=B+'/stills/r9/m5k_4b.jpg',p=MWALKK+PINS,style=STYLENIGHT),      # storyboard K (not run: needs the user's yes)
 'motherR9j':dict(out='shot05_r9_draftJ',dur=15,draft=True,start=B+'/stills/r9/m5j_1m.jpg',end=B+'/stills/r9/m5j_4b.jpg',p=MWALKJ+PINS,style=STYLENIGHT),      # storyboard J; m5j_1m: its first moment with the film's own mother
