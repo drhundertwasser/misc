@@ -245,6 +245,14 @@ HANDS15=("0 to 15 seconds, one continuous shot. Seen from a small boy's eye heig
          "THE STONES are solid rock, heavy and completely motionless: they never move, bend, tilt, grow, shrink or change shape, and they keep exactly the height, the width and the gap between the uprights that they have in @image_1. "
          "They do NOT get bigger compared with the people: the people stay as tall against the stones as they are in @image_1. "
          "LIGHT: the sun stays where it is, low in the gap of the arch, and brightens only a little; thin smoke drifts through its light and glows gold; one or two birds cross the sky. No fire, no flames, no torches.")
+HANDS15B=(HANDS15.replace("2 TO 6 SECONDS: slowly, in awe, the people raise both arms toward the sun: first a few near the arch, then more, then everyone, arms rising all the way from their sides to high above their heads, palms open to the light. ",
+                          "2 TO 7 SECONDS: slowly, in awe, the people raise both arms toward the sun: first a few near the arch, then more, then everyone, arms rising from their sides to high above their heads, palms open to the light. "
+                          "The arms go UP ONLY, in one single movement that never turns back. ")
+          .replace("6 TO 15 SECONDS: EVERY ARM STAYS UP. For nine full seconds the whole crowd holds both arms high above their heads, swaying very slightly; no arm comes down, drops, bends or lowers before the last frame. ",
+                   "7 TO 15 SECONDS: EVERY ARM STAYS AT THE TOP AND KEEPS REACHING. The whole crowd holds both arms stretched straight up as high as they can go, and through these eight seconds they strain a little HIGHER still, fingers spreading, "
+                   "until at the very last frame every arm is at its absolute highest, exactly as in @image_2. The feeling only grows. At no moment does any arm sink, relax, bend, spread out to the side or come down, not even by a hand's width: "
+                   "nobody stretches up and then settles back. "))
+assert "KEEPS REACHING" in HANDS15B and "UP ONLY" in HANDS15B
 STYLEHANDS=STYLEFAM.replace('low warm sunlight from the left, deep blue sky','the low sun is straight ahead, seen through the great stone arch, so the people are dark shapes rimmed with gold against it, under a deep blue sky')
 STYLEFATHER=STYLEFAM.replace('People are weathered, grave and unsmiling, in awe of their gods.','People are weathered and grave, in awe of their gods; only the father looks at the camera.')
 # The mother shot with NO ZOOM (the user: "is there a zoom in the middle? we don't want a zoom"): the last picture (m11a) is the first picture (m10a) with only her head turned, so the camera, her size and the boy's shoulder are identical at both ends.
@@ -438,6 +446,9 @@ J={
 # round 9, hands raised with people nearer the size of the stones (the user: "the people seem comically small"): cheap drafts (15 seconds, 480p, $0.74 each).
 # start: the picture with every arm down, 6 percent closer; end: the picture itself (A: the arch three times a person; B: two and a half times; C: B with the film's wide gap)
 # picture D (the user: "use the wide angle view that's in the film ... the people closest to the stones are too tiny" and "make the lintel twice as thick"): the film's own stones, a larger crowd (r9_crowd15.py, r9_stills.py t15j2)
+# draft D2 (the user, of draft D: "the arms go up but then at the very top they go back down a bit. they should only go to the top and stay there. we don't want the intensity dropping even a little bit"):
+# the last frame now has every arm at full stretch (t15n3_high), and the words make the rise one single movement that never turns back
+'handsR9x':dict(out='shot15_r9_draftD2',dur=15,draft=True,start=B+'/stills/r9/t15n3_start.jpg',end=B+'/stills/r9/t15n3_high.jpg',p=HANDS15B+PINS,style=STYLEHANDS),
 'handsR9w':dict(out='shot15_r9_draftD',dur=15,draft=True,start=B+'/stills/r9/t15n3_start.jpg',end=B+'/stills/r9/t15n3.jpg',p=HANDS15+PINS,style=STYLEHANDS),   # t15n3: individuals only, no family (the user: "let's not have a family, just individuals throughout"); before it t15m2: the varied crowd (the user: "everyone looks like an exact twin of each other. We need massive variety")
 **{'handsR9'+k:dict(out='shot15_r9_draft'+k.upper(),dur=15,draft=True,start=B+f'/stills/r9/t15{f}_start.jpg',end=B+f'/stills/r9/t15{f}.jpg',p=HANDS15+PINS,style=STYLEHANDS) for k,f in (('a','a'),('b','b'),('c','d'))},
 # round 9: two new moments for the mother, cheap drafts (10 seconds, 480p, $0.49 each)
