@@ -23,18 +23,18 @@ SHOTS = [
  (2, '0:15',  18, 'Out the door',               'done', '', []),
  (3, '0:26',  30, 'The village sets off',       'done', '', []),
  (4, '0:39',  43, 'The boy walks',              'done', '', []),
- (5, '0:51',  54, 'His mother and sister',      'working', 'Your note: the family is far behind the line when they should be in the thick of the crowd, and is the wide view, the moment the zoom starts, its speed and the last frame exactly the film\u2019s? I am measuring the take against the film now, frame by frame. The answer, with pictures, comes here next. Nothing goes in the film meanwhile.',
-     [('The 23-second take, finished at full quality: ends as the film does now', CL+'/shot05_r9_draftU_full.mp4'), ('Its last frame: the film\u2019s own last frame of the zoom', R9+'/m5u_end.jpg')]),
+ (5, '0:51',  54, 'His mother and sister',      'working', 'You are right on both, and I was wrong to call the ending the same as the film\u2019s. THE GAP: in the take the family walks alone on open grass, some ten metres behind the back row, from the first frame; so when the camera rises there is empty ground under it. IDENTICAL TO THE FILM? Only the last frame is (same size, same place, to the pixel). The zoom\u2019s speed is close, not the same: the film runs at 12 to 15 % a second, the take at 11 to 14. The zoom starts later: in the film 7 seconds before the end, from a still camera; in the take it creeps in from the rise and is at full speed 5 seconds before the end. The wide view is different: the film looks from inside the packed crowd, the take from above empty grass. The picture shows both at the same moments. Next, here: a new start picture with the crowd packed round the family, then a corrected draft for your yes.',
+     [('The film (left) and the take (right) at the same moments', R9+'/m5_vs_film.jpg'), ('The take as it is now', CL+'/shot05_r9_draftU_full.mp4')]),
  (6, '1:01',  65, 'On his father\u2019s shoulders', 'done', 'Quiet walking sound is in.', []),
  (7, '1:14',  78, 'He senses it',               'done', '', []),
  (8, '1:25',  89, 'Black shapes',               'done', 'Wind in hair fixed.', []),
  (9, '1:36',  98, 'The torches go out',         'done', 'New torch dunk is in.', []),
  (10,'1:56', 120, 'Cold stone',                 'done', '', []),
  (11,'2:06', 131, 'Father points',              'done', 'Dawn light at half brightness is in.', []),
- (12,'2:19', 153.5, 'Light in his eyes',        'working', 'You clicked: put the one with the pupils reacting in the film. It is being cut in now (about 5 minutes). The film at the top of the board updates when it is done.',
-     [('With the pupils reacting to the light', CL+'/shot12_r9_draftG_full_pupils.mp4'), ('His eyes, first and last frame: as rendered, and with the pupils reacting', R9+'/l12_pupils_cmp.jpg'), ('As rendered: the pupils keep one size', CL+'/shot12_r9_draftG_full.mp4')]),
- (13,'2:34', 165, 'Sunrise',                    'working', 'You clicked: put it in the film. It is being cut in now, together with shot 12 (about 5 minutes). The film at the top of the board updates when it is done.',
-     [('The finished shot, with the line round the stones gone', CL+'/shot13_r9_draftV_full_glow.mp4'), ('The same spot at 14 seconds, enlarged: before and after', R9+'/s13_edgefix.jpg')]),
+ (12,'2:19', 153.5, 'Light in his eyes',        'done', 'New shot is in (21 Dec): the light on his face from the first frame, two blinks, his pupils narrowing as the light grows.',
+     []),
+ (13,'2:34', 165, 'Sunrise',                    'done', 'New shot is in (21 Dec): four people shift their weight; the same sun and glow, without the line round the stones.',
+     []),
  (14,'2:49', 173, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
  (15,'3:01', 187, 'Hands raised',              'done', 'New shot is in (20 Dec): arms rise from the sides into a wide V, with their faint shadows in the haze.', []),
  (16,'3:16', 200, 'His father',                 'done', 'New take is in (20 Dec): draft 4\u2019s movement and smile on the film\u2019s side-lit picture, steadied, the light growing.', []),
@@ -45,23 +45,21 @@ SHOTS = [
 NEEDS = [
 ]
 COMING = [
- (5, 'His mother: checking the take against the film (the gap to the crowd, the wide view, the zoom).'),
- (12, 'Light in his eyes: the pupils version is being cut into the film.'),
- (13, 'Sunrise: the new shot is being cut into the film.'),
+ (5, 'His mother: a new start picture with the crowd packed round the family, then a corrected draft for your yes.'),
 ]
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
-RECENT = ['Everything on the board is now shown sharp: clips at their own full size, the film at 720p.', 'Shot 15, hands raised: the new shot (shadows from the arms only) is in the film.']
+RECENT = ['Shot 12, light in his eyes: the new shot, with the pupils reacting, is in the film.', 'Shot 13, sunrise: the new shot (four people shifting, no line round the stones) is in the film.']
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
- 5:  [('you', 'There\u2019s a huge gap between the family and the line; they should be in with the thick crowd. And is the wide view, when the zoom starts, how fast it zooms and the last frame all identical to the film now?'), ('claude', 'Measuring the take against the film now.')],
- 12: [('you', 'Put the one with the pupils reacting in the film.'), ('claude', 'Being cut in now.')],
- 13: [('you', 'It is right. Put it in the film.'), ('claude', 'Being cut in now.')],
+ 5:  [('you', 'There\u2019s a huge gap between the family and the line; they should be in with the thick crowd. And is the wide view, when the zoom starts, how fast it zooms and the last frame all identical to the film now?'), ('claude', 'Measured: you are right about the gap, and only the last frame is identical. A corrected start picture is being made.')],
+ 12: [('you', 'Put the one with the pupils reacting in the film.'), ('claude', 'Done: it is in the film.')],
+ 13: [('you', 'It is right. Put it in the film.'), ('claude', 'Done: it is in the film.')],
  15: [('you', 'That was too many shadows when we included the stones, but let\u2019s go with the shadows from the arms.'), ('claude', 'Done: it is in the film. No new render was needed.')],
 }
-POSTER = {5: 8.0, 12: 12.0, 13: 12.0, 15: 12.0}   # (card 5's last clip is the march shot: its poster is taken at 8 s too)   # shot -> seconds into its clip for the still shown before it plays
-FILMCLIP = {5: (51.0, 10.0), 12: (139.0, 15.0), 13: (154.0, 15.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
+POSTER = {5: 8.0, 15: 12.0}   # (card 5's last clip is the march shot: its poster is taken at 8 s too)   # shot -> seconds into its clip for the still shown before it plays
+FILMCLIP = {5: (51.0, 23.0)}   # shot -> (start in the film, seconds): the card's 'In the film' picture plays the whole shot as it is in the film now
 AFTER = {}       # shot -> the shot whose card it follows on the board
 # the buttons on a card: shot -> [(what the button says, the exact answer it sends to Claude)]. A paid render names its price in both.
 ACTS = {
