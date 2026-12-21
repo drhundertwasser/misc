@@ -610,6 +610,44 @@ S4RF=("Keep image 1 exactly as it is, and above all KEEP ITS FRAMING: the same v
       +S4RBAND)
 _r3=[R+'/cut_out_04.jpg',R+'/c3_ref_father.jpg',R+'/ref_mother_film.jpg']
 J.update({'s4r_e_a':([R+'/s4p_e_d.jpg'],S4RE),'s4r_e_b':([R+'/s4p_e_d.jpg'],S4RE),'s4r_e_c':(_r3,S4RF),'s4r_e_d':(_r3,S4RF),'s4r_e_e':(_r3,S4RF)})
+# 21 Dec, 5:00 PM EST, the user on the new first frame of shot 4: "In the first frame in the foreground there are people walking the wrong way. Remember we're in a march".
+# The big foreground legs came from the film's own frame, where they are seen from behind. Everyone in a march walks the same way: toward the camera here.
+S4TLEGS=("Keep image 1 exactly as it is: the same very low camera in the grass looking up, the same boy walking toward us in the centre with his burning torch, the same father and mother behind him, the same crowd of villagers "
+         "with torches behind them, the same starry sky, colours, film grain, sparks and darkness. Change ONE thing: the huge, dark, blurred legs of the people close to the camera at the left and right edges of the picture. "
+         "These people are part of the same march and walk THE SAME WAY as the boy: TOWARD the camera and past it. So we see them from the FRONT: the fronts of their thighs, their knees and shins, and the toes of their hide boots "
+         "pointing toward us, caught in mid-stride as they pass close by the camera on each side, very large, dark, soft and out of focus, cut off by the edges and the top of the frame. "
+         "Nobody in the picture walks away from the camera and nobody is seen from behind: everyone, near and far, walks toward us. Nothing else changes. Nothing modern.")
+J.update({'s4t_s_a':([R+'/s4q_s_n.jpg'],S4TLEGS),'s4t_s_b':([R+'/s4q_s_n.jpg'],S4TLEGS),'s4t_s_c':([R+'/s4q_s_n.jpg'],S4TLEGS),'s4t_s_d':([R+'/s4q_s_n.jpg'],S4TLEGS)})
+# The s4t edits left the big foreground legs ambiguous (dark shapes, still read from behind). Two firmer tries: (u) take them out and put in two new marchers seen from the front;
+# (v) take them out altogether, so that everyone in the picture plainly walks toward us.
+_k4=("Keep image 1 exactly as it is: the same very low camera in the grass looking up, the same boy walking toward us in the centre with his burning torch, the same father and mother close behind him, the same starry sky, "
+     "colours, film grain, sparks and darkness. ")
+_all=("EVERYONE in the picture is part of one march and walks the same way: straight TOWARD the camera. Every villager in the crowd behind faces us and walks toward us; nobody walks to the left or to the right, "
+      "nobody is seen in profile or from behind. Nothing modern.")
+S4ULEGS=(_k4+"Change this: REMOVE the two huge dark blurred figures close to the camera at the left and right edges of the picture. In their place put TWO NEW MARCHERS, one at the left edge and one at the right edge, "
+         "who walk TOWARD the camera like the boy, a little ahead of him, so close to the lens that we see each of them only from the hips down, very large and out of focus: seen FROM THE FRONT, the hem of a hide tunic above the knees, "
+         "both KNEES pointing at us, one knee lifted and coming toward the lens in mid-stride, shins facing us, the rounded TOES of their hide boots pointing straight at the camera, the front foot planted in the grass toe-first toward us. "
+         "The boy's torch behind them rims their legs with warm light, and its glow on the grass shows the fronts of their boots. "+_all)
+S4VNONE=(_k4+"Change this: REMOVE the two huge dark blurred figures close to the camera at the left and right edges of the picture, completely. Where they were, the picture continues: the dark grass, the crowd of villagers "
+         "with their torches walking toward us behind the family, the smoke and the starry sky. The foreground is only grass. "+_all)
+J.update({'s4u_s_a':([R+'/s4q_s_n.jpg'],S4ULEGS),'s4u_s_b':([R+'/s4q_s_n.jpg'],S4ULEGS),'s4v_s_a':([R+'/s4q_s_n.jpg'],S4VNONE),'s4v_s_b':([R+'/s4q_s_n.jpg'],S4VNONE)})
+# The picture without foreground figures (s4v) reads cleanly, but a few villagers at its edges are still in profile. One more edit turns them to face us.
+S4WTURN=("Keep image 1 exactly as it is: the same very low camera in the grass, the same boy walking toward us in the centre with his burning torch, the same father and mother close behind him, the same crowd, torches, smoke, "
+         "starry sky, colours, film grain and darkness. Change ONE thing: several villagers in the crowd at the far LEFT and the far RIGHT of the picture are turned sideways and seen in profile. Turn every one of them to face the camera: "
+         "each of them now walks straight toward us exactly as the boy does, both shoulders square to us, the whole face toward us, eyes ahead. After the change every single person in the picture faces us and walks toward us: "
+         "nobody is in profile, nobody looks at another person, nobody walks to the left or to the right, nobody is seen from behind. Nothing else changes. Nothing modern.")
+J.update({'s4w_s_a':([R+'/s4v_s_b.jpg'],S4WTURN),'s4w_s_b':([R+'/s4v_s_b.jpg'],S4WTURN),'s4w_s_c':([R+'/s4v_s_a.jpg'],S4WTURN),'s4w_s_d':([R+'/s4v_s_a.jpg'],S4WTURN)})
+# An option that keeps marchers close to the camera, as the film's shot has, but walking with the march: seen from the front, in leggings like everyone else.
+S4XLEG=("Keep image 1 exactly as it is: the same very low camera in the grass, the same boy walking toward us in the centre with his burning torch, his father and mother close behind him, the same crowd, torches, smoke, starry sky, "
+        "colours, film grain and darkness, and the same two very large, dark, out-of-focus marchers close to the camera at the left and right edges, seen from the front from the hips down, walking toward us. "
+        "Change ONE thing: those two close marchers wear DARK HIDE LEGGINGS that cover their legs completely, from under the hem of the tunic down into their hide boots, like the boy's leggings: no bare skin on their legs at all. "
+        "Their knees and the toes of their boots still point toward us. Every villager in the crowd also faces us and walks toward us; nobody is in profile. Nothing else changes. Nothing modern.")
+S4XADD=("Keep image 1 exactly as it is: the same very low camera in the grass, the same boy walking toward us in the centre with his burning torch, his father and mother close behind him, the same crowd facing us, torches, smoke, "
+        "starry sky, colours, film grain and darkness. ADD two marchers very close to the camera, one cut off by the LEFT edge of the picture and one cut off by the RIGHT edge: they walk TOWARD the camera like everyone else, "
+        "a few steps ahead of the boy, so close to the lens that we see each only from the hips down, very large, dark and out of focus. We see them FROM THE FRONT: the hem of a hide tunic, dark hide leggings covering the legs, "
+        "both knees pointing at us, one knee lifted toward the lens in mid-stride, the rounded toes of their hide boots pointing straight at the camera. The boy's torch rims their legs with warm light from behind. "
+        "They leave the middle of the picture open: the boy, his father and his mother stay fully visible between them. Nothing else changes. Nothing modern.")
+J.update({'s4x_s_a':([R+'/s4u_s_b.jpg'],S4XLEG),'s4x_s_b':([R+'/s4u_s_b.jpg'],S4XLEG),'s4x_s_c':([R+'/s4w_s_d.jpg'],S4XADD),'s4x_s_d':([R+'/s4w_s_d.jpg'],S4XADD)})
 def run(n):
     imgs,p=J[n]; open(f'{R}/{n}.txt','w').write(p)
     for t in range(3):
