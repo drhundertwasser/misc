@@ -482,6 +482,15 @@ J={'m5w_far_a':([R+'/m5w_far_base.jpg'],FAREND),'m5w_far_b':([R+'/m5w_far_base.j
  't15a':([R8+'/layout_hands15p14.jpg',R8+'/shot15_frame_late.jpg'],L15("only about three times","reach a third of the way up it")),
  't15b':([R8+'/layout_hands15p17.jpg',R8+'/shot15_frame_late.jpg'],L15("only about two and a half times","reach nearly half way up it")),
 }
+# m5z (21 Dec): the start picture of the mother take with the family IN THE THICK OF THE CROWD. The user: "there's a huge gap between the family and the line itself.
+# they should be in with the thick crowd, not far behind it." In m5o_2a.jpg the three walk alone on open grass with the torches far off, so the take put the crowd ten metres ahead.
+M5CROWD=("Keep this photograph exactly: the same three pairs of walking legs and feet in the foreground, in the same places and the same size: a woman's hide boots bound with thongs and the fur-edged hem of her tan hide coat at the left, "
+ "a boy's fur-cuffed boots and pale hide tunic in the centre, a man's big hide boots and fur-trimmed coat at the right; the same very low camera just above the grass, the same warm torchlight from the upper left, the same dark trampled grass in the foreground, the same colours, film grain and darkness. "
+ "CHANGE ONLY THE BACKGROUND beyond these three: they are walking in the middle of a dense crowd of Neolithic villagers on a night march. Directly in front of them, only two or three paces ahead, and right across the whole width of the background, "
+ "walk the legs and feet of MANY other villagers seen from behind: hide boots, bound leggings, bare weathered calves, the ragged hems of hide and fur coats, tightly packed, one row behind another, all walking away from us, "
+ "lit warm orange from above by the torches they carry, their long shadows lying across the grass toward us. In the gaps between the three foreground walkers we see these other legs, close, not an empty dark field and not small far-off lights. "
+ "No open ground between the three and the crowd ahead. The background legs are a little out of focus, as in a photograph with shallow depth of field. Night. No faces, no heads and no upper bodies in the frame: only legs, feet, hems and grass. Nothing modern.")
+J.update({'m5z_a':([R+'/m5o_2a.jpg'],M5CROWD),'m5z_b':([R+'/m5o_2a.jpg'],M5CROWD),'m5z_c':([R+'/m5o_2a.jpg'],M5CROWD)})
 def run(n):
     imgs,p=J[n]; open(f'{R}/{n}.txt','w').write(p)
     for t in range(3):

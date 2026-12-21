@@ -629,6 +629,27 @@ MCONT=("0 to 9 seconds, one continuous shot with no cut: the continuation of a c
        "7 TO 9 SECONDS: the move eases gently to rest exactly as @image_2: the last, farthest torch of the procession is in the exact centre of the frame; left of it there is only dark empty grassland, the low black ridge of the horizon and the night sky; the line of torches leads in from the lower right. "
        "EVERYBODY KEEPS WALKING for the whole shot: small figures striding away from us, shoulders rocking with each step; the flames stream and flicker and the smoke drifts. Nobody stops, turns round or looks at the camera. "
        "No new torch or fire appears, and nothing lights up in the dark land on the left.")
+# MWALKZ (21 Dec): the 23-second take again, with the family IN THE THICK OF THE CROWD and the ending timed like the film's march shot. The user: "there's a huge gap between
+# the family and the line itself. they should be in with the thick crowd, not far behind it. also, are you sure that the wide shot of the march and the timing of when the zoom starts,
+# and the timing of how fast it zooms in, and the position of the last frame is all identical, exactly, to what's in the film now?" Measured against the film's march shot: only the
+# last frame was identical; the film's zoom starts 7 s before the end from a held view (12 to 15 % a second), the take's crept in from the rise; and the take's wide view was over empty
+# grass because the family walked alone, ten metres behind the back row, from the first frame. New start picture: stills/r9/m5z_c.jpg (the same feet, a packed crowd two paces ahead).
+_z0="at the same steady pace from the first frame to the last: heads and shoulders rise and fall with every step, hair and clothes swing."
+_z1="Three pairs of feet, hers, his and his father's, walk on side by side; hers drift a little closer to his."
+_z2="with the starry sky filling the top of the frame."
+_z3="then slide out of the bottom of the frame and are gone."
+_z4="We look along the whole procession from behind and above:"
+_z5="with dark empty grassland on either side of it."
+_z6="16 TO 23 SECONDS: THE ZOOM IN. Holding its height,"
+for _z in (_z0,_z1,_z2,_z3,_z4,_z5,_z6): assert MWALKU.count(_z)==1, _z
+MWALKZ=(MWALKU.replace(_z0,_z0+" THE BOY AND HIS PARENTS WALK IN THE THICK OF THIS CROWD, in the middle of it, for the whole shot: other villagers walk two paces in front of them, beside them and behind them. They are never behind the crowd, and there is never open ground between them and the walkers ahead of them.")
+ .replace(_z1,_z1+" Beyond their feet, only two or three paces ahead and right across the background, walk the legs and boots of many other villagers, row behind row, lit by their torches: the three walk in the thick of the procession.")
+ .replace(_z2,_z2+" Just ahead of them, seen between and beyond their shoulders, are the torch-lit backs and heads of the villagers who walk in front of them, close, an arm's length away, and their torches.")
+ .replace(_z3,_z3+" As the camera lifts over their heads it finds the procession PACKED CLOSE IN FRONT OF THEM: the backs, heads and torches of other walkers begin an arm's length ahead of the family and fill the lower part of the frame from edge to edge, row upon row, without a break, all the way to the far torches. There is NO GAP and no empty grass between the family and the people ahead of them: the family was walking in the middle of the crowd.")
+ .replace(_z4,"We look along the whole procession from inside it and above it: the nearest walkers are directly under the camera, and their heads, shoulders and torches fill the bottom of the frame right down to its bottom edge, with no empty grass at the bottom of the frame;")
+ .replace(_z5,"with dark empty grassland only at the far left and the far right, beside the procession. From 14 to 16 seconds the camera HOLDS this very wide view: it does not rise any more and it does NOT zoom yet.")
+ .replace(_z6,"16 TO 23 SECONDS: THE ZOOM IN. The zoom begins at 16 seconds, not before, out of the held wide view, and from its first moment to the last frame it runs at ONE EVEN SPEED for all seven seconds. Holding its height,"))
+assert "TIED BACK" in MWALKZ and "HIS FATHER STAYS CLOSE" in MWALKZ and MWALKZ.count("SECONDS:")==8 and "IN THE THICK OF THIS CROWD" in MWALKZ and "ONE EVEN SPEED" in MWALKZ
 # MWALKY (21 Dec): the same take as MWALKU, but ONE take of 32 seconds, with no join: the zoom carries on at the film's speed and pans left to end on the farthest torch (stills/r9/m5w_far_a.jpg).
 # From the very wide view to that picture is about 5.3 times closer in 16 seconds = 10.4 % a second, the film's speed (10.2). Prepared for the board's second button; not run.
 _y0="16 TO 23 SECONDS: THE ZOOM IN."; _y1=" UNTIL THE CAMERA RISES the boy stays"
@@ -754,6 +775,7 @@ J={
 'motherR9q4':dict(out='shot05_r9_draftQ4',dur=15,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5p_4b.jpg',p=MWALKQ['4']+PINS,style=STYLENIGHT),      # up, then pushing in on the far torches
 'motherR9r':dict(out='shot05_r9_draftR',dur=15,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5p_3a.jpg',p=MWALKR+PINS,style=STYLENIGHT),      # version 2's rise, the family's looks pinned (not run: needs the user's yes)
 'motherR9t':dict(out='shot05_r9_draftT',dur=15,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5p_4b.jpg',p=MWALKT+PINS,style=STYLENIGHT),      # draft 4 again: father close, everybody walking to the last frame, looks pinned (not run: needs the user's yes)
+'motherR9z':dict(out='shot05_r9_draftZ',dur=23,draft=True,start=B+'/stills/r9/m5z_c.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKZ+PINS,style=STYLENIGHT),      # the 23-second take again with the family in the thick of the crowd and the zoom held until 16 s (prepared 21 Dec; runs only on the user's yes)
 'motherR9u':dict(out='shot05_r9_draftU',dur=23,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKU+PINS,style=STYLENIGHT),      # one 23-second take replacing the mother shot and the march shot; ends on the film's own last frame of the zoom (not run: needs the user's yes)
 'motherR9s':dict(out='shot05_r9_draftS',dur=20,draft=True,start=B+'/stills/r9/m5o_2a.jpg',end=B+'/stills/r9/m5p_5c.jpg',p=MWALKS+PINS,style=STYLENIGHT),      # one new 20-second take: draft 1's wording, then they drop out and a slight zoom (not run: needs the user's yes)
 'motherR9x':dict(out='shot05_r9_draftX',dur=5,draft=True,start=B+'/stills/r9/m5q1_last.jpg',end=B+'/stills/r9/m5p_5c.jpg',p=MWALKX+PINS,style=STYLENIGHT),      # the extra move as a continuation from the last frame of the finished draft 1 (not run: needs the user's yes, and draft 1 finished first)
