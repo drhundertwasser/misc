@@ -896,6 +896,21 @@ def MARM(boy):
     return t
 MARMBOY={1:"The boy keeps walking with his face to the front and leans his head against her side for a moment. ",
          2:"The boy turns his face up toward her for a moment, grave, his eyes wide; her eyes stay ahead and her hand gives his shoulder one small squeeze; he faces the front again and leans against her side. "}
+# 21 Dec, 7:10 PM EST, the user: "Finish draft 1 but before you do I just want to check: does the boy's outfit match between the end of the previous shot and the start of this shot?"
+# Checked: boots, leggings, hair and torch hand match; the tunic does not. Shot 4: warm tan hide with a darker brown leather piece over both shoulders and a pale cord belt.
+# The mother take (the one in the film and every draft): a plain paler tunic with a thin dark belt. MARMFIT = the same take with his tunic described as shot 4 shows it, seen from behind.
+BOYTUNIC=("a warm tan hide tunic with a YOKE OF DARKER BROWN LEATHER sewn across both his shoulders and the top of his back, down to his shoulder blades, "
+          "and a belt of PALE TWISTED CORD round his waist")
+def MARMFIT(boy):
+    t=MARM(boy)
+    reps=(("The tilt shows the boy in his pale hide tunic IN THE EXACT CENTRE OF THE FRAME,",
+           "The tilt shows the boy IN THE EXACT CENTRE OF THE FRAME, from behind, in "+BOYTUNIC+": the darker leather lies over his shoulders like a short cape, and the tunic below it is warm tan,"),
+          ("The boy has SHORT, tousled brown hair cut above his ears, never a long bob.",
+           "The boy has SHORT, tousled sandy-brown hair cut above his ears, never a long bob. HE WEARS "+BOYTUNIC+", with dark leggings and hide boots with cuffs of pale fur: "
+           "his shoulders and the top of his back stay darker brown leather for the whole shot, the tunic below them warm tan, his belt pale cord."))
+    for a,b in reps:
+        assert t.count(a)==1, a[:50]; t=t.replace(a,b)
+    return t
 J={
 # cheap draft of the mother shot, 10 seconds like the shot in the film
 'motherD10d':dict(out='shot05_k45_draftD',dur=10,draft=True,start=B+'/stills/r8/m6d.jpg',p=MOTHERPOV2,style=STYLENIGHT),
@@ -1019,6 +1034,7 @@ J={
 'boyR9n3':dict(out='shot04_r9_draftN3',dur=12,draft=True,start=B+'/stills/r9/s5d_s_3.jpg',end=B+'/stills/r9/s5d_e_3a.jpg',p=BOYN('knee')+PINS,style=STYLEGRAVE),      # shot 4, version 3 (knee): prepared 21 Dec; runs only on the user's yes
 'boyR9n4':dict(out='shot04_r9_draftN4',dur=12,draft=True,start=B+'/stills/r9/s5d_s_1fix.jpg',end=B+'/stills/r9/s5d_e_4c.jpg',p=BOYN('low')+PINS,style=STYLEGRAVE),      # shot 4, version 4 (low): prepared 21 Dec; runs only on the user's yes
 'boyR9t':dict(out='shot04_r9_draftT',dur=12,draft=True,start=B+'/stills/r9/s4y_s_c.jpg',end=B+'/stills/r9/s4z_e_a.jpg',p=BOYT,style=STYLENIGHT),
+'motherR9zl1':dict(out='shot05_r9_draftZL1',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MARMFIT(MARMBOY[1])+PINS,style=STYLEGRAVE),      # draft ZK1 again with the boy's tunic as in shot 4. PREPARED, NOT RUN: needs the user's yes ($1.13)
 'motherR9zk1':dict(out='shot05_r9_draftZK1',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MARM(MARMBOY[1])+PINS,style=STYLEGRAVE),      # the mother take: her arm round him, her eyes ahead, version 1 of 2: the user asked, 6:49 PM EST
 'motherR9zk2':dict(out='shot05_r9_draftZK2',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MARM(MARMBOY[2])+PINS,style=STYLEGRAVE),      # the mother take: her arm round him, her eyes ahead, version 2 of 2: the user asked, 6:49 PM EST
 'motherR9zj1':dict(out='shot05_r9_draftZJ1',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKSOFT[1]+PINS,style=STYLEGRAVE),      # the mother take, between ZI1 and ZI2, wording 1 of 4: the user asked, 6:26 PM EST
