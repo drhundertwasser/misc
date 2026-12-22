@@ -49,9 +49,9 @@ SHOTS = [
      []),
  (13,'2:34', 161.5, 'Sunrise',                    'done', 'New shot is in (21 Dec): four people shift their weight; the same sun and glow, without the line round the stones.',
      []),
- (14,'2:49', 173, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
- (15,'3:01', 187, 'Hands raised',              'done', 'New shot is in (20 Dec): arms rise from the sides into a wide V, with their faint shadows in the haze.', []),
- (16,'3:16', 200, 'His father',                 'done', 'New take is in (20 Dec): draft 4\u2019s movement and smile on the film\u2019s side-lit picture, steadied, the light growing.', []),
+ (14,'2:48', 172, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
+ (15,'3:00', 186, 'Hands raised',              'done', 'New shot is in (20 Dec): arms rise from the sides into a wide V, with their faint shadows in the haze.', []),
+ (16,'3:15', 199, 'His father',                 'done', 'New take is in (20 Dec): draft 4\u2019s movement and smile on the film\u2019s side-lit picture, steadied, the light growing.', []),
  (17,'3:26', 211, 'End card',                   'done', 'Credits updated (20 Dec): Kling 3.0, 4.0 & 4.5 Preview.', []),
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
@@ -63,7 +63,7 @@ COMING = [
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
-RECENT = ['New cut at the top (22 Dec, afternoon): the swap is undone (his father points \u2192 the light in his eyes \u2192 the sunrise), and the birds now peak on the full color at the end.', 'The low-camera mother take is in the film.']
+RECENT = ['New cut at the top (22 Dec, afternoon): the swap is undone (his father points \u2192 the light in his eyes \u2192 the sunrise), the sunrise shot is 1 second shorter at its head, and the birds peak on the full color at the end. The film runs 3:38.', 'The low-camera mother take is in the film.']
 CUTCOMING = [('h', 'The two 4K films (Proteus, Starlight): being joined again for the new cut, then checked and sent.')]
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
@@ -280,11 +280,11 @@ CUTLIST = [
  ('2:06', 'Cold stone \u2192 father points', 'fine', '', None),
  # 22 Dec (the user): the swap of the boy's close-up and the sunrise "was a mistake. So swap them back." Before: 'Father points -> sunrise', 'Sunrise -> light in his eyes'.
  ('2:19', 'Father points \u2192 light in his eyes', 'kept', 'Back as it was: your call (22 Dec). The swap with the sunrise is undone.', None),
- ('2:34', 'Light in his eyes \u2192 sunrise', 'kept', 'Back as it was: your call (22 Dec).', None),
- ('2:49', 'Sunrise \u2192 his family in the sun', 'fine', '', None),
- ('3:01', 'His family \u2192 he takes it all in', 'fine', '', None),
- ('3:16', 'He takes it all in \u2192 his father', 'fine', '', None),
- ('3:25', 'His father \u2192 the credits', 'fine', 'Mended: a dip to the sunlight color. 1 second out, 1 second held, 1 second up to the credits.', None),
+ ('2:34', 'Light in his eyes \u2192 sunrise', 'kept', 'Back as it was: your call (22 Dec). The sunrise shot now starts 1 second later into its take.', None),
+ ('2:48', 'Sunrise \u2192 his family in the sun', 'fine', '', None),
+ ('3:00', 'His family \u2192 he takes it all in', 'fine', '', None),
+ ('3:15', 'He takes it all in \u2192 his father', 'fine', '', None),
+ ('3:24', 'His father \u2192 the credits', 'fine', 'Mended: a dip to the sunlight color. 1 second out, 1 second held, 1 second up to the credits.', None),
 ]
 CUTWORD = {'fine': 'Fine', 'small': 'Small', 'weak': 'Weak', 'kept': 'Kept'}
 # a fix card: (letter, title, where in the film, state, the note, [(label, picture, or (poster source, seconds, clip))], [(button, the exact answer it sends)], the last exchange)
@@ -331,9 +331,9 @@ CUTNOW = {
  # (verified: owner, from the page). He asks for it to be made: that is the yes. Topaz Proteus, 2x, the whole film: about $10 to $11 ($0.50 per 10 seconds at 4K).
  # 22 Dec, about 12:45 PM EST, in the chat: "also render a copy of the full film in Starlight so I can compare and show to AIC as a lesson". His asking is the yes: about $52.
  'h': dict(state='working', title='The film in 4K: Proteus and Starlight',
-           note='Both 4K films are being put together again for the new cut (the swap undone, the birds peaking on the color). No new Topaz cost: the upscaled shots are the same. '
-                '<b>Proteus</b> (about $10): being joined now, then checked and sent in the chat. The 4K file I sent earlier has the old order: throw it away. '
-                '<b>Starlight</b> (about $52, for comparing): joined right after. Both files come in the chat: they are too big for this board.',
+           note='Both 4K films are being put together again for the latest cut (the swap undone, the sunrise 1 second shorter, the birds peaking on the color). No new Topaz cost: '
+                'the upscaled shots are the same. <b>Proteus</b> (about $10): being joined now, then checked and sent in the chat. The 4K file I sent earlier has the old cut: '
+                'throw it away. <b>Starlight</b> (about $52, for comparing): joined right after. Each takes about 20 minutes, and any new change to the cut starts them again.',
            figs=[('His father: the film enlarged (left), the Proteus 4K (right)', R9+'/up4k_father.jpg'),
                  ('The march: the film enlarged (left), the Proteus 4K (right)', R9+'/up4k_march.jpg'),
                  ('Hands raised: the film enlarged (left), the Proteus 4K (right)', R9+'/up4k_hands.jpg'),
@@ -341,7 +341,7 @@ CUTNOW = {
            acts=[],
            log=[('you', 'Let\u2019s go with Proteus. Starlight looks too sharp, Proteus is higher res but still feels filmic. Do the whole film.'), ('claude', 'Made with Proteus, about $10, checked, and sent in the chat.'),
                 ('you', 'Also render a copy of the full film in Starlight so I can compare and show to AIC as a lesson.'), ('claude', 'The shots are rendered, about $52.'),
-                ('you', 'Swap the boy\u2019s close-up and the sunrise back. And the birds should climax at the peak of the fade to color.'), ('claude', 'Both done in the film (new cut at the top). The two 4K films are being joined again to match.')]),
+                ('you', 'Swap the boy\u2019s close-up and the sunrise back. The birds should climax at the peak of the fade to color. Cut one second off the head of the sunrise wide shot.'), ('claude', 'All three are in the film (new cut at the top). The two 4K films are being joined again to match.')]),
 }
 _F = ('k', 'title', 'tc', 'state', 'note', 'figs', 'acts', 'log')
 CUTFIX = [tuple({**dict(zip(_F, c)), **CUTNOW.get(c[0], {})}[f] for f in _F) for c in CUTFIX]
@@ -540,7 +540,7 @@ a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-r
 <body>
 <main>
 <header>
-  <h1>First Light</h1><span class="sub">Shot board, updated {UPDATED}. Film runs 3:39.</span>
+  <h1>First Light</h1><span class="sub">Shot board, updated {UPDATED}. Film runs 3:38.</span>
   <div class="tally">{tally}</div>
   <p class="rightnow" id="rightnow"{'' if NOWLINE.get('text') else ' hidden'}>{_now.line(NOWLINE)}</p>
   {''.join(f'<p class="recent">Just done: {e(x)}</p>' for x in RECENT)}
@@ -549,7 +549,7 @@ a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-r
 <div class="lists">
   <section class="film"><h2>The film, latest cut</h2>
     <figure><button class="vopen" type="button" data-vid="{FILMSRC}" data-name="First Light, the latest cut" aria-label="Play large: First Light, the latest cut of the whole film"><img src="{FILMPOSTER}" alt="First Light, the latest cut of the whole film" width="640" height="360"><span class="tri" aria-hidden="true"></span></button></figure>
-    <p>Cut of {e(FILMWHEN)} EST. 3:39, with sound. {'720p' if HI else 'Small copy'}, {FILMMB:.0f} MB{', the largest the board can hold; the full-quality film is the file First_Light.mp4 in the project' if HI else ''}: nothing loads until you press Play. It opens large and starts from the beginning.</p>
+    <p>Cut of {e(FILMWHEN)} EST. 3:38, with sound. {'720p' if HI else 'Small copy'}, {FILMMB:.0f} MB{', the largest the board can hold; the full-quality film is the file First_Light.mp4 in the project' if HI else ''}: nothing loads until you press Play. It opens large and starts from the beginning.</p>
   </section>
   <section class="you"><h2>Waiting on you</h2><ul>{cutneeds}{needs or ('' if cutneeds else '<li><span class="ask">Nothing right now. Claude is working on the shots below.</span></li>' if coming else '<li><span class="ask">Nothing. Every shot is in the film.</span></li>')}</ul></section>
   {'<section><h2>Coming to you next</h2><ul>'+coming+'</ul></section>' if coming else ''}
