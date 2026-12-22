@@ -58,7 +58,7 @@ COMING = [
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
 RECENT = []
-CUTCOMING = [('f', 'The mother take: her arm round him, her eyes ahead. Two drafts, shown in context.')]
+CUTCOMING = []
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
 # their price per second, and the number of stills at about $0.03. Add every new paid render to the fix-round figure.
@@ -344,13 +344,20 @@ CUTNOW = {
  # Seen in the frames: A = a small closed-mouth smile for about a second, clearly less than ZI2; B, C and D = as big as ZI2 to ZI4. His father solemn in all four. Records: finishable until 7:33 PM EST.
  # 6:49 PM EST, the user on the eight smile drafts: "Nothing really works. Let\u2019s skip the problem. Have the mom put her arm around the boy without looking at him."
  # He asks for it to be made: by his standing rule that is the yes. Two drafts ZK1 and ZK2, $1.13 each.
- 'f': dict(state='working', title='The mother take: her arm round him, her eyes ahead',
-           note='Making it now: her arm comes round him while her eyes stay on the way ahead, so we see only the back of her head. The look down, the nod and the look between the parents are gone; '
-                'his father takes his hand and all three look ahead before the camera rises. Two drafts, $2.26 in all, about ten minutes: 1, the boy leans against her; 2, the boy glances up at her and she squeezes his shoulder without looking down. '
-                'Both will be shown in context, after the new shot 4.',
-           figs=[('The smile drafts, set aside: nothing really worked', R9+'/zj_smiles.jpg')],
-           acts=[],
-           log=[('you', 'Nothing really works. Let\u2019s skip the problem. Have the mom put her arm around the boy without looking at him.'), ('claude', 'Making two drafts of that now, $2.26.')]),
+ # 7:04 PM EST: drafts ZK1 and ZK2 landed. Measured on each: no cut; family 1.55 to 1.64 steps a second, the march about 1.5 to 1.6 (the film 1.5 to 1.6); last frame = the film's (diff 2.5).
+ # Seen in the frames: in both her arm comes round him at about 6.5 s and her head stays to the front (the back of her head, her braid). ZK1: the boy leans in; his father glances across, 8.5 to 9.5 s.
+ # ZK2: the boy looks up at her, 7.5 to 8.5 s; his father looks ahead throughout. Their records: finishable until 8:03 PM EST.
+ 'f': dict(state='pick', title='The mother take: her arm round him, her eyes ahead',
+           note='Two drafts, each in context: the new shot 4, then the draft, then shot 7. In both, her arm comes round him about 6 seconds in (0:18 in each clip) and her eyes stay on the way ahead: '
+                'we see only the back of her head. No look down, no smile, no look between his parents; his father takes his hand and all three look ahead before the camera rises. '
+                '1: the boy leans against her; his father glances across at them for a moment, solemn. 2: the boy glances up at her as her arm arrives, then looks ahead; his father looks ahead throughout. '
+                'Checked on both: no cut, the film\u2019s walking pace, the film\u2019s own last frame. Low resolution; it sharpens at full quality. '
+                'By their own records they can be finished until 8:03 PM EST (the model\u2019s page says 14 days; I go by the earlier).',
+           figs=[('Her arm round him, about 8 seconds in: draft 1 and draft 2', R9+'/zk_arm.jpg'),
+                 ('Draft 1 in context: the boy leans against her', (B+'/clips/ctx/shot05_draftZK1_in_context.mp4', 20.0)), ('Draft 2 in context: the boy glances up at her', (B+'/clips/ctx/shot05_draftZK2_in_context.mp4', 20.0))],
+           acts=[('Finish draft 1, $4.53', 'Yes, mother draft 1 (her arm round him, her eyes ahead, the boy leans against her) is right. Finish it at full quality, $4.53.'),
+                 ('Finish draft 2, $4.53', 'Yes, mother draft 2 (her arm round him, her eyes ahead, the boy glances up at her) is right. Finish it at full quality, $4.53.')],
+           log=[('you', 'Nothing really works. Let\u2019s skip the problem. Have the mom put her arm around the boy without looking at him.'), ('claude', 'Done: two drafts are above, in context ($2.26).')]),
 }
 _F = ('k', 'title', 'tc', 'state', 'note', 'figs', 'acts', 'log')
 CUTFIX = [tuple({**dict(zip(_F, c)), **CUTNOW.get(c[0], {})}[f] for f in _F) for c in CUTFIX]
@@ -461,7 +468,7 @@ h2 {{ font: 600 13px/1 var(--body); letter-spacing: .12em; text-transform: upper
 .card:target {{ outline: 2px solid var(--gold); outline-offset: 2px; }}
 .pics {{ display: grid; gap: 2px; background: var(--night); }}
 .pics.n2 {{ grid-template-columns: repeat(2, 1fr); }} .pics.n3 {{ grid-template-columns: repeat(3, 1fr); }} .pics.n4 {{ grid-template-columns: repeat(4, 1fr); }} .pics.n5, .pics.n6, .pics.n7, .pics.n8, .pics.n9 {{ grid-template-columns: repeat(3, 1fr); }}
-#cuts-f .pics.n5 {{ grid-template-columns: repeat(2, 1fr); }} #cuts-f .pics.n5 figure:first-child {{ grid-column: span 2; }}   /* the comparison picture on top, then the four drafts two by two */
+#cuts-f .pics.n5 {{ grid-template-columns: repeat(2, 1fr); }} #cuts-f .pics.n5 figure:first-child {{ grid-column: span 2; }} #cuts-f .pics.n3 {{ grid-template-columns: repeat(2, 1fr); }} #cuts-f .pics.n3 figure:first-child {{ grid-column: span 2; }}   /* the comparison picture on top, then the four drafts two by two */
 .pics.n10 {{ grid-template-columns: repeat(4, 1fr); }} .pics.n10 figure:nth-child(-n+2) {{ grid-column: span 2; }}   /* the frame before and the frame after on top, then two rows of four */
 .pics.n11 {{ grid-template-columns: repeat(6, 1fr); }} .pics.n11 figure {{ grid-column: span 2; }} .pics.n11 figure:nth-child(-n+2) {{ grid-column: span 3; }}   /* two on top, then three rows of three */
 figure {{ margin: 0; position: relative; min-width: 0; }}
@@ -541,7 +548,7 @@ figcaption {{ position: absolute; left: 8px; top: 8px; background: rgba(15, 20, 
 .sent.copy {{ color: var(--ink); }}
 .sent .quote {{ display: block; margin-top: 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--night); user-select: all; -webkit-user-select: all; }}
 a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }}
-@media (max-width: 620px) {{ h1 {{ font-size: 32px; }} .tally {{ margin-left: 0; }} .pics.n2, .pics.n3, .pics.n4, .pics.n5, .pics.n6, .pics.n7, .pics.n8, .pics.n9, .pics.n10, .pics.n11 {{ grid-template-columns: 1fr; }} .pics.n11 figure, .pics.n11 figure:nth-child(-n+2), .pics.n10 figure:nth-child(-n+2) {{ grid-column: auto; }} #cuts-f .pics.n5 {{ grid-template-columns: 1fr; }} #cuts-f .pics.n5 figure:first-child {{ grid-column: auto; }} }}   /* phones: one picture or clip per row */
+@media (max-width: 620px) {{ h1 {{ font-size: 32px; }} .tally {{ margin-left: 0; }} .pics.n2, .pics.n3, .pics.n4, .pics.n5, .pics.n6, .pics.n7, .pics.n8, .pics.n9, .pics.n10, .pics.n11 {{ grid-template-columns: 1fr; }} .pics.n11 figure, .pics.n11 figure:nth-child(-n+2), .pics.n10 figure:nth-child(-n+2) {{ grid-column: auto; }} #cuts-f .pics.n5, #cuts-f .pics.n3 {{ grid-template-columns: 1fr; }} #cuts-f .pics.n5 figure:first-child, #cuts-f .pics.n3 figure:first-child {{ grid-column: auto; }} }}   /* phones: one picture or clip per row */
 @media (prefers-reduced-motion: reduce) {{ html {{ scroll-behavior: auto; }} }}
 </style>
 </head>
