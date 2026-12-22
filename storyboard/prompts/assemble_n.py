@@ -79,7 +79,11 @@ if 'audio' not in sys.argv:
         # his mother's arm round him, his parents' look, the camera rising over them like a drone into the very wide view of the march, then the zoom, ending on the same last
         # frame as the march shot it replaces. Approved as a draft, finished at full quality. Shot 5 is its first 10 seconds and shot 6 the 13 seconds that follow, frame after
         # frame, so the 'cut' between them is no cut. Before it: shot05.mp4 and shot06.mp4.
-        src=f'{C}/shot05_r9_draftZ_full.mp4'
+        # Then the user's pick (22 Dec): the same take made again, with three changes he asked for: his mother puts her arm round him WITHOUT looking at him (her eyes stay on the way
+        # ahead; the smile he never liked is gone with the look), his father has darker hair and a plain long-sleeved tunic as in the rest of the film (no white hair, no fur cape),
+        # and the boy's tunic matches shot 4 (the darker leather over his shoulders, the pale cord belt). The same 23 seconds, the same feet at the start, the same rise, wide view and
+        # zoom; the sound is unchanged. Before it: shot05_r9_draftZ_full.mp4.
+        src=f'{C}/shot05_r9_draftZL2_full.mp4'
         vf='scale=1920:-2,crop=1920:1080,fps=24,setsar=1'     # 1888x1072 render: fill the frame without stretching
         if n==6: pre_in=['-ss','10']     # the take from 10.0 s on (frame 240)
     if ti=='Light in his eyes':
