@@ -58,11 +58,11 @@ COMING = [
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
 RECENT = []
-CUTCOMING = []
+CUTCOMING = [('f', 'The mother take: the draft again, then finished at full quality if it passes my checks.')]
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
 # their price per second, and the number of stills at about $0.03. Add every new paid render to the fix-round figure.
-SPENT = [('this round of fixes, since 17 Dec', 103.26), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 22.5)]
+SPENT = [('this round of fixes, since 17 Dec', 104.39), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 22.5)]
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
  5:  [('you', 'Put the finished 23-second take in the film.'), ('claude', 'Done: it is in the film.')],
@@ -355,18 +355,16 @@ CUTNOW = {
  # his father glances across at about 9 s, then looks ahead. Its record: finishable until 8:19 PM EST.
  # 9:09 PM EST: he clicked "Finish the new draft, $4.53" (verified: owner, from the page, the button's exact words). The draft's own deadline was 8:19 PM: the model refused the finish
  # ("The provided id does not exist"). Nothing rendered, nothing added to SPENT. Lesson: a draft is gone after one hour; never quote the 14 days again.
- 'f': dict(state='pick', title='The mother take: her arm round him, her eyes ahead',
-           note='The finish did not go through. Your click came at 9:09 PM EST; this draft could only be finished until 8:19 PM, and the model refused it: the draft no longer exists. '
-                'Nothing was rendered, so I have added nothing to the money spent. The one-hour limit is real; the 14 days on the model\u2019s page does not apply. '
-                'The draft has to be made again: the same pictures and the same words give a very similar take, not the identical one. Two ways. '
-                'One click: I run it again and, if it passes my checks, finish it straight away, so it cannot run out. '
-                'Or I run the draft only, you look, and you have one hour to say finish.',
+ # 22 Dec, 10:34 AM EST: he clicked "Run again and finish if it passes, $5.66" (verified: owner, from the page, the button's exact words). Draft ZL2 started.
+ 'f': dict(state='working', title='The mother take: her arm round him, her eyes ahead',
+           note='Running the draft again now ($1.13, about 8 minutes). When it lands I check it: his tunic matches shot 4, her arm comes round him, her eyes stay ahead, his parents solemn, no cut, '
+                'the film\u2019s pace and last frame. If it passes I finish it at full quality straight away ($4.53, about 15 minutes more) and show it here in context. '
+                'If it fails a check I stop and show you the draft instead.',
            figs=[('His outfit across the cut: shot 4 ends, the draft starts, the draft four seconds in', R9+'/zl_outfit.jpg'),
-                 ('The draft you chose (it has run out): in context', (B+'/clips/ctx/shot05_draftZL1_in_context.mp4', 20.0))],
-           acts=[('Run again and finish if it passes, $5.66', 'Yes, run the same 23-second mother draft again (her arm round him, her eyes ahead, the boy leans against her, his tunic matched to shot 4) on Kling 4.5 Preview, $1.13, and if it passes your checks (his tunic matches shot 4, her arm comes round him, her eyes stay ahead, his parents solemn, no cut, the film\u2019s pace and last frame) finish it at full quality at once, $4.53: $5.66 in all.'),
-                 ('Run the draft again only, $1.13', 'Yes, run the same 23-second mother draft again (her arm round him, her eyes ahead, the boy leans against her, his tunic matched to shot 4) on Kling 4.5 Preview, $1.13. I will look and pick within the hour.')],
-           log=[('you', 'Clicked: new draft, tunic matched, $1.13.'), ('claude', 'Done: the new draft, in context (7:22 PM EST; finishable until 8:19 PM).'),
-                ('you', 'Clicked at 9:09 PM: finish the new draft, $4.53.'), ('claude', 'Refused by the model: the draft had run out at 8:19 PM. Nothing spent. Pick above.')]),
+                 ('Last night\u2019s draft (it has run out): in context', (B+'/clips/ctx/shot05_draftZL1_in_context.mp4', 20.0))],
+           acts=[],
+           log=[('you', 'Clicked at 9:09 PM: finish the new draft, $4.53.'), ('claude', 'Refused by the model: the draft had run out at 8:19 PM. Nothing spent.'),
+                ('you', 'Clicked: run again and finish if it passes, $5.66.'), ('claude', 'Running the draft now.')]),
 }
 _F = ('k', 'title', 'tc', 'state', 'note', 'figs', 'acts', 'log')
 CUTFIX = [tuple({**dict(zip(_F, c)), **CUTNOW.get(c[0], {})}[f] for f in _F) for c in CUTFIX]
