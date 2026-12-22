@@ -58,7 +58,7 @@ COMING = [
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
 RECENT = []
-CUTCOMING = [('f', 'The mother take: two drafts with the camera held low until the rise.')]
+CUTCOMING = []
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
 # their price per second, and the number of stills at about $0.03. Add every new paid render to the fix-round figure.
@@ -277,7 +277,7 @@ CUTLIST = [
  ('2:49', 'Light in his eyes \u2192 his family in the sun', 'fine', '', None),
  ('3:01', 'His family \u2192 he takes it all in', 'fine', '', None),
  ('3:16', 'He takes it all in \u2192 his father', 'fine', '', None),
- ('3:25', 'His father \u2192 the credits', 'fine', 'Mended: a dip to the sunlight color. 1 second out, 1 second held, 1 second up to the credits.', 'g'),
+ ('3:25', 'His father \u2192 the credits', 'fine', 'Mended: a dip to the sunlight color. 1 second out, 1 second held, 1 second up to the credits.', None),
 ]
 CUTWORD = {'fine': 'Fine', 'small': 'Small', 'weak': 'Weak', 'kept': 'Kept'}
 # a fix card: (letter, title, where in the film, state, the note, [(label, picture, or (poster source, seconds, clip))], [(button, the exact answer it sends)], the last exchange)
@@ -285,28 +285,24 @@ CUTFIX = [
  # 22 Dec: the mother take with her arm round him and her eyes ahead (ZL2) went into the film at 10:50 AM EST (his click). A few minutes later, in chat:
  # "in the shot of the mother hugging the boy, can the camera stay lower so that we don't see the crowd that is in front of them UNTIL the camera rises after the hug? the big surprise
  # was great and we've lost that surprise." He asks for it to be made: by his standing rule that is the yes. Two drafts ZM1 and ZM2 (camera at his waist / at his knees), $1.13 each.
- ('f', 'The mother take: the camera low until the rise', '0:51 to 1:14', 'working',
-  'Making it now: the same take, with the camera held low behind them and looking up until the rise, so their backs against the stars hide the crowd ahead and the march is revealed only '
-  'as the camera lifts over them. Two drafts, $2.26 in all, about 10 minutes: 1, the camera at the boy\u2019s waist; 2, lower still, at his knees. Both will be shown in context. '
-  'The take with her arm round him is in the film meanwhile.',
-  [('In the film now: the torches ahead already show at 6 seconds, before the rise', (B+'/clips/ctx/shot05_ZL2_full_in_context.mp4', 18.5))],
-  [],
-  [('you', 'Clicked: put it in the film.'), ('claude', 'Done: it is in the film.'),
-   ('you', 'Can the camera stay lower so that we don\u2019t see the crowd in front of them until the camera rises after the hug? We\u2019ve lost that surprise.'), ('claude', 'Making two drafts of that now, $2.26.')]),
- # 22 Dec, 10:40 AM EST, the user in chat: "on retrospect, i think the cut from the last shot to the credits card is too abrupt. Show it to me as a dip to black and a dip to color
- # (and the color should be the same color of the sunlight that's shining on the father's face in the last shot). Show me a 2 second dip to black and a 2 second dip to color and I'll chose."
- # Made by prompts/ending_dip.py from the film itself: the dip is centred on the cut (his last second fades out, the card's first second comes up). Sunlight colour measured on his face: #ecb984.
- # 22 Dec, 10:50 AM EST, his note on this card: "Let's go with dip to color. (I'm curious why you spell that with the british spelling.) But instead of the 2 sec dip to color do this:
- # - at end of father shot: 1 sec fade to color - then: stay on color for 1 sec - then: 1 sec fade from color to credits card". Built into the film (assemble_n.py: ENDCOL, DIP, HOLD).
- # American spelling from here on.
- ('g', 'The ending: the last shot into the credits', '3:25', 'check',
-  'In the film now, as you asked: the father shot\u2019s last second fades to the sunlight color, the color holds for 1 second, and the credits come up from it over 1 second. '
-  'The clip plays the whole last shot and the credits, straight from the film. The held second is new time, so the film is now 3:39. The sound runs on under it, unchanged up to there. '
-  'If the timing should change, say so in the box.',
-  [('The ending in the film: fade to the color, the color held, the credits', R9+'/ending_in_film.jpg'),
-   ('The ending as it is in the film now', (B+'/clips/ctx/ending_in_film.mp4', 9.5))],
-  [('The ending is right', 'The ending (1 second fade to the sunlight color, 1 second held, 1 second up to the credits) is right as it is in the film.')],
-  [('you', 'Let\u2019s go with dip to color: 1 sec fade to color, stay on color for 1 sec, 1 sec fade from color to the credits card.'), ('claude', 'Done: it is in the film.')]),
+ # 11:00 AM EST: both drafts back and checked (no hidden cut, max change 5.8 / 6.2; family pace 1.57 / 1.62 steps a second as in the film; last frame vs the film 2.5; tunic matched).
+ # By eye: in the film's take the crowd's torches show from 5 s; in both drafts we see only their backs against the stars until about 11 s, and the line of torches comes with the rise.
+ # Draft 2: his mother turns her face toward the boy for about a second as her arm comes round (5.5 to 6.5 s). Draft 1: her eyes stay ahead. Finishable until 12:00 PM EST (the drafts' own records).
+ ('f', 'The mother take: the camera low until the rise', '0:51 to 1:14', 'pick',
+  'Two drafts with the camera held low behind them until the rise. In both, all through the embrace we see only their three backs against the stars; the torches of the march appear '
+  'only as the camera lifts over them, about 12 seconds in (in the film now they show from 5 seconds). Low resolution: judge the camera and the surprise, not the sharpness. '
+  'Checked on both: no hidden cut, the film\u2019s walking pace, the same last frame, his tunic matched, his parents solemn. '
+  'My pick is draft 1: her eyes stay ahead the whole time. In draft 2 she turns her face toward him for about a second as her arm comes round (5.5 to 6.5 seconds), which you asked not to have. '
+  'A draft can only be finished until 12:00 PM EST today; after that it has to be run again ($1.13) and comes out a little different.',
+  [('The same moments in the film now (top), draft 1 (middle) and draft 2 (bottom)', R9+'/zm_reveal.jpg'),
+   ('Draft 1, camera at his waist, in context', (B+'/clips/ctx/shot05_draftZM1_in_context.mp4', 21.0)),
+   ('Draft 2, camera at his knees, in context', (B+'/clips/ctx/shot05_draftZM2_in_context.mp4', 21.0))],
+  [('Finish draft 1, $4.53', 'Yes, low-camera draft 1 of the mother take (shot 5: the camera at his waist, the crowd hidden until the rise) is right. Finish it at full quality, $4.53.'),
+   ('Finish draft 2, $4.53', 'Yes, low-camera draft 2 of the mother take (shot 5: the camera at his knees, the crowd hidden until the rise) is right. Finish it at full quality, $4.53.')],
+  [('you', 'Can the camera stay lower so that we don\u2019t see the crowd in front of them until the camera rises after the hug? We\u2019ve lost that surprise.'),
+   ('claude', 'Two drafts, $2.26: the crowd now stays hidden until the rise. Pick one to finish, or say what to change.')]),
+ # The ending (card G): his pick of 22 Dec, the dip to the sunlight color as 1 s fade out, 1 s held, 1 s up to the credits, is in the film; at 11:02 AM EST he clicked
+ # "The ending is right" (verified: owner, from the page, the button's exact words). Finished: the card is off the board.
 ]
 def cutfig(k, j, lab, src):
     cap = f'<figcaption>{e(lab)}</figcaption>'
