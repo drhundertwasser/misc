@@ -58,7 +58,7 @@ COMING = [
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
 RECENT = []
-CUTCOMING = [('f', 'The mother take: the draft passed my checks; finishing it at full quality.')]
+CUTCOMING = []
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
 # their price per second, and the number of stills at about $0.03. Add every new paid render to the fix-round figure.
@@ -373,13 +373,17 @@ CUTNOW = {
  # 22 Dec, 10:38 AM EST: draft ZL2 landed and passed every check named in his click: no cut (max change 7.8); family 1.57 steps a second, the march 1.48 to 1.57 (the film 1.5 to 1.6);
  # last frame = the film's (diff 2.49); his tunic with the darker leather yoke and pale cord belt; her arm round him from about 6 s, the back of her head to us throughout;
  # his father glances across at 7.5 to 8.5 s, solemn. So the finish was started at 10:42 AM ($4.53), well inside the draft's hour (until 11:37 AM).
- 'f': dict(state='working', title='The mother take: her arm round him, her eyes ahead',
-           note='The new draft passed every check: his tunic matches shot 4, her arm comes round him about 6 seconds in, her eyes stay ahead, his father glances across, solemn, '
-                'no cut, the film\u2019s pace and last frame. So I am finishing it at full quality now ($4.53, about 15 minutes). The draft is below, in context; the full-quality take will replace it here.',
-           figs=[('His outfit across the cut: shot 4 ends, the new draft starts, the new draft four seconds in', R9+'/zl2_outfit.jpg'),
-                 ('The new draft in context (being finished at full quality)', (B+'/clips/ctx/shot05_draftZL2_in_context.mp4', 20.0))],
-           acts=[],
-           log=[('you', 'Clicked: run again and finish if it passes, $5.66.'), ('claude', 'The draft passed. Finishing it at full quality now.')]),
+ # 22 Dec, 10:44 AM EST: the full-quality take landed (shot05_r9_draftZL2_full.mp4, 1888x1072, 553 frames). Measured: no cut (max change 7.7); family 1.57 to 1.59 steps a second;
+ # against its draft mean difference 2.7 (it follows the draft); first frame = the start picture (1.98). Seen in the frames: clean, as the draft. Waiting for his yes before it goes in the film.
+ 'f': dict(state='check', title='The mother take: her arm round him, her eyes ahead',
+           note='The full-quality take, in context: the new shot 4, then the take, then shot 7. It follows the draft that passed: his tunic matches shot 4 (the darker leather over his shoulders, the pale cord belt), '
+                'her arm comes round him about 6 seconds in (0:18 in the clip), her eyes stay on the way ahead, he leans against her, and his father glances across for a second, solemn. '
+                'Then the rise over the family, the wide view and the slow zoom, as in the film now. Checked at full quality: no cut, the film\u2019s walking pace, sharp and clean. '
+                'It is the same 23 seconds, so the film\u2019s length and sound stay the same. It is not in the film yet: that waits for your yes.',
+           figs=[('His outfit and her arm, at full quality: shot 4 ends, then the new take', R9+'/zl2_full_outfit.jpg'),
+                 ('The new take at full quality, in context', (B+'/clips/ctx/shot05_ZL2_full_in_context.mp4', 20.0))],
+           acts=[('Put it in the film', 'Shot 5, his mother: put the full-quality take (her arm round him, her eyes ahead, his tunic matched to shot 4) in the film, in place of the take that is there now.')],
+           log=[('you', 'Clicked: run again and finish if it passes, $5.66.'), ('claude', 'The draft passed; finished at full quality. The take is above.')]),
 }
 _F = ('k', 'title', 'tc', 'state', 'note', 'figs', 'acts', 'log')
 CUTFIX = [tuple({**dict(zip(_F, c)), **CUTNOW.get(c[0], {})}[f] for f in _F) for c in CUTFIX]
