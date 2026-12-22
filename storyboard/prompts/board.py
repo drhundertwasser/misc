@@ -64,7 +64,7 @@ COMING = [
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
 RECENT = ['The low-camera mother take is in the film: the new cut is at the top.']
-CUTCOMING = [('h', 'The film in 4K: the Proteus file is being written again smaller, and the Starlight copy is rendering.')]
+CUTCOMING = [('h', 'The Starlight 4K copy of the film: being joined and checked. (The Proteus 4K is in the chat.)')]
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
 # their price per second, and the number of stills at about $0.03. Add every new paid render to the fix-round figure.
@@ -330,17 +330,16 @@ CUTNOW = {
  # (verified: owner, from the page). He asks for it to be made: that is the yes. Topaz Proteus, 2x, the whole film: about $10 to $11 ($0.50 per 10 seconds at 4K).
  # 22 Dec, about 12:45 PM EST, in the chat: "also render a copy of the full film in Starlight so I can compare and show to AIC as a lesson". His asking is the yes: about $52.
  'h': dict(state='working', title='The film in 4K: Proteus and Starlight',
-           note='<b>Proteus:</b> made (about $10) and checked against the film frame by frame: same cut, same sound, same brightness and color, credits redrawn at 4K. '
-                'It was too big to send in the chat, so I am writing it again in H.265 (same quality, half the size). '
-                '<b>Starlight:</b> a second 4K copy of the whole film, for comparing, is rendering at Topaz, about $52. '
-                'Both files come in the chat: they are too big for this board. The pictures show the Proteus 4K at 4K pixel size.',
+           note='<b>Proteus: done, about $10. The file is in the chat</b> (213 MB, H.265; too big for this board). Checked against the film frame by frame: same cut, '
+                'same frames, same sound, credits redrawn at 4K. It is Proteus\u2019s exact picture, which sits a hair darker than the film in the midtones (under 1%, as in the '
+                'test you chose from). <b>Starlight:</b> all 15 shots are back from Topaz (about $52). I am joining them into the film now, then checking; that file comes in the chat too.',
            figs=[('His father: the film enlarged (left), the Proteus 4K (right)', R9+'/up4k_father.jpg'),
                  ('The march: the film enlarged (left), the Proteus 4K (right)', R9+'/up4k_march.jpg'),
                  ('Hands raised: the film enlarged (left), the Proteus 4K (right)', R9+'/up4k_hands.jpg'),
                  ('The boy\u2019s eyes: the film enlarged (left), the Proteus 4K (right)', R9+'/up4k_eyes.jpg')],
            acts=[],
-           log=[('you', 'Let\u2019s go with Proteus. Starlight looks too sharp, Proteus is higher res but still feels filmic. Do the whole film.'), ('claude', 'Made with Proteus, about $10, and checked.'),
-                ('you', 'Also render a copy of the full film in Starlight so I can compare and show to AIC as a lesson.'), ('claude', 'Rendering it now, about $52.')]),
+           log=[('you', 'Let\u2019s go with Proteus. Starlight looks too sharp, Proteus is higher res but still feels filmic. Do the whole film.'), ('claude', 'Made with Proteus, about $10, checked, and sent in the chat.'),
+                ('you', 'Also render a copy of the full film in Starlight so I can compare and show to AIC as a lesson.'), ('claude', 'The shots are rendered, about $52. Joining them into the film now.')]),
 }
 _F = ('k', 'title', 'tc', 'state', 'note', 'figs', 'acts', 'log')
 CUTFIX = [tuple({**dict(zip(_F, c)), **CUTNOW.get(c[0], {})}[f] for f in _F) for c in CUTFIX]
