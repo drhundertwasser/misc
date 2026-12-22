@@ -15,6 +15,12 @@ import time, json
 os.environ['TZ'] = 'America/New_York'; time.tzset()
 UPDATED = time.strftime('%-d %b, %-I:%M %p') + ' EST'
 BUILD = time.strftime('%Y%m%d-%H%M%S')
+# The user, 22 Dec: "it seems like the shot board takes a long time to update and stay in sync with the real status of things as you're working, if you can improve that".
+# So the board has a "Right now" line: what is running, since when, what comes next. prompts/now.py rewrites just that line in status/index.html at every step change
+# (a render starting, coming back, being checked) for a quick save of index.html alone; a full rebuild reads the same line back from prompts/now.json.
+import sys; sys.path.insert(0, B+'/prompts'); import now as _now
+try: NOWLINE = json.load(open(B+'/prompts/now.json'))
+except Exception: NOWLINE = {'text': '', 'since': ''}
 # The user, 21 Dec, 6:34 PM EST: "don't play a sound notification if there's nothing for me to check. only play it when there's something new for me to check."
 # So the chime no longer follows the build. Each card that is waiting on him gets a token made from what it shows; the sound plays only when a token appears that his browser has not seen.
 import hashlib
@@ -62,7 +68,7 @@ CUTCOMING = []
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
 # their price per second, and the number of stills at about $0.03. Add every new paid render to the fix-round figure.
-SPENT = [('this round of fixes, since 17 Dec', 111.18), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 22.5)]
+SPENT = [('this round of fixes, since 17 Dec', 115.71), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 22.5)]
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
  5:  [('you', 'Put the finished 23-second take in the film.'), ('claude', 'Done: it is in the film.')],
@@ -315,7 +321,18 @@ def cutfig(k, j, lab, src):
     return f'<figure><button class="zoom" type="button" data-cap="{e(lab)}" aria-label="Enlarge: {e(lab)}"><img src="{im}" data-full="{full(im)}" alt="{e(lab)}" width="640" height="360" loading="lazy" decoding="async"></button>{cap}</figure>'
 # where each fix stands now: letter -> the fields of its card that have changed since it was first shown (state, note, figs, acts, log). Updated every time the user answers.
 CUTNOW = {
- # (empty: the cards above are current. Earlier states of the mother card are in this file's history.)
+ # 22 Dec, 11:07 AM EST: he clicked "Finish draft 1, $4.53" (verified: owner, from the page, the button's exact words). Finished at 11:12 AM EST: 1888x1072, 553 frames.
+ # Checks: no hidden cut (max change 6.0); family pace 1.55 / 1.59 steps a second (film 1.5 to 1.6); against its draft mean 2.5, max 3.0; first frame vs the start still 1.7;
+ # last frame vs the film take's last frame 4.5 (two full-quality renders of a flickering torch crowd; the framing matches). By eye: as the draft.
+ 'f': dict(state='check', title='The mother take: the camera low until the rise',
+           note='Finished at full quality, $4.53, and checked: it follows the draft closely. All through the embrace we see only their backs against the stars; '
+                'the torches of the march appear as the camera lifts over them, about 12 seconds in. No hidden cut, the film\u2019s walking pace, the same last frame, '
+                'his tunic matched, her eyes ahead. One small thing: the head of one walker shows low between the boy and his father from 8 to 10 seconds, without torches. '
+                'The same 23 seconds, so the film\u2019s length and sound stay the same.',
+           figs=[('The same moments in the film now (top) and in the new take (bottom)', R9+'/zm1_full_reveal.jpg'),
+                 ('The new take at full quality, in context', (B+'/clips/ctx/shot05_ZM1_full_in_context.mp4', 21.0))],
+           acts=[('Put it in the film', 'Shot 5, his mother: put the full-quality low-camera take (the crowd hidden until the rise) in the film, in place of the take that is there now.')],
+           log=[('you', 'Clicked: finish draft 1 at full quality, $4.53.'), ('claude', 'Finished and checked. Say the word and it goes in the film.')]),
 }
 _F = ('k', 'title', 'tc', 'state', 'note', 'figs', 'acts', 'log')
 CUTFIX = [tuple({**dict(zip(_F, c)), **CUTNOW.get(c[0], {})}[f] for f in _F) for c in CUTFIX]
@@ -457,6 +474,7 @@ figcaption {{ position: absolute; left: 8px; top: 8px; background: rgba(15, 20, 
 .log b {{ font-weight: 600; margin-right: 8px; }}
 .log .you b {{ color: var(--you); }} .log .claude b {{ color: var(--working); }}
 .recent {{ flex-basis: 100%; margin: 0; color: var(--done); font-size: 15px; }}
+.rightnow {{ flex-basis: 100%; margin: 2px 0 0; padding: 9px 13px; border: 1px solid var(--line); border-left: 3px solid var(--done); border-radius: 8px; font-size: 15.5px; line-height: 1.4; }} .rightnow b {{ color: var(--done); margin-right: 4px; }} .rightnow .since {{ color: var(--dim); font-size: 12.5px; margin-right: 8px; }}
 .spent {{ flex-basis: 100%; margin: 0; color: var(--dim); font-size: 12.5px; }}
 .acts.opts {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; align-items: start; }}
 .opt {{ border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--night); min-width: 0; }}
@@ -515,6 +533,7 @@ a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-r
 <header>
   <h1>First Light</h1><span class="sub">Shot board, updated {UPDATED}. Film runs 3:39.</span>
   <div class="tally">{tally}</div>
+  <p class="rightnow" id="rightnow"{'' if NOWLINE.get('text') else ' hidden'}>{_now.line(NOWLINE)}</p>
   {''.join(f'<p class="recent">Just done: {e(x)}</p>' for x in RECENT)}
   <p class="spent">Spent so far: about ${round(sum(v for _, v in SPENT), -1):.0f}. My estimate: {', '.join(f'${v:.0f} on {e(k)}' for k, v in SPENT)}. Your fal.ai billing page has the exact figure.</p>
 </header>
