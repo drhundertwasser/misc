@@ -58,11 +58,11 @@ COMING = [
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
 RECENT = []
-CUTCOMING = [('f', 'The mother take: the draft again, then finished at full quality if it passes my checks.')]
+CUTCOMING = [('f', 'The mother take: the draft passed my checks; finishing it at full quality.')]
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
 # their price per second, and the number of stills at about $0.03. Add every new paid render to the fix-round figure.
-SPENT = [('this round of fixes, since 17 Dec', 104.39), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 22.5)]
+SPENT = [('this round of fixes, since 17 Dec', 108.92), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 22.5)]
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
  5:  [('you', 'Put the finished 23-second take in the film.'), ('claude', 'Done: it is in the film.')],
@@ -277,6 +277,7 @@ CUTLIST = [
  ('2:49', 'Light in his eyes \u2192 his family in the sun', 'fine', '', None),
  ('3:01', 'His family \u2192 he takes it all in', 'fine', '', None),
  ('3:16', 'He takes it all in \u2192 his father', 'fine', '', None),
+ ('3:26', 'His father \u2192 the credits', 'weak', 'Too abrupt as a hard cut: your call. Two dips to choose from.', 'g'),
 ]
 CUTWORD = {'fine': 'Fine', 'small': 'Small', 'weak': 'Weak', 'kept': 'Kept'}
 # a fix card: (letter, title, where in the film, state, the note, [(label, picture, or (poster source, seconds, clip))], [(button, the exact answer it sends)], the last exchange)
@@ -291,6 +292,19 @@ CUTFIX = [
   [('1:00. In the film now: white hair, fur cape', R9+'/cut_father_5.jpg'), ('2:49. Shot 14: how he should look', R9+'/cut_father_14.jpg'), ('The last draft: her smile was more than a hint', R9+'/join_smile.jpg')],
   [('Run a 23-second draft, $1.13', 'Yes, run a new 23-second draft of the mother take (shot 5), opening on the three pairs of feet as in the film, with his father in the plain long-sleeved tunic and darker hair, and his mother giving only the barest hint of a smile, on Kling 4.5 Preview, $1.13.')],
   []),
+ # 22 Dec, 10:40 AM EST, the user in chat: "on retrospect, i think the cut from the last shot to the credits card is too abrupt. Show it to me as a dip to black and a dip to color
+ # (and the color should be the same color of the sunlight that's shining on the father's face in the last shot). Show me a 2 second dip to black and a 2 second dip to color and I'll chose."
+ # Made by prompts/ending_dip.py from the film itself: the dip is centred on the cut (his last second fades out, the card's first second comes up). Sunlight colour measured on his face: #ecb984.
+ ('g', 'The ending: the last shot into the credits', '3:26', 'pick',
+  'Two endings to choose from, each playing the whole last shot, the dip, then the whole credits card. Both dips last 2 seconds and sit across the cut, as an editor\u2019s dip does: '
+  'his last second fades out, the card\u2019s first second comes up. The colour is measured from the brightest sunlit skin on his face in that last second: a warm gold. '
+  'The film\u2019s length and sound stay the same. One thing to weigh: his smile forms at about 3:24, so it holds for a second and then fades with the dip. '
+  'If you want it held longer, or the dip longer or shorter, say so in the box.',
+  [('The two dips, frame by frame: black above, the sunlight colour below', R9+'/ending_dips.jpg'),
+   ('Dip to black, 2 seconds', (B+'/clips/ctx/ending_dip_black.mp4', 9.6)), ('Dip to the sunlight colour, 2 seconds', (B+'/clips/ctx/ending_dip_sunlight.mp4', 9.6))],
+  [('Use the dip to black', 'Ending: use the 2-second dip to black between the last shot and the credits, and rebuild the film. Free.'),
+   ('Use the dip to colour', 'Ending: use the 2-second dip to the sunlight colour between the last shot and the credits, and rebuild the film. Free.')],
+  [('you', 'The cut from the last shot to the credits card is too abrupt. Show me a 2 second dip to black and a 2 second dip to color and I\u2019ll choose.'), ('claude', 'Both are above.')]),
 ]
 def cutfig(k, j, lab, src):
     cap = f'<figcaption>{e(lab)}</figcaption>'
@@ -356,15 +370,16 @@ CUTNOW = {
  # 9:09 PM EST: he clicked "Finish the new draft, $4.53" (verified: owner, from the page, the button's exact words). The draft's own deadline was 8:19 PM: the model refused the finish
  # ("The provided id does not exist"). Nothing rendered, nothing added to SPENT. Lesson: a draft is gone after one hour; never quote the 14 days again.
  # 22 Dec, 10:34 AM EST: he clicked "Run again and finish if it passes, $5.66" (verified: owner, from the page, the button's exact words). Draft ZL2 started.
+ # 22 Dec, 10:38 AM EST: draft ZL2 landed and passed every check named in his click: no cut (max change 7.8); family 1.57 steps a second, the march 1.48 to 1.57 (the film 1.5 to 1.6);
+ # last frame = the film's (diff 2.49); his tunic with the darker leather yoke and pale cord belt; her arm round him from about 6 s, the back of her head to us throughout;
+ # his father glances across at 7.5 to 8.5 s, solemn. So the finish was started at 10:42 AM ($4.53), well inside the draft's hour (until 11:37 AM).
  'f': dict(state='working', title='The mother take: her arm round him, her eyes ahead',
-           note='Running the draft again now ($1.13, about 8 minutes). When it lands I check it: his tunic matches shot 4, her arm comes round him, her eyes stay ahead, his parents solemn, no cut, '
-                'the film\u2019s pace and last frame. If it passes I finish it at full quality straight away ($4.53, about 15 minutes more) and show it here in context. '
-                'If it fails a check I stop and show you the draft instead.',
-           figs=[('His outfit across the cut: shot 4 ends, the draft starts, the draft four seconds in', R9+'/zl_outfit.jpg'),
-                 ('Last night\u2019s draft (it has run out): in context', (B+'/clips/ctx/shot05_draftZL1_in_context.mp4', 20.0))],
+           note='The new draft passed every check: his tunic matches shot 4, her arm comes round him about 6 seconds in, her eyes stay ahead, his father glances across, solemn, '
+                'no cut, the film\u2019s pace and last frame. So I am finishing it at full quality now ($4.53, about 15 minutes). The draft is below, in context; the full-quality take will replace it here.',
+           figs=[('His outfit across the cut: shot 4 ends, the new draft starts, the new draft four seconds in', R9+'/zl2_outfit.jpg'),
+                 ('The new draft in context (being finished at full quality)', (B+'/clips/ctx/shot05_draftZL2_in_context.mp4', 20.0))],
            acts=[],
-           log=[('you', 'Clicked at 9:09 PM: finish the new draft, $4.53.'), ('claude', 'Refused by the model: the draft had run out at 8:19 PM. Nothing spent.'),
-                ('you', 'Clicked: run again and finish if it passes, $5.66.'), ('claude', 'Running the draft now.')]),
+           log=[('you', 'Clicked: run again and finish if it passes, $5.66.'), ('claude', 'The draft passed. Finishing it at full quality now.')]),
 }
 _F = ('k', 'title', 'tc', 'state', 'note', 'figs', 'acts', 'log')
 CUTFIX = [tuple({**dict(zip(_F, c)), **CUTNOW.get(c[0], {})}[f] for f in _F) for c in CUTFIX]
@@ -475,7 +490,7 @@ h2 {{ font: 600 13px/1 var(--body); letter-spacing: .12em; text-transform: upper
 .card:target {{ outline: 2px solid var(--gold); outline-offset: 2px; }}
 .pics {{ display: grid; gap: 2px; background: var(--night); }}
 .pics.n2 {{ grid-template-columns: repeat(2, 1fr); }} .pics.n3 {{ grid-template-columns: repeat(3, 1fr); }} .pics.n4 {{ grid-template-columns: repeat(4, 1fr); }} .pics.n5, .pics.n6, .pics.n7, .pics.n8, .pics.n9 {{ grid-template-columns: repeat(3, 1fr); }}
-#cuts-f .pics.n5 {{ grid-template-columns: repeat(2, 1fr); }} #cuts-f .pics.n5 figure:first-child {{ grid-column: span 2; }} #cuts-f .pics.n3 {{ grid-template-columns: repeat(2, 1fr); }} #cuts-f .pics.n3 figure:first-child {{ grid-column: span 2; }} #cuts-f .pics.n2 {{ grid-template-columns: 1fr; }}   /* the comparison picture on top, then the four drafts two by two */
+#cuts-f .pics.n5 {{ grid-template-columns: repeat(2, 1fr); }} #cuts-f .pics.n5 figure:first-child {{ grid-column: span 2; }} #cuts-f .pics.n3 {{ grid-template-columns: repeat(2, 1fr); }} #cuts-f .pics.n3 figure:first-child {{ grid-column: span 2; }} #cuts-f .pics.n2 {{ grid-template-columns: 1fr; }} #cuts-g .pics.n3 {{ grid-template-columns: repeat(2, 1fr); }} #cuts-g .pics.n3 figure:first-child {{ grid-column: span 2; }}   /* the comparison picture on top, then the four drafts two by two */
 .pics.n10 {{ grid-template-columns: repeat(4, 1fr); }} .pics.n10 figure:nth-child(-n+2) {{ grid-column: span 2; }}   /* the frame before and the frame after on top, then two rows of four */
 .pics.n11 {{ grid-template-columns: repeat(6, 1fr); }} .pics.n11 figure {{ grid-column: span 2; }} .pics.n11 figure:nth-child(-n+2) {{ grid-column: span 3; }}   /* two on top, then three rows of three */
 figure {{ margin: 0; position: relative; min-width: 0; }}
@@ -555,7 +570,7 @@ figcaption {{ position: absolute; left: 8px; top: 8px; background: rgba(15, 20, 
 .sent.copy {{ color: var(--ink); }}
 .sent .quote {{ display: block; margin-top: 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--night); user-select: all; -webkit-user-select: all; }}
 a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }}
-@media (max-width: 620px) {{ h1 {{ font-size: 32px; }} .tally {{ margin-left: 0; }} .pics.n2, .pics.n3, .pics.n4, .pics.n5, .pics.n6, .pics.n7, .pics.n8, .pics.n9, .pics.n10, .pics.n11 {{ grid-template-columns: 1fr; }} .pics.n11 figure, .pics.n11 figure:nth-child(-n+2), .pics.n10 figure:nth-child(-n+2) {{ grid-column: auto; }} #cuts-f .pics.n5, #cuts-f .pics.n3 {{ grid-template-columns: 1fr; }} #cuts-f .pics.n5 figure:first-child, #cuts-f .pics.n3 figure:first-child {{ grid-column: auto; }} }}   /* phones: one picture or clip per row */
+@media (max-width: 620px) {{ h1 {{ font-size: 32px; }} .tally {{ margin-left: 0; }} .pics.n2, .pics.n3, .pics.n4, .pics.n5, .pics.n6, .pics.n7, .pics.n8, .pics.n9, .pics.n10, .pics.n11 {{ grid-template-columns: 1fr; }} .pics.n11 figure, .pics.n11 figure:nth-child(-n+2), .pics.n10 figure:nth-child(-n+2) {{ grid-column: auto; }} #cuts-f .pics.n5, #cuts-f .pics.n3, #cuts-g .pics.n3 {{ grid-template-columns: 1fr; }} #cuts-f .pics.n5 figure:first-child, #cuts-f .pics.n3 figure:first-child, #cuts-g .pics.n3 figure:first-child {{ grid-column: auto; }} }}   /* phones: one picture or clip per row */
 @media (prefers-reduced-motion: reduce) {{ html {{ scroll-behavior: auto; }} }}
 </style>
 </head>
