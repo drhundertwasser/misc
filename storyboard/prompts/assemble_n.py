@@ -86,7 +86,9 @@ if 'audio' not in sys.argv:
         # ahead; the smile he never liked is gone with the look), his father has darker hair and a plain long-sleeved tunic as in the rest of the film (no white hair, no fur cape),
         # and the boy's tunic matches shot 4 (the darker leather over his shoulders, the pale cord belt). The same 23 seconds, the same feet at the start, the same rise, wide view and
         # zoom; the sound is unchanged. Before it: shot05_r9_draftZ_full.mp4.
-        src=f'{C}/shot05_r9_draftZL2_full.mp4'
+        # Then the user's pick (22 Dec, 11:15 AM EST): the same take once more with THE CAMERA HELD LOW UNTIL THE RISE, so their backs against the stars hide the crowd ahead and the
+        # march is a surprise again when the camera lifts over them ("the big surprise was great and we've lost that surprise"). Before it: shot05_r9_draftZL2_full.mp4.
+        src=f'{C}/shot05_r9_draftZM1_full.mp4'
         vf='scale=1920:-2,crop=1920:1080,fps=24,setsar=1'     # 1888x1072 render: fill the frame without stretching
         if n==6: pre_in=['-ss','10']     # the take from 10.0 s on (frame 240)
     if ti=='Light in his eyes':
