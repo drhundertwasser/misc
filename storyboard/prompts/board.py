@@ -58,7 +58,7 @@ COMING = [
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
 RECENT = []
-CUTCOMING = [('f', 'The mother take: a new draft with the boy\u2019s tunic matched to shot 4.')]
+CUTCOMING = []
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
 # their price per second, and the number of stills at about $0.03. Add every new paid render to the fix-round figure.
@@ -350,15 +350,20 @@ CUTNOW = {
  # 7:10 PM EST, the user: "Finish draft 1 but before you do I just want to check: does the boy\u2019s outfit match between the end of the previous shot and the start of this shot?"
  # Checked, and it does not quite: so draft 1 is NOT finished yet (his yes hung on the check). Two buttons: a new draft with the tunic matched (job motherR9zl1, prepared), or finish as it is.
  # 7:14 PM EST: he clicked "New draft, tunic matched, $1.13" (verified: owner, from the page, the button's exact words). Draft ZL1 started.
- 'f': dict(state='working', title='The mother take: her arm round him, her eyes ahead',
-           note='Making the new draft now ($1.13, about 8 minutes): draft 1 again, with his tunic as in shot 4: warm tan hide, the darker leather over his shoulders, the pale cord belt. '
-                'I will check it against shot 4 and show it in context. Draft 1 as it is can still be finished until 8:03 PM EST by its own record.',
-           figs=[('His outfit across the cut: shot 4 ends, draft 1 starts, draft 1 four seconds in', R9+'/zk_outfit.jpg'),
-                 ('Draft 1 in context: the boy leans against her', (B+'/clips/ctx/shot05_draftZK1_in_context.mp4', 20.0))],
-           acts=[],
+ # 7:20 PM EST: draft ZL1 landed. Measured: no cut (max change 7.1); family 1.57 steps a second, the march 1.5 to 1.64 (the film 1.5 to 1.6); last frame = the film's (diff 2.48).
+ # Seen in the frames: his tunic now has the darker leather over his shoulders and the pale cord belt, as in shot 4; her arm comes round him at about 6.5 s, her head stays to the front;
+ # his father glances across at about 9 s, then looks ahead. Its record: finishable until 8:19 PM EST.
+ 'f': dict(state='pick', title='The mother take: her arm round him, her eyes ahead',
+           note='The new draft, in context: the new shot 4, then the draft, then shot 7. His tunic now matches shot 4: warm tan, the darker leather over his shoulders, the pale cord belt; '
+                'boots, leggings and hair as before. The rest is as draft 1: her arm comes round him about 6 seconds in (0:18 in the clip), her eyes stay on the way ahead, he leans against her, '
+                'and his father glances across at them for a moment, solemn, then looks ahead. Checked: no cut, the film\u2019s walking pace, the film\u2019s own last frame. '
+                'Low resolution; it sharpens at full quality. By its own record it can be finished until 8:19 PM EST (the model\u2019s page says 14 days; I go by the earlier).',
+           figs=[('His outfit across the cut: shot 4 ends, the new draft starts, the new draft four seconds in', R9+'/zl_outfit.jpg'),
+                 ('The new draft in context: his tunic matched to shot 4', (B+'/clips/ctx/shot05_draftZL1_in_context.mp4', 20.0))],
+           acts=[('Finish the new draft, $4.53', 'Yes, the new mother draft (her arm round him, her eyes ahead, the boy leans against her, his tunic matched to shot 4) is right. Finish it at full quality, $4.53.')],
            log=[('you', 'Finish draft 1 but before you do I just want to check: does the boy\u2019s outfit match between the end of the previous shot and the start of this shot?'),
-                ('claude', 'Not quite: boots and leggings match at the cut, his tunic does not.'),
-                ('you', 'Clicked: new draft, tunic matched, $1.13.'), ('claude', 'Running now.')]),
+                ('claude', 'Not quite: boots and leggings match at the cut, his tunic did not.'),
+                ('you', 'Clicked: new draft, tunic matched, $1.13.'), ('claude', 'Done: the new draft is above, in context.')]),
 }
 _F = ('k', 'title', 'tc', 'state', 'note', 'figs', 'acts', 'log')
 CUTFIX = [tuple({**dict(zip(_F, c)), **CUTNOW.get(c[0], {})}[f] for f in _F) for c in CUTFIX]
