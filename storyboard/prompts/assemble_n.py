@@ -12,6 +12,8 @@ L=json.load(open(B+'/stills/l/shotlist.json'))
 # first cut (his father points -> the light in his eyes -> the sunrise). The line that swapped them was:
 #   _i=[x['n'] for x in L]; _a,_b=_i.index(12),_i.index(13); L[_a],L[_b]=L[_b],L[_a]
 for x in L:
+    # 22 Dec (the user): "Cut one second off the head of the wide shot sunrise shot (the one after the boy with sun on eyes)": 14 s, from 1 s into the render
+    if x['title']=='SUNRISE': x['seconds']=14
     if x['title']=='The torches go out': x['seconds']=20     # ONE render with no joins, 20 seconds like the original shot (the newer video model makes takes this long)
 FADE_IN=1.5; FADE_OUT=3.0; PRE=3.0     # PRE: the torches are dunked this many seconds into their shot
 ONLY=[int(a) for a in sys.argv[1:] if a.isdigit()]     # rebuild the picture of these shots only
@@ -51,7 +53,7 @@ if 'audio' not in sys.argv:
         # finished at full quality, with the same sun and sky glow (version 9: no lens flare, the sun on the horizon, a very wide glow) laid over it by
         # prompts/r8_sunglow.py. The glow's sky matte is fixed: it used to spill a thin bright line onto every stone edge ('outlined in crayon').
         # Before it: shot13_glow09.mp4
-        src=f'{C}/shot13_r9_draftV_full_glow.mp4'
+        src=f'{C}/shot13_r9_draftV_full_glow.mp4'; pre_in=['-ss','1']     # the first second is cut off (22 Dec)
         vf='scale=1920:-2,crop=1920:1080,fps=24,setsar=1'     # 1888x1072: fill the frame without stretching
     if ti=='His family in the sun':
         src=f'{C}/shot14_k45_draft_full.mp4'     # the new family shot (mother, sister, father and the boy together in the first sun), approved as a draft and finished at full quality
