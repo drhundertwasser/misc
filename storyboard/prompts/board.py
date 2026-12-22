@@ -58,11 +58,11 @@ COMING = [
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
 RECENT = []
-CUTCOMING = []
+CUTCOMING = [('f', 'The mother take: her arm round him, her eyes ahead. Two drafts, shown in context.')]
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
 # their price per second, and the number of stills at about $0.03. Add every new paid render to the fix-round figure.
-SPENT = [('this round of fixes, since 17 Dec', 99.87), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 22.5)]
+SPENT = [('this round of fixes, since 17 Dec', 102.13), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 22.5)]
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
  5:  [('you', 'Put the finished 23-second take in the film.'), ('claude', 'Done: it is in the film.')],
@@ -342,18 +342,15 @@ CUTNOW = {
  # Four new drafts between 1 and 2, worded without the word smile (every mention of a smile has given a clear one).
  # 6:38 PM EST: the four drafts ZJ1 to ZJ4 (A to D) landed. Measured on each: no cut; family 1.43 to 1.55 steps a second, the march 1.48 to 1.55 (the film 1.5 to 1.6); last frame = the film's (diff 2.5).
  # Seen in the frames: A = a small closed-mouth smile for about a second, clearly less than ZI2; B, C and D = as big as ZI2 to ZI4. His father solemn in all four. Records: finishable until 7:33 PM EST.
- 'f': dict(state='pick',
-           note='Four new drafts, each in context: the new shot 4 (now in the film), then the draft, then shot 7. Her look comes about 7 seconds into each draft (0:19 in each clip). The picture puts the new four beside drafts 1 and 2. '
-                'A is the one between them: a small closed-mouth smile for about a second as she nods, then her face is grave again. It is still a real smile, only a smaller one. '
-                'B, C and D came out as big as draft 2, even though none of the wordings mentions a smile. '
-                'His father is solemn in all four. Checked on each: no cut, the film\u2019s walking pace, the film\u2019s own last frame. Low resolution; it sharpens at full quality. '
-                'By their own records they can be finished until 7:33 PM EST (the model\u2019s page says 14 days; I go by the earlier). If A is still too much, say so in the box.',
-           figs=[('Her look: drafts 1 and 2 on top with new A between them; new B, C and D below', R9+'/zj_smiles.jpg'),
-                 ('New A in context: the corners of her mouth ease', (B+'/clips/ctx/shot05_draftZJ1_in_context.mp4', 19.5)), ('New B in context: one corner lifts', (B+'/clips/ctx/shot05_draftZJ2_in_context.mp4', 19.5)),
-                 ('New C in context: her eyes crinkle', (B+'/clips/ctx/shot05_draftZJ3_in_context.mp4', 19.5)), ('New D in context: the corners lift and hold', (B+'/clips/ctx/shot05_draftZJ4_in_context.mp4', 19.5))],
-           acts=[('Finish draft %s, $4.53' % k, 'Yes, mother draft %s (%s) is right. Finish it at full quality, $4.53.' % (k, w))
-                 for k, w in (('A', 'a small closed-mouth smile for a second'), ('B', 'one corner of her mouth lifts'), ('C', 'her eyes crinkle'), ('D', 'the corners of her mouth lift and hold'))],
-           log=[('you', 'We want more than 1 but less than the others (2, 3 and 4 are WAY too big a smile).'), ('claude', 'Done: four new drafts are above. A sits between 1 and 2 ($4.52).')]),
+ # 6:49 PM EST, the user on the eight smile drafts: "Nothing really works. Let\u2019s skip the problem. Have the mom put her arm around the boy without looking at him."
+ # He asks for it to be made: by his standing rule that is the yes. Two drafts ZK1 and ZK2, $1.13 each.
+ 'f': dict(state='working', title='The mother take: her arm round him, her eyes ahead',
+           note='Making it now: her arm comes round him while her eyes stay on the way ahead, so we see only the back of her head. The look down, the nod and the look between the parents are gone; '
+                'his father takes his hand and all three look ahead before the camera rises. Two drafts, $2.26 in all, about ten minutes: 1, the boy leans against her; 2, the boy glances up at her and she squeezes his shoulder without looking down. '
+                'Both will be shown in context, after the new shot 4.',
+           figs=[('The smile drafts, set aside: nothing really worked', R9+'/zj_smiles.jpg')],
+           acts=[],
+           log=[('you', 'Nothing really works. Let\u2019s skip the problem. Have the mom put her arm around the boy without looking at him.'), ('claude', 'Making two drafts of that now, $2.26.')]),
 }
 _F = ('k', 'title', 'tc', 'state', 'note', 'figs', 'acts', 'log')
 CUTFIX = [tuple({**dict(zip(_F, c)), **CUTNOW.get(c[0], {})}[f] for f in _F) for c in CUTFIX]

@@ -877,6 +877,25 @@ MSOFT={1:_iA+_jB+"with the nod the corners of her closed lips ease, barely, for 
        3:_iA+_jB+"with the nod her eyes narrow a little with warmth, fine creases at their outer corners, and her closed lips press together and widen by a hair: the look of a mother who is proud of her son and holds her feelings in. "+_jE,
        4:_iA+_jB+"with the nod the corners of her closed lips lift slightly, only a few millimetres, and stay there for one second, her brows still a little drawn with worry; then her mouth is level again. "+_jE}
 MWALKSOFT={k:MWALKH.replace(_i0,v) for k,v in MSOFT.items()}
+# 21 Dec, 6:49 PM EST, the user on the eight smile drafts: "Nothing really works. Let's skip the problem. Have the mom put her arm around the boy without looking at him."
+# So the look down, the nod and the look between the parents all go: her arm comes round him while her eyes stay on the way ahead. Described positively (where her eyes ARE), since negations backfire.
+def MARM(boy):
+    t=MWALKH
+    reps=((" She walks level with him, so close that her coat brushes his arm, her face turned down toward him. She is not touching him yet.",
+           " She walks level with him, so close that her coat brushes his arm, her head up and turned to the front like everyone in the march: from behind we see the back of her head and her long dark braid. Her arm hangs at her side."),
+          (t[t.index("4 TO 7 SECONDS: the same woman"):t.index("11 TO 14 SECONDS: as if to see what they are looking at,")],
+           "4 TO 8 SECONDS: the same woman, still walking close beside him on his LEFT, lays her right arm round his shoulders and draws him against her side without breaking her stride. "
+           "HER EYES STAY ON THE WAY AHEAD THE WHOLE TIME: her head stays up and turned to the front, toward the torches of the walkers ahead, and from behind we go on seeing the back of her head, her braid and the sleeping child on her back. "
+           "Her hand closes on his far shoulder and holds him there, firm and sure; it is all in her arm. "+boy+
+           "8 TO 11 SECONDS: his father, still walking, shortens his stride until he is shoulder to shoulder with the boy on the right, and takes the boy's right hand in his big left hand; his head too stays turned to the front. "
+           "The three walk on, held together, her arm round his shoulders and his hand in his father's, and all three lift their chins a little toward something far in front of them. "
+           "We see the backs of their three heads against the stars, still walking, all three looking the same way. Her arm stays round the boy. "))
+    reps+=(("Through the embrace and through the look between the parents he stays there,","Through the embrace he stays there,"),)
+    for a,b in reps:
+        assert t.count(a)==1, a[:50]; t=t.replace(a,b)
+    return t
+MARMBOY={1:"The boy keeps walking with his face to the front and leans his head against her side for a moment. ",
+         2:"The boy turns his face up toward her for a moment, grave, his eyes wide; her eyes stay ahead and her hand gives his shoulder one small squeeze; he faces the front again and leans against her side. "}
 J={
 # cheap draft of the mother shot, 10 seconds like the shot in the film
 'motherD10d':dict(out='shot05_k45_draftD',dur=10,draft=True,start=B+'/stills/r8/m6d.jpg',p=MOTHERPOV2,style=STYLENIGHT),
@@ -1000,6 +1019,8 @@ J={
 'boyR9n3':dict(out='shot04_r9_draftN3',dur=12,draft=True,start=B+'/stills/r9/s5d_s_3.jpg',end=B+'/stills/r9/s5d_e_3a.jpg',p=BOYN('knee')+PINS,style=STYLEGRAVE),      # shot 4, version 3 (knee): prepared 21 Dec; runs only on the user's yes
 'boyR9n4':dict(out='shot04_r9_draftN4',dur=12,draft=True,start=B+'/stills/r9/s5d_s_1fix.jpg',end=B+'/stills/r9/s5d_e_4c.jpg',p=BOYN('low')+PINS,style=STYLEGRAVE),      # shot 4, version 4 (low): prepared 21 Dec; runs only on the user's yes
 'boyR9t':dict(out='shot04_r9_draftT',dur=12,draft=True,start=B+'/stills/r9/s4y_s_c.jpg',end=B+'/stills/r9/s4z_e_a.jpg',p=BOYT,style=STYLENIGHT),
+'motherR9zk1':dict(out='shot05_r9_draftZK1',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MARM(MARMBOY[1])+PINS,style=STYLEGRAVE),      # the mother take: her arm round him, her eyes ahead, version 1 of 2: the user asked, 6:49 PM EST
+'motherR9zk2':dict(out='shot05_r9_draftZK2',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MARM(MARMBOY[2])+PINS,style=STYLEGRAVE),      # the mother take: her arm round him, her eyes ahead, version 2 of 2: the user asked, 6:49 PM EST
 'motherR9zj1':dict(out='shot05_r9_draftZJ1',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKSOFT[1]+PINS,style=STYLEGRAVE),      # the mother take, between ZI1 and ZI2, wording 1 of 4: the user asked, 6:26 PM EST
 'motherR9zj2':dict(out='shot05_r9_draftZJ2',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKSOFT[2]+PINS,style=STYLEGRAVE),      # the mother take, between ZI1 and ZI2, wording 2 of 4: the user asked, 6:26 PM EST
 'motherR9zj3':dict(out='shot05_r9_draftZJ3',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MWALKSOFT[3]+PINS,style=STYLEGRAVE),      # the mother take, between ZI1 and ZI2, wording 3 of 4: the user asked, 6:26 PM EST
