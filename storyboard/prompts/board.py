@@ -58,11 +58,11 @@ COMING = [
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
 RECENT = []
-CUTCOMING = []
+CUTCOMING = [('f', 'The mother take: two drafts with the camera held low until the rise.')]
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
 # their price per second, and the number of stills at about $0.03. Add every new paid render to the fix-round figure.
-SPENT = [('this round of fixes, since 17 Dec', 108.92), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 22.5)]
+SPENT = [('this round of fixes, since 17 Dec', 111.18), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 22.5)]
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
  5:  [('you', 'Put the finished 23-second take in the film.'), ('claude', 'Done: it is in the film.')],
@@ -266,7 +266,7 @@ CUTLIST = [
  ('0:15', 'He wakes \u2192 out the door', 'fine', 'His look, then what he sees.', None),
  ('0:26', 'Out the door \u2192 the village', 'kept', 'Stays as it is: your call (the new shot 3 is dropped).', None),
  ('0:39', 'The village \u2192 the boy walks', 'kept', 'Stays as it is: your call. His torch appears here without our seeing him get it; it reads as time passing.', None),
- ('0:51', 'The boy walks \u2192 his mother', 'fine', 'Mended: his parents now walk beside him all through shot 4, so the cut to their feet from behind follows.', None),
+ ('0:51', 'The boy walks \u2192 his mother', 'fine', 'Mended: his parents walk beside him all through shot 4, and he wears the same tunic in both shots.', None),
  ('1:14', 'The march \u2192 he senses it', 'fine', 'Wide to close.', None),
  ('1:25', 'He senses it \u2192 black shapes', 'fine', 'His look, then what he sees.', None),
  ('1:36', 'Black shapes \u2192 the torches go out', 'small', 'They stand, then already kneel at the water. A small jump in time. I would leave it.', None),
@@ -277,34 +277,36 @@ CUTLIST = [
  ('2:49', 'Light in his eyes \u2192 his family in the sun', 'fine', '', None),
  ('3:01', 'His family \u2192 he takes it all in', 'fine', '', None),
  ('3:16', 'He takes it all in \u2192 his father', 'fine', '', None),
- ('3:26', 'His father \u2192 the credits', 'weak', 'Too abrupt as a hard cut: your call. Two dips to choose from.', 'g'),
+ ('3:25', 'His father \u2192 the credits', 'fine', 'Mended: a dip to the sunlight color. 1 second out, 1 second held, 1 second up to the credits.', 'g'),
 ]
 CUTWORD = {'fine': 'Fine', 'small': 'Small', 'weak': 'Weak', 'kept': 'Kept'}
 # a fix card: (letter, title, where in the film, state, the note, [(label, picture, or (poster source, seconds, clip))], [(button, the exact answer it sends)], the last exchange)
 CUTFIX = [
- # 21 Dec, 4:48 PM EST, the user on the step-in draft (card D, now gone): "it's a little weird actually seeing them walk in like that at the start of the shot, it feels like they're
- # intimidating him. let's try changing the previous shot instead, the low angle shot of the boy walking with the stars above him. Have his father and mother slightly behind him so that
- # ... we are still fully focussed on him, but his parents are there just a little behind him, so that when we cut to the rear low angle shot of all their feet it doesn't seem odd."
- ('f', 'The mother take: his father\u2019s look, her hint of a smile', '0:51 to 1:14', 'ok',
-  'Still to mend in the take that is in the film: his father\u2019s white hair and fur cape, and her smile, which you want as the barest hint. The take opens on the three pairs of feet, as now. '
-  'The wording uses what the last two drafts taught: his father in long sleeves with darker hair, her smile only a softening. A new draft is a new take, so small things may shift. '
-  'Draft $1.13; finishing it would be $4.53 more.',
-  [('1:00. In the film now: white hair, fur cape', R9+'/cut_father_5.jpg'), ('2:49. Shot 14: how he should look', R9+'/cut_father_14.jpg'), ('The last draft: her smile was more than a hint', R9+'/join_smile.jpg')],
-  [('Run a 23-second draft, $1.13', 'Yes, run a new 23-second draft of the mother take (shot 5), opening on the three pairs of feet as in the film, with his father in the plain long-sleeved tunic and darker hair, and his mother giving only the barest hint of a smile, on Kling 4.5 Preview, $1.13.')],
-  []),
+ # 22 Dec: the mother take with her arm round him and her eyes ahead (ZL2) went into the film at 10:50 AM EST (his click). A few minutes later, in chat:
+ # "in the shot of the mother hugging the boy, can the camera stay lower so that we don't see the crowd that is in front of them UNTIL the camera rises after the hug? the big surprise
+ # was great and we've lost that surprise." He asks for it to be made: by his standing rule that is the yes. Two drafts ZM1 and ZM2 (camera at his waist / at his knees), $1.13 each.
+ ('f', 'The mother take: the camera low until the rise', '0:51 to 1:14', 'working',
+  'Making it now: the same take, with the camera held low behind them and looking up until the rise, so their backs against the stars hide the crowd ahead and the march is revealed only '
+  'as the camera lifts over them. Two drafts, $2.26 in all, about 10 minutes: 1, the camera at the boy\u2019s waist; 2, lower still, at his knees. Both will be shown in context. '
+  'The take with her arm round him is in the film meanwhile.',
+  [('In the film now: the torches ahead already show at 6 seconds, before the rise', (B+'/clips/ctx/shot05_ZL2_full_in_context.mp4', 18.5))],
+  [],
+  [('you', 'Clicked: put it in the film.'), ('claude', 'Done: it is in the film.'),
+   ('you', 'Can the camera stay lower so that we don\u2019t see the crowd in front of them until the camera rises after the hug? We\u2019ve lost that surprise.'), ('claude', 'Making two drafts of that now, $2.26.')]),
  # 22 Dec, 10:40 AM EST, the user in chat: "on retrospect, i think the cut from the last shot to the credits card is too abrupt. Show it to me as a dip to black and a dip to color
  # (and the color should be the same color of the sunlight that's shining on the father's face in the last shot). Show me a 2 second dip to black and a 2 second dip to color and I'll chose."
  # Made by prompts/ending_dip.py from the film itself: the dip is centred on the cut (his last second fades out, the card's first second comes up). Sunlight colour measured on his face: #ecb984.
- ('g', 'The ending: the last shot into the credits', '3:26', 'pick',
-  'Two endings to choose from, each playing the whole last shot, the dip, then the whole credits card. Both dips last 2 seconds and sit across the cut, as an editor\u2019s dip does: '
-  'his last second fades out, the card\u2019s first second comes up. The colour is measured from the brightest sunlit skin on his face in that last second: a warm gold. '
-  'The film\u2019s length and sound stay the same. One thing to weigh: his smile forms at about 3:24, so it holds for a second and then fades with the dip. '
-  'If you want it held longer, or the dip longer or shorter, say so in the box.',
-  [('The two dips, frame by frame: black above, the sunlight colour below', R9+'/ending_dips.jpg'),
-   ('Dip to black, 2 seconds', (B+'/clips/ctx/ending_dip_black.mp4', 9.6)), ('Dip to the sunlight colour, 2 seconds', (B+'/clips/ctx/ending_dip_sunlight.mp4', 9.6))],
-  [('Use the dip to black', 'Ending: use the 2-second dip to black between the last shot and the credits, and rebuild the film. Free.'),
-   ('Use the dip to colour', 'Ending: use the 2-second dip to the sunlight colour between the last shot and the credits, and rebuild the film. Free.')],
-  [('you', 'The cut from the last shot to the credits card is too abrupt. Show me a 2 second dip to black and a 2 second dip to color and I\u2019ll choose.'), ('claude', 'Both are above.')]),
+ # 22 Dec, 10:50 AM EST, his note on this card: "Let's go with dip to color. (I'm curious why you spell that with the british spelling.) But instead of the 2 sec dip to color do this:
+ # - at end of father shot: 1 sec fade to color - then: stay on color for 1 sec - then: 1 sec fade from color to credits card". Built into the film (assemble_n.py: ENDCOL, DIP, HOLD).
+ # American spelling from here on.
+ ('g', 'The ending: the last shot into the credits', '3:25', 'check',
+  'In the film now, as you asked: the father shot\u2019s last second fades to the sunlight color, the color holds for 1 second, and the credits come up from it over 1 second. '
+  'The clip plays the whole last shot and the credits, straight from the film. The held second is new time, so the film is now 3:39. The sound runs on under it, unchanged up to there. '
+  'If the timing should change, say so in the box.',
+  [('The ending in the film: fade to the color, the color held, the credits', R9+'/ending_in_film.jpg'),
+   ('The ending as it is in the film now', (B+'/clips/ctx/ending_in_film.mp4', 9.5))],
+  [('The ending is right', 'The ending (1 second fade to the sunlight color, 1 second held, 1 second up to the credits) is right as it is in the film.')],
+  [('you', 'Let\u2019s go with dip to color: 1 sec fade to color, stay on color for 1 sec, 1 sec fade from color to the credits card.'), ('claude', 'Done: it is in the film.')]),
 ]
 def cutfig(k, j, lab, src):
     cap = f'<figcaption>{e(lab)}</figcaption>'
@@ -317,73 +319,7 @@ def cutfig(k, j, lab, src):
     return f'<figure><button class="zoom" type="button" data-cap="{e(lab)}" aria-label="Enlarge: {e(lab)}"><img src="{im}" data-full="{full(im)}" alt="{e(lab)}" width="640" height="360" loading="lazy" decoding="async"></button>{cap}</figure>'
 # where each fix stands now: letter -> the fields of its card that have changed since it was first shown (state, note, figs, acts, log). Updated every time the user answers.
 CUTNOW = {
- # 21 Dec, 4:55 PM EST, the user on the new frames of shot 4: "There should be a lot of people not just them. And the mother shouldn't be turned in the wrong direction", then
- # "Oh and the closer option is definitely better" (a pick, not a yes to a render: the closer frames are now the card's frames, with one draft button).
- # 5:00 PM EST: "In the first frame in the foreground there are people walking the wrong way. Remember we're in a march"
- # 5:18 PM EST: "the people shouldn't be so far behind him, and the parents should be evenly on either side of him and behind him, as they are in the last frame."
- # 5:35 PM EST, the user: "they're ridiculously close to him and the shot is so darn boring. why is the camera so far from him and not the great shot we already had. the size and position and angle of
- # the boy should be *identical* to how he is in the first frame of the current film. in that first frame ... there are two people on either side of him but they're walking or facing the wrong way.
- # simply make those the feet of the father (left) and mother (right) and we're done. we don't see the faces of the parents, and the continuity problem at the end of the shot will be solved *as long as*
- # those two pairs of feet on either side of the boy and close to the camera *stay in the shot* throughout. show me 4 versions of first frame and last frame of this new idea."
- # 5:50 PM EST: four versions shown (first frames s5b_s_1..4 = the best of eight edits of the film's frame, lined up on the film's boy; last frames s5b_e_1a, 2a, 3a, 4a).
- # 5:51 PM EST, the user on the four versions: "in the first frame of all versions someone is walking the wrong way. all feet should be walking the same direction as the boy is walking"
- # 5:58 PM EST: new first frames (s5c -> s5d, both parents from the front, the small villagers facing us) and their last frames; the four draft jobs point at them.
- # 6:03 PM EST: the user clicked card E's button for version 1 (verified: owner, from the page, the button's exact words): the 12-second draft, $0.59 (job boyR9n1).
- # 6:08 PM EST: draft N1 landed. Measured: no cut; the boy walks 1.4 to 1.7 steps a second (the film's shot 1.4 to 1.6), his parents 1.4 to 1.5; first frame = its picture (diff 2.5), last frame = its picture (2.9);
- # everyone walks toward the camera for the whole shot. Its record: finishable until 7:06 PM EST.
- # 6:13 PM EST, the user on draft N1: "lets see how it looks if the mom & dad's legs are in line with the boy (aka they are all walking side by side). the boy should be in the exact position he is already in,
- # simply move the parents legs so they are beside him instead of ahead. that will make a cleaner match to the next shot of the legs from behind." (He asked to see it: by his standing rule that is the yes for a draft.)
- # 6:23 PM EST: draft N5 (parents in line with him) landed. Measured: no cut (max change 8.6); first frame = its picture (diff 2.5), last frame = its picture (2.9);
- # pace readings unsteady, mostly 1.3 to 1.5 steps a second (the film's shot 1.4 to 1.6). Seen in the frames: the three abreast to the last frame, everyone walking toward the camera,
- # the feet in frame until about 7 s, no faces of the parents. Its record: finishable until 7:22 PM EST (draft N1 until 7:06 PM EST).
- # 6:32 PM EST: the user clicked "Finish draft 2 (side by side), $2.36" (verified: owner, from the page, the button's exact words). The finish starts when the mother drafts' run ends: two runs cannot share the state file.
- # 6:42 PM EST: the full-quality shot landed (shot04_r9_draftN5_full, 1888x1072, 289 frames). Against its draft: mean difference 2.3, max 2.6 (it follows the draft closely); no cut; first frame vs its picture 1.9, last 2.5.
- # 6:50 PM EST: shot 4 (his parents in line with him, shot04_r9_draftN5_full) is in the film. Card E is finished and off the board.
- # 21 Dec, 4:56 PM EST: the user clicked card F's button (twice; one draft): the 23-second draft, $1.13. Draft ZG landed 5:02 PM EST.
- # 5:20 PM EST, the user on draft ZG: "it's in slow motion for some reason, which is wrong. also mom and dad are waaaaaay tooooooo happpppy"
- # 5:35 PM EST: the user clicked card F's button: a new 23-second draft at a normal walking pace, both parents solemn, $1.13 (job motherR9zh). Draft ZH landed 5:40 PM EST.
- # 5:38 PM EST, the user in chat: "whenever you show me drafts of a shot, always include the shot before and the shot after as well because we need to see the new shot in context"
- # Measured on ZH: no cut; pace 1.45 to 1.55 steps a second (film 1.5 to 1.6; ZG 1.3); zoom starts about a second earlier than the film; last frame = the film's (diff 2.51); both parents solemn.
- # 5:51 PM EST, the user on draft ZH: "mom now has no smile, give her just a little bit more"; 5:52 PM EST: "give me 4 versions to choose from so we don't have to keep running these slow tests".
- # Notes, not a yes to spend: four drafts are prepared (jobs motherR9zi1..4) behind ONE button that names the price ($4.52).
- # 6:04 PM EST, the user (owner, from the page): "if i ask you to make something, like \"give me 4 versions...\" you should go ahead and run those without asking for permission because i gave you the
- # permission with that request." STANDING RULE from now on: when the user himself asks for something to be made, that request is the yes; run it and say what it costs as it starts.
- # (Things the user has not asked for, such as my own suggestions, still get a button with the price.)
- # 6:04 PM EST: the user clicked card F's button (verified: owner, from the page, the button's exact words): the four drafts, $4.52 (jobs motherR9zi1..4).
- # 6:15 PM EST: the four drafts ZI1 to ZI4 landed. Measured on each: no cut; family 1.57 to 1.62 steps a second, the march 1.41 to 1.62 (the film 1.5 to 1.6); last frame = the film's (diff 2.5, scale 0.9997).
- # Seen in the frames: 1 = mouth closed, the faintest softening; 2, 3 and 4 = a clear closed-mouth smile each (4 the broadest). His father solemn in all four. Their records: finishable until 7:10 PM EST.
- # 6:26 PM EST, the user on the four drafts: "we want more than 1 but less than the others (2, 3 and 4 are WAY too big a smile)". He states what he wants made: by his standing rule that is the yes.
- # Four new drafts between 1 and 2, worded without the word smile (every mention of a smile has given a clear one).
- # 6:38 PM EST: the four drafts ZJ1 to ZJ4 (A to D) landed. Measured on each: no cut; family 1.43 to 1.55 steps a second, the march 1.48 to 1.55 (the film 1.5 to 1.6); last frame = the film's (diff 2.5).
- # Seen in the frames: A = a small closed-mouth smile for about a second, clearly less than ZI2; B, C and D = as big as ZI2 to ZI4. His father solemn in all four. Records: finishable until 7:33 PM EST.
- # 6:49 PM EST, the user on the eight smile drafts: "Nothing really works. Let\u2019s skip the problem. Have the mom put her arm around the boy without looking at him."
- # He asks for it to be made: by his standing rule that is the yes. Two drafts ZK1 and ZK2, $1.13 each.
- # 7:04 PM EST: drafts ZK1 and ZK2 landed. Measured on each: no cut; family 1.55 to 1.64 steps a second, the march about 1.5 to 1.6 (the film 1.5 to 1.6); last frame = the film's (diff 2.5).
- # Seen in the frames: in both her arm comes round him at about 6.5 s and her head stays to the front (the back of her head, her braid). ZK1: the boy leans in; his father glances across, 8.5 to 9.5 s.
- # ZK2: the boy looks up at her, 7.5 to 8.5 s; his father looks ahead throughout. Their records: finishable until 8:03 PM EST.
- # 7:10 PM EST, the user: "Finish draft 1 but before you do I just want to check: does the boy\u2019s outfit match between the end of the previous shot and the start of this shot?"
- # Checked, and it does not quite: so draft 1 is NOT finished yet (his yes hung on the check). Two buttons: a new draft with the tunic matched (job motherR9zl1, prepared), or finish as it is.
- # 7:14 PM EST: he clicked "New draft, tunic matched, $1.13" (verified: owner, from the page, the button's exact words). Draft ZL1 started.
- # 7:20 PM EST: draft ZL1 landed. Measured: no cut (max change 7.1); family 1.57 steps a second, the march 1.5 to 1.64 (the film 1.5 to 1.6); last frame = the film's (diff 2.48).
- # Seen in the frames: his tunic now has the darker leather over his shoulders and the pale cord belt, as in shot 4; her arm comes round him at about 6.5 s, her head stays to the front;
- # his father glances across at about 9 s, then looks ahead. Its record: finishable until 8:19 PM EST.
- # 9:09 PM EST: he clicked "Finish the new draft, $4.53" (verified: owner, from the page, the button's exact words). The draft's own deadline was 8:19 PM: the model refused the finish
- # ("The provided id does not exist"). Nothing rendered, nothing added to SPENT. Lesson: a draft is gone after one hour; never quote the 14 days again.
- # 22 Dec, 10:34 AM EST: he clicked "Run again and finish if it passes, $5.66" (verified: owner, from the page, the button's exact words). Draft ZL2 started.
- # 22 Dec, 10:38 AM EST: draft ZL2 landed and passed every check named in his click: no cut (max change 7.8); family 1.57 steps a second, the march 1.48 to 1.57 (the film 1.5 to 1.6);
- # last frame = the film's (diff 2.49); his tunic with the darker leather yoke and pale cord belt; her arm round him from about 6 s, the back of her head to us throughout;
- # his father glances across at 7.5 to 8.5 s, solemn. So the finish was started at 10:42 AM ($4.53), well inside the draft's hour (until 11:37 AM).
- # 22 Dec, 10:44 AM EST: the full-quality take landed (shot05_r9_draftZL2_full.mp4, 1888x1072, 553 frames). Measured: no cut (max change 7.7); family 1.57 to 1.59 steps a second;
- # against its draft mean difference 2.7 (it follows the draft); first frame = the start picture (1.98). Seen in the frames: clean, as the draft. Waiting for his yes before it goes in the film.
- 'f': dict(state='check', title='The mother take: her arm round him, her eyes ahead',
-           note='The full-quality take, in context: the new shot 4, then the take, then shot 7. It follows the draft that passed: his tunic matches shot 4 (the darker leather over his shoulders, the pale cord belt), '
-                'her arm comes round him about 6 seconds in (0:18 in the clip), her eyes stay on the way ahead, he leans against her, and his father glances across for a second, solemn. '
-                'Then the rise over the family, the wide view and the slow zoom, as in the film now. Checked at full quality: no cut, the film\u2019s walking pace, sharp and clean. '
-                'It is the same 23 seconds, so the film\u2019s length and sound stay the same. It is not in the film yet: that waits for your yes.',
-           figs=[('His outfit and her arm, at full quality: shot 4 ends, then the new take', R9+'/zl2_full_outfit.jpg'),
-                 ('The new take at full quality, in context', (B+'/clips/ctx/shot05_ZL2_full_in_context.mp4', 20.0))],
-           acts=[('Put it in the film', 'Shot 5, his mother: put the full-quality take (her arm round him, her eyes ahead, his tunic matched to shot 4) in the film, in place of the take that is there now.')],
-           log=[('you', 'Clicked: run again and finish if it passes, $5.66.'), ('claude', 'The draft passed; finished at full quality. The take is above.')]),
+ # (empty: the cards above are current. Earlier states of the mother card are in this file's history.)
 }
 _F = ('k', 'title', 'tc', 'state', 'note', 'figs', 'acts', 'log')
 CUTFIX = [tuple({**dict(zip(_F, c)), **CUTNOW.get(c[0], {})}[f] for f in _F) for c in CUTFIX]
@@ -449,7 +385,7 @@ page = f'''<!DOCTYPE html>
 <meta name="claude:search" content="A status board for the short film First Light. It shows only the shots still being worked on, in film order, each with pictures or a clip to play, its time in the film and a status chip: being worked on, waiting for a picture pick, or waiting for a yes to a render. Finished shots appear only as a count. Click a picture to see it large, and use the left and right arrow keys to flip through the pictures of that shot. A list at the top shows what is waiting on the director, and buttons on those cards send a yes or a pick to Claude. Every card has a box for a typed note to Claude, and one more box takes a note about the whole film. Dark page with picture cards, like a production tracker or shot list.">
 <style>
 :root {{
-  /* one visual world: the film's night sky, with status carried by colour and by words. Layout: what is waiting on you first, then every shot in film order as picture cards. */
+  /* one visual world: the film's night sky, with status carried by color and by words. Layout: what is waiting on you first, then every shot in film order as picture cards. */
   --night: #0f141d; --panel: #171e2a; --line: #2a3446; --ink: #ece7dc; --dim: #98a2b3;
   --gold: #d8b56c;                       /* accent: titles and numbers */
   --done: #74b391; --working: #6ea8dc; --you: #f07f4f;   /* status only */
@@ -494,7 +430,7 @@ h2 {{ font: 600 13px/1 var(--body); letter-spacing: .12em; text-transform: upper
 .card:target {{ outline: 2px solid var(--gold); outline-offset: 2px; }}
 .pics {{ display: grid; gap: 2px; background: var(--night); }}
 .pics.n2 {{ grid-template-columns: repeat(2, 1fr); }} .pics.n3 {{ grid-template-columns: repeat(3, 1fr); }} .pics.n4 {{ grid-template-columns: repeat(4, 1fr); }} .pics.n5, .pics.n6, .pics.n7, .pics.n8, .pics.n9 {{ grid-template-columns: repeat(3, 1fr); }}
-#cuts-f .pics.n5 {{ grid-template-columns: repeat(2, 1fr); }} #cuts-f .pics.n5 figure:first-child {{ grid-column: span 2; }} #cuts-f .pics.n3 {{ grid-template-columns: repeat(2, 1fr); }} #cuts-f .pics.n3 figure:first-child {{ grid-column: span 2; }} #cuts-f .pics.n2 {{ grid-template-columns: 1fr; }} #cuts-g .pics.n3 {{ grid-template-columns: repeat(2, 1fr); }} #cuts-g .pics.n3 figure:first-child {{ grid-column: span 2; }}   /* the comparison picture on top, then the four drafts two by two */
+#cuts-f .pics.n5 {{ grid-template-columns: repeat(2, 1fr); }} #cuts-f .pics.n5 figure:first-child {{ grid-column: span 2; }} #cuts-f .pics.n3 {{ grid-template-columns: repeat(2, 1fr); }} #cuts-f .pics.n3 figure:first-child {{ grid-column: span 2; }} #cuts-f .pics.n2 {{ grid-template-columns: 1fr; }} #cuts-g .pics.n3 {{ grid-template-columns: repeat(2, 1fr); }} #cuts-g .pics.n3 figure:first-child {{ grid-column: span 2; }} #cuts-g .pics.n2, #cuts-f .pics.n1 {{ grid-template-columns: 1fr; }}   /* the comparison picture on top, then the four drafts two by two */
 .pics.n10 {{ grid-template-columns: repeat(4, 1fr); }} .pics.n10 figure:nth-child(-n+2) {{ grid-column: span 2; }}   /* the frame before and the frame after on top, then two rows of four */
 .pics.n11 {{ grid-template-columns: repeat(6, 1fr); }} .pics.n11 figure {{ grid-column: span 2; }} .pics.n11 figure:nth-child(-n+2) {{ grid-column: span 3; }}   /* two on top, then three rows of three */
 figure {{ margin: 0; position: relative; min-width: 0; }}
@@ -581,7 +517,7 @@ a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-r
 <body>
 <main>
 <header>
-  <h1>First Light</h1><span class="sub">Shot board, updated {UPDATED}. Film runs 3:38.</span>
+  <h1>First Light</h1><span class="sub">Shot board, updated {UPDATED}. Film runs 3:39.</span>
   <div class="tally">{tally}</div>
   {''.join(f'<p class="recent">Just done: {e(x)}</p>' for x in RECENT)}
   <p class="spent">Spent so far: about ${round(sum(v for _, v in SPENT), -1):.0f}. My estimate: {', '.join(f'${v:.0f} on {e(k)}' for k, v in SPENT)}. Your fal.ai billing page has the exact figure.</p>
@@ -589,7 +525,7 @@ a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-r
 <div class="lists">
   <section class="film"><h2>The film, latest cut</h2>
     <figure><button class="vopen" type="button" data-vid="{FILMSRC}" data-name="First Light, the latest cut" aria-label="Play large: First Light, the latest cut of the whole film"><img src="{FILMPOSTER}" alt="First Light, the latest cut of the whole film" width="640" height="360"><span class="tri" aria-hidden="true"></span></button></figure>
-    <p>Cut of {e(FILMWHEN)} EST. 3:38, with sound. {'720p' if HI else 'Small copy'}, {FILMMB:.0f} MB{', the largest the board can hold; the full-quality film is the file First_Light.mp4 in the project' if HI else ''}: nothing loads until you press Play. It opens large and starts from the beginning.</p>
+    <p>Cut of {e(FILMWHEN)} EST. 3:39, with sound. {'720p' if HI else 'Small copy'}, {FILMMB:.0f} MB{', the largest the board can hold; the full-quality film is the file First_Light.mp4 in the project' if HI else ''}: nothing loads until you press Play. It opens large and starts from the beginning.</p>
   </section>
   <section class="you"><h2>Waiting on you</h2><ul>{cutneeds}{needs or ('' if cutneeds else '<li><span class="ask">Nothing right now. Claude is working on the shots below.</span></li>' if coming else '<li><span class="ask">Nothing. Every shot is in the film.</span></li>')}</ul></section>
   {'<section><h2>Coming to you next</h2><ul>'+coming+'</ul></section>' if coming else ''}

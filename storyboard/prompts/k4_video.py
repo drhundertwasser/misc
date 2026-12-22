@@ -911,6 +911,31 @@ def MARMFIT(boy):
     for a,b in reps:
         assert t.count(a)==1, a[:50]; t=t.replace(a,b)
     return t
+# 22 Dec, about 10:55 AM EST, the user in chat on the take now in the film (ZL2): "in the shot of the mother hugging the boy, can the camera stay lower so that we don't see the crowd
+# that is in front of them UNTIL the camera rises after the hug? the big surprise was great and we've lost that surprise."
+# In ZL2 the camera sat at shoulder height after the tilt, so the line of torches ahead showed from 5 s on. MARMLOW = the same take with the camera held low and looking up until the rise:
+# their three backs against the stars hide what is ahead; the crowd is revealed only as the camera lifts over them. Said positively (what fills the frame), not as "no crowd".
+def MARMLOW(k):
+    t=MARMFIT(MARMBOY[1])
+    low={1:("THE CAMERA STAYS LOW, AT THE HEIGHT OF THE BOY'S WAIST, close behind the three of them, and ends LOOKING STEEPLY UP at them: their backs, shoulders and heads tower over us "
+            "against the night sky, and the sky full of stars fills the whole top half of the frame, above their heads and in the gaps between them. "),
+         2:("THE CAMERA STAYS VERY LOW, AT THE HEIGHT OF THE BOY'S KNEES, almost in the grass and close behind the three of them, and ends LOOKING STEEPLY UP at them: seen from below, "
+            "their backs, shoulders and heads tower over us like three dark giants against the night sky, and the sky full of stars fills two thirds of the frame, above their heads and in the gaps between them. ")}[k]
+    reps=(("It stays very low and close behind him and ends looking up at the three of them from the waist up, with the starry sky filling the top of the frame. Just ahead of them, seen between and beyond their shoulders, "
+           "are the torch-lit backs and heads of the villagers who walk in front of them, close, an arm's length away, and their torches.",
+           low+"Their three bodies, shoulder to shoulder, are a wall across the bottom of the frame from its left edge to its right edge, and THEY HIDE EVERYTHING THAT IS IN FRONT OF THEM: "
+           "behind and between them we see only the stars, the smoke and the glow of the boy's own torch. THE CAMERA KEEPS THIS LOW, UPWARD ANGLE, travelling at their walking pace, until 11 seconds: "
+           "all through the embrace we look up at their backs against the stars."),
+          ("The camera stays that close until it rises.","The camera stays that close and that low until it rises."),
+          ("her head stays up and turned to the front, toward the torches of the walkers ahead, and from behind we go on seeing the back of her head, her braid and the sleeping child on her back.",
+           "her head stays up and turned to the front, and from behind and below we go on seeing the back of her head and her braid against the stars."),
+          ("We see the backs of their three heads against the stars, still walking, all three looking the same way.",
+           "We see the backs of their three heads against the stars, still walking, all three looking the same way at something we cannot see yet."),
+          ("As the camera lifts over their heads it finds the procession PACKED CLOSE IN FRONT OF THEM:",
+           "THIS IS THE REVEAL: only as the camera lifts over their shoulders and heads does it show, for the first time in the shot, what they have been looking at: the procession PACKED CLOSE IN FRONT OF THEM:"))
+    for a,b in reps:
+        assert t.count(a)==1, a[:60]; t=t.replace(a,b)
+    return t
 J={
 # cheap draft of the mother shot, 10 seconds like the shot in the film
 'motherD10d':dict(out='shot05_k45_draftD',dur=10,draft=True,start=B+'/stills/r8/m6d.jpg',p=MOTHERPOV2,style=STYLENIGHT),
@@ -1037,6 +1062,8 @@ J={
 # 21 Dec, 9:09 PM EST: he clicked to finish draft ZL1, 50 minutes after its own deadline (8:19 PM). Refused: "The provided id does not exist". So a draft really is gone after ONE HOUR;
 # the 14 days on the model's page does not apply. ZL2 = the same job again (same pictures, same words): a very similar take, not the identical one. PREPARED, NOT RUN: needs the user's yes.
 'motherR9zl2':dict(out='shot05_r9_draftZL2',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MARMFIT(MARMBOY[1])+PINS,style=STYLEGRAVE),
+'motherR9zm1':dict(out='shot05_r9_draftZM1',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MARMLOW(1)+PINS,style=STYLEGRAVE),      # the mother take with the camera held low until the rise (the reveal), version 1 of 2: the user asked, 22 Dec
+'motherR9zm2':dict(out='shot05_r9_draftZM2',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MARMLOW(2)+PINS,style=STYLEGRAVE),      # the mother take with the camera held low until the rise (the reveal), version 2 of 2: the user asked, 22 Dec
 'motherR9zl1':dict(out='shot05_r9_draftZL1',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MARMFIT(MARMBOY[1])+PINS,style=STYLEGRAVE),      # draft ZK1 again with the boy's tunic as in shot 4. PREPARED, NOT RUN: needs the user's yes ($1.13)
 'motherR9zk1':dict(out='shot05_r9_draftZK1',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MARM(MARMBOY[1])+PINS,style=STYLEGRAVE),      # the mother take: her arm round him, her eyes ahead, version 1 of 2: the user asked, 6:49 PM EST
 'motherR9zk2':dict(out='shot05_r9_draftZK2',dur=23,draft=True,start=B+'/stills/r9/m5zf_start.jpg',end=B+'/stills/r9/m5u_end.jpg',p=MARM(MARMBOY[2])+PINS,style=STYLEGRAVE),      # the mother take: her arm round him, her eyes ahead, version 2 of 2: the user asked, 6:49 PM EST

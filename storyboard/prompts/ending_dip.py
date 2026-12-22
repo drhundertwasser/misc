@@ -2,7 +2,8 @@
 # The user, 22 Dec: "the cut from the last shot to the credits card is too abrupt. Show it to me as a dip to black and a dip to color (and the color should be the same
 # color of the sunlight that's shining on the father's face in the last shot). Show me a 2 second dip to black and a 2 second dip to color and I'll chose."
 # The dip is centred on the cut, as an editor's dip is: the last second of the shot fades to the colour, the first second of the card comes up from it. The film's length and sound do not change.
-# usage: python3 -B prompts/ending_dip.py            -> the two preview clips (the whole last shot, the dip, the whole card), 1280x720, in clips/ctx/
+# usage: python3 -B prompts/ending_dip.py film       -> the ending as it is in the film now, for the board (clips/ctx/ending_in_film.mp4)
+#        python3 -B prompts/ending_dip.py            -> the two preview clips (the whole last shot, the dip, the whole card), 1280x720, in clips/ctx/
 import subprocess,sys,cv2,numpy as np
 B='/home/user/misc/storyboard'; FILM=B+'/First_Light.mp4'
 CUT=206.0; SHOT=196.0; END=217.6; HALF=1.0     # the cut, where the last shot starts, where the film ends, half the dip (seconds)
@@ -20,6 +21,10 @@ def build(colour,out):
         f"[0:v]trim={d}:{END-SHOT},setpts=PTS-STARTPTS,fade=t=in:st=0:d={HALF}:color=0x{colour}[b];[a][b]concat=n=2:v=1,scale=1280:720,format=yuv420p[v]")
     subprocess.run(['ffmpeg','-y','-loglevel','error','-ss',str(SHOT),'-i',FILM,'-filter_complex',fc,'-map','[v]','-map','0:a','-c:v','libx264','-crf','20','-preset','medium',
                     '-c:a','aac','-b:a','160k','-t',str(END-SHOT),'-movflags','+faststart',out],check=True)
+def from_film(out):
+    # the ending as it now is in the film (the user's pick: 1 s fade to the color, 1 s held, 1 s up to the card): the whole last shot and the credits, cut out of the film for the board
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-ss',str(SHOT),'-i',FILM,'-vf','scale=1280:720,format=yuv420p','-c:v','libx264','-crf','20','-preset','medium','-c:a','aac','-b:a','160k','-movflags','+faststart',out],check=True)
 if __name__=='__main__':
+    if sys.argv[1:2]==['film']: from_film(B+'/clips/ctx/ending_in_film.mp4'); print('done'); sys.exit()
     sun=sunlight(); print('sunlight on his face: #'+sun)
     build('000000',B+'/clips/ctx/ending_dip_black.mp4'); build(sun,B+'/clips/ctx/ending_dip_sunlight.mp4'); print('done')
