@@ -45,9 +45,9 @@ SHOTS = [
  (9, '1:36',  98, 'The torches go out',         'done', 'New torch dunk is in.', []),
  (10,'1:56', 120, 'Cold stone',                 'done', '', []),
  (11,'2:06', 131, 'Father points',              'done', 'Dawn light at half brightness is in.', []),
- (12,'2:19', 153.5, 'Light in his eyes',        'done', 'New shot is in (21 Dec): the light on his face from the first frame, two blinks, his pupils narrowing as the light grows.',
+ (12,'2:19', 146.5, 'Light in his eyes',        'done', 'New shot is in (21 Dec): the light on his face from the first frame, two blinks, his pupils narrowing as the light grows.',
      []),
- (13,'2:34', 165, 'Sunrise',                    'done', 'New shot is in (21 Dec): four people shift their weight; the same sun and glow, without the line round the stones.',
+ (13,'2:34', 161.5, 'Sunrise',                    'done', 'New shot is in (21 Dec): four people shift their weight; the same sun and glow, without the line round the stones.',
      []),
  (14,'2:49', 173, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
  (15,'3:01', 187, 'Hands raised',              'done', 'New shot is in (20 Dec): arms rise from the sides into a wide V, with their faint shadows in the haze.', []),
@@ -63,8 +63,8 @@ COMING = [
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
-RECENT = ['The low-camera mother take is in the film: the new cut is at the top.']
-CUTCOMING = [('h', 'The Starlight 4K copy of the film: being joined and checked. (The Proteus 4K is in the chat.)')]
+RECENT = ['New cut at the top (22 Dec, afternoon): the swap is undone (his father points \u2192 the light in his eyes \u2192 the sunrise), and the birds now peak on the full color at the end.', 'The low-camera mother take is in the film.']
+CUTCOMING = [('h', 'The two 4K films (Proteus, Starlight): being joined again for the new cut, then checked and sent.')]
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
 # their price per second, and the number of stills at about $0.03. Add every new paid render to the fix-round figure.
@@ -278,9 +278,10 @@ CUTLIST = [
  ('1:36', 'Black shapes \u2192 the torches go out', 'small', 'They stand, then already kneel at the water. A small jump in time. I would leave it.', None),
  ('1:56', 'The torches go out \u2192 cold stone', 'fine', '', None),
  ('2:06', 'Cold stone \u2192 father points', 'fine', '', None),
- ('2:19', 'Father points \u2192 sunrise', 'fine', 'Mended by the swap: he points at the glow, and the sun rises.', None),
- ('2:34', 'Sunrise \u2192 light in his eyes', 'fine', 'Mended by the swap: the sun is up, and its light reaches his face.', None),
- ('2:49', 'Light in his eyes \u2192 his family in the sun', 'fine', '', None),
+ # 22 Dec (the user): the swap of the boy's close-up and the sunrise "was a mistake. So swap them back." Before: 'Father points -> sunrise', 'Sunrise -> light in his eyes'.
+ ('2:19', 'Father points \u2192 light in his eyes', 'kept', 'Back as it was: your call (22 Dec). The swap with the sunrise is undone.', None),
+ ('2:34', 'Light in his eyes \u2192 sunrise', 'kept', 'Back as it was: your call (22 Dec).', None),
+ ('2:49', 'Sunrise \u2192 his family in the sun', 'fine', '', None),
  ('3:01', 'His family \u2192 he takes it all in', 'fine', '', None),
  ('3:16', 'He takes it all in \u2192 his father', 'fine', '', None),
  ('3:25', 'His father \u2192 the credits', 'fine', 'Mended: a dip to the sunlight color. 1 second out, 1 second held, 1 second up to the credits.', None),
@@ -330,16 +331,17 @@ CUTNOW = {
  # (verified: owner, from the page). He asks for it to be made: that is the yes. Topaz Proteus, 2x, the whole film: about $10 to $11 ($0.50 per 10 seconds at 4K).
  # 22 Dec, about 12:45 PM EST, in the chat: "also render a copy of the full film in Starlight so I can compare and show to AIC as a lesson". His asking is the yes: about $52.
  'h': dict(state='working', title='The film in 4K: Proteus and Starlight',
-           note='<b>Proteus: done, about $10. The file is in the chat</b> (213 MB, H.265; too big for this board). Checked against the film frame by frame: same cut, '
-                'same frames, same sound, credits redrawn at 4K. It is Proteus\u2019s exact picture, which sits a hair darker than the film in the midtones (under 1%, as in the '
-                'test you chose from). <b>Starlight:</b> all 15 shots are back from Topaz (about $52). I am joining them into the film now, then checking; that file comes in the chat too.',
+           note='Both 4K films are being put together again for the new cut (the swap undone, the birds peaking on the color). No new Topaz cost: the upscaled shots are the same. '
+                '<b>Proteus</b> (about $10): being joined now, then checked and sent in the chat. The 4K file I sent earlier has the old order: throw it away. '
+                '<b>Starlight</b> (about $52, for comparing): joined right after. Both files come in the chat: they are too big for this board.',
            figs=[('His father: the film enlarged (left), the Proteus 4K (right)', R9+'/up4k_father.jpg'),
                  ('The march: the film enlarged (left), the Proteus 4K (right)', R9+'/up4k_march.jpg'),
                  ('Hands raised: the film enlarged (left), the Proteus 4K (right)', R9+'/up4k_hands.jpg'),
                  ('The boy\u2019s eyes: the film enlarged (left), the Proteus 4K (right)', R9+'/up4k_eyes.jpg')],
            acts=[],
            log=[('you', 'Let\u2019s go with Proteus. Starlight looks too sharp, Proteus is higher res but still feels filmic. Do the whole film.'), ('claude', 'Made with Proteus, about $10, checked, and sent in the chat.'),
-                ('you', 'Also render a copy of the full film in Starlight so I can compare and show to AIC as a lesson.'), ('claude', 'The shots are rendered, about $52. Joining them into the film now.')]),
+                ('you', 'Also render a copy of the full film in Starlight so I can compare and show to AIC as a lesson.'), ('claude', 'The shots are rendered, about $52.'),
+                ('you', 'Swap the boy\u2019s close-up and the sunrise back. And the birds should climax at the peak of the fade to color.'), ('claude', 'Both done in the film (new cut at the top). The two 4K films are being joined again to match.')]),
 }
 _F = ('k', 'title', 'tc', 'state', 'note', 'figs', 'acts', 'log')
 CUTFIX = [tuple({**dict(zip(_F, c)), **CUTNOW.get(c[0], {})}[f] for f in _F) for c in CUTFIX]
