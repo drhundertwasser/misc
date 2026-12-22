@@ -63,12 +63,12 @@ COMING = [
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
-RECENT = []
+RECENT = ['The low-camera mother take is in the film: the new cut is at the top.', 'The ending (the dip to the sunlight color) is approved.']
 CUTCOMING = []
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
 # their price per second, and the number of stills at about $0.03. Add every new paid render to the fix-round figure.
-SPENT = [('this round of fixes, since 17 Dec', 115.71), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 22.5)]
+SPENT = [('this round of fixes, since 17 Dec', 118.81), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 22.5)]
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
  5:  [('you', 'Put the finished 23-second take in the film.'), ('claude', 'Done: it is in the film.')],
@@ -272,7 +272,7 @@ CUTLIST = [
  ('0:15', 'He wakes \u2192 out the door', 'fine', 'His look, then what he sees.', None),
  ('0:26', 'Out the door \u2192 the village', 'kept', 'Stays as it is: your call (the new shot 3 is dropped).', None),
  ('0:39', 'The village \u2192 the boy walks', 'kept', 'Stays as it is: your call. His torch appears here without our seeing him get it; it reads as time passing.', None),
- ('0:51', 'The boy walks \u2192 his mother', 'fine', 'Mended: his parents walk beside him all through shot 4, and he wears the same tunic in both shots.', None),
+ ('0:51', 'The boy walks \u2192 his mother', 'fine', 'Mended: his parents walk beside him all through shot 4, he wears the same tunic in both shots, and the march ahead stays hidden until the camera rises.', None),
  ('1:14', 'The march \u2192 he senses it', 'fine', 'Wide to close.', None),
  ('1:25', 'He senses it \u2192 black shapes', 'fine', 'His look, then what he sees.', None),
  ('1:36', 'Black shapes \u2192 the torches go out', 'small', 'They stand, then already kneel at the water. A small jump in time. I would leave it.', None),
@@ -288,25 +288,30 @@ CUTLIST = [
 CUTWORD = {'fine': 'Fine', 'small': 'Small', 'weak': 'Weak', 'kept': 'Kept'}
 # a fix card: (letter, title, where in the film, state, the note, [(label, picture, or (poster source, seconds, clip))], [(button, the exact answer it sends)], the last exchange)
 CUTFIX = [
- # 22 Dec: the mother take with her arm round him and her eyes ahead (ZL2) went into the film at 10:50 AM EST (his click). A few minutes later, in chat:
- # "in the shot of the mother hugging the boy, can the camera stay lower so that we don't see the crowd that is in front of them UNTIL the camera rises after the hug? the big surprise
- # was great and we've lost that surprise." He asks for it to be made: by his standing rule that is the yes. Two drafts ZM1 and ZM2 (camera at his waist / at his knees), $1.13 each.
- # 11:00 AM EST: both drafts back and checked (no hidden cut, max change 5.8 / 6.2; family pace 1.57 / 1.62 steps a second as in the film; last frame vs the film 2.5; tunic matched).
- # By eye: in the film's take the crowd's torches show from 5 s; in both drafts we see only their backs against the stars until about 11 s, and the line of torches comes with the rise.
- # Draft 2: his mother turns her face toward the boy for about a second as her arm comes round (5.5 to 6.5 s). Draft 1: her eyes stay ahead. Finishable until 12:00 PM EST (the drafts' own records).
- ('f', 'The mother take: the camera low until the rise', '0:51 to 1:14', 'pick',
-  'Two drafts with the camera held low behind them until the rise. In both, all through the embrace we see only their three backs against the stars; the torches of the march appear '
-  'only as the camera lifts over them, about 12 seconds in (in the film now they show from 5 seconds). Low resolution: judge the camera and the surprise, not the sharpness. '
-  'Checked on both: no hidden cut, the film\u2019s walking pace, the same last frame, his tunic matched, his parents solemn. '
-  'My pick is draft 1: her eyes stay ahead the whole time. In draft 2 she turns her face toward him for about a second as her arm comes round (5.5 to 6.5 seconds), which you asked not to have. '
-  'A draft can only be finished until 12:00 PM EST today; after that it has to be run again ($1.13) and comes out a little different.',
-  [('The same moments in the film now (top), draft 1 (middle) and draft 2 (bottom)', R9+'/zm_reveal.jpg'),
-   ('Draft 1, camera at his waist, in context', (B+'/clips/ctx/shot05_draftZM1_in_context.mp4', 21.0)),
-   ('Draft 2, camera at his knees, in context', (B+'/clips/ctx/shot05_draftZM2_in_context.mp4', 21.0))],
-  [('Finish draft 1, $4.53', 'Yes, low-camera draft 1 of the mother take (shot 5: the camera at his waist, the crowd hidden until the rise) is right. Finish it at full quality, $4.53.'),
-   ('Finish draft 2, $4.53', 'Yes, low-camera draft 2 of the mother take (shot 5: the camera at his knees, the crowd hidden until the rise) is right. Finish it at full quality, $4.53.')],
-  [('you', 'Can the camera stay lower so that we don\u2019t see the crowd in front of them until the camera rises after the hug? We\u2019ve lost that surprise.'),
-   ('claude', 'Two drafts, $2.26: the crowd now stays hidden until the rise. Pick one to finish, or say what to change.')]),
+ # The mother take (card F), 22 Dec: ZL2 (her arm round him, her eyes ahead) went into the film at 10:50 AM EST; he then asked for the camera to stay low so the crowd ahead is hidden
+ # until the rise. Two drafts (ZM1, ZM2, $2.26); he picked draft 1 (11:07 AM), finished at full quality ($4.53); at 11:15 AM EST he clicked "Put it in the film". In the film: card off the board.
+ # 4K (card H). The user in chat, 22 Dec: "might there be any benefit to upres-ing to 4k" ... "show me a couple of tests, as you suggest, so we can see if it's worth it."
+ # prompts/upres_test.py: two 5-second excerpts, each 2x to 3840x2160 three ways (plain Lanczos, free; Topaz Precision "Proteus"; Topaz Generative "Starlight 2.7"), about $3.10.
+ # Results (11:30 AM EST). Measured on the first 2 seconds of each: Proteus has no more fine detail than the plain upscale (0.54 vs 0.60 on the crowd, 1.20 vs 1.28 on the face) and is
+ # about 2 levels darker; Starlight has 35% more fine detail on the crowd and 48% more on the face, the same brightness, and that detail changes from frame to frame in about the same
+ # proportion as the source's own fine detail (so no extra shimmer by the numbers; only the eye can judge it in motion). By eye on the crops: Proteus = the plain upscale; Starlight =
+ # sharper skin, lashes, iris, beard hairs and cloth, natural, the same face; the far torches stay soft blobs in all three.
+ ('h', '4K upscale tests', 'two 5-second clips', 'pick',
+  'Two 5-second clips, each taken to 4K three ways and shown here at 4K pixel size (open the pictures and clips large). The tests cost about $3.10. '
+  'What I see. Topaz Proteus (the faithful model): no visible gain over the free plain upscale. Topaz Starlight: clearly sharper skin, eyelashes, iris and beard on the face, '
+  'and sharper heads, hair and cloth in the crowd; it looks natural, not waxy, and it is the same face. The far torches stay soft in all three. '
+  'By my measurements Starlight\u2019s new detail is as steady from frame to frame as the film\u2019s own detail, but shimmer is for your eye to judge: watch the clips, '
+  'and the 4K files I sent you in the chat, on your own screen. '
+  'My advice: 4K is worth it for YouTube and big screens, with Starlight; not needed for X. Do it once, after you have watched the new cut and called the picture locked. '
+  'The whole film with Starlight would cost up to about $55. Magnific was not used: it needs your own API key, which I do not have here.',
+  [('His father\u2019s face at 4K pixel size: plain, Proteus, Starlight', R9+'/up_face.jpg'),
+   ('The face, moving: plain, Proteus, Starlight', (B+'/clips/up/face_compare.mp4', 2.5)),
+   ('The march at 4K pixel size: plain, Proteus, Starlight', R9+'/up_crowd.jpg'),
+   ('The march, moving: plain, Proteus, Starlight', (B+'/clips/up/crowd_compare.mp4', 2.5))],
+  [('4K with Starlight, up to $55', 'The film is locked. Make a 4K version of the whole film with Topaz Starlight, up to about $55.'),
+   ('Plain 4K for YouTube, free', 'The film is locked. Make a plain 4K copy of the film for YouTube, with no added detail. Free.'),
+   ('No 4K', 'No 4K version: keep the film at 1080p.')],
+  [('you', 'Show me a couple of tests, so we can see if it\u2019s worth it.'), ('claude', 'Done, about $3.10. Starlight is the one that shows a real gain.')]),
  # The ending (card G): his pick of 22 Dec, the dip to the sunlight color as 1 s fade out, 1 s held, 1 s up to the credits, is in the film; at 11:02 AM EST he clicked
  # "The ending is right" (verified: owner, from the page, the button's exact words). Finished: the card is off the board.
 ]
@@ -321,18 +326,7 @@ def cutfig(k, j, lab, src):
     return f'<figure><button class="zoom" type="button" data-cap="{e(lab)}" aria-label="Enlarge: {e(lab)}"><img src="{im}" data-full="{full(im)}" alt="{e(lab)}" width="640" height="360" loading="lazy" decoding="async"></button>{cap}</figure>'
 # where each fix stands now: letter -> the fields of its card that have changed since it was first shown (state, note, figs, acts, log). Updated every time the user answers.
 CUTNOW = {
- # 22 Dec, 11:07 AM EST: he clicked "Finish draft 1, $4.53" (verified: owner, from the page, the button's exact words). Finished at 11:12 AM EST: 1888x1072, 553 frames.
- # Checks: no hidden cut (max change 6.0); family pace 1.55 / 1.59 steps a second (film 1.5 to 1.6); against its draft mean 2.5, max 3.0; first frame vs the start still 1.7;
- # last frame vs the film take's last frame 4.5 (two full-quality renders of a flickering torch crowd; the framing matches). By eye: as the draft.
- 'f': dict(state='check', title='The mother take: the camera low until the rise',
-           note='Finished at full quality, $4.53, and checked: it follows the draft closely. All through the embrace we see only their backs against the stars; '
-                'the torches of the march appear as the camera lifts over them, about 12 seconds in. No hidden cut, the film\u2019s walking pace, the same last frame, '
-                'his tunic matched, her eyes ahead. One small thing: the head of one walker shows low between the boy and his father from 8 to 10 seconds, without torches. '
-                'The same 23 seconds, so the film\u2019s length and sound stay the same.',
-           figs=[('The same moments in the film now (top) and in the new take (bottom)', R9+'/zm1_full_reveal.jpg'),
-                 ('The new take at full quality, in context', (B+'/clips/ctx/shot05_ZM1_full_in_context.mp4', 21.0))],
-           acts=[('Put it in the film', 'Shot 5, his mother: put the full-quality low-camera take (the crowd hidden until the rise) in the film, in place of the take that is there now.')],
-           log=[('you', 'Clicked: finish draft 1 at full quality, $4.53.'), ('claude', 'Finished and checked. Say the word and it goes in the film.')]),
+ # (empty: the cards above are current. Earlier states of the mother card are in this file's history.)
 }
 _F = ('k', 'title', 'tc', 'state', 'note', 'figs', 'acts', 'log')
 CUTFIX = [tuple({**dict(zip(_F, c)), **CUTNOW.get(c[0], {})}[f] for f in _F) for c in CUTFIX]
@@ -356,7 +350,7 @@ def cutrow(tc, names, verdict, words, fix):
     inner = f'<span class="num">{tc}</span><span class="chip {verdict}">{CUTWORD[verdict]}</span><span class="ask"><b>{e(names)}.</b> {e(words)}</span>'
     return f'<li><a href="#cuts-{fix}">{inner}</a></li>' if fix else f'<li><a class="plain">{inner}</a></li>'
 cutlist = ''.join(cutrow(*c) for c in CUTLIST)
-cutneeds = ''.join(f'<li><a href="#cuts-{k}"><span class="num">{k.upper()}</span><span class="chip {state}">{LABEL[state]}</span><span class="ask">Cuts: {e(title)} ({tc}).</span></a></li>'
+cutneeds = ''.join(f'<li><a href="#cuts-{k}"><span class="num">{k.upper()}</span><span class="chip {state}">{LABEL[state]}</span><span class="ask">{"" if k == "h" else "Cuts: "}{e(title)} ({tc}).</span></a></li>'
                    for k, title, tc, state, note, figs, acts, log in CUTFIX if state in ('pick', 'ok', 'check'))
 needs = ''.join(f'<li><a href="#shot-{"end" if n == 17 else n}"><span class="num">{"End" if n == 17 else n}</span><span class="chip {st}">{LABEL[st]}</span><span class="ask">{e(a)}</span></a></li>' for n, st, a in sorted(NEEDS))
 coming = ''.join(f'<li><a href="#{"cuts" if n == "cuts" else "shot-end" if n == 17 else f"shot-{n}"}"><span class="num">{"Cuts" if n == "cuts" else "End" if n == 17 else n}</span><span class="chip working">{LABEL["working"]}</span><span class="ask">{e(a)}</span></a></li>' for n, a in COMING)
