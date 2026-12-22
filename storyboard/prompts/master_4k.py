@@ -20,7 +20,7 @@ WAYS={'proteus':dict(ep='topaz/upscale/video/precision',model='Proteus',pre='p_'
       'starlight':dict(ep='topaz/upscale/video/generative',model='Starlight 2.7',pre='s_',lift=0,out='First_Light_4K_Starlight.mp4',state='state_starlight.json')}
 WAY=WAYS[os.environ.get('FL_WAY','proteus')]; PRE=WAY['pre']
 OUT=B+'/'+WAY['out']
-ORDER=['01','02','03','04','0506','07','08','09','10','11','13','12','14','15','16']     # film order: the sunrise (13) plays before the light in his eyes (12)
+ORDER=['01','02','03','04','0506','07','08','09','10','11','12','13','14','15','16']     # film order (22 Dec: the swap of 12 and 13 is undone, so the light in his eyes plays before the sunrise again)
 SECS={'01':10,'02':11,'03':13,'04':12,'0506':23,'07':11,'08':11,'09':20,'10':10,'11':13,'12':15,'13':15,'14':12,'15':15,'16':10}
 LEAD=5.0; ENDCOL='ecb984'; DIP=1.0; HOLD=1.0; CARD=11.6     # as in assemble_n.py: 5 s of black, then the shots, 1 s of the sunlight color, the card (1 s up from the color, 9 s held, 1.6 s fade out)
 # The file is H.265 (tagged hvc1, so QuickTime plays it), crf 17, preset fast. As H.264 it came to 538 MiB (crf 17) and 462 MiB (crf 18.3), and the chat refused both
@@ -111,7 +111,9 @@ if cmd=='check':
     t=int(LEAD*24); print('shot    frames       diff Y   one frame early / late   brightness 4K - film')
     for sn in ORDER:
         k=SECS[sn]*24; i0,i1=t,t+k; ii=range(i0+1,i1-1)
-        m0=np.mean([d(i,i) for i in ii]); me=np.mean([d(i,i-1) for i in ii]); ml=np.mean([d(i,i+1) for i in ii])
+        # with the overall brightness difference taken out first, so a small even offset (Proteus is a hair darker) cannot hide which frame matches
+        def dz(i,j): x=a[i,Y].astype(np.float32)-b[j,Y].astype(np.float32); return float(np.abs(x-x.mean()).mean())
+        m0=np.mean([dz(i,i) for i in ii]); me=np.mean([dz(i,i-1) for i in ii]); ml=np.mean([dz(i,i+1) for i in ii])
         print(f'{sn:5s} {i0:5d}-{i1-1:5d}   {m0:6.2f}   {me:6.2f} / {ml:6.2f} {"  IN STEP" if m0<=min(me,ml) else "  OUT OF STEP?"}   {(ma[i0:i1]-mb[i0:i1]).mean():+.2f}'); t=i1
     print(f'end   {t:5d}-{n-1:5d}   {dy[t:].mean():6.2f}   (the color and the credits)   {(ma[t:]-mb[t:]).mean():+.2f}')
     # sound: both against the mix they were made from

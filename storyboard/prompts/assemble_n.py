@@ -8,7 +8,9 @@ B='/home/user/misc/storyboard'; C=B+'/clips/kling_l'; SND=B+'/sound'; T='/tmp/cl
 L=json.load(open(B+'/stills/l/shotlist.json'))
 # 21 Dec, the cut review (the user: "swap shots 12 and 13 in the film, so the sunrise comes before the light in his eyes"): shot 13, the sunrise, now plays BEFORE shot 12,
 # the light in his eyes. The gold light used to be on his face before the sun had risen. Both shots are 15 s, so nothing else moves. The shots keep their numbers and file names.
-_i=[x['n'] for x in L]; _a,_b=_i.index(12),_i.index(13); L[_a],L[_b]=L[_b],L[_a]
+# 22 Dec (the user): "I now see that swapping ... was a mistake. So swap them back." The swap is undone: shot 12, the light in his eyes, plays before shot 13, the sunrise, as in the
+# first cut (his father points -> the light in his eyes -> the sunrise). The line that swapped them was:
+#   _i=[x['n'] for x in L]; _a,_b=_i.index(12),_i.index(13); L[_a],L[_b]=L[_b],L[_a]
 for x in L:
     if x['title']=='The torches go out': x['seconds']=20     # ONE render with no joins, 20 seconds like the original shot (the newer video model makes takes this long)
 FADE_IN=1.5; FADE_OUT=3.0; PRE=3.0     # PRE: the torches are dunked this many seconds into their shot
@@ -125,18 +127,25 @@ LAY={  # file: (target mean dB, extra filter, envelope over film time)
  'walk_opt_C':(-42.4,'',[(0,0),(MS-1,0),(MS+1.5,.5),(SH+1,.5),(SH+5,1.2),(SE-1,1.2),(SE+1.5,0)]),     # the big walk: many separate walkers layered, mostly the brush of grass, no beat and no single walker. Kept very low (9 dB under the level it was auditioned at)
  'field3':(-28,'highpass=f=220,',[(0,0),(MS-1,0),(MS+1.5,.3),(SH+1,.3),(SH+5,.7),(SE-1,.7),(SE+2,.3),(BS,.3),(BS+4,0)]),            # and their torches (low rumble removed and 3 dB down: stacked on the near torches it made a roar)
  'birds2':(-38,'',[(0,0),(FP,0),(LE,.4),(SR,.8),(TA,1.0),(TOTAL,1.8)]),
+ # 22 Dec (the user): "right now the bird sounds climax and fade out before the fade to color. I'd rather have the bird sounds climax at the peak of the fade to color."
+ # Measured: the bird recording is a 27.9 s loop whose song is busy for about 12 s and nearly silent for 9 s; its busy stretch fell 9 to 4 s before the color and the silent
+ # stretch on the color itself. This second copy of the same birds runs out of step with the first, so the loudest song of the loop (25.0 s into it) lands exactly on the
+ # full color (TOTAL, the end of the last shot). It swells over the last 8 s of the film, peaks there about 5 dB over any birdsong before it, and dies away as the credits come up.
+ 'birds_peak':(-38,'highpass=f=1500,',[(0,0),(TOTAL-8,0),(TOTAL-5,1.7),(TOTAL-1.5,2.4),(TOTAL,3.0),(TOTAL+2,1.5),(TOTAL+4,.5),(TOTAL+6,0)],'birds2',25.0),
 }
 # 21 Dec, the one-take mother-and-march shot: the family is inside the crowd from its first frame, so the soft footsteps ('march') carry on under them until the camera rises (they used to
 # stop at the mother shot), the quiet crowd walk and the field's torches are there from the start, low, and come up to their old level as the camera reaches the wide view (5 s into shot 6).
 # The old mother shot's own sync sound (her breath, close) is gone with its picture: this shot is in the crowd, and no crowd sound is taken from the renders.
 ins=[]; fc=[]; mix=[]; k=0
-for name,(tg,flt,pts) in LAY.items():
-    src=f'{SND}/{name}.mp3'; d0=dur(src); g=tg-vol(src); lp=f'{T}/{name}.wav'; one=f'{T}/{name}_loop.wav'
+for name,(tg,flt,pts,*more) in LAY.items():
+    src=f"{SND}/{more[0] if more else name}.mp3"; d0=dur(src); g=tg-vol(src); lp=f'{T}/{name}.wav'; one=f'{T}/{name}_loop.wav'
     # a seamless loop: the end of the clip is crossfaded into its own first 2 seconds, then the loop is repeated to the film's length
     e=d0-0.1; xf=min(2.0,d0/5); F="aresample=48000,aformat=channel_layouts=stereo"
     sh(['-i',src,'-i',src,'-i',src,'-filter_complex',f"[0:a]{F},atrim={xf}:{e-xf},asetpts=PTS-STARTPTS[body];[1:a]{F},atrim={e-xf}:{e},asetpts=PTS-STARTPTS,afade=t=out:st=0:d={xf}[tl];[2:a]{F},atrim=0:{xf},asetpts=PTS-STARTPTS,afade=t=in:st=0:d={xf}[hd];[tl][hd]amix=inputs=2:normalize=0[x];[body][x]concat=n=2:v=0:a=1[o]",'-map','[o]',one])
-    n=int(TOTAL/(e-xf))+2; open(f'{T}/{name}.txt','w').write(f"file '{one}'\n"*n)
-    sh(['-f','concat','-safe','0','-i',f'{T}/{name}.txt','-t',str(TOTAL+CARD),'-af',f"{flt}volume={g:.1f}dB,volume='{env(pts)}':eval=frame",lp])
+    n=int(TOTAL/(e-xf))+3; open(f'{T}/{name}.txt','w').write(f"file '{one}'\n"*n)
+    # more[1]: the place in the loop that must fall on TOTAL (the end of the last shot); the layer then starts that much out of step
+    ph=((more[1]-TOTAL)%dur(one)) if len(more)>1 else 0
+    sh(['-f','concat','-safe','0','-i',f'{T}/{name}.txt','-t',str(TOTAL+CARD),'-af',f"atrim=start={ph:.3f},asetpts=PTS-STARTPTS,{flt}volume={g:.1f}dB,volume='{env(pts)}':eval=frame",lp])
     ins+=['-i',lp]; mix.append(f'[{k}:a]'); k+=1
 ins+=['-i',f'{SND}/quench.mp3']; fc.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,volume=-5dB,afade=t=out:st=2.6:d=1.4,adelay={int(DUNK*1000)}:all=1[q]"); mix.append('[q]'); k+=1
 CLOSE={'The boy wakes':-27,'Out the door after his father':-27,'The village sets off':-27,'He senses it':-29,'Cold stone':-29,'Father points':-30,'Light in his eyes':-31,'His family in the sun':-31,'His father':-31}   # sync sound from the shots, target mean dB (not the crowd shots; mother's breath kept low)
