@@ -13,11 +13,22 @@ Proteus lowers every brightness level by about 1.5 of 255, evenly (measured on t
 """
 import os, sys, json, time, subprocess, urllib.request
 B='/home/user/misc/storyboard'; S='/tmp/claude-0/s/493982551386/scratchpad'; M=S+'/m4k'; HQ=M+'/hq'; T=S+'/asm'; K=os.environ.get('FAL_KEY','')
-OUT=B+'/First_Light_4K.mp4'
+# 22 Dec, later (the user): "also render a copy of the full film in Starlight so I can compare and show to AIC as a lesson".
+#   FL_WAY=starlight python3 -B prompts/master_4k.py up | join | check     the same film through Topaz Generative, model Starlight 2.7 (PAID: $2.60 per 10 s at 4K, about $52)
+# Starlight keeps the source's brightness (measured on the tests), so nothing is put back there.
+WAYS={'proteus':dict(ep='topaz/upscale/video/precision',model='Proteus',pre='p_',lift=6,out='First_Light_4K.mp4',state='state.json'),
+      'starlight':dict(ep='topaz/upscale/video/generative',model='Starlight 2.7',pre='s_',lift=0,out='First_Light_4K_Starlight.mp4',state='state_starlight.json')}
+WAY=WAYS[os.environ.get('FL_WAY','proteus')]; PRE=WAY['pre']
+OUT=B+'/'+WAY['out']
 ORDER=['01','02','03','04','0506','07','08','09','10','11','13','12','14','15','16']     # film order: the sunrise (13) plays before the light in his eyes (12)
 SECS={'01':10,'02':11,'03':13,'04':12,'0506':23,'07':11,'08':11,'09':20,'10':10,'11':13,'12':15,'13':15,'14':12,'15':15,'16':10}
 LEAD=5.0; ENDCOL='ecb984'; DIP=1.0; HOLD=1.0; CARD=11.6     # as in assemble_n.py: 5 s of black, then the shots, 1 s of the sunlight color, the card (1 s up from the color, 9 s held, 1.6 s fade out)
-LIFT=6     # the brightness Proteus takes away, put back: +6 of 1023 (= +1.5 of 255), done at 10-bit precision and dithered back to 8-bit
+# The file is H.265 (tagged hvc1, so QuickTime plays it), crf 18, preset fast. As H.264 it came to 538 MiB (crf 17) and 462 MiB (crf 18.3), and the chat refused both
+# (its limit for a file was 500 MiB, then 400 MiB). On a 3 s sample of the last shot H.265 crf 18 measured slightly closer to the source than H.264 crf 18.3
+# (PSNR 43.57 against 43.46, SSIM 0.9894 against 0.9884) at about half the size (9.4 against 17.7 Mbps).
+ENC=['-c:v','libx265','-preset',os.environ.get('FL_PRESET','fast'),'-crf',os.environ.get('FL_CRF','18'),'-pix_fmt','yuv420p','-tag:v','hvc1','-x265-params','log-level=error']
+if os.environ.get('FL_H264'): ENC=['-c:v','libx264','-preset',os.environ.get('FL_PRESET','medium'),'-crf',os.environ.get('FL_CRF','18.3'),'-pix_fmt','yuv420p','-profile:v','high']
+LIFT=WAY['lift']     # Proteus: 6. the brightness Proteus takes away, put back: +6 of 1023 (= +1.5 of 255), done at 10-bit precision and dithered back to 8-bit
 def run(a): subprocess.run(a,check=True)
 def nframes(f): return int(subprocess.run(['ffprobe','-v','error','-select_streams','v:0','-count_packets','-show_entries','stream=nb_read_packets','-of','csv=p=0',f],capture_output=True,text=True).stdout.strip().strip(','))
 def req(url,d=None):
@@ -36,12 +47,15 @@ def src(n):
 cmd=sys.argv[1] if len(sys.argv)>1 else ''
 if os.environ.get('FL_TAIL'): ORDER=['16']; LEAD=0.04; OUT=M+'/t/tail.mp4'     # a quick test of the ending only (the last shot, the color, the card)
 if cmd=='up':
-    sf=M+'/state.json'; st=json.load(open(sf)) if os.path.exists(sf) else {}
+    sf=M+'/'+WAY['state']; st=json.load(open(sf)) if os.path.exists(sf) else {}
+    if os.path.exists(M+'/state.json'):     # the shots are uploaded once: reuse the uploads of the first run
+        for k,v in json.load(open(M+'/state.json')).items():
+            if k.startswith('url_'): st.setdefault(k,v)
     for n in ORDER:
         f=src(n); assert nframes(f)==SECS[n]*24,(n,nframes(f))
         if n in st and st[n]['done'] in (False,True): continue      # never pay for the same shot twice
         url=st.get('url_'+n) or up(f); st['url_'+n]=url; json.dump(st,open(sf,'w'))
-        r=req('https://queue.fal.run/topaz/upscale/video/precision',{'video_url':url,'model':'Proteus','upscale_factor':2})
+        r=req('https://queue.fal.run/'+WAY['ep'],{'video_url':url,'model':WAY['model'],'upscale_factor':2})
         st[n]={'status_url':r['status_url'],'response_url':r['response_url'],'done':False}; json.dump(st,open(sf,'w')); print('submitted',n,flush=True)
     while any(st[n]['done'] is False for n in ORDER):
         for n in ORDER:
@@ -51,25 +65,25 @@ if cmd=='up':
                 if s=='COMPLETED':
                     r=req(st[n]['response_url'])
                     if 'video' not in r: print('failed',n,json.dumps(r)[:600],flush=True); st[n]['done']='error'; json.dump(st,open(sf,'w')); continue
-                    urllib.request.urlretrieve(r['video']['url'],f'{M}/p_{n}.mp4'); st[n]['done']=True; json.dump(st,open(sf,'w')); print('done',n,nframes(f'{M}/p_{n}.mp4'),'frames',flush=True)
+                    urllib.request.urlretrieve(r['video']['url'],f'{M}/{PRE}{n}.mp4'); st[n]['done']=True; json.dump(st,open(sf,'w')); print('done',n,nframes(f'{M}/{PRE}{n}.mp4'),'frames',flush=True)
             except urllib.error.HTTPError as e:
                 body=e.read().decode(errors='ignore')[:600]; print('error',n,e.code,body,flush=True)
                 if e.code in (400,404,422): st[n]['done']='error'; json.dump(st,open(sf,'w'))
             except Exception as e: print('wait',n,repr(e)[:200],flush=True)
-        time.sleep(10)
+        time.sleep(20)
     print('ALL DONE',{n:st[n]['done'] for n in ORDER})
 if cmd=='join':
-    for n in ORDER: assert nframes(f'{M}/p_{n}.mp4')==SECS[n]*24,(n,nframes(f'{M}/p_{n}.mp4'))
+    for n in ORDER: assert nframes(f'{M}/{PRE}{n}.mp4')==SECS[n]*24,(n,nframes(f'{M}/{PRE}{n}.mp4'))
     ins=['-f','lavfi','-i',f'color=black:s=3840x2160:r=24:d={LEAD}']; fc=['[0:v]setsar=1,format=yuv420p10le[l]']; lab=['[l]']
     for i,n in enumerate(ORDER,1):
-        ins+=['-i',f'{M}/p_{n}.mp4']; fc.append(f"[{i}:v]scale=3840:2160:flags=lanczos,fps=24,setsar=1,format=yuv420p10le,lutyuv=y='min(val+{LIFT},1019)'[p{i}]"); lab.append(f'[p{i}]')
+        ins+=['-i',f'{M}/{PRE}{n}.mp4']; fc.append(f"[{i}:v]scale=3840:2160:flags=lanczos,fps=24,setsar=1,format=yuv420p10le"+(f",lutyuv=y='min(val+{LIFT},1019)'" if LIFT else '')+f"[p{i}]"); lab.append(f'[p{i}]')
     h=len(ORDER)+1
     ins+=['-f','lavfi','-i',f'color=c=0x{ENDCOL}:s=3840x2160:r=24:d={HOLD}','-loop','1','-t',str(CARD),'-i',B+'/title_card_4k.png','-i',T+'/mix_lead.wav']
     fc.append(f'[{h}:v]setsar=1,format=yuv420p10le[h]'); lab.append('[h]')
     fc.append(f'[{h+1}:v]scale=3840:2160,fps=24,setsar=1,fade=t=in:st=0:d={DIP}:color=0x{ENDCOL},fade=t=out:st={CARD-1.6}:d=1.6,format=yuv420p10le[c]'); lab.append('[c]')
     fc.append(''.join(lab)+f'concat=n={len(lab)}:v=1,format=yuv420p[o]')
     total=LEAD+sum(SECS[n] for n in ORDER)+HOLD+CARD
-    run(['ffmpeg','-y','-loglevel','error','-stats']+ins+['-filter_complex',';'.join(fc),'-map','[o]','-map',f'{h+2}:a','-c:v','libx264','-preset',os.environ.get('FL_PRESET','medium'),'-crf',os.environ.get('FL_CRF','17'),'-pix_fmt','yuv420p','-profile:v','high',
+    run(['ffmpeg','-y','-loglevel','error','-stats']+ins+['-filter_complex',';'.join(fc),'-map','[o]','-map',f'{h+2}:a',*ENC,
          '-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv','-c:a','aac','-b:a','320k','-t',str(total),'-movflags','+faststart',OUT])
     print('made',OUT,nframes(OUT),'frames',round(os.path.getsize(OUT)/1e6),'MB')
 if cmd=='check':
