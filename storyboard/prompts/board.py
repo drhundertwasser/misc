@@ -63,8 +63,8 @@ COMING = [
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
-RECENT = ['The low-camera mother take is in the film: the new cut is at the top.', 'The ending (the dip to the sunlight color) is approved.']
-CUTCOMING = []
+RECENT = ['The low-camera mother take is in the film: the new cut is at the top.']
+CUTCOMING = [('h', 'The film in 4K with Topaz Proteus: being made.')]
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
 # their price per second, and the number of stills at about $0.03. Add every new paid render to the fix-round figure.
@@ -326,7 +326,15 @@ def cutfig(k, j, lab, src):
     return f'<figure><button class="zoom" type="button" data-cap="{e(lab)}" aria-label="Enlarge: {e(lab)}"><img src="{im}" data-full="{full(im)}" alt="{e(lab)}" width="640" height="360" loading="lazy" decoding="async"></button>{cap}</figure>'
 # where each fix stands now: letter -> the fields of its card that have changed since it was first shown (state, note, figs, acts, log). Updated every time the user answers.
 CUTNOW = {
- # (empty: the cards above are current. Earlier states of the mother card are in this file's history.)
+ # 22 Dec, 12:07 PM EST, his note on the 4K card: "let's go with Proteus. Starlight looks too sharp, proteus is higher res but still feels filmic. Do the whole film"
+ # (verified: owner, from the page). He asks for it to be made: that is the yes. Topaz Proteus, 2x, the whole film: about $10 to $11 ($0.50 per 10 seconds at 4K).
+ 'h': dict(state='working', title='The film in 4K, with Topaz Proteus',
+           note='Making it now, about $10 to $11: every shot is upscaled from its full-quality render with Topaz Proteus, the credits are redrawn at 4K, and the film\u2019s own sound goes '
+                'back on. Then I check it against the film frame by frame. About 30 to 40 minutes. Starlight is dropped: too sharp.',
+           figs=[('His father\u2019s face at 4K pixel size: plain, Proteus, Starlight', R9+'/up_face.jpg'),
+                 ('The march at 4K pixel size: plain, Proteus, Starlight', R9+'/up_crowd.jpg')],
+           acts=[],
+           log=[('you', 'Let\u2019s go with Proteus. Starlight looks too sharp, Proteus is higher res but still feels filmic. Do the whole film.'), ('claude', 'Making the 4K film with Proteus now, about $10 to $11.')]),
 }
 _F = ('k', 'title', 'tc', 'state', 'note', 'figs', 'acts', 'log')
 CUTFIX = [tuple({**dict(zip(_F, c)), **CUTNOW.get(c[0], {})}[f] for f in _F) for c in CUTFIX]

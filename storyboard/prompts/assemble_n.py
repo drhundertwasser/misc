@@ -13,6 +13,9 @@ for x in L:
     if x['title']=='The torches go out': x['seconds']=20     # ONE render with no joins, 20 seconds like the original shot (the newer video model makes takes this long)
 FADE_IN=1.5; FADE_OUT=3.0; PRE=3.0     # PRE: the torches are dunked this many seconds into their shot
 ONLY=[int(a) for a in sys.argv[1:] if a.isdigit()]     # rebuild the picture of these shots only
+# FL_HQ=<folder>: write every shot's picture, exactly as the film shows it (1920x1080, 24 fps, its grade, fades and the dip), nearly lossless into that folder and stop there.
+# Nothing of the film itself is touched. These are the inputs of the 4K version (prompts/master_4k.py).
+HQDIR=os.environ.get('FL_HQ')
 def sh(a): subprocess.run(['ffmpeg','-y','-loglevel','error']+a,check=True)
 def dur(f): return float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f],capture_output=True,text=True).stdout)
 def vol(f,ss=None,t=None):
@@ -38,6 +41,7 @@ TD=dunk_time(f'{C}/{TORCH9}.mp4'); TSS=0.0; DUNK=ST['The torches go out']+(TD-TS
 if 'audio' not in sys.argv:
   for i,x in enumerate(L):
     n=x['n']; d=x['seconds']; ti=x['title']; src=f'{C}/shot{n:02d}.mp4'; v=f'{T}/v{n:02d}.mp4'
+    if HQDIR: v=f'{HQDIR}/v{n:02d}.mp4'
     if ONLY and n not in ONLY: continue
     base='scale=1920:1080,fps=24,setsar=1'; vf=base; pre_in=[]
     if ti=='SUNRISE':
@@ -102,7 +106,8 @@ if 'audio' not in sys.argv:
         vf='scale=1920:-2,crop=1920:1080,fps=24,setsar=1'     # 1888x1072 render: fill the frame without stretching
     if i==0: vf+=f",fade=t=in:st=0:d={FADE_IN}"
     if ti=='His father': vf+=f",fade=t=out:st={d-DIP}:d={DIP}:color=0x{ENDCOL}"     # the last second of the last shot fades to the sunlight color
-    sh(pre_in+['-i',src,'-t',str(d),'-an','-filter_complex',f'[0:v]{vf},format=yuv420p[o]','-map','[o]','-c:v','libx264','-crf','18','-preset','medium',v])
+    sh(pre_in+['-i',src,'-t',str(d),'-an','-filter_complex',f'[0:v]{vf},format=yuv420p[o]','-map','[o]','-c:v','libx264','-crf','8' if HQDIR else '18','-preset','medium',v])
+if HQDIR: print('full-quality parts written to',HQDIR); sys.exit()
 for x in L: vparts.append(f"{T}/v{x['n']:02d}.mp4")
 # end title card: the sunlight color held for a second, then the card comes up out of it
 sh(['-f','lavfi','-i',f'color=c=0x{ENDCOL}:s=1920x1080:r=24:d={HOLD}','-loop','1','-t',str(CARD-HOLD),'-i',B+'/title_card.png','-filter_complex',
