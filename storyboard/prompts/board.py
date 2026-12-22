@@ -64,7 +64,7 @@ COMING = [
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
 RECENT = ['New cut at the top (22 Dec, afternoon): the swap is undone (his father points \u2192 the light in his eyes \u2192 the sunrise), the sunrise shot is 1 second shorter at its head, and the birds peak on the full color at the end. The film runs 3:38.', 'The low-camera mother take is in the film.']
-CUTCOMING = [('h', 'The two 4K films (Proteus, Starlight): being joined again for the new cut, then checked and sent.')]
+CUTCOMING = [('h', 'The Starlight 4K of the latest cut: being joined, then checked and sent. (The Proteus 4K is in the chat.)')]
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
 # their price per second, and the number of stills at about $0.03. Add every new paid render to the fix-round figure.
@@ -331,9 +331,10 @@ CUTNOW = {
  # (verified: owner, from the page). He asks for it to be made: that is the yes. Topaz Proteus, 2x, the whole film: about $10 to $11 ($0.50 per 10 seconds at 4K).
  # 22 Dec, about 12:45 PM EST, in the chat: "also render a copy of the full film in Starlight so I can compare and show to AIC as a lesson". His asking is the yes: about $52.
  'h': dict(state='working', title='The film in 4K: Proteus and Starlight',
-           note='Both 4K films are being put together again for the latest cut (the swap undone, the sunrise 1 second shorter, the birds peaking on the color). No new Topaz cost: '
-                'the upscaled shots are the same. <b>Proteus</b> (about $10): being joined now, then checked and sent in the chat. The 4K file I sent earlier has the old cut: '
-                'throw it away. <b>Starlight</b> (about $52, for comparing): joined right after. Each takes about 20 minutes, and any new change to the cut starts them again.',
+           note='<b>Proteus: done and in the chat</b> (about $10; 213 MB, H.265), for the latest cut: the swap undone, the sunrise 1 second shorter, the birds peaking on the color. '
+                'Checked against the film frame by frame: same cut, same frames, same sound, credits redrawn at 4K. It is Proteus\u2019s exact picture, a hair darker than the film in the '
+                'midtones (under 1%, as in the test you chose from). The first 4K file I sent (about 1:35 PM EST) has an older cut: throw it away. '
+                '<b>Starlight</b> (about $52, for comparing): being joined for the same cut now, about 20 minutes, then checked and sent in the chat. Both are too big for this board.',
            figs=[('His father: the film enlarged (left), the Proteus 4K (right)', R9+'/up4k_father.jpg'),
                  ('The march: the film enlarged (left), the Proteus 4K (right)', R9+'/up4k_march.jpg'),
                  ('Hands raised: the film enlarged (left), the Proteus 4K (right)', R9+'/up4k_hands.jpg'),
@@ -341,7 +342,7 @@ CUTNOW = {
            acts=[],
            log=[('you', 'Let\u2019s go with Proteus. Starlight looks too sharp, Proteus is higher res but still feels filmic. Do the whole film.'), ('claude', 'Made with Proteus, about $10, checked, and sent in the chat.'),
                 ('you', 'Also render a copy of the full film in Starlight so I can compare and show to AIC as a lesson.'), ('claude', 'The shots are rendered, about $52.'),
-                ('you', 'Swap the boy\u2019s close-up and the sunrise back. The birds should climax at the peak of the fade to color. Cut one second off the head of the sunrise wide shot.'), ('claude', 'All three are in the film (new cut at the top). The two 4K films are being joined again to match.')]),
+                ('you', 'Swap the boy\u2019s close-up and the sunrise back. The birds should climax at the peak of the fade to color. Cut one second off the head of the sunrise wide shot.'), ('claude', 'All three are in the film (new cut at the top). The Proteus 4K of that cut is in the chat; the Starlight 4K is being joined.')]),
 }
 _F = ('k', 'title', 'tc', 'state', 'note', 'figs', 'acts', 'log')
 CUTFIX = [tuple({**dict(zip(_F, c)), **CUTNOW.get(c[0], {})}[f] for f in _F) for c in CUTFIX]
