@@ -30,7 +30,10 @@ def env(p):
 ST={}; t=0.0
 for x in L: ST[x['title']]=t; t+=x['seconds']
 TOTAL=t; vparts=[]
-CARD=11.6      # 10 s held, then a 1.6 s fade out
+# The ending, the user's pick (22 Dec): "Let's go with dip to color... at end of father shot: 1 sec fade to color; then: stay on color for 1 sec; then: 1 sec fade from color to credits card".
+# The color is the sunlight on the father's face in the last second of his shot, measured there (prompts/ending_dip.py: the brightest sunlit skin, averaged): #ecb984.
+ENDCOL='ecb984'; DIP=1.0; HOLD=1.0
+CARD=HOLD+11.6      # 1 s of the color held, then the card: 1 s coming up from the color, 9 s held, a 1.6 s fade out. Before: CARD=11.6, a hard cut to the card (10 s held, 1.6 s fade out)
 TD=dunk_time(f'{C}/{TORCH9}.mp4'); TSS=0.0; DUNK=ST['The torches go out']+(TD-TSS); print(f'torches: plunge at {TD:.2f} s in the clip -> {TD-TSS:.2f} s into the shot')
 if 'audio' not in sys.argv:
   for i,x in enumerate(L):
@@ -96,10 +99,13 @@ if 'audio' not in sys.argv:
         src=f'{C}/shot12_r9_draftG_full_pupils.mp4'
         vf='scale=1920:-2,crop=1920:1080,fps=24,setsar=1'     # 1888x1072 render: fill the frame without stretching
     if i==0: vf+=f",fade=t=in:st=0:d={FADE_IN}"
+    if ti=='His father': vf+=f",fade=t=out:st={d-DIP}:d={DIP}:color=0x{ENDCOL}"     # the last second of the last shot fades to the sunlight color
     sh(pre_in+['-i',src,'-t',str(d),'-an','-filter_complex',f'[0:v]{vf},format=yuv420p[o]','-map','[o]','-c:v','libx264','-crf','18','-preset','medium',v])
 for x in L: vparts.append(f"{T}/v{x['n']:02d}.mp4")
-# end title card: fades in after the last shot has faded out
-sh(['-loop','1','-t',str(CARD),'-i',B+'/title_card.png','-vf',f'scale=1920:1080,fps=24,setsar=1,fade=t=out:st={CARD-1.6}:d=1.6,format=yuv420p','-c:v','libx264','-crf','18','-preset','medium',f'{T}/vcard.mp4'])
+# end title card: the sunlight color held for a second, then the card comes up out of it
+sh(['-f','lavfi','-i',f'color=c=0x{ENDCOL}:s=1920x1080:r=24:d={HOLD}','-loop','1','-t',str(CARD-HOLD),'-i',B+'/title_card.png','-filter_complex',
+    f'[0:v]setsar=1,format=yuv420p[h];[1:v]scale=1920:1080,fps=24,setsar=1,fade=t=in:st=0:d={DIP}:color=0x{ENDCOL},fade=t=out:st={CARD-HOLD-1.6}:d=1.6,format=yuv420p[c];[h][c]concat=n=2:v=1[o]',
+    '-map','[o]','-c:v','libx264','-crf','18','-preset','medium',f'{T}/vcard.mp4'])
 vparts.append(f'{T}/vcard.mp4')
 # ---------- sound ----------
 s=lambda ti: ST[ti]
