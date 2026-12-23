@@ -66,11 +66,11 @@ LATER = []
 RECENT = ['The frozen start of the 2:20 close-up is cut (its first 2.25 seconds). The film now runs 3:35; the cut at the top is the new one.',
           'The heavy breathing at 2:54 is gone: the sound of an old clip was still lying under the family shot.',
           'Starlight is the 4K version. The 4K films on the 4K card are still the 3:38 cut: the 4K is remade when the fixes below are in the film.']
-CUTCOMING = [('i', 'The ring round the boy\u2019s eye: shot 1 is going through Starlight again at a softer setting ($2.60).')]
+CUTCOMING = []
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
 # their price per second, and the number of stills at about $0.03. Add every new paid render to the fix-round figure.
-SPENT = [('this round of fixes, since 17 Dec', 183.72), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 23.1)]   # 23 Dec: 15 more stills, about $0.60
+SPENT = [('this round of fixes, since 17 Dec', 183.72), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 23.4)]   # 23 Dec: 15 more stills, about $0.60
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
  5:  [('you', 'Put the finished 23-second take in the film.'), ('claude', 'Done: it is in the film.')],
@@ -387,10 +387,35 @@ def cutfig(k, j, lab, src):
 # where each fix stands now: letter -> the fields of its card that have changed since it was first shown (state, note, figs, acts, log). Updated every time the user answers.
 CUTNOW = {
  # 23 Dec, 3:44 PM EST: he clicked "Run shot 1 through Starlight again, softer: $2.60" on card I (verified with read_comments: owner, from the page; the text is the button's own).
- 'i': dict(state='working', acts=[],
-           note='Running now: shot 1 through Starlight again at the softer setting (sharpness 2 of 5), $2.60. When it is back, the same frame from both runs goes here side by side, with the new shot as a clip. '
-                'If the ring is still there, the free fallback is the whole of shot 1 from Proteus.',
-           log=[('you', 'Yes, run shot 1 through Starlight again at a softer setting, $2.60.'), ('claude', 'Running. The result comes to this card.')]),
+ # 23 Dec, 3:50 PM EST, his note on card J (verified: owner, from the page): "That sling isn't anything like what she wears elsewhere. Be more careful. Study in depth all the other
+ # shots. Make no mistakes."
+ # Studied (23 Dec): in the film she carries the child on her BACK, in a sack of pale stitched hide slung from her right shoulder (the mother take, 0:51 to 1:04); in the family shot (2:46)
+ # the child is in her arms. The first pictures put a hammock sling across her front: wrong. New pictures: s4w_a (start), s4v_a (end): from the front only the band shows.
+ 'j': dict(state='ok',
+           note='You were right: I had put a sling across her front. In the film the child rides on her back, in a sack of pale stitched hide that hangs from her right shoulder (first picture, left: the film at 0:55). '
+                'So from the front, in this shot, her own body hides the sack and the child; what shows is the band it hangs from, knotted on that same shoulder and crossing her chest (first picture, right). '
+                'I tried letting the sack show behind her arm, but it read as a side bag, so I left it out. Her coat is as it is in the film now. The new take also has no dust flying up.',
+           figs=[('In the film, from behind (left), and the new picture, from the front (right)', R10+'/s4_sack_pair.jpg'),
+                 ('Now: how the shot starts', R9+'/s5g_s_3.jpg'),
+                 ('New: how it starts (the band, clean air)', R10+'/s4w_a.jpg'),
+                 ('New: how it ends', R10+'/s4v_a.jpg')],
+           acts=[('Yes, run the draft: $0.59', 'Yes, run a 12-second draft of shot 4 (the boy walks) with the band of the baby sack across his mother\u2019s chest (the child on her back, as in the next shot) and no dust flying up, on Kling 4.5 Preview, $0.59.')],
+           log=[('you', 'That sling isn\u2019t anything like what she wears elsewhere. Be more careful. Study in depth all the other shots. Make no mistakes.'),
+                ('claude', 'Studied every shot she is in. New pictures below, beside the film\u2019s own view of the sack.')]),
+ # The softer Starlight run of shot 1 (sharpness 2 of 5, $2.60) came back 23 Dec: fine detail 0.49 -> 0.45 (Proteus 0.34); the ring is a little softer but still there.
+ 'i': dict(state='pick',
+           note='The softer run is back, and it does not cure it: the ring is a little softer but still there (first picture and the clip: Proteus, Starlight, Starlight softer). '
+                'So the two free ways are left. The whole of shot 1 from Proteus: no ring, nothing patched, the shot a little softer than the rest. '
+                'Or the Proteus eye blended into the Starlight shot (last picture): sharper, but the eye a touch softer than the skin round it. '
+                'I would take the whole Proteus shot: in this dark firelit close-up the softer look will not stand out. Your pick goes into the 4K film at the next join.',
+           figs=[('Two moments. Left to right: Proteus, Starlight, Starlight softer', R10+'/eye_soft.jpg'),
+                 ('The shot at 4K size: Proteus, Starlight, Starlight softer', (B+'/clips/ctx/shot01_eye_three_runs.mp4', 9)),
+                 ('Starlight as it is (left) and with the Proteus eye blended in (right)', R10+'/eye_fix.jpg')],
+           acts=[('Use Proteus for the whole of shot 1 (free)', 'Eye ring: use the whole Proteus shot for shot 1 in the 4K film. Free.'),
+                 ('Use the blended eye (free)', 'Eye ring: use the free fix, the Proteus eye blended into the Starlight shot.'),
+                 ('Use the softer Starlight run', 'Eye ring: use the softer Starlight run of shot 1 in the 4K film (already paid for).')],
+           log=[('you', 'Yes, run shot 1 through Starlight again at a softer setting, $2.60.'),
+                ('claude', 'Back. The ring is a little softer but still there. Two free ways are left, below.')]),
  # 22 Dec, 12:07 PM EST, his note on the 4K card: "let's go with Proteus. Starlight looks too sharp, proteus is higher res but still feels filmic. Do the whole film"
  # (verified: owner, from the page). He asks for it to be made: that is the yes. Topaz Proteus, 2x, the whole film: about $10 to $11 ($0.50 per 10 seconds at 4K).
  # 22 Dec, about 12:45 PM EST, in the chat: "also render a copy of the full film in Starlight so I can compare and show to AIC as a lesson". His asking is the yes: about $52.

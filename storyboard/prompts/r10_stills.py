@@ -70,6 +70,58 @@ J.update({
  's15q_a':([R9+'/t15n3_vol.jpg',R+'/s15r_a.jpg'],S15SAMER),
  's15q_b':([R9+'/t15n3_vol.jpg',R+'/s15r_b.jpg'],S15SAMER),
 })
+# 23 Dec, 3:50 PM EST, the user on card J, about s4s_c / s4e_b: "That sling isn't anything like what she wears elsewhere. Be more careful. Study in depth all the other shots. Make no mistakes."
+# He is right: those put a hammock sling across her FRONT with the child at her chest. Studied frame by frame (the mother take, 0:51 to 1:04; the family shot, 2:46):
+#   - the child rides on her BACK, in a big SACK of pale grey-tan hide pieced from large panels, the seams whip-stitched with dark thong in long straight lines that cross in a diamond pattern;
+#   - the sack hangs from her RIGHT shoulder, where its mouth is bunched and knotted on top of the shoulder, and lies diagonally across her whole back down to her LEFT hip, where its rounded
+#     bottom bulges out past her side;
+#   - the child (blond curls, about two, asleep, a rim of dark brown fleece under her chin) shows only as a head at the top of the sack, against the back of her mother's LEFT shoulder;
+#   - nothing of it is in front of her except the band that must carry it: from her right shoulder across her chest to her left hip. No knot at the hip, no bundle in front.
+# Seen from the front (shot 4), her right is the picture's left. Her coat in shot 4 (tan, wrap-over front, fleece edging, thin leather belt) stays as it is.
+S4T=("Keep image 1 exactly as it is: the same very low camera looking up, the same ten-year-old boy in the centre with the burning torch of bound sticks in his left hand, the same man at the left in the plain brown hide tunic, "
+     "the same woman at the right in the long tan hide coat with the fleece edging and the thin leather belt, the same starry night sky, the same dim villagers with torches far behind, the same framing, colours, torchlight, film grain and smoke. "
+     "Both adults are cut off by the top of the frame exactly as in image 1: no adult's face is shown. "
+     "Change ONE thing only. THE WOMAN at the right carries her small daughter ON HER BACK, in the hide sack shown in images 2 and 3. (Images 2 and 3 show this same woman from BEHIND a minute later: a big sack of pale grey-tan hide, "
+     "pieced from large panels joined by dark whip-stitched thong seams, hangs on her back from her right shoulder, and her blond two-year-old daughter sleeps in it, only her head showing.) "
+     "In image 1 we see the woman from the FRONT, so the sack and the child are BEHIND her, hidden by her own body. From the front only this shows: ")
+S4T1=("THE BAND: the sack hangs from her RIGHT shoulder, which is on the LEFT side of her in the picture, the side nearer the boy and his torch. On top of that shoulder the pale hide is bunched together. From there one broad, soft, creased band "
+      "of the same pale grey-tan hide, a hand and a half wide, with a seam of dark thong whip-stitching running along it, comes down diagonally across her chest, over her coat and over its belt, to her LEFT hip, "
+      "which is on the RIGHT side of her in the picture; there it passes under her left arm and goes round her side to her back. It is pulled taut by the weight behind her. ")
+S4T2=("THE BOTTOM OF THE SACK: behind her left hip, at the right-hand edge of her body in the picture, below her left elbow, the rounded lower end of the sack bulges out a little past her side: the same pale grey-tan hide panels "
+      "with dark whip-stitched seams, heavy and full. ")
+S4T3=("THE CHILD, only a glimpse: just behind her left shoulder, at the top right of her, mostly hidden behind her shoulder and upper arm, the top of the sack and the small blond curly head of her sleeping daughter "
+      "resting against the back of her mother's shoulder, eyes closed. ")
+S4TEND=("The child is NOT in front of her: not on her chest, not at her side, not on her hip, not in her arms. There is NO knot and NO bundle at her chest, waist or hip: in front there is only the one flat diagonal band. "
+        "Her coat, its fleece edging, its belt, her arms, her hands and her legs stay exactly as they are. Nothing else changes: the boy, the man, the torch, the sky and the people behind stay exactly as they are. Nothing modern.")
+_refs=[R+'/ref_sack_a.jpg',R+'/ref_sack_b.jpg']
+J.update({
+ 's4t_a':([R9+'/s5g_s_3.jpg']+_refs,S4T+S4T1+S4T2+S4TEND),
+ 's4t_b':([R9+'/s5g_s_3.jpg']+_refs,S4T+S4T1+S4T2+S4T3+S4TEND),
+ 's4t_c':([R9+'/s5g_s_3.jpg']+_refs,S4T+S4T1+S4TEND+" Apart from the band, nothing of the sack or of the child can be seen from here."),
+})
+# s4t_a drew a satchel at her side and s4t_b the sack in front again: both wrong. s4t_c is right: only the band, from the bunched knot on her right shoulder across her chest to her left hip.
+# From this low camera in front, the child (behind her shoulder blade) is hidden by her body; the one other part that can show is the sack's bottom, which in the take bulges past her left hip.
+S4U=("Keep image 1 exactly as it is: the boy with his torch, the man at the left, the woman at the right in her tan coat, and the broad band of pale stitched hide that crosses her chest from the bunched knot on her shoulder "
+     "(left side of her in the picture) down to her hip (right side of her in the picture). The same framing, colours, torchlight, grain. Add ONE thing only. That band carries a big sack of the same pale grey-tan hide on her BACK, "
+     "shown in image 2 (the same woman from behind): large hide panels joined by dark whip-stitched thong seams. From the front nearly all of the sack is hidden behind her body. ")
+S4UEND=(" Her arm and hand stay exactly as they are, in FRONT of it. The band runs round her side into it. No child is visible from here, no bag or bundle hangs in front of her, and nothing else in the picture changes.")
+J.update({
+ 's4u_a':([R+'/s4t_c.jpg',R+'/ref_sack_a.jpg'],S4U+"Show only this: at her hip on the right side of the picture, BEHIND her hanging left arm, the rounded bottom of the sack shows a hand's width past the outline of her body, "
+          "a soft rounded bulge of pale grey-tan hide with one dark whip-stitched seam, warm where the torchlight reaches it and dark against the night sky."+S4UEND),
+ 's4u_b':([R+'/s4t_c.jpg',R+'/ref_sack_a.jpg'],S4U+"Show only this: BEHIND her left arm, from her elbow down to her hip on the right side of the picture, the full rounded side of the sack on her back shows past the outline of her body, "
+          "two hands wide: soft pale grey-tan hide panels with dark whip-stitched seams crossing it, heavy with the weight of the sleeping child inside, warm where the torchlight reaches it."+S4UEND),
+ # the end picture: she is at the right edge, only her right arm, her belt and part of her coat in frame. The band crosses what we see of her.
+ 's4v_a':([R9+'/s5g_e_1.jpg',R+'/s4t_c.jpg'],"Keep image 1 exactly as it is: the same low camera looking up, the same boy in the centre with his burning torch, the same man at the left, the same woman's coat, arm and hand at the right edge, the same starry sky, "
+          "framing, colours, torchlight and grain. Change ONE thing only: the woman at the right edge wears the same broad band of pale grey-tan stitched hide as in image 2 (the same woman a few seconds earlier). In image 1 only a part of her is in frame, "
+          "so we see only a part of the band: it comes down from the top of the frame, from her shoulder, and crosses her chest and her belt diagonally, running down and to the RIGHT, out of the right edge of the picture. "
+          "It is a hand and a half wide, soft and creased, with a seam of dark thong whip-stitching along it, lying flat over her coat. No sack, no bundle and no child are in frame. Nothing else changes."),
+})
+# s4u_a / s4u_b drew the sack hanging low at her side like a satchel: not what the take shows (there it sits on her back, shoulders to hip). Left out. The start picture is s4t_c (the band only),
+# with the air near the ground cleaned (his note on the dust, 0:39 to 0:47); the end picture is s4v_a.
+J['s4w_a']=([R+'/s4t_c.jpg'],"Keep this picture exactly as it is: the same boy with his torch, the same man at the left, the same woman at the right in her tan coat with the broad band of pale stitched hide crossing her chest "
+            "from the bunched knot on her shoulder down to her hip, the same starry sky, the same dim villagers and small fires far behind, the same grass, framing, colours and film grain. Change ONE thing only: the air near the ground is clean. "
+            "Remove every flying speck, crumb of earth, bit of debris, spark and ember from the air around their legs and feet and just above the grass. No dust and no dirt hangs or flies in the air. The grass is damp and undisturbed. "
+            "The torch in the boy's hand keeps its flame, and the far fires behind stay as they are. Nothing else changes.")
 def run(n):
     imgs,p=J[n]; open(f'{R}/{n}.txt','w').write(p)
     for t in range(3):

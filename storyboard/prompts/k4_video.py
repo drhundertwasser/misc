@@ -936,9 +936,12 @@ def MARMLOW(k):
     for a,b in reps:
         assert t.count(a)==1, a[:60]; t=t.replace(a,b)
     return t
-SLING10=(" HIS MOTHER CARRIES HER SMALL DAUGHTER ON HER BACK, exactly as in @image_1: a broad band of pale stitched hide crosses the front of her coat diagonally, from her shoulder down to her hip, tied in a heavy knot, "
-         "and the sling hangs behind her shoulder and at her side with her blond two-year-old asleep in it, the child's head against her mother's shoulder. The sling and the sleeping child stay on her for the whole shot, "
-         "swaying a little with her steps; the child sleeps on: she does not wake, look round, lift her head or move her arms.")
+# 23 Dec, the user on the first sling pictures: "That sling isn't anything like what she wears elsewhere. Be more careful. Study in depth all the other shots. Make no mistakes."
+# In the film (the mother take, from behind) the child rides on her BACK in a big sack of pale stitched hide slung from her RIGHT shoulder. From the front only its band shows.
+SLING10=(" HIS MOTHER CARRIES HER SMALL DAUGHTER ON HER BACK, in a sack of pale hide slung from her right shoulder. The sack and the sleeping child are BEHIND her, hidden by her own body, and are never seen in this shot. "
+         "All that shows of it from the front is exactly what @image_1 shows: one broad, soft band of pale grey-tan hide with a dark whip-stitched seam, bunched in a knot on top of her right shoulder "
+         "(the left side of her in the picture, the side nearer the boy) and crossing her chest diagonally, over her coat and its belt, down to her left hip. The band stays on her, in the same place, for the whole shot: "
+         "it does not slip, swing loose, change shape, or turn into a bag. No bag, no bundle and no child ever appears in front of her or at her side.")
 NODUST10=(" THE AIR NEAR THE GROUND IS CLEAN: nothing is kicked up by anybody's feet. NO dust, NO dirt, NO crumbs of earth, NO bits of grass, NO debris, NO sparks and NO embers fly up from the ground or hang in the air "
           "around the legs and feet; the grass is damp and the boots tread it quietly. The only sparks in the whole shot are the few that leave the torch's own flame, level with the boy's hand, and drift away sideways.")
 # (the user, 23 Dec: "it should be a little to the right of the sun": from the middle of the circle the midsummer sun comes up just to the left of the Heel Stone)
@@ -1116,7 +1119,7 @@ J={
 # ---- round 10 (23 Dec). Prepared; each runs only on the user's yes.
 # Shot 4 (0:39): "the mom doesn't appear to be wearing the backpack with baby" and "0:39 - 0:47 -- weird dust is flying up from the ground all around the boy's feet as he walks".
 # The same take as N5 (in the film), from the same pictures with the sling added and the air near the ground cleaned (prompts/r10_stills.py).
-'boyR10a':dict(out='shot04_r10_draftA',dur=12,draft=True,start=B+'/stills/r10/s4s_c.jpg',end=B+'/stills/r10/s4e_b.jpg',p=BOYS('rise')+SLING10+NODUST10+PINS,style=STYLEGRAVE),
+'boyR10a':dict(out='shot04_r10_draftA',dur=12,draft=True,start=B+'/stills/r10/s4w_a.jpg',end=B+'/stills/r10/s4v_a.jpg',p=BOYS('rise')+SLING10+NODUST10+PINS,style=STYLEGRAVE),
 # Shot 15 (hands raised): "in the two shots we have of the sun rising in the arch, the sun isn't right against the Heel Stone ... Let's fix it." / "don't change the symmetry and
 # composition of the shots. simply place the heel stone in the shot where it needs to be". The same take as D4 (in the film), from the same pictures with the stone added, in two sizes.
 'handsR10a':dict(out='shot15_r10_draftA',dur=15,draft=True,start=B+'/stills/r10/s15r_a.jpg',end=B+'/stills/r10/s15q_a.jpg',p=HANDS15D+HEEL15+PINS,style=STYLEHANDS),
