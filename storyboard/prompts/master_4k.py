@@ -21,8 +21,13 @@ WAYS={'proteus':dict(ep='topaz/upscale/video/precision',model='Proteus',pre='p_'
 WAY=WAYS[os.environ.get('FL_WAY','proteus')]; PRE=WAY['pre']
 OUT=B+'/'+WAY['out']
 ORDER=['01','02','03','04','0506','07','08','09','10','11','12','13','14','15','16']     # film order (22 Dec: the swap of 12 and 13 is undone, so the light in his eyes plays before the sunrise again)
-SECS={'01':10,'02':11,'03':13,'04':12,'0506':23,'07':11,'08':11,'09':20,'10':10,'11':13,'12':15,'13':14,'14':12,'15':15,'16':10}
-HEAD={'13':24}     # frames cut off the head of an upscaled shot. 22 Dec (the user): "Cut one second off the head of the wide shot sunrise shot". The upscaled clip is the whole 15 s.
+SECS={'01':10,'02':11,'03':13,'04':12,'0506':23,'07':11,'08':11,'09':20,'10':10,'11':13,'12':12.75,'13':14,'14':12,'15':15,'16':10}
+HEAD={'13':24,'12':54}     # frames cut off the head of an upscaled shot. 22 Dec (the user): "Cut one second off the head of the wide shot sunrise shot". The upscaled clip is the whole 15 s.
+# 23 Dec (the user): the frozen start of the close-up at 2:20 is cut: 54 frames (2.25 s) off the head of shot 12, which then runs 12.75 s. In the film since 23 Dec; here from the next join.
+# 23 Dec, 4:04 PM EST, his pick on card I (the ring round the boy's lower eye in the Starlight version of shot 1), verified: owner, from the page:
+# "Eye ring: use the whole Proteus shot for shot 1 in the 4K film. Free."  So the Starlight film takes shot 1 from the Proteus upscale.
+PICK={'starlight':{'01':'p_'}}.get(os.environ.get('FL_WAY','proteus'),{})
+def upf(n): return f"{M}/{PICK.get(n,PRE)}{n}.mp4"      # the upscaled clip the join uses for shot n
 LEAD=5.0; ENDCOL='ecb984'; DIP=1.0; HOLD=1.0; CARD=11.6     # as in assemble_n.py: 5 s of black, then the shots, 1 s of the sunlight color, the card (1 s up from the color, 9 s held, 1.6 s fade out)
 # The file is H.265 (tagged hvc1, so QuickTime plays it), crf 17, preset fast. As H.264 it came to 538 MiB (crf 17) and 462 MiB (crf 18.3), and the chat refused both
 # (its limit for a file was 500 MiB, then 400 MiB). On a 3 s sample of the last shot H.265 crf 18 measured slightly closer to the source than H.264 crf 18.3
@@ -77,10 +82,10 @@ if cmd=='up':
         time.sleep(20)
     print('ALL DONE',{n:st[n]['done'] for n in ORDER})
 if cmd=='join':
-    for n in ORDER: assert nframes(f'{M}/{PRE}{n}.mp4')==SECS[n]*24+HEAD.get(n,0),(n,nframes(f'{M}/{PRE}{n}.mp4'))
+    for n in ORDER: assert nframes(upf(n))==SECS[n]*24+HEAD.get(n,0),(n,nframes(upf(n)))
     ins=['-f','lavfi','-i',f'color=black:s=3840x2160:r=24:d={LEAD}']; fc=['[0:v]setsar=1,format=yuv420p[l]']; lab=['[l]']
     for i,n in enumerate(ORDER,1):
-        ins+=['-i',f'{M}/{PRE}{n}.mp4']; fc.append(f"[{i}:v]"+(f"trim=start_frame={HEAD[n]},setpts=PTS-STARTPTS," if n in HEAD else '')+"scale=3840:2160:flags=lanczos,fps=24,setsar=1,format=yuv420p"+(f",lutyuv=y='min(val+{LIFT},254)'" if LIFT else '')+f"[p{i}]"); lab.append(f'[p{i}]')
+        ins+=['-i',upf(n)]; fc.append(f"[{i}:v]"+(f"trim=start_frame={HEAD[n]},setpts=PTS-STARTPTS," if n in HEAD else '')+"scale=3840:2160:flags=lanczos,fps=24,setsar=1,format=yuv420p"+(f",lutyuv=y='min(val+{LIFT},254)'" if LIFT else '')+f"[p{i}]"); lab.append(f'[p{i}]')
     h=len(ORDER)+1
     ins+=['-f','lavfi','-i',f'color=c=0x{ENDCOL}:s=3840x2160:r=24:d={HOLD}','-loop','1','-t',str(CARD),'-i',B+'/title_card_4k.png','-i',T+'/mix_lead.wav']
     fc.append(f'[{h}:v]setsar=1,format=yuv420p[h]'); lab.append('[h]')
@@ -111,7 +116,7 @@ if cmd=='check':
     # every shot: is the 4K in step with the film (not a frame early or late), and how close is it
     t=int(LEAD*24); print('shot    frames       diff Y   one frame early / late   brightness 4K - film')
     for sn in ORDER:
-        k=SECS[sn]*24; i0,i1=t,t+k; ii=range(i0+1,i1-1)
+        k=int(round(SECS[sn]*24)); i0,i1=t,t+k; ii=range(i0+1,i1-1)
         # with the overall brightness difference taken out first, so a small even offset (Proteus is a hair darker) cannot hide which frame matches
         def dz(i,j): x=a[i,Y].astype(np.float32)-b[j,Y].astype(np.float32); return float(np.abs(x-x.mean()).mean())
         m0=np.mean([dz(i,i) for i in ii]); me=np.mean([dz(i,i-1) for i in ii]); ml=np.mean([dz(i,i+1) for i in ii])

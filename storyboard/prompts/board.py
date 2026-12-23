@@ -63,14 +63,14 @@ COMING = [
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
-RECENT = ['The frozen start of the 2:20 close-up is cut (its first 2.25 seconds). The film now runs 3:35; the cut at the top is the new one.',
+RECENT = ['The ring round the boy\u2019s eye: settled. Shot 1 comes from the Proteus version when the 4K film is next put together (your pick).',
           'No Heel Stone any more (the film is the winter solstice). The hands-raised shot stays as it is in the film, and the sunrise shot is being remade (card K).',
           'Starlight is the 4K version. The 4K films on the 4K card are still the 3:38 cut: the 4K is remade when the fixes below are in the film.']
 CUTCOMING = []
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
 # their price per second, and the number of stills at about $0.03. Add every new paid render to the fix-round figure.
-SPENT = [('this round of fixes, since 17 Dec', 183.72), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 23.6)]   # 23 Dec: 15 more stills, about $0.60
+SPENT = [('this round of fixes, since 17 Dec', 184.31), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 23.6)]   # 23 Dec: 15 more stills, about $0.60
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
  5:  [('you', 'Put the finished 23-second take in the film.'), ('claude', 'Done: it is in the film.')],
@@ -415,7 +415,9 @@ CUTNOW = {
                 ('claude', 'Agreed on both. My thoughts and four framings of the new shot are below.')]),
  # Studied (23 Dec): in the film she carries the child on her BACK, in a sack of pale stitched hide slung from her right shoulder (the mother take, 0:51 to 1:04); in the family shot (2:46)
  # the child is in her arms. The first pictures put a hammock sling across her front: wrong. New pictures: s4w_a (start), s4v_a (end): from the front only the band shows.
- 'j': dict(state='ok',
+ # 23 Dec, 4:05 PM EST, his click on card J, verified (owner, from the page): "Yes, run a 12-second draft of shot 4 (the boy walks) with the band of the baby sack across his mother's chest
+ # (the child on her back, as in the next shot) and no dust flying up, on Kling 4.5 Preview, $0.59."  Run at 4:23 PM EST (job boyR10a).
+ 'j': dict(state='working',
            note='You were right: I had put a sling across her front. In the film the child rides on her back, in a sack of pale stitched hide that hangs from her right shoulder (first picture, left: the film at 0:55). '
                 'So from the front, in this shot, her own body hides the sack and the child; what shows is the band it hangs from, knotted on that same shoulder and crossing her chest (first picture, right). '
                 'I tried letting the sack show behind her arm, but it read as a side bag, so I left it out. Her coat is as it is in the film now. The new take also has no dust flying up.',
@@ -423,9 +425,9 @@ CUTNOW = {
                  ('Now: how the shot starts', R9+'/s5g_s_3.jpg'),
                  ('New: how it starts (the band, clean air)', R10+'/s4w_a.jpg'),
                  ('New: how it ends', R10+'/s4v_a.jpg')],
-           acts=[('Yes, run the draft: $0.59', 'Yes, run a 12-second draft of shot 4 (the boy walks) with the band of the baby sack across his mother\u2019s chest (the child on her back, as in the next shot) and no dust flying up, on Kling 4.5 Preview, $0.59.')],
-           log=[('you', 'That sling isn\u2019t anything like what she wears elsewhere. Be more careful. Study in depth all the other shots. Make no mistakes.'),
-                ('claude', 'Studied every shot she is in. New pictures below, beside the film\u2019s own view of the sack.')]),
+           acts=[],
+           log=[('you', 'Yes, run the 12-second draft, $0.59.'),
+                ('claude', 'Rendering since 4:23 PM EST. When it is back I check the band, the dust and the walking pace against the film, then show it here between the shots before and after.')]),
  # The softer Starlight run of shot 1 (sharpness 2 of 5, $2.60) came back 23 Dec: fine detail 0.49 -> 0.45 (Proteus 0.34); the ring is a little softer but still there.
  'i': dict(state='pick',
            note='The softer run is back, and it does not cure it: the ring is a little softer but still there (first picture and the clip: Proteus, Starlight, Starlight softer). '
@@ -446,7 +448,8 @@ CUTNOW = {
 }
 _F = ('k', 'title', 'tc', 'state', 'note', 'figs', 'acts', 'log')
 CUTFIX = [tuple({**dict(zip(_F, c)), **CUTNOW.get(c[0], {})}[f] for f in _F) for c in CUTFIX]
-CUTFIX = [c for c in CUTFIX if c[0] != 'l']   # card L (a Heel Stone in the hands-raised shot) is closed: no Heel Stone anywhere (the user, 23 Dec). Shot 15 stays as it is in the film.
+CUTFIX = [c for c in CUTFIX if c[0] not in ('l', 'i')]   # card I is settled too: 23 Dec, 4:04 PM EST, his click (verified): "Eye ring: use the whole Proteus shot for shot 1 in the 4K film. Free." (in master_4k.py: PICK)
+#   # card L (a Heel Stone in the hands-raised shot) is closed: no Heel Stone anywhere (the user, 23 Dec). Shot 15 stays as it is in the film.
 waits('film', os.path.getsize(B+'/First_Light.mp4'))   # a new cut of the film is something new for the user to watch
 cutcards = []
 for k, title, tc, state, note, figs, acts, log in CUTFIX:
