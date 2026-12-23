@@ -20,6 +20,11 @@ T_PEEK  = 1.0     # second at which the top edge of the sun breaks the horizon
 H_END   = 11.0    # how much of the sun shows above the horizon at the end of the shot (a little under half its disc)
 SUN_A, SUN_B = 15.5, 12.5   # half-width and half-height of the sun's disc (slightly flattened near the horizon)
 SUN_X0  = 1262.0  # the sun's left-right place in the first frame
+# SUN_AT="12,1,0.5" in the environment: the sun is ALREADY UP when the shot starts. At second 1 of the take (the film's first frame of this shot) it stands where it used to
+# stand at second 12, and from there it goes on rising at half its old speed. (23 Dec, the user: "at 2:34 the sun is too low since we've already seen that it's shining on
+# the boy's (and others') face ... have the sun already risen to where it is at the current 2:45 (thus, by the new 2:45 it will be even a little higher)".) Unset: as before.
+SUN_AT = [float(x) for x in os.environ['SUN_AT'].split(',')] if os.environ.get('SUN_AT') else None
+CRF = os.environ.get('CRF')   # quality of the clip written (default 12 at full size)
 
 GOLD, WHITE, AMBER, RED = (1.0, 0.80, 0.45), (1.0, 0.93, 0.78), (1.0, 0.56, 0.18), (1.0, 0.36, 0.10)
 SKY5, SKY9 = float(os.environ.get('SKY5', 70)), float(os.environ.get('SKY9', 90))     # strength of the whole-sky glow in versions 5 and 9
@@ -192,13 +197,15 @@ enc = {}
 if not FR:
     for n in WHICH:
         enc[n] = subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','24','-i','-','-c:v','libx264',
-                                   '-crf','12' if W >= 1800 else '18','-preset','slow' if W >= 1800 else 'medium','-pix_fmt','yuv420p','-movflags','+faststart',f'{outdir}/glow_{n:02d}.mp4'], stdin=subprocess.PIPE)
+                                   '-crf',CRF or ('12' if W >= 1800 else '18'),'-preset','slow' if W >= 1800 else 'medium','-pix_fmt','yuv420p','-movflags','+faststart',f'{outdir}/glow_{n:02d}.mp4'], stdin=subprocess.PIPE)
 todo = [int(round(f*FPS)) for f in FR] if FR else range(N)
 for i in todo:
     t = i/FPS; base = unflare(V[i].astype(np.float32), i, t); s = U*Z[i]
-    h = H_END*np.clip((t-T_PEEK)/(DUR-T_PEEK), 0, 1)**0.85                   # how much of the sun shows now
+    te = t if SUN_AT is None else SUN_AT[0]+(t-SUN_AT[1])*SUN_AT[2]          # where the sun is on its old timetable (SUN_AT: see the top of this file)
+    u = (te-T_PEEK)/(DUR-T_PEEK)
+    h = H_END*np.clip(u, 0, 1 if SUN_AT is None else 9)**0.85                # how much of the sun shows now
     grow = float(np.clip(h/H_END, 0, 1)**0.6)                                # the glow follows the sun
-    growsky = float(np.clip((t-T_PEEK)/(DUR-T_PEEK), 0, 1))                  # the whole sky brightens steadily, from nothing: no jump on the frame the sun first shows
+    growsky = float(np.clip(u, 0, 1))                                        # the whole sky brightens steadily, from nothing: no jump on the frame the sun first shows
     yc = HZ[i]-h*s/2.0                                                       # the middle of the part of the sun that shows
     # which parts of the picture are open sky and lit land (1) and which are stones and people in front (0)
     Rm = int(min(max(W, H), 1000*s)); bx0, bx1 = max(0, int(SX[i]-Rm)), min(W, int(SX[i]+Rm)); by0, by1 = max(0, int(yc-Rm)), min(H, int(yc+Rm*0.5))

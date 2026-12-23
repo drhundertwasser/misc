@@ -14,6 +14,10 @@ L=json.load(open(B+'/stills/l/shotlist.json'))
 for x in L:
     # 22 Dec (the user): "Cut one second off the head of the wide shot sunrise shot (the one after the boy with sun on eyes)": 14 s, from 1 s into the render
     if x['title']=='SUNRISE': x['seconds']=14
+    # 23 Dec (the user): "2:20 the start of the close up of the boy before the light appears on his eyes is frozen / extremely slow motion, please fix". Measured: for the first
+    # 2.7 s of the take nothing moves (the boy changes a third as much as in the rest of the shot); his first blink starts at 2.75 s. The frozen head is cut off:
+    # the shot now opens half a second before that blink. 12.75 s, from 2.25 s into the render.
+    if x['title']=='Light in his eyes': x['seconds']=12.75
     if x['title']=='The torches go out': x['seconds']=20     # ONE render with no joins, 20 seconds like the original shot (the newer video model makes takes this long)
 FADE_IN=1.5; FADE_OUT=3.0; PRE=3.0     # PRE: the torches are dunked this many seconds into their shot
 ONLY=[int(a) for a in sys.argv[1:] if a.isdigit()]     # rebuild the picture of these shots only
@@ -106,7 +110,7 @@ if 'audio' not in sys.argv:
         # Then the user's pick (21 Dec): a new render, finished at full quality: the light is faintly on his face from the first frame and grows from deep red
         # to gold on every face, he blinks twice (about 3 and 12 s), and his pupils narrow a little as the light grows (prompts/r9_pupils.py moves the
         # picture's own pixels inside each iris; nothing is painted). Before it: shot12_spread2.mp4 with vf=base. The shot's sound is unchanged (it still comes from shot12.mp4).
-        src=f'{C}/shot12_r9_draftG_full_pupils.mp4'
+        src=f'{C}/shot12_r9_draftG_full_pupils.mp4'; pre_in=['-ss','2.25']     # the frozen first 2.25 s are cut off (23 Dec)
         vf='scale=1920:-2,crop=1920:1080,fps=24,setsar=1'     # 1888x1072 render: fill the frame without stretching
     if i==0: vf+=f",fade=t=in:st=0:d={FADE_IN}"
     if ti=='His father': vf+=f",fade=t=out:st={d-DIP}:d={DIP}:color=0x{ENDCOL}"     # the last second of the last shot fades to the sunlight color
@@ -150,7 +154,9 @@ for name,(tg,flt,pts,*more) in LAY.items():
     sh(['-f','concat','-safe','0','-i',f'{T}/{name}.txt','-t',str(TOTAL+CARD),'-af',f"atrim=start={ph:.3f},asetpts=PTS-STARTPTS,{flt}volume={g:.1f}dB,volume='{env(pts)}':eval=frame",lp])
     ins+=['-i',lp]; mix.append(f'[{k}:a]'); k+=1
 ins+=['-i',f'{SND}/quench.mp3']; fc.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,volume=-5dB,afade=t=out:st=2.6:d=1.4,adelay={int(DUNK*1000)}:all=1[q]"); mix.append('[q]'); k+=1
-CLOSE={'The boy wakes':-27,'Out the door after his father':-27,'The village sets off':-27,'He senses it':-29,'Cold stone':-29,'Father points':-30,'Light in his eyes':-31,'His family in the sun':-31,'His father':-31}   # sync sound from the shots, target mean dB (not the crowd shots; mother's breath kept low)
+# 23 Dec (the user): "2:54 during this shot of the father's hand on the boy's shoulder, we hear heavy breathing from the walking section, remove this heavy breathing, we should only hear wind".
+# It was the sync sound of the OLD shot 14 (clips/kling_l/shot14.mp4), still laid under the new picture: 'His family in the sun' is out of this list, so that shot has wind and the dawn birds only.
+CLOSE={'The boy wakes':-27,'Out the door after his father':-27,'The village sets off':-27,'He senses it':-29,'Cold stone':-29,'Father points':-30,'Light in his eyes':-31,'His father':-31}   # sync sound from the shots, target mean dB (not the crowd shots; mother's breath kept low)
 for x in L:
     ti=x['title']
     if ti not in CLOSE: continue
