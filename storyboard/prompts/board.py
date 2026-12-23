@@ -70,7 +70,7 @@ CUTCOMING = []
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
 # their price per second, and the number of stills at about $0.03. Add every new paid render to the fix-round figure.
-SPENT = [('this round of fixes, since 17 Dec', 186.67), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 24.0)]   # 23 Dec: 15 more stills, about $0.60
+SPENT = [('this round of fixes, since 17 Dec', 186.67), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 24.2)]   # 23 Dec: 15 more stills, about $0.60
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
  5:  [('you', 'Put the finished 23-second take in the film.'), ('claude', 'Done: it is in the film.')],
@@ -416,24 +416,22 @@ CUTNOW = {
  # 23 Dec, 5:25 and 5:26 PM EST, in the chat, with four screenshots of photo search results: "Here's some photos showing the winter solstice sunrise at Stonehenge" / "Here's more. Great shots."
  # (the sun in the gap of a trilithon, a narrow slit in some and a doorway in others; long shadows of the uprights toward the camera with a lane of light between; the crowd dark against the dawn.)
  # New framings E, F, G built on those looks (described in words; his screenshots were not sent anywhere). Earlier framings B, C, D dropped; A kept for comparison.
+ # 23 Dec, 6:00 PM EST, his note on card K (verified: owner, from the page): "In each sequence where you have 2 shots of the trilithon you have no consistency in the gap between the upright stones."
+ # True: in the context sheet the new framing (E, F or G) and the film's hands-raised frame show different gaps. E, F and G are withdrawn; new framings are measured against the film's trilithon before they are shown.
  'k': dict(title='Sunrise: a new shot. The sun in the great trilithon, no Heel Stone', state='pick',
-           note='Three new framings built on your photos: the sun already up in the gap, the long shadows of the two uprights with a lane of light between them, the crowd dark against the dawn. '
-                'The lane of light is also what puts the band of light on his eyes in the shot before. All three are the boy\u2019s own view: only adults in front of him. '
-                'E has the narrow slit of your first photo, and is the most striking; but in the hands-raised shot the same gap is wide, so the two would not match. '
-                'F and G keep that wide gap, so they match the film as it is. I would pick F. A is my earlier framing, for comparison. '
-                'Pick one and I will show sun heights on it. Then it is a new take: $0.74 for a draft, $2.96 to finish. Nothing is rendered yet.',
-           figs=[('E: the narrow slit, as in your first photo', R10+'/s13k_slit2.jpg'),
-                 ('F: the wide gap of the hands-raised shot, a lane of light', R10+'/s13k_lane2.jpg'),
-                 ('G: wider, the lane of light through the crowd', R10+'/s13k_wide2.jpg'),
-                 ('E, F and G between the shots before and after', R10+'/s13k_context.jpg'),
-                 ('A: my earlier framing (darker, the sun on the horizon)', R10+'/s13g_a.jpg'),
-                 ('In the film now: the sun between the circle\u2019s stones, a lone stone beside it', R10+'/s13_film_now.jpg')],
-           acts=[('I pick E', 'Shot 13, the new sunrise (the sun in the great trilithon): I pick framing E.'),
-                 ('I pick F', 'Shot 13, the new sunrise (the sun in the great trilithon): I pick framing F.'),
-                 ('I pick G', 'Shot 13, the new sunrise (the sun in the great trilithon): I pick framing G.'),
-                 ('I pick A', 'Shot 13, the new sunrise (the sun in the great trilithon): I pick framing A.')],
-           log=[('you', 'Here\u2019s some photos showing the winter solstice sunrise at Stonehenge. Great shots.'),
-                ('claude', 'They are. Three new framings built on them are below: the sun up in the gap, the long shadows, the lane of light.')]),
+           note='Remade from the film\u2019s own first frame of the hands-raised shot, so the stones are the film\u2019s: the same two uprights, the same gap, the same lintel, and the same distant stones seen through the gap. '
+                'Measured: in the film the gap is 1.19 times as wide as one upright; in new frame 1 it is 1.19 and in new frame 2 it is 1.18. '
+                '1 is the same view as the hands-raised shot (the trilithon the same size, in the same place), from the boy\u2019s height, between two adults. '
+                '2 stands a few steps further back and lower, so the trilithon is a little smaller in the frame (same shape), with the long shadows and the lane of light from your photos. '
+                'I would pick 2. Pick one and it becomes a new take: $0.74 for a draft, $2.96 to finish. Nothing is rendered yet.',
+           figs=[('New frame 1: the same view as the hands-raised shot', R10+'/s13n_i2.jpg'),
+                 ('New frame 2: a few steps back, long shadows, the lane of light', R10+'/s13n_j.jpg'),
+                 ('1 and 2 between the shots before and after', R10+'/s13n_context.jpg'),
+                 ('The measure: the film\u2019s trilithon, frame 1, frame 2', R10+'/s13n_measure.jpg')],
+           acts=[('I pick 2', 'Shot 13, the new sunrise (the sun in the great trilithon): I pick new frame 2 (a few steps back, long shadows, the lane of light).'),
+                 ('I pick 1', 'Shot 13, the new sunrise (the sun in the great trilithon): I pick new frame 1 (the same view as the hands-raised shot, from the boy\u2019s height).')],
+           log=[('you', 'In each sequence where you have 2 shots of the trilithon you have no consistency in the gap between the upright stones.'),
+                ('claude', 'You are right. E, F and G are withdrawn. These two are made from the film\u2019s own frame of that trilithon and measured against it.')]),
  # Studied (23 Dec): in the film she carries the child on her BACK, in a sack of pale stitched hide slung from her right shoulder (the mother take, 0:51 to 1:04); in the family shot (2:46)
  # the child is in her arms. The first pictures put a hammock sling across her front: wrong. New pictures: s4w_a (start), s4v_a (end): from the front only the band shows.
  # 23 Dec, 4:05 PM EST, his click on card J, verified (owner, from the page): "Yes, run a 12-second draft of shot 4 (the boy walks) with the band of the baby sack across his mother's chest

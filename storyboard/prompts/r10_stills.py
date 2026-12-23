@@ -219,6 +219,29 @@ J.update({
            "Behind them the two huge dark stones of image 1 and the starry night sky. They are lit only by the faint cold blue of the last of the night, and on their faces there is the faintest breath of dull red, "
            "almost nothing, from the horizon they are looking at. No bright light on them, no orange, no sun, no glare. No torches, no fire, no other people. Nothing modern."),
 })
+# 23 Dec, 6:00 PM EST, the user on card K: "In each sequence where you have 2 shots of the trilithon you have no consistency in the gap between the upright stones."
+# Measured (scratch tool gap.py): the film's hands-raised shot has a gap 1.15 to 1.2 times as wide as one upright, with small distant stones seen through it; E had 0.27, and E, F and G all had the gap emptied.
+# So the new sunrise frame is made FROM the film's own first frame of the hands-raised shot (stills/r10/ref_s15_start.jpg, 2:58), with every stone left exactly as it is.
+KEEP15=("Keep image 1 exactly as it is: the same camera direction and framing, and above all THE SAME STONES. Every stone stays exactly where it is, with exactly the same shape and size: the two uprights of the great trilithon, "
+        "the gap between them exactly as wide as it is now, the lintel across their tops, the small distant stones seen through the gap, and the other stones at the left and right of the frame. "
+        "The same sky, the same sun in the same place in the gap, the same glowing mist, the same grass, the same film grain and colour. Do not move, reshape, add or remove any stone. ")
+BOY15=("Change only the people nearest the camera: the camera is now at the eye height of a ten-year-old boy standing in this crowd, so the adults nearest to us are closer and larger. "
+       "At the left edge and at the right edge of the frame an adult stands close to us with their back to us: a shoulder, an upper arm and the back of a head, large, dark, soft and out of focus, cut off by the edge of the frame, "
+       "their heads higher than the camera. Between them we look through to the same people standing further ahead and to the same trilithon. Everybody has their arms down at their sides. "
+       "There is no child in front of the camera. Nobody turns round, no faces are seen. Hide and fur clothes, nothing modern.")
+LANE15=(" And one thing in the light: the two uprights of the great trilithon cast long dark shadows straight toward us across the grass and across the crowd, and BETWEEN the two shadows a lane of gold sunlight "
+        "runs from the gap to the camera: the people standing in the lane are edged with gold on their hair and shoulders and the thin mist glows in the lane; the people in the two shadows are dark blue shapes. "
+        "No lens flare streak, no star-shaped spikes on the sun.")
+_n=[R+'/ref_s15_start.jpg']
+J.update({'s13n_i':(_n,KEEP15+BOY15), 's13n_j':(_n,KEEP15+BOY15+LANE15), 's13n_j2':(_n,KEEP15+BOY15+LANE15+" The sun is a clean round blinding white-gold disc, its whole disc just clear of the far horizon.")})
+# s13n_i kept the stones (gap 0.148 of the frame width against the film's 0.151) but put a fair-haired child in the crowd: taken out here. s13n_j2 came back with a blue haze over the people: dropped.
+KEEPI=("Keep image 1 exactly as it is: the same framing, the same stones in the same places with the same shapes, the same gap between the two uprights, the same lintel, the same distant stones seen through the gap, "
+       "the same two large adults close to us at the left and right edges, the same crowd, the same sun, sky, mist, grass, film grain and colour. Change only this: ")
+NOCHILD=("remove the fair-haired child in the fur top who stands with their back to us in the right half of the picture, in front of the adult in the dark red tunic. Where the child stood we see the adult in the dark red tunic "
+         "from head to foot, the grass and the glowing mist. Every person in the picture is an adult. Nobody raises their arms, nobody turns round.")
+J.update({'s13n_i2':([R+'/s13n_i.jpg'],KEEPI+NOCHILD),
+          's13n_i3':([R+'/s13n_i.jpg'],KEEPI+NOCHILD+" And one thing in the light: every person standing in the crowd casts a long dark shadow straight toward us across the grass, and the two uprights of the great trilithon "
+                     "cast long dark shadows toward us too, with a lane of gold sunlight between them running from the gap to the camera. No lens flare streak, no star-shaped spikes on the sun.")})
 def run(n):
     imgs,p=J[n]; open(f'{R}/{n}.txt','w').write(p)
     for t in range(3):
