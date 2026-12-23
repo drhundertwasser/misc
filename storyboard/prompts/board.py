@@ -417,17 +417,21 @@ CUTNOW = {
  # the child is in her arms. The first pictures put a hammock sling across her front: wrong. New pictures: s4w_a (start), s4v_a (end): from the front only the band shows.
  # 23 Dec, 4:05 PM EST, his click on card J, verified (owner, from the page): "Yes, run a 12-second draft of shot 4 (the boy walks) with the band of the baby sack across his mother's chest
  # (the child on her back, as in the next shot) and no dust flying up, on Kling 4.5 Preview, $0.59."  Run at 4:23 PM EST (job boyR10a).
- 'j': dict(state='working',
-           note='You were right: I had put a sling across her front. In the film the child rides on her back, in a sack of pale stitched hide that hangs from her right shoulder (first picture, left: the film at 0:55). '
-                'So from the front, in this shot, her own body hides the sack and the child; what shows is the band it hangs from, knotted on that same shoulder and crossing her chest (first picture, right). '
-                'I tried letting the sack show behind her arm, but it read as a side bag, so I left it out. Her coat is as it is in the film now. The new take also has no dust flying up.',
-           figs=[('In the film, from behind (left), and the new picture, from the front (right)', R10+'/s4_sack_pair.jpg'),
-                 ('Now: how the shot starts', R9+'/s5g_s_3.jpg'),
-                 ('New: how it starts (the band, clean air)', R10+'/s4w_a.jpg'),
-                 ('New: how it ends', R10+'/s4v_a.jpg')],
-           acts=[],
+ # The draft came back 4:26 PM EST (clips/kling_l/shot04_r10_draftA.mp4, 289 frames). Checked: the band is on her from the first frame to the last (knot on her right shoulder, down to her left hip),
+ # no specks fly up from the ground (the film's take has them from 0.5 to 4.5 s), steps a second: boy 1.4 to 1.55, parents 1.3 to 1.4 (film: 1.0 to 1.8 and 1.15 to 1.55), no cut,
+ # first / last frame against their pictures: 2.4 / 2.9 (the film's take: 1.9 / 2.5). It can be finished at full quality until 5:25 PM EST.
+ 'j': dict(state='ok',
+           note='The draft is back and I think it is right. Checked against the film: the band is on her from the first frame to the last, from the knot on her right shoulder down to her left hip; '
+                'no dust flies up from the ground; the walking pace is the same (about 1.4 steps a second); no cut; her coat, the boy, his father and the camera move are as in the film\u2019s take. '
+                'It is a low-resolution draft, so it looks soft here. It can only be finished at full quality until 5:25 PM EST; after that it would need a new draft first ($0.59).',
+           figs=[('The draft between the shots before and after', (B+'/clips/ctx/shot04_r10_draftA_in_context.mp4', 16)),
+                 ('The draft alone', (B+'/clips/kling_l/shot04_r10_draftA.mp4', 6)),
+                 ('The band: in the film (left), the draft (right)', R10+'/s4_draft_band.jpg'),
+                 ('The dust: in the film (left), the draft (right)', R10+'/s4_draft_ground.jpg'),
+                 ('In the film, from behind (left), and the new picture, from the front (right)', R10+'/s4_sack_pair.jpg')],
+           acts=[('Yes, finish it at full quality: $2.36', 'Yes, the draft of shot 4 (the boy walks) with the band of the baby sack across his mother\u2019s chest and no dust flying up is right. Finish it at full quality, $2.36.')],
            log=[('you', 'Yes, run the 12-second draft, $0.59.'),
-                ('claude', 'Rendering since 4:23 PM EST. When it is back I check the band, the dust and the walking pace against the film, then show it here between the shots before and after.')]),
+                ('claude', 'Back at 4:26 PM EST and checked. The band is there all through, the dust is gone.')]),
  # The softer Starlight run of shot 1 (sharpness 2 of 5, $2.60) came back 23 Dec: fine detail 0.49 -> 0.45 (Proteus 0.34); the ring is a little softer but still there.
  'i': dict(state='pick',
            note='The softer run is back, and it does not cure it: the ring is a little softer but still there (first picture and the clip: Proteus, Starlight, Starlight softer). '
