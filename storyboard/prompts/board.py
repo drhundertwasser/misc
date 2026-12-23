@@ -63,9 +63,9 @@ COMING = [
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
-RECENT = ['The ring round the boy\u2019s eye: settled. Shot 1 comes from the Proteus version when the 4K film is next put together (your pick).',
-          'No Heel Stone any more (the film is the winter solstice). The hands-raised shot stays as it is in the film, and the sunrise shot is being remade (card K).',
-          'Starlight is the 4K version. The 4K films on the 4K card are still the 3:38 cut: the 4K is remade when the fixes below are in the film.']
+RECENT = ['Shot 4 (the boy walks) is in the film, with the band of the baby sack on his mother and no dust. The cut at the top is the new one.',
+          'The ring round the boy\u2019s eye: settled. Shot 1 comes from the Proteus version when the 4K film is next put together (your pick).',
+          'No Heel Stone any more (the film is the winter solstice). The hands-raised shot stays as it is in the film, and the sunrise shot is being remade (card K).']
 CUTCOMING = []
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
@@ -476,7 +476,8 @@ CUTNOW = {
 }
 _F = ('k', 'title', 'tc', 'state', 'note', 'figs', 'acts', 'log')
 CUTFIX = [tuple({**dict(zip(_F, c)), **CUTNOW.get(c[0], {})}[f] for f in _F) for c in CUTFIX]
-CUTFIX = [c for c in CUTFIX if c[0] not in ('l', 'i')]   # card I is settled too: 23 Dec, 4:04 PM EST, his click (verified): "Eye ring: use the whole Proteus shot for shot 1 in the 4K film. Free." (in master_4k.py: PICK)
+CUTFIX = [c for c in CUTFIX if c[0] not in ('l', 'i', 'j')]   # card J is done: the new shot 4 is in the film since 23 Dec 5:40 PM EST (his click, verified).
+#   # card I is settled too: 23 Dec, 4:04 PM EST, his click (verified): "Eye ring: use the whole Proteus shot for shot 1 in the 4K film. Free." (in master_4k.py: PICK)
 #   # card L (a Heel Stone in the hands-raised shot) is closed: no Heel Stone anywhere (the user, 23 Dec). Shot 15 stays as it is in the film.
 waits('film', os.path.getsize(B+'/First_Light.mp4'))   # a new cut of the film is something new for the user to watch
 cutcards = []
