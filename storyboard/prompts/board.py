@@ -63,7 +63,7 @@ COMING = [
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
-RECENT = ['Both 4K films (Proteus and Starlight) are approved. They are in the chat, with the 1080p film.', 'The latest cut is at the top (3:38): the swap undone (his father points \u2192 the light in his eyes \u2192 the sunrise), the sunrise shot 1 second shorter, the birds peaking on the full color.']
+RECENT = ['The whole film exists twice in 4K, once through Proteus and once through Starlight, for you to compare. Both files are in the chat.', 'The latest cut is at the top (3:38): the swap undone (his father points \u2192 the light in his eyes \u2192 the sunrise), the sunrise shot 1 second shorter, the birds peaking on the full color.']
 CUTCOMING = []
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
@@ -300,6 +300,19 @@ CUTFIX = [
  # Then (22 Dec): he picked Proteus for the whole film ("Starlight looks too sharp, proteus is higher res but still feels filmic"), about $10, and asked for a Starlight copy too,
  # to compare and to show as a lesson, about $52. Both were joined for the latest cut (swap of 12 and 13 undone, sunrise 1 s shorter, birds peaking on the color), checked against
  # the film frame by frame and sent in the chat (H.265, 213 MB and 372 MB). 22 Dec, 11:45 PM EST: he clicked "Both 4K files are right". Card off the board.
+ # 22 Dec, about 11:48 PM EST, in the chat: "I'm confused, I wanted to run the whole film through Proteus, and another copy through Starlight, so I could compare". That is what was
+ # made; my button and my "approved, card off the board" read as if the comparing were closed. Both files sent again at 11:49 PM EST and the card put back, with no sign-off button.
+ ('h', 'The film in 4K: Proteus and Starlight', 'the whole film, twice', 'check',
+  'The whole film has been run through <b>Proteus</b> and, as a second copy, through <b>Starlight</b>. They are two separate 4K films, the same cut (3:38), and both are '
+  '<b>in the chat</b> (sent again at 11:49 PM EST, 22 Dec): <b>First_Light_4K.mp4</b> is Proteus (213 MB, about $10) and <b>First_Light_4K_Starlight.mp4</b> is Starlight '
+  '(372 MB, about $52). Download both and play them side by side. They are too big for this board (its limit is 32 MB a file), so here are the same frames from each, at 4K pixel size.',
+  [('His father: the film enlarged, Proteus, Starlight', R9+'/up4k3_father.jpg'),
+   ('Hands raised: the film enlarged, Proteus, Starlight', R9+'/up4k3_hands.jpg'),
+   ('The boy\u2019s eyes: the film enlarged, Proteus, Starlight', R9+'/up4k3_eyes.jpg'),
+   ('The march: the film enlarged, Proteus, Starlight', R9+'/up4k3_march.jpg')],
+  [],
+  [('you', 'I\u2019m confused, I wanted to run the whole film through Proteus, and another copy through Starlight, so I could compare.'),
+   ('claude', 'That is what these two files are. I sent both again in the chat and put this card back.')]),
 ]
 def cutfig(k, j, lab, src):
     cap = f'<figcaption>{e(lab)}</figcaption>'
