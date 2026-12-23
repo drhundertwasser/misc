@@ -152,6 +152,73 @@ J.update({
  's13g_d2':([R8+'/s2dawn_last.jpg',R9+'/t15n3_start.jpg'],G13+"FRAMING: wide and symmetrical, as in image 1: the heads and shoulders of the crowd run across the bottom of the frame, the great trilithon stands in the exact centre a little further off, "
            "about half the height of the frame, with the lower lintelled stones spreading left and right behind it like wings."+G13OPEN+G13END),
 })
+# 23 Dec, 5:25 PM EST, the user sent photos of the winter solstice sunrise at Stonehenge ("Here's some photos showing the winter solstice sunrise at Stonehenge", "Here's more. Great shots."):
+# the sun in the gap of a trilithon (a tall narrow slit in some, a doorway in others), the long shadows of the uprights raking toward the camera with a lane of light between them, the crowd
+# in silhouette facing the stones. New framings of shot 13 built on those looks. His photos are described in words here, not sent anywhere. Image 1 is the film's own frame of shot 15.
+K13=("Image 1 is a frame from a film: prehistoric people in hide and fur clothes stand with their backs to us before the great trilithon of their temple at sunrise. Make a NEW frame of the SAME film: "
+     "the same place, the same people, the same stones, the same photographic style (16mm film grain, deep blacks, strong contrast, natural colour). It is the shot that comes a moment BEFORE image 1: "
+     "what a ten-year-old boy standing in this crowd sees. The camera is at his eye height, level, inside the crowd: adults stand close in front of him and beside him with their backs to us, "
+     "their heads and shoulders higher than the camera, soft and out of focus at the edges of the frame, and he looks between them. Cold clear dawn: the sky deep blue overhead, paling to gold and orange low down "
+     "near the sun. Green grass, no frost, no snow. ")
+K13END=(" Nothing stands in the gap but the sun and the far flat horizon: no lone standing stone, no people in the gap. No lens flare streak across the frame, no star-shaped spikes on the sun, no drawn rays: "
+        "only natural glare and softly glowing mist. Nobody raises their arms. Nobody turns to the camera, no faces are seen. No torches, no fire. Nothing modern.")
+_k=[R+'/ref_s15_film.jpg',R8+'/s2dawn_last.jpg']
+J.update({
+ 's13k_slit':(_k,K13+"WHAT HE SEES: the two enormous uprights of the great trilithon fill the middle of the frame, close and towering. From where he stands they are so near each other that the gap between them is only "
+              "A TALL NARROW SLIT, about one fifth as wide as one upright. The lintel lies across their tops at the top edge of the frame. THE RISEN SUN stands inside the slit, low, its whole disc clear of the horizon: "
+              "a blinding white-gold disc as wide as the slit, its glare spilling over both stone edges; the inner faces of the slit glow orange. The faces of the stones toward us are in blue-grey shadow, rough and pitted. "
+              "A single narrow blade of gold light comes through the slit straight toward the camera, across the grass and the people it touches: a thin gold line on a shoulder, on hair, in the thin mist. "
+              "Everyone else is in cool blue shadow with a faint warm rim."+K13END),
+ 's13k_lane':(_k,K13+"WHAT HE SEES: the great trilithon exactly as in image 1 (the same wide doorway gap between its two uprights, the same lintel), straight ahead in the exact middle of the frame, about 15 metres away, "
+              "its lintel just inside the top edge. THE RISEN SUN stands low in the middle of the gap, its whole disc just clear of the horizon: a blinding white-gold disc with a warm glow in the thin mist round it, as in image 1. "
+              "The two uprights cast long dark shadows straight toward us across the grass and across the crowd, and BETWEEN the two shadows A LANE OF GOLD SUNLIGHT runs from the gap straight to the camera: "
+              "the people standing in the lane are edged with gold, their hair and shoulders glowing, and the thin mist glows in the lane; the people in the shadows left and right are dark blue shapes."+K13END),
+ 's13k_sil':(_k,K13+"WHAT HE SEES: the great trilithon as in image 1 (the same wide doorway gap), straight ahead in the middle of the frame, its lintel near the top edge. "
+              "Everything is seen against the light: the stones and the people are near-black silhouettes, and the sky behind the trilithon is a great pale-gold glow round the sun, fading to deep blue at the top of the frame. "
+              "THE RISEN SUN is a small blinding disc low in the gap, its whole disc just clear of the horizon. Thin gold rims run along the heads and shoulders nearest to us. The heads of the crowd fill the lower third of the frame."+K13END),
+ 's13k_wide':(_k,K13+"WHAT HE SEES, a wider view: the crowd fills the lower half of the frame, dozens of heads and backs, all facing away from us. The great trilithon as in image 1 (the same wide doorway gap) stands about 25 metres away "
+              "in the exact centre, about half the height of the frame, with the lower lintelled stones of the temple to its left and right. THE RISEN SUN stands low in its gap, its whole disc just clear of the horizon, "
+              "with a warm glow in the thin mist. A lane of gold sunlight runs from the gap through the crowd toward us, between the long shadows of the two uprights; the people in the lane are edged with gold, the others are dark."+K13END),
+})
+# The first four came back with a child standing in front of the camera (wrong: the camera IS the boy) and with other stones inside the gap or beside the sun (they would read as a Heel Stone).
+# s13k_sil showed the lintelled circle with a lone stone by the sun: dropped. The other three are cleaned up here, keeping everything else.
+KFIX=("Keep image 1 exactly as it is: the same framing, the same stones, the same adults, the same light, sky, grass, film grain and colour. Change only these things. "
+      "ONE: remove the child who stands in the foreground at the bottom of the frame with the back of his head to us; where he stood we see the sunlit grass and the legs and backs of the adults beyond. "
+      "Every person in the picture is an adult. ")
+KEND=" Nothing else changes. No lens flare streak, no star-shaped spikes on the sun. No faces, nobody raises their arms, nothing modern."
+J.update({
+ 's13k_slit2':([R+'/s13k_slit.jpg'],KFIX+"TWO: remove the single short standing stone that stands alone to the right of the great trilithon, between it and the big stone at the right edge; there we see open sky, the far horizon and people. "
+               "THREE: the sun in the slit has no horizontal streak through it: it is a clean round blinding disc with a soft glow."+KEND),
+ 's13k_lane2':([R+'/s13k_lane.jpg'],KFIX+"TWO: the wide gap between the two uprights of the great trilithon is EMPTY: remove the small trilithon and the standing stones that are seen inside the gap and behind the sun. "
+               "Inside the gap we see only the far flat horizon, the glowing sky and the sun, and the people standing in front."+KEND),
+ 's13k_wide2':([R+'/s13k_wide.jpg'],KFIX+"TWO: the wide gap between the two uprights of the great trilithon is EMPTY: remove the small trilithon and the standing stones that are seen inside the gap and behind the sun. "
+               "Inside the gap we see only the far flat horizon, the glowing sky and the sun, and the crowd in front."+KEND),
+})
+# 23 Dec, about 5:30 PM EST, the user in the chat, on shot 11 (the father points, 2:06): "While we're at it, let's fix the father pointing shot. It bothers me that he's pointing to the side and that
+# the sun appears already risen by just a bit. But I like seeing his fingers pointing. Thoughts?"  Ideas as stills: he points AT the great trilithon, where the sun will rise in the next shots;
+# the dawn is only a dull red band with no bright spot. Image 1 is the film's own frame of the shot, image 2 the film's frame of the great trilithon (shot 15).
+M11=("Image 1 is a frame from a film: the last of the night just before dawn. Two enormous dark standing stones frame the picture at the left and right edges, and between them a kneeling man and a seated boy "
+     "are black silhouettes against the night sky; the man points. Make a NEW frame of the same film in exactly the same photographic style: the same night-blue sky with stars, the same black silhouettes, "
+     "the same low camera down in the grass, the same 16mm film grain, deep blacks. ")
+M11LIGHT=(" THE LIGHT: the very first hint of dawn and nothing more: a low thin band of dull deep red and violet lies along the far horizon, a touch stronger behind the gap of the great trilithon. "
+          "There is NO bright spot, no orange, no yellow, no sun and no glare anywhere: the sun has not risen. The sky above is still full night, with stars. "
+          "No lone standing stone on the horizon. No torches, no fire, no other people. Nothing modern.")
+_m=[R+'/ref_s11_film.jpg',R+'/ref_s15_film.jpg']
+J.update({
+ 's11m_a':(_m,M11+"THE VIEW: as in image 1 the two huge dark stones frame the picture left and right and the man and the boy are between them, the man kneeling on the left, the boy sitting close beside him. "
+           "But now we see them from BEHIND AND TO THE LEFT, a three-quarter back view: they look away from us into the distance. Far out there, in the right-hand third of the frame, stands THE GREAT TRILITHON of image 2 "
+           "(two tall uprights with one lintel across their tops, a doorway-wide gap between them): small in the distance, a black silhouette against the sky. The man's arm is stretched out toward it, raised a little: "
+           "his arm, hand and pointing index finger are a clean black silhouette against the sky, and the fingertip points exactly at the gap of the trilithon. The boy's head is turned the same way."+M11LIGHT),
+ 's11m_b':(_m,M11+"THE VIEW: over the shoulder. The camera is close behind the kneeling man and the seated boy, at the height of the boy's head: at the left edge the man's dark shoulder and the back of his head, "
+           "at the bottom right the back of the boy's tousled head, both soft and close. The man's arm reaches from his shoulder into the middle of the frame, large: his hand and pointing index finger are a clean black "
+           "silhouette against the sky. Straight ahead, about thirty metres away, in the middle of the frame, stands THE GREAT TRILITHON of image 2 (two tall uprights with one lintel across their tops, a doorway-wide gap "
+           "between them), a towering black silhouette against the sky, and the fingertip points exactly into its dark gap. The two huge dark stones of image 1 are not in this view."+M11LIGHT),
+ 's11m_c':([R+'/ref_s11_film.jpg',R+'/ref_s14_film.jpg'],M11+"THE VIEW: from the front. The camera is low in the grass a few steps in front of them. The man of image 2 (the father: long greying hair, greying beard, "
+           "plain brown hide tunic) kneels close beside the boy of image 2 (ten years old, tousled brown hair, hide tunic), his face near the boy's. He stretches his arm out TOWARD US and a little past the camera, to the left of the lens, "
+           "pointing at something behind us: his hand and pointing index finger are large and clear in the foreground. Both look where he points, past the camera, their eyes wide and grave, mouths closed, unsmiling. "
+           "Behind them the two huge dark stones of image 1 and the starry night sky. They are lit only by the faint cold blue of the last of the night, and on their faces there is the faintest breath of dull red, "
+           "almost nothing, from the horizon they are looking at. No bright light on them, no orange, no sun, no glare. No torches, no fire, no other people. Nothing modern."),
+})
 def run(n):
     imgs,p=J[n]; open(f'{R}/{n}.txt','w').write(p)
     for t in range(3):

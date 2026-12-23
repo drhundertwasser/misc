@@ -70,7 +70,7 @@ CUTCOMING = []
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
 # their price per second, and the number of stills at about $0.03. Add every new paid render to the fix-round figure.
-SPENT = [('this round of fixes, since 17 Dec', 186.67), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 23.6)]   # 23 Dec: 15 more stills, about $0.60
+SPENT = [('this round of fixes, since 17 Dec', 186.67), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 24.0)]   # 23 Dec: 15 more stills, about $0.60
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
  5:  [('you', 'Put the finished 23-second take in the film.'), ('claude', 'Done: it is in the film.')],
@@ -338,6 +338,24 @@ CUTFIX = [
   [('Yes, run the draft: $0.59', 'Yes, run a 12-second draft of shot 4 (the boy walks) with his mother carrying the child in the sling and no dust flying up, on Kling 4.5 Preview, $0.59.')],
   [('you', '0:39 to 0:47: weird dust is flying up from the ground all around the boy\u2019s feet as he walks. Also the mom doesn\u2019t appear to be wearing the backpack with baby.'),
    ('claude', 'Both are right. One new take for the two; the pictures it starts and ends on are below.')]),
+ # 23 Dec, about 5:30 PM EST, in the chat: "While we're at it, let's fix the father pointing shot. It bothers me that he's pointing to the side and that the sun appears already risen by just a bit.
+ # But I like seeing his fingers pointing. Thoughts?"  Three ideas as stills (stills/r10/s11m_a/b/c.jpg). A new take of 13 s: draft 13 x $0.049 = $0.64, finish 13 x $0.197 = $2.56.
+ ('m', 'His father points: at the great trilithon, before any sun', 'shot 11, 2:06', 'pick',
+  'My thoughts: agreed on both. Now that the sun rises in the great trilithon, he should point at it. Then the next two shots pay it off: the light reaches the boy\u2019s eyes, and the sun stands in that very gap. '
+  'And the dawn here should be only a dull red band with no bright spot, so nothing has risen yet. Three ways, all keeping his pointing fingers. '
+  'A keeps the film\u2019s framing between the two stones, seen a little from behind, his finger on the trilithon in the distance. B is over his shoulder, his hand large. '
+  'C is from the front: we see their faces and his finger, but not yet what he points at. I would pick A: it is closest to the shot you liked, and it shows where the sun will come. '
+  'Any of them is a new 13-second take: $0.64 for a draft, $2.56 to finish. Nothing is rendered yet. The pictures are as dark as the shot; open them large.',
+  [('In the film now: he points to the side, a bright spot on the horizon', R10+'/ref_s11_film.jpg'),
+   ('A: the film\u2019s framing, from a little behind', R10+'/s11m_a.jpg'),
+   ('B: over his shoulder', R10+'/s11m_b.jpg'),
+   ('C: from the front', R10+'/s11m_c.jpg'),
+   ('A, B and C between the shots before and after', R10+'/s11m_context.jpg')],
+  [('I pick A', 'Shot 11, his father points: I pick A (the film\u2019s framing, seen a little from behind, his finger on the great trilithon).'),
+   ('I pick B', 'Shot 11, his father points: I pick B (over his shoulder, his hand large, the great trilithon ahead).'),
+   ('I pick C', 'Shot 11, his father points: I pick C (from the front: their faces and his finger).')],
+  [('you', 'Let\u2019s fix the father pointing shot. It bothers me that he\u2019s pointing to the side and that the sun appears already risen by just a bit. But I like seeing his fingers pointing. Thoughts?'),
+   ('claude', 'Agreed. He should point at the great trilithon, and the dawn should be only a dull red band. Three ways below.')]),
  ('k', 'Sunrise: the sun already up, the Heel Stone beside it', 'shot 13, 2:32', 'ok',
   'Yes, that makes sense. The sun now starts where it stood at the old 2:45 and keeps rising, slowly, to about half its disc. The Heel Stone is moved so that it stands right against the sun, '
   'just to its right (from the middle of the circle the midsummer sun comes up just left of the Heel Stone). The people, the framing and the length are untouched, and the people move as much as before (measured). '
@@ -392,27 +410,27 @@ CUTNOW = {
  # 'after the boy's eyes' shot. And remove the heelstone from all shots. Thoughts?"  So: the Heel Stone work is stopped, card L is closed, card K becomes the new shot.
  # (The record: on 6 Dec he asked for the winter solstice sunrise; I told him the Heel Stone belongs to the midsummer sunrise and the great trilithon to the midwinter sunSET, and the storyboard
  # stayed midsummer with the Heel Stone. From 23 Dec the film is the winter solstice sunrise, the sun in the great trilithon, no Heel Stone.)
+ # 23 Dec, 5:25 and 5:26 PM EST, in the chat, with four screenshots of photo search results: "Here's some photos showing the winter solstice sunrise at Stonehenge" / "Here's more. Great shots."
+ # (the sun in the gap of a trilithon, a narrow slit in some and a doorway in others; long shadows of the uprights toward the camera with a lane of light between; the crowd dark against the dawn.)
+ # New framings E, F, G built on those looks (described in words; his screenshots were not sent anywhere). Earlier framings B, C, D dropped; A kept for comparison.
  'k': dict(title='Sunrise: a new shot. The sun in the great trilithon, no Heel Stone', state='pick',
-           note='My thoughts. Yes to both. The Heel Stone goes: it belongs to the midsummer sunrise, which is what we settled on back on 6 Dec and why I kept putting it in. In the film it is only in this one shot. '
-                'One fact to weigh: at the real Stonehenge the great trilithon frames the midwinter sunset; the midwinter sunrise comes up in the south-east, off the main axis (English Heritage). '
-                'So a winter sunrise in the great trilithon is a film-maker\u2019s license. I would take it: the longest night, the cold and the fear all belong to winter, the film never names the day, '
-                'and the hands-raised shot already shows it this way. '
-                'The new shot: the boy\u2019s own view from inside the crowd, the great trilithon ahead of him, the sun just up in its gap. It also explains the band of light across his eyes. '
-                'Four framings below, each also shown between the shots before and after. I would pick A. Any of them is a new take ($0.74 for a draft, then $2.96 to finish); nothing is rendered yet. '
-                'Pick one and I will show sun heights on it.',
-           figs=[('In the film now: the sun between the circle\u2019s stones, a lone stone beside it', R10+'/s13_film_now.jpg'),
-                 ('A: straight on, between two people', R10+'/s13g_a.jpg'),
-                 ('B: closer', R10+'/s13g_b2.jpg'),
-                 ('C: lower, in the thick of the crowd', R10+'/s13g_c.jpg'),
-                 ('D: wide and symmetrical, nearest to the shot in the film', R10+'/s13g_d2.jpg'),
-                 ('Each framing between the shots before and after', R10+'/s13g_context.jpg')],
-           acts=[('I pick A', 'Shot 13, the new sunrise (the sun in the great trilithon): I pick framing A.'),
-                 ('I pick B', 'Shot 13, the new sunrise (the sun in the great trilithon): I pick framing B.'),
-                 ('I pick C', 'Shot 13, the new sunrise (the sun in the great trilithon): I pick framing C.'),
-                 ('I pick D', 'Shot 13, the new sunrise (the sun in the great trilithon): I pick framing D.')],
-           log=[('you', 'The film is the winter solstice sunrise, so the Heel Stone is not involved. The sun rises in the centre of the great trilithon, but the shot after the boy\u2019s eyes doesn\u2019t show that. '
-                        'We need to reconceive that shot, and remove the Heel Stone from all shots. Thoughts?'),
-                ('claude', 'Agreed on both. My thoughts and four framings of the new shot are below.')]),
+           note='Three new framings built on your photos: the sun already up in the gap, the long shadows of the two uprights with a lane of light between them, the crowd dark against the dawn. '
+                'The lane of light is also what puts the band of light on his eyes in the shot before. All three are the boy\u2019s own view: only adults in front of him. '
+                'E has the narrow slit of your first photo, and is the most striking; but in the hands-raised shot the same gap is wide, so the two would not match. '
+                'F and G keep that wide gap, so they match the film as it is. I would pick F. A is my earlier framing, for comparison. '
+                'Pick one and I will show sun heights on it. Then it is a new take: $0.74 for a draft, $2.96 to finish. Nothing is rendered yet.',
+           figs=[('E: the narrow slit, as in your first photo', R10+'/s13k_slit2.jpg'),
+                 ('F: the wide gap of the hands-raised shot, a lane of light', R10+'/s13k_lane2.jpg'),
+                 ('G: wider, the lane of light through the crowd', R10+'/s13k_wide2.jpg'),
+                 ('E, F and G between the shots before and after', R10+'/s13k_context.jpg'),
+                 ('A: my earlier framing (darker, the sun on the horizon)', R10+'/s13g_a.jpg'),
+                 ('In the film now: the sun between the circle\u2019s stones, a lone stone beside it', R10+'/s13_film_now.jpg')],
+           acts=[('I pick E', 'Shot 13, the new sunrise (the sun in the great trilithon): I pick framing E.'),
+                 ('I pick F', 'Shot 13, the new sunrise (the sun in the great trilithon): I pick framing F.'),
+                 ('I pick G', 'Shot 13, the new sunrise (the sun in the great trilithon): I pick framing G.'),
+                 ('I pick A', 'Shot 13, the new sunrise (the sun in the great trilithon): I pick framing A.')],
+           log=[('you', 'Here\u2019s some photos showing the winter solstice sunrise at Stonehenge. Great shots.'),
+                ('claude', 'They are. Three new framings built on them are below: the sun up in the gap, the long shadows, the lane of light.')]),
  # Studied (23 Dec): in the film she carries the child on her BACK, in a sack of pale stitched hide slung from her right shoulder (the mother take, 0:51 to 1:04); in the family shot (2:46)
  # the child is in her arms. The first pictures put a hammock sling across her front: wrong. New pictures: s4w_a (start), s4v_a (end): from the front only the band shows.
  # 23 Dec, 4:05 PM EST, his click on card J, verified (owner, from the page): "Yes, run a 12-second draft of shot 4 (the boy walks) with the band of the baby sack across his mother's chest
