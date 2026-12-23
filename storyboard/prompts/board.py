@@ -304,7 +304,7 @@ CUTFIX = [
  # made; my button and my "approved, card off the board" read as if the comparing were closed. Both files sent again at 11:49 PM EST and the card put back, with no sign-off button.
  ('h', 'The film in 4K: Proteus and Starlight', 'the whole film, twice', 'check',
   'The whole film has been run through <b>Proteus</b> and, as a second copy, through <b>Starlight</b>. They are two separate 4K films, the same cut (3:38), and both are '
-  '<b>in the chat</b> (sent again at 11:49 PM EST, 22 Dec): <b>First_Light_4K.mp4</b> is Proteus (213 MB, about $10) and <b>First_Light_4K_Starlight.mp4</b> is Starlight '
+  '<b>in the chat</b> (the newest two files there, 22 Dec, late evening): <b>First_Light_4K_Proteus.mp4</b> is Proteus (213 MB, about $10) and <b>First_Light_4K_Starlight.mp4</b> is Starlight '
   '(372 MB, about $52). Download both and play them side by side. They are too big for this board (its limit is 32 MB a file), so here are the same frames from each, at 4K pixel size.',
   [('His father: the film enlarged, Proteus, Starlight', R9+'/up4k3_father.jpg'),
    ('Hands raised: the film enlarged, Proteus, Starlight', R9+'/up4k3_hands.jpg'),
@@ -312,7 +312,9 @@ CUTFIX = [
    ('The march: the film enlarged, Proteus, Starlight', R9+'/up4k3_march.jpg')],
   [],
   [('you', 'I\u2019m confused, I wanted to run the whole film through Proteus, and another copy through Starlight, so I could compare.'),
-   ('claude', 'That is what these two files are. I sent both again in the chat and put this card back.')]),
+   ('claude', 'That is what these two files are. I sent both again in the chat and put this card back.'),
+   ('you', 'Include Proteus in the name of the appropriate version.'),
+   ('claude', 'Done: it is now First_Light_4K_Proteus.mp4, sent again in the chat under that name.')]),
 ]
 def cutfig(k, j, lab, src):
     cap = f'<figcaption>{e(lab)}</figcaption>'

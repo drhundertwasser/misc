@@ -5,7 +5,7 @@ Every shot is upscaled 2x with Topaz Precision, model Proteus (the settings of t
 
   FL_HQ=<scratch>/m4k/hq python3 -B prompts/assemble_n.py     1. the film's shots, nearly lossless, 1920x1080 (free; the film is not touched)
   python3 -B prompts/master_4k.py up                          2. Topaz Proteus on each shot (PAID: $0.50 per 10 s at 4K, about $10 to $11 for the film; never paid twice)
-  python3 -B prompts/master_4k.py join                        3. black lead + shots + the dip and the credits card drawn at 4K, with the film's own sound mix -> First_Light_4K.mp4
+  python3 -B prompts/master_4k.py join                        3. black lead + shots + the dip and the credits card drawn at 4K, with the film's own sound mix -> First_Light_4K_Proteus.mp4
   python3 -B prompts/master_4k.py check                       4. the 4K against the film, frame by frame
 
 Shots 5 and 6 are one continuous take in the film, so they go to Topaz as one clip (no seam inside the take).
@@ -16,7 +16,7 @@ B='/home/user/misc/storyboard'; S='/tmp/claude-0/s/493982551386/scratchpad'; M=S
 # 22 Dec, later (the user): "also render a copy of the full film in Starlight so I can compare and show to AIC as a lesson".
 #   FL_WAY=starlight python3 -B prompts/master_4k.py up | join | check     the same film through Topaz Generative, model Starlight 2.7 (PAID: $2.60 per 10 s at 4K, about $52)
 # Starlight keeps the source's brightness (measured on the tests), so nothing is put back there.
-WAYS={'proteus':dict(ep='topaz/upscale/video/precision',model='Proteus',pre='p_',lift=0,out='First_Light_4K.mp4',state='state.json'),
+WAYS={'proteus':dict(ep='topaz/upscale/video/precision',model='Proteus',pre='p_',lift=0,out='First_Light_4K_Proteus.mp4',state='state.json'),
       'starlight':dict(ep='topaz/upscale/video/generative',model='Starlight 2.7',pre='s_',lift=0,out='First_Light_4K_Starlight.mp4',state='state_starlight.json')}
 WAY=WAYS[os.environ.get('FL_WAY','proteus')]; PRE=WAY['pre']
 OUT=B+'/'+WAY['out']
