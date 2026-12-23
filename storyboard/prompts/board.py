@@ -70,7 +70,7 @@ CUTCOMING = []
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
 # their price per second, and the number of stills at about $0.03. Add every new paid render to the fix-round figure.
-SPENT = [('this round of fixes, since 17 Dec', 184.31), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 23.6)]   # 23 Dec: 15 more stills, about $0.60
+SPENT = [('this round of fixes, since 17 Dec', 186.67), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 23.6)]   # 23 Dec: 15 more stills, about $0.60
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
  5:  [('you', 'Put the finished 23-second take in the film.'), ('claude', 'Done: it is in the film.')],
@@ -420,18 +420,22 @@ CUTNOW = {
  # The draft came back 4:26 PM EST (clips/kling_l/shot04_r10_draftA.mp4, 289 frames). Checked: the band is on her from the first frame to the last (knot on her right shoulder, down to her left hip),
  # no specks fly up from the ground (the film's take has them from 0.5 to 4.5 s), steps a second: boy 1.4 to 1.55, parents 1.3 to 1.4 (film: 1.0 to 1.8 and 1.15 to 1.55), no cut,
  # first / last frame against their pictures: 2.4 / 2.9 (the film's take: 1.9 / 2.5). It can be finished at full quality until 5:25 PM EST.
- 'j': dict(state='ok',
-           note='The draft is back and I think it is right. Checked against the film: the band is on her from the first frame to the last, from the knot on her right shoulder down to her left hip; '
+ # 23 Dec, 5:11 PM EST, his click on card J, verified (owner, from the page): "Yes, the draft of shot 4 (the boy walks) with the band of the baby sack across his mother's chest and no dust
+ # flying up is right. Finish it at full quality, $2.36."  Submitted 5:12 PM EST, inside the draft's hour (it ran out at 5:25 PM EST).
+ 'j': dict(state='working',
+           note='You approved the draft; it is being finished at full quality ($2.36). What I checked on the draft, against the film: the band is on her from the first frame to the last, from the knot on her right shoulder down to her left hip; '
                 'no dust flies up from the ground; the walking pace is the same (about 1.4 steps a second); no cut; her coat, the boy, his father and the camera move are as in the film\u2019s take. '
-                'It is a low-resolution draft, so it looks soft here. It can only be finished at full quality until 5:25 PM EST; after that it would need a new draft first ($0.59).',
+                'This is the low-resolution draft, so it looks soft here; the full-quality shot is being made now.',
            figs=[('The draft between the shots before and after', (B+'/clips/ctx/shot04_r10_draftA_in_context.mp4', 16)),
                  ('The draft alone', (B+'/clips/kling_l/shot04_r10_draftA.mp4', 6)),
                  ('The band: in the film (left), the draft (right)', R10+'/s4_draft_band.jpg'),
                  ('The dust: in the film (left), the draft (right)', R10+'/s4_draft_ground.jpg'),
                  ('In the film, from behind (left), and the new picture, from the front (right)', R10+'/s4_sack_pair.jpg')],
-           acts=[('Yes, finish it at full quality: $2.36', 'Yes, the draft of shot 4 (the boy walks) with the band of the baby sack across his mother\u2019s chest and no dust flying up is right. Finish it at full quality, $2.36.')],
+           acts=[],
            log=[('you', 'Yes, run the 12-second draft, $0.59.'),
-                ('claude', 'Back at 4:26 PM EST and checked. The band is there all through, the dust is gone.')]),
+                ('claude', 'Back at 4:26 PM EST and checked. The band is there all through, the dust is gone.'),
+                ('you', 'Yes, the draft is right. Finish it at full quality, $2.36.'),
+                ('claude', 'Finishing since 5:12 PM EST. I check the full-quality shot the same way, then show it here in context before it goes in the film.')]),
  # The softer Starlight run of shot 1 (sharpness 2 of 5, $2.60) came back 23 Dec: fine detail 0.49 -> 0.45 (Proteus 0.34); the ring is a little softer but still there.
  'i': dict(state='pick',
            note='The softer run is back, and it does not cure it: the ring is a little softer but still there (first picture and the clip: Proteus, Starlight, Starlight softer). '
