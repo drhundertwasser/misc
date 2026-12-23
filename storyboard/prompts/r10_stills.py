@@ -46,6 +46,30 @@ J.update({
  's15e_a':([R9+'/t15n3_vol.jpg',R+'/s15s_a.jpg'],S15SAME),
  's15e_b':([R9+'/t15n3_vol.jpg',R+'/s15s_b.jpg'],S15SAME),
 })
+# 23 Dec, the user, of the same shot: "0:39 - 0:47 -- weird dust is flying up from the ground all around the boy's feet as he walks". The take throws crumbs of earth and embers up
+# round the feet, and its start picture already has specks in the air there. The start picture with the sling, with the air near the ground cleaned:
+J['s4s_c']=([R+'/s4s_a.jpg'],"Keep this picture exactly as it is: the same boy with his torch, the same man at the left, the same woman at the right with the pale hide sling across her chest and the sleeping child at her shoulder, "
+            "the same starry sky, the same dim villagers and small fires far behind, the same grass, framing, colours and film grain. Change ONE thing only: the air near the ground is clean. Remove every flying speck, "
+            "crumb of earth, bit of debris, spark and ember from the air around their legs and feet and just above the grass. No dust and no dirt hangs or flies in the air. The grass is damp and undisturbed. "
+            "The torch in the boy's hand keeps its flame, and a few sparks drift from the flame itself, high up, level with his hand. Nothing else changes.")
+# 23 Dec, the user, before seeing these: "it looks like you might be putting the heel stone dead center, which is wrong, it should be a little to the right of the sun. look up
+# pictures of it with the sun rising next to it." He is right (English Heritage: from the middle of the circle "you would see the sun rise just to the left of the Heel Stone").
+# The pictures above (the stone under the sun) are not shown. The same again with the stone a little to the RIGHT of the sun:
+RIGHT15=("It stands a little to the RIGHT of the sun, NOT under it: the sun itself stays exactly where it is, in the middle of the gap, and the stone stands just right of the middle, "
+         "so that the stone's left side touches the right side of the sun's glare and the sun stands at the stone's upper left shoulder. The top of the stone is level with the lower half of the sun. ")
+_keep15=("Keep this photograph exactly as it is: the same people seen from behind in the same hide clothes, the same great stone arch, the same low sun burning in the middle of the gap, the same golden haze and smoke, "
+         "the same low stones along the bottom of the gap, the same framing, colours and film grain. Change ONE thing only: add the Heel Stone. Far away in the distance beyond the arch, a hundred metres off, "
+         "stands ONE lone rough unworked standing stone: a blunt, slightly leaning boulder about twice as tall as it is wide, with a rounded top. ")
+_look15=("It is a soft, hazy silhouette, warm brown and much paler than the people, veiled by the glare and the smoke like the other far stones; its foot is hidden behind the low stones and the smoke at the bottom of the gap. "
+         "Nothing else changes; no other new stones, no new people.")
+S15SAMER=S15SAME.replace("exactly below the sun, the sun standing on its tip","a little to the RIGHT of the sun, its left side touching the sun's glare, the sun at its upper left shoulder")
+assert S15SAMER!=S15SAME
+J.update({
+ 's15r_a':([R9+'/t15n3_start.jpg'],_keep15+"It is SMALL in the picture, because it is far away: no wider than the sun's bright core. "+RIGHT15+_look15),
+ 's15r_b':([R9+'/t15n3_start.jpg'],_keep15+"It is about one and a half times as wide as the sun's bright core. "+RIGHT15+_look15),
+ 's15q_a':([R9+'/t15n3_vol.jpg',R+'/s15r_a.jpg'],S15SAMER),
+ 's15q_b':([R9+'/t15n3_vol.jpg',R+'/s15r_b.jpg'],S15SAMER),
+})
 def run(n):
     imgs,p=J[n]; open(f'{R}/{n}.txt','w').write(p)
     for t in range(3):

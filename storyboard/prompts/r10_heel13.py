@@ -1,6 +1,8 @@
 # Shot 13 (the sunrise wide shot): the Heel Stone moved so the sun comes up right against it. 23 Dec, the user: "in the two shots we have of the sun rising in the arch,
 # the sun isn't right against the Heel Stone ... Let's fix it." and "don't change the symmetry and composition of the shots. simply place the heel stone in the shot where it needs to be".
-# Seen from inside the circle the midsummer sun comes up just to the LEFT of the Heel Stone, so the stone goes immediately to the right of the sun, touching it.
+# Seen from inside the circle the midsummer sun comes up just to the LEFT of the Heel Stone (English Heritage: "you would see the sun rise just to the left of the Heel Stone";
+# BBC Sky at Night: it "emerges above the horizon somewhat to the left; and then passes well over the top of the Heel Stone"), so the stone goes immediately to the right of the sun.
+# 23 Dec, the user: "it should be a little to the right of the sun".
 # Nothing else in the picture is touched: the old stone (a small dark shape in the far distance, at the right edge of the middle gap) is painted out with the sky next to it,
 # and the same stone shape is put back about 34 pixels to the left. No new light on anything.
 import cv2, numpy as np, sys, os
@@ -20,7 +22,25 @@ def measure(im, hy):
     top=next(y for y in range(hy-130,hy) if E[y][1] < (a*y+b)-6)                # the stone's top: where the gap's right edge steps in from the upright
     upx=float(np.median([E[y][1] for y in range(top-24,top-6)]))                # the upright's left edge just above the stone: carried straight down behind it
     base=float(np.median([E[y][1] for y in range(hy-14,hy-4)]))                 # the stone's left edge just above the ground
-    return dict(E=E, upx=upx, top=top, base=base, g=g, a=float(a), b=float(b))        # a, b: the line of the upright's left edge (x = a*y + b), measured above the stone
+    c=rim(g,upx,hy,top); a=RIM_SLOPE if c is None else float(c[0])
+    return dict(E=E, upx=upx, top=top, base=base, g=g, a=a, b=upx-a*(top-15)+EDGE, rim=c is not None)   # a, b: the line of the upright's left edge (x = a*y + b) behind and below the stone
+EDGE=2.0              # the measured edge sits this far left of where the upright's soft edge is half dark; without it the edge shows a small step at the old stone's top
+RIM_SLOPE=-0.047      # the big upright's left edge leans this much (pixels sideways per row), measured on the late frames, where the low sun draws a thin bright rim down that edge
+def rim(g, upx, hy, top):
+    # the big upright's true left edge behind the old stone: a thin bright rim runs down it. Its slope, from the rows where the rim shows; None where it does not show (the dark early frames)
+    ys=[];xs=[];ws=[]
+    for y in range(int(top)+6, hy+75):
+        x0=int(round(upx))-18; seg=cv2.GaussianBlur(g[y-1:y+2, x0-4:x0+30].mean(0).reshape(1,-1),(3,1),0).ravel()
+        d=seg[4:-4]-0.5*(seg[1:-7]+seg[7:-1]); i=int(np.argmax(d))
+        if d[i]>2.5: ys.append(y); xs.append(x0+i); ws.append(min(d[i],15))
+    ys,xs,ws=map(np.array,(ys,xs,ws))
+    if len(ys)<80: return None
+    c=np.polyfit(ys,xs,1,w=ws)
+    for _ in range(3):
+        k=np.abs(np.polyval(c,ys)-xs)<2.5
+        if k.sum()<60: return None
+        c=np.polyfit(ys[k],xs[k],1,w=ws[k])
+    return c
 def stone_mask(shape, x0, hy, h, old_left):
     # the stone's silhouette at its new place: its left edge is the old stone's own left edge (moved), its right edge is drawn to match: a blunt unworked boulder, wider at the foot
     m=np.zeros(shape[:2],np.float32); w0=0.47*h                                 # the Heel Stone: 4.7 m tall, about 2.4 m wide
@@ -36,23 +56,34 @@ def stone_mask(shape, x0, hy, h, old_left):
         if right-left<1: continue
         m[y]=np.clip(xs-left+0.5,0,1)*np.clip(right-xs+0.5,0,1)*(1.0 if y<=hy+0.5*foot else max(0.0,1-(y-hy-0.5*foot)/(0.5*foot)))   # the foot fades into the dark ground
     return cv2.GaussianBlur(m,(0,0),0.8)
-def fix(im, hy=536, moved=None, overlap=5.0, ov=None, seed=3):
+OVERLAP=float(os.environ.get('HEEL_OVERLAP','2'))   # how far the sun's right edge is tucked behind the stone, in pixels: 2 = the whole sun shows, with the stone right against it
+def fix(im, hy=536, moved=None, overlap=OVERLAP, ov=None, seed=3):
     # ov: the stone's measurements smoothed over the whole take (top, base, the upright's edge line a and b, and the stone's left-edge profile 'prof'), so nothing trembles from frame to frame
     g=cv2.cvtColor(im,cv2.COLOR_BGR2GRAY).astype(np.float32)
     M=measure(im,hy) if ov is None else dict(ov, E=edges(g,hy))
     E,top,base=M['E'],M['top'],M['base']; h=hy-top; top=int(round(top)); src=im.astype(np.float32); out=src.copy()
-    XE=lambda y: M['a']*y+M['b']                                                # the upright's left edge, carried straight on down behind the old stone
+    XE=lambda y: M['a']*y+M['b']                                                # the upright's left edge, carried on down behind the old stone along the upright's own lean
     # 1. paint the old stone out: each row of sky is carried on to the right from the sky just left of the stone, as far as the upright
-    for y in range(top-10, hy+int(0.75*h)):                                      # the sky rows, then the ground rows under the old stone's foot
+    yb=hy+int(0.75*h); rows=[]
+    for y in range(top-10, yb):                                                  # the sky rows, then the ground rows under the old stone's foot
         xe=int(round(XE(y)))
-        if y<=hy and E[y][1]>=xe-1: continue                                    # above the stone's rounded top: the upright itself, nothing to paint out
+        if y<=hy and E[y][1]>=xe-(3 if y<top else 1): continue                  # above the stone's rounded top: the upright itself, nothing to paint out
         xs=(int(E[y][1]) if y<=hy else int(base))-3
         if xs>=xe: continue
-        ref=out[y, xs-26:xs-2]; k=np.arange(len(ref)); n=xe-xs
-        for c in range(3):
-            f=np.polyfit(k,ref[:,c],1); sl=float(np.clip(f[0],-0.6,0.15)); v=ref[-6:,c].mean()+sl*np.arange(n)*0.7
-            v+=np.resize(ref[:,c]-np.polyval(f,k),n)*0.8                        # the same grain as the sky beside it
-            out[y, xs:xe, c]=v
+        ref=out[y, xs-26:xs-2]; k=np.arange(len(ref)); f=[np.polyfit(k,ref[:,c],1) for c in range(3)]
+        rows.append([y,xs,xe,np.array([ref[-6:,c].mean() for c in range(3)]),np.array([float(np.clip(f[c][0],-0.6,0.15)) for c in range(3)]),np.stack([ref[:,c]-np.polyval(f[c],k) for c in range(3)],1)])
+    for part in (lambda y: y<=hy, lambda y: y>hy):                               # the level and slope of each row are evened out over the rows above and below (sky and ground apart), so no row shows as a streak
+        idx=[i for i,r in enumerate(rows) if part(r[0])]
+        if len(idx)<3: continue
+        for q in (3,4):
+            v=np.array([rows[i][q] for i in idx],np.float32); v=cv2.GaussianBlur(v,(1,0),sigmaX=0.1,sigmaY=2.5,borderType=cv2.BORDER_REPLICATE)
+            for n,i in enumerate(idx): rows[i][q]=v[n]
+    rngp=np.random.RandomState(seed+7)
+    for y,xs,xe,v0,sl,res in rows:
+        n=xe-xs; sh=rngp.randint(0,len(res))
+        v=v0[None,:]+sl[None,:]*np.arange(n)[:,None]*0.7+np.resize(np.roll(res,sh,axis=0),(n,3))*0.8     # the same grain as the sky beside it
+        fade=min(1.0,(yb-y)/10.0)                                               # the bottom of the painted ground melts into the ground below it
+        out[y, xs:xe]=out[y, xs:xe]*(1-fade)+v*fade
         a=np.clip(np.arange(xe-3,xe+2)-(XE(y)-1.5)+0.5,0,1)[:,None]             # the upright's own edge: soft, and on its own line
         out[y, xe-3:xe+2]=out[y, xe-3:xe+2]*(1-a)+np.minimum(src[y, xe-3:xe+2], src[y, xe+4:xe+9].mean(0)+6)*a
     # 2. the sun's right edge on the horizon, and the stone's new place right against it
@@ -83,9 +114,10 @@ def take(src=B+'/clips/kling_l/shot13_r9_draftV_full_glow.mp4', out=B+'/clips/kl
         last=im
         try:
             m=measure(im,hy); E=m['E']; ys=sorted(E); h=hy-m['top']
-            M.append([m['top'],m['base'],m['upx'],m['a'],m['b']]+[float(np.interp(hy-u*h, ys, [E[y][1] for y in ys])-m['base']) for u in PU])
+            M.append([m['top'],m['base'],m['upx'],m['a'] if m['rim'] else np.nan,0.0]+[float(np.interp(hy-u*h, ys, [E[y][1] for y in ys])-m['base']) for u in PU])
         except Exception: M.append([np.nan]*(5+len(PU)))
     cap.release(); M=np.array(M,np.float64); n=len(M); t=np.arange(n)
+    slope=float(np.nanmedian(M[:,3])) if np.isfinite(M[:,3]).sum()>20 else RIM_SLOPE; M[:,3]=slope; print('the upright leans',round(slope,4),flush=True)
     bad=int(np.isnan(M[:,0]).sum())
     for j in range(M.shape[1]):
         v=M[:,j]; ok=~np.isnan(v); v=np.interp(t,t[ok],v[ok])
@@ -97,7 +129,7 @@ def take(src=B+'/clips/kling_l/shot13_r9_draftV_full_glow.mp4', out=B+'/clips/kl
     ff=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','24','-i','-','-c:v','libx264','-preset','slow','-crf',crf,'-pix_fmt','yuv420p','-movflags','+faststart',out],stdin=subprocess.PIPE)
     cap=cv2.VideoCapture(src)
     for i in range(n):
-        ok,im=cap.read(); ov=dict(top=M[i,0],base=M[i,1],upx=M[i,2],a=M[i,3],b=M[i,4],prof=M[i,5:])
+        ok,im=cap.read(); ov=dict(top=M[i,0],base=M[i,1],upx=M[i,2],a=slope,b=M[i,2]-slope*(M[i,0]-15)+EDGE,prof=M[i,5:])
         o,_=fix(im, hy, moved=END*(hy-M[i,0]), ov=ov, seed=1000+i); ff.stdin.write(o.tobytes())
     ff.stdin.close(); ff.wait(); print('wrote',out)
 if __name__=='__main__':

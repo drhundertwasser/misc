@@ -936,6 +936,15 @@ def MARMLOW(k):
     for a,b in reps:
         assert t.count(a)==1, a[:60]; t=t.replace(a,b)
     return t
+SLING10=(" HIS MOTHER CARRIES HER SMALL DAUGHTER ON HER BACK, exactly as in @image_1: a broad band of pale stitched hide crosses the front of her coat diagonally, from her shoulder down to her hip, tied in a heavy knot, "
+         "and the sling hangs behind her shoulder and at her side with her blond two-year-old asleep in it, the child's head against her mother's shoulder. The sling and the sleeping child stay on her for the whole shot, "
+         "swaying a little with her steps; the child sleeps on: she does not wake, look round, lift her head or move her arms.")
+NODUST10=(" THE AIR NEAR THE GROUND IS CLEAN: nothing is kicked up by anybody's feet. NO dust, NO dirt, NO crumbs of earth, NO bits of grass, NO debris, NO sparks and NO embers fly up from the ground or hang in the air "
+          "around the legs and feet; the grass is damp and the boots tread it quietly. The only sparks in the whole shot are the few that leave the torch's own flame, level with the boy's hand, and drift away sideways.")
+# (the user, 23 Dec: "it should be a little to the right of the sun": from the middle of the circle the midsummer sun comes up just to the left of the Heel Stone)
+HEEL15=(" THE HEEL STONE: far away beyond the arch, a little to the RIGHT of the sun, stands one lone rough standing stone, small and hazy in the glare, exactly as in @image_1 and @image_2: its left side touches the sun's glare "
+        "and the sun stands at its upper left shoulder. It is solid rock: it never moves, grows, shrinks, fades or changes shape, and it keeps its place just right of the sun for the whole shot. "
+        "The sun does not move behind it or over it. Nobody stands or walks in front of it, and no other new stone appears.")
 J={
 # cheap draft of the mother shot, 10 seconds like the shot in the film
 'motherD10d':dict(out='shot05_k45_draftD',dur=10,draft=True,start=B+'/stills/r8/m6d.jpg',p=MOTHERPOV2,style=STYLENIGHT),
@@ -1104,6 +1113,14 @@ J={
 'motherR9f':dict(out='shot05_r9_draftF',dur=10,draft=True,start=B+'/stills/r9/m5f_1.jpg',p=MWALKF,style=STYLENIGHT),
 'motherR9g':dict(out='shot05_r9_draftG',dur=10,draft=True,start=B+'/stills/r9/m5g_1.jpg',p=MWALKG,style=STYLENIGHT),
 'motherR9h':dict(out='shot05_r9_draftH',dur=10,draft=True,start=B+'/stills/r9/m5h_1.jpg',p=MWALKH,style=STYLENIGHT),
+# ---- round 10 (23 Dec). Prepared; each runs only on the user's yes.
+# Shot 4 (0:39): "the mom doesn't appear to be wearing the backpack with baby" and "0:39 - 0:47 -- weird dust is flying up from the ground all around the boy's feet as he walks".
+# The same take as N5 (in the film), from the same pictures with the sling added and the air near the ground cleaned (prompts/r10_stills.py).
+'boyR10a':dict(out='shot04_r10_draftA',dur=12,draft=True,start=B+'/stills/r10/s4s_c.jpg',end=B+'/stills/r10/s4e_b.jpg',p=BOYS('rise')+SLING10+NODUST10+PINS,style=STYLEGRAVE),
+# Shot 15 (hands raised): "in the two shots we have of the sun rising in the arch, the sun isn't right against the Heel Stone ... Let's fix it." / "don't change the symmetry and
+# composition of the shots. simply place the heel stone in the shot where it needs to be". The same take as D4 (in the film), from the same pictures with the stone added, in two sizes.
+'handsR10a':dict(out='shot15_r10_draftA',dur=15,draft=True,start=B+'/stills/r10/s15r_a.jpg',end=B+'/stills/r10/s15q_a.jpg',p=HANDS15D+HEEL15+PINS,style=STYLEHANDS),
+'handsR10b':dict(out='shot15_r10_draftB',dur=15,draft=True,start=B+'/stills/r10/s15r_b.jpg',end=B+'/stills/r10/s15q_b.jpg',p=HANDS15D+HEEL15+PINS,style=STYLEHANDS),
 }
 def req(url,d=None):
     r=urllib.request.Request(url,data=json.dumps(d).encode() if d is not None else None,headers={'Authorization':'Key '+K,'Content-Type':'application/json'})

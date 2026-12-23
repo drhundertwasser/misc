@@ -10,7 +10,7 @@ The artifact declares the 'comments' capability: a button on a card sends its se
 import shutil, os, subprocess, html, json
 from PIL import Image
 B = '/home/user/misc/storyboard'; OUT = B+'/status'; os.makedirs(OUT+'/img', exist_ok=True)
-FILM = B+'/First_Light.mp4'; R = B+'/stills/r8'; R9 = B+'/stills/r9'; CL = B+'/clips/kling_l'
+FILM = B+'/First_Light.mp4'; R = B+'/stills/r8'; R9 = B+'/stills/r9'; R10 = B+'/stills/r10'; CL = B+'/clips/kling_l'
 import time, json
 os.environ['TZ'] = 'America/New_York'; time.tzset()
 UPDATED = time.strftime('%-d %b, %-I:%M %p') + ' EST'
@@ -45,14 +45,14 @@ SHOTS = [
  (9, '1:36',  98, 'The torches go out',         'done', 'New torch dunk is in.', []),
  (10,'1:56', 120, 'Cold stone',                 'done', '', []),
  (11,'2:06', 131, 'Father points',              'done', 'Dawn light at half brightness is in.', []),
- (12,'2:19', 146.5, 'Light in his eyes',        'done', 'New shot is in (21 Dec): the light on his face from the first frame, two blinks, his pupils narrowing as the light grows.',
+ (12,'2:19', 145, 'Light in his eyes',        'done', 'New shot is in (21 Dec): the light on his face from the first frame, two blinks, his pupils narrowing as the light grows. 23 Dec: its frozen first 2.25 seconds are cut.',
      []),
- (13,'2:34', 161.5, 'Sunrise',                    'done', 'New shot is in (21 Dec): four people shift their weight; the same sun and glow, without the line round the stones.',
+ (13,'2:32', 159, 'Sunrise',                    'done', 'New shot is in (21 Dec): four people shift their weight; the same sun and glow, without the line round the stones.',
      []),
- (14,'2:48', 172, 'His family in the sun',      'done', 'New family shot is in (19 Dec).', []),
- (15,'3:00', 186, 'Hands raised',              'done', 'New shot is in (20 Dec): arms rise from the sides into a wide V, with their faint shadows in the haze.', []),
- (16,'3:15', 199, 'His father',                 'done', 'New take is in (20 Dec): draft 4\u2019s movement and smile on the film\u2019s side-lit picture, steadied, the light growing.', []),
- (17,'3:26', 211, 'End card',                   'done', 'Credits updated (20 Dec): Kling 3.0, 4.0 & 4.5 Preview.', []),
+ (14,'2:46', 170, 'His family in the sun',      'done', 'New family shot is in (19 Dec). 23 Dec: the old breathing sound under it is removed.', []),
+ (15,'2:58', 184, 'Hands raised',              'done', 'New shot is in (20 Dec): arms rise from the sides into a wide V, with their faint shadows in the haze.', []),
+ (16,'3:13', 197, 'His father',                 'done', 'New take is in (20 Dec): draft 4\u2019s movement and smile on the film\u2019s side-lit picture, steadied, the light growing.', []),
+ (17,'3:24', 209, 'End card',                   'done', 'Credits updated (20 Dec): Kling 3.0, 4.0 & 4.5 Preview.', []),
 ]
 # what the user is asked for: (shot, state, the ask). The board lists these in shot order.
 # The latest cut of the film always plays from the top of the board (the user: "if you could always provide a link to the latest version of the film"): republish after every rebuild of the film.
@@ -63,12 +63,14 @@ COMING = [
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
-RECENT = ['Both whole 4K films (Proteus and Starlight) now play on this board, on the 4K card: swap between them at the same moment with the arrow keys.', 'The latest cut is at the top (3:38): the swap undone (his father points \u2192 the light in his eyes \u2192 the sunrise), the sunrise shot 1 second shorter, the birds peaking on the full color.']
+RECENT = ['The frozen start of the 2:20 close-up is cut (its first 2.25 seconds). The film now runs 3:35; the cut at the top is the new one.',
+          'The heavy breathing at 2:54 is gone: the sound of an old clip was still lying under the family shot.',
+          'Starlight is the 4K version. The 4K films on the 4K card are still the 3:38 cut: the 4K is remade when the fixes below are in the film.']
 CUTCOMING = []
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
 # their price per second, and the number of stills at about $0.03. Add every new paid render to the fix-round figure.
-SPENT = [('this round of fixes, since 17 Dec', 181.12), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 22.5)]
+SPENT = [('this round of fixes, since 17 Dec', 181.12), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 23.1)]   # 23 Dec: 15 more stills, about $0.60
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
  5:  [('you', 'Put the finished 23-second take in the film.'), ('claude', 'Done: it is in the film.')],
@@ -280,11 +282,11 @@ CUTLIST = [
  ('2:06', 'Cold stone \u2192 father points', 'fine', '', None),
  # 22 Dec (the user): the swap of the boy's close-up and the sunrise "was a mistake. So swap them back." Before: 'Father points -> sunrise', 'Sunrise -> light in his eyes'.
  ('2:19', 'Father points \u2192 light in his eyes', 'kept', 'Back as it was: your call (22 Dec). The swap with the sunrise is undone.', None),
- ('2:34', 'Light in his eyes \u2192 sunrise', 'kept', 'Back as it was: your call (22 Dec). The sunrise shot now starts 1 second later into its take.', None),
- ('2:48', 'Sunrise \u2192 his family in the sun', 'fine', '', None),
- ('3:00', 'His family \u2192 he takes it all in', 'fine', '', None),
- ('3:15', 'He takes it all in \u2192 his father', 'fine', '', None),
- ('3:24', 'His father \u2192 the credits', 'fine', 'Mended: a dip to the sunlight color. 1 second out, 1 second held, 1 second up to the credits.', None),
+ ('2:32', 'Light in his eyes \u2192 sunrise', 'kept', 'Back as it was: your call (22 Dec). The close-up now starts after its frozen 2.25 seconds (23 Dec).', None),
+ ('2:46', 'Sunrise \u2192 his family in the sun', 'fine', '', None),
+ ('2:58', 'His family \u2192 he takes it all in', 'fine', '', None),
+ ('3:13', 'He takes it all in \u2192 his father', 'fine', '', None),
+ ('3:22', 'His father \u2192 the credits', 'fine', 'Mended: a dip to the sunlight color. 1 second out, 1 second held, 1 second up to the credits.', None),
 ]
 CUTWORD = {'fine': 'Fine', 'small': 'Small', 'weak': 'Weak', 'kept': 'Kept'}
 # a fix card: (letter, title, where in the film, state, the note, [(label, picture, or (poster source, seconds, clip))], [(button, the exact answer it sends)], the last exchange)
@@ -302,20 +304,72 @@ CUTFIX = [
  # the film frame by frame and sent in the chat (H.265, 213 MB and 372 MB). 22 Dec, 11:45 PM EST: he clicked "Both 4K files are right". Card off the board.
  # 22 Dec, about 11:48 PM EST, in the chat: "I'm confused, I wanted to run the whole film through Proteus, and another copy through Starlight, so I could compare". That is what was
  # made; my button and my "approved, card off the board" read as if the comparing were closed. Both files sent again at 11:49 PM EST and the card put back, with no sign-off button.
- ('h', 'The film in 4K: Proteus and Starlight', 'the whole film, twice', 'check',
-  '<b>Both whole 4K films are now on this board.</b> Press play on either one: it loads (213 MB for Proteus, 372 MB for Starlight, so give it a moment), then plays large. '
-  'To compare, use <b>Previous / Next or the left and right arrow keys</b>: the other film opens at the same moment, and if you had paused, it stays paused on the same frame. '
-  'They are the same files as in the chat (First_Light_4K_Proteus.mp4 and First_Light_4K_Starlight.mp4), stored here in pieces and put back together exactly. '
-  'Under them: the same frames from each, at 4K pixel size.',
-  [('4K Proteus: the whole film (213 MB)', {'k4': 'proteus', 't': 200}),
-   ('4K Starlight: the whole film (372 MB)', {'k4': 'starlight', 't': 200}),
-   ('His father: the film enlarged, Proteus, Starlight', R9+'/up4k3_father.jpg'),
-   ('Hands raised: the film enlarged, Proteus, Starlight', R9+'/up4k3_hands.jpg'),
-   ('The boy\u2019s eyes: the film enlarged, Proteus, Starlight', R9+'/up4k3_eyes.jpg'),
-   ('The march: the film enlarged, Proteus, Starlight', R9+'/up4k3_march.jpg')],
+ # 23 Dec, 12:18 AM EST, his note on the 4K card (verified: owner, from the page): "Looks fantastic in Starlight, that's the version to use. A few notes: - the first shot of the boy
+ # has some weird artifacting around his lower eye, it's like there's a ring around his eye - 0:39 - 0:47 -- weird dust is flying up from the ground all around the boy's feet as he
+ # walks - 2:20 the start of the close up of the boy before the light appears on his eyes is frozen / extremely slow motion, please fix - 2:34 the sun is too low since we've already
+ # seen that it's shining on the boys (and others) face, so keep the shot the same length, keep the people in the same position (make sure it doesn't revert to frozen or super slow
+ # motion) but at 2:34 have the sun already risen to where it is at the current 2:45 (thus, by the new 2:45 it will be even a little higher) -- of course the heel stone needs to be
+ # right against the sun in this shot, too -- let me know if that makes sense - 2:54 during this shot of the father's hand on the boy's shoulder, we the hear heavy breathing from
+ # the walking section, remove this heavy breathing, we should only hear wind". Before it, in the chat (22 Dec): "in the two shots we have of the sun rising in the arch, the sun
+ # isn't right against the Heel Stone ... Let's fix it." / "don't change the symmetry and composition of the shots. simply place the heel stone in the shot where it needs to be" /
+ # "also in the shot at 0:39, the mom doesn't appear to be wearing the backpack with baby". And 23 Dec: "it looks like you might be putting the heel stone dead center, which is
+ # wrong, it should be a little to the right of the sun. look up pictures of it with the sun rising next to it."
+ # Done free and in the film (3:35): the frozen first 2.25 s of the close-up cut; the old shot-14 sync sound (the breathing) removed. The rest: cards I to L, in film order.
+ ('i', 'The ring round the boy\u2019s eye (4K only)', 'shot 1, 0:05', 'pick',
+  'Only in the Starlight 4K: Starlight redraws his lower lid as a hard ring with lashes. The film and Proteus show a soft lid (first picture). Three ways to mend it. '
+  '1: Starlight again on this shot at a softer setting, $2.60; it may or may not cure it. '
+  '2, free: the Proteus eye blended into the Starlight shot (second picture: the ring is gone, the eye a touch softer than the skin round it). '
+  '3, free: the whole of shot 1 from Proteus, no patch, the shot a little softer than the rest. I would try 1, and fall back on 3.',
+  [('The same frame: the film enlarged, Proteus, Starlight', R10+'/eye_three.jpg'),
+   ('Starlight as it is (left) and with the Proteus eye blended in (right)', R10+'/eye_fix.jpg')],
+  [('Run shot 1 through Starlight again, softer: $2.60', 'Yes, run shot 1 (the boy wakes) through Starlight again at a softer setting (sharpness 2 of 5) to try to lose the ring round his eye, 10 seconds, $2.60.'),
+   ('Use the blended eye (free)', 'Eye ring: use the free fix, the Proteus eye blended into the Starlight shot.'),
+   ('Use Proteus for the whole of shot 1 (free)', 'Eye ring: use the whole Proteus shot for shot 1 in the 4K film. Free.')],
+  [('you', 'The first shot of the boy has some weird artifacting around his lower eye, it\u2019s like there\u2019s a ring around his eye.'),
+   ('claude', 'It is Starlight\u2019s doing, not the film\u2019s. Three ways to mend it below.')]),
+ ('j', 'The boy walks: the baby sling, and no dust', 'shot 4, 0:39', 'ok',
+  'One new take mends both. The dust and embers round his feet are in the take itself (first picture), so they can only go with a new take. It starts and ends on the same pictures as now, '
+  'with his sister asleep in the sling on his mother\u2019s back, as in the next shot, and the air near the ground clean. '
+  'I will check the pace, the framing and the cut to the next shot against the film before showing it, with the shots before and after.',
+  [('Now, in the film: earth and embers fly up round his feet', R10+'/s4_dust.jpg'),
+   ('Now: how the shot starts (no sling)', R9+'/s5g_s_3.jpg'),
+   ('New: how it starts (the sling, clean air)', R10+'/s4s_c.jpg'),
+   ('New: how it ends', R10+'/s4e_b.jpg')],
+  [('Yes, run the draft: $0.59', 'Yes, run a 12-second draft of shot 4 (the boy walks) with his mother carrying the child in the sling and no dust flying up, on Kling 4.5 Preview, $0.59.')],
+  [('you', '0:39 to 0:47: weird dust is flying up from the ground all around the boy\u2019s feet as he walks. Also the mom doesn\u2019t appear to be wearing the backpack with baby.'),
+   ('claude', 'Both are right. One new take for the two; the pictures it starts and ends on are below.')]),
+ ('k', 'Sunrise: the sun already up, the Heel Stone beside it', 'shot 13, 2:32', 'ok',
+  'Yes, that makes sense. The sun now starts where it stood at the old 2:45 and keeps rising, slowly, to about half its disc. The Heel Stone is moved so that it stands right against the sun, '
+  'just to its right (from the middle of the circle the midsummer sun comes up just left of the Heel Stone). The people, the framing and the length are untouched, and the people move as much as before (measured). '
+  'One thing is as before: the grass and the stones still brighten over the first seconds.',
+  [('The new sunrise with the shots before and after', (B+'/clips/ctx/shot13_r10_in_context.mp4', 20)),
+   ('The new sunrise alone (no sound)', (B+'/clips/ctx/shot13_r10_bare.mp4', 7)),
+   ('Close: now (left) and new (right), first frame above, last frame below', R10+'/s13_close.jpg'),
+   ('New: the first frame', R10+'/s13_new_first.jpg'),
+   ('New: the last frame', R10+'/s13_new_last.jpg')],
+  [('Put it in the film (free)', 'Shot 13, sunrise: put the new take (the sun already up at the start, the Heel Stone right against its right side) in the film. Free.')],
+  [('you', '2:34: the sun is too low, since we\u2019ve already seen it shining on the boy\u2019s face. Have the sun already risen to where it is at the current 2:45. The Heel Stone needs to be right against the sun, a little to its right.'),
+   ('claude', 'Done as a new take of the same shot. Nothing else in the picture is changed.')]),
+ ('l', 'Hands raised: the Heel Stone just right of the sun', 'shot 15, 2:58', 'pick',
+  'Here the stone has to be in the take itself (drawn in afterwards it looked false), so this is a new take of the same shot, from the same two pictures with the stone added just right of the sun. '
+  'Nothing else in the pictures is changed. A: a small, far stone. B: a larger one. I will check the arms, their shadows in the haze and the pace against the take in the film before showing it.',
+  [('Now: how the shot starts (no Heel Stone)', R9+'/t15n3_start.jpg'),
+   ('A: how it starts', R10+'/s15r_a.jpg'), ('A: how it ends', R10+'/s15q_a.jpg'),
+   ('B: how it starts', R10+'/s15r_b.jpg'), ('B: how it ends', R10+'/s15q_b.jpg'),
+   ('Close: A start, B start, A end, B end', R10+'/s15_zoom.jpg')],
+  [('Yes, run draft A: $0.74', 'Yes, run a 15-second draft of the hands-raised shot (shot 15) with the Heel Stone just right of the sun, version A (the small, far stone), on Kling 4.5 Preview, $0.74.'),
+   ('Yes, run draft B: $0.74', 'Yes, run a 15-second draft of the hands-raised shot (shot 15) with the Heel Stone just right of the sun, version B (the larger stone), on Kling 4.5 Preview, $0.74.')],
+  [('you', 'In the two shots of the sun rising in the arch, the sun isn\u2019t right against the Heel Stone. Don\u2019t change the composition; simply place the Heel Stone where it needs to be, a little to the right of the sun.'),
+   ('claude', 'The wide sunrise is card K. This shot needs a new take; pick the stone.')]),
+ ('h', 'The film in 4K: Starlight is the one', 'the whole film', 'working',
+  'Starlight is the 4K version, as you said. Both films below are still the 3:38 cut. When the fixes above are in the film, only the changed shots go through Starlight again (about $3 to $4 a shot) '
+  'and the 4K film is joined afresh; I will put the exact price on a button here first. Proteus stays as it is, for the comparison, unless you ask.',
+  [('4K Starlight: the whole film, the 3:38 cut (372 MB)', {'k4': 'starlight', 't': 198}),
+   ('4K Proteus: the whole film, the 3:38 cut (213 MB)', {'k4': 'proteus', 't': 198}),
+   ('The boy\u2019s eyes: the film enlarged, Proteus, Starlight', R9+'/up4k3_eyes.jpg')],
   [],
-  [('you', 'Are the two 4K films on the board? Can\u2019t we use a new tool? Figure it out and make it happen.'),
-   ('claude', 'Done: both whole films play here now. The board takes 32 MB a file, so each film is stored in pieces that this page joins back together.')]),
+  [('you', 'Looks fantastic in Starlight, that\u2019s the version to use.'),
+   ('claude', 'Noted. Your five notes: two are mended in the film, the other three are cards I to L.')]),
 ]
 K4 = json.load(open(B+'/prompts/k4_assets.json'))   # the two whole 4K films, each stored with the board as assets in pieces of 31 MiB (an asset can be at most 32 MiB): asset ids in film order
 def cutfig(k, j, lab, src):
@@ -348,7 +402,7 @@ for k, title, tc, state, note, figs, acts, log in CUTFIX:
     ac = ('<div class="acts">'+''.join(f'<button class="act {"go" if j == 0 else "alt"}" type="button" data-say="{e(say)}">{e(lab)}</button>' for j, (lab, say) in enumerate(acts))
           +'<p class="sent" role="status" aria-live="polite"></p></div>') if acts else ''
     more = '' if waiting else f'<button class="more" type="button" aria-expanded="false" aria-controls="sayform-cuts{k}">Note to Claude</button>'
-    say = (f'<div class="say">{more}<form class="sayform" id="sayform-cuts{k}" data-where="Cuts, fix {K} ({e(title)})"{"" if waiting else " hidden"}>'
+    say = (f'<div class="say">{more}<form class="sayform" id="sayform-cuts{k}" data-where="Fix {K} ({e(title)})"{"" if waiting else " hidden"}>'
            f'<label for="note-cuts{k}">{"Or tell Claude something else about fix " if acts else "Your note to Claude about fix "}{K}</label><textarea id="note-cuts{k}" rows="2" maxlength="3000"></textarea>'
            f'<button class="act alt send" type="submit" disabled>Send to Claude</button><p class="sent" role="status" aria-live="polite"></p></form></div>')
     cutcards.append(f'<article class="card {state} wide" id="cuts-{k}">\n  <div class="pics n{len(figs)}">{fg}</div>\n'
@@ -358,7 +412,7 @@ def cutrow(tc, names, verdict, words, fix):
     inner = f'<span class="num">{tc}</span><span class="chip {verdict}">{CUTWORD[verdict]}</span><span class="ask"><b>{e(names)}.</b> {e(words)}</span>'
     return f'<li><a href="#cuts-{fix}">{inner}</a></li>' if fix else f'<li><a class="plain">{inner}</a></li>'
 cutlist = ''.join(cutrow(*c) for c in CUTLIST)
-cutneeds = ''.join(f'<li><a href="#cuts-{k}"><span class="num">{k.upper()}</span><span class="chip {state}">{LABEL[state]}</span><span class="ask">{"" if k == "h" else "Cuts: "}{e(title)} ({tc}).</span></a></li>'
+cutneeds = ''.join(f'<li><a href="#cuts-{k}"><span class="num">{k.upper()}</span><span class="chip {state}">{LABEL[state]}</span><span class="ask">{e(title)} ({tc}).</span></a></li>'
                    for k, title, tc, state, note, figs, acts, log in CUTFIX if state in ('pick', 'ok', 'check'))
 needs = ''.join(f'<li><a href="#shot-{"end" if n == 17 else n}"><span class="num">{"End" if n == 17 else n}</span><span class="chip {st}">{LABEL[st]}</span><span class="ask">{e(a)}</span></a></li>' for n, st, a in sorted(NEEDS))
 coming = ''.join(f'<li><a href="#{"cuts" if n == "cuts" else "shot-end" if n == 17 else f"shot-{n}"}"><span class="num">{"Cuts" if n == "cuts" else "End" if n == 17 else n}</span><span class="chip working">{LABEL["working"]}</span><span class="ask">{e(a)}</span></a></li>' for n, a in COMING)
@@ -534,7 +588,7 @@ a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-r
 <body>
 <main>
 <header>
-  <h1>First Light</h1><span class="sub">Shot board, updated {UPDATED}. Film runs 3:38.</span>
+  <h1>First Light</h1><span class="sub">Shot board, updated {UPDATED}. Film runs 3:35.</span>
   <div class="tally">{tally}</div>
   <p class="rightnow" id="rightnow"{'' if NOWLINE.get('text') else ' hidden'}>{_now.line(NOWLINE)}</p>
   {''.join(f'<p class="recent">Just done: {e(x)}</p>' for x in RECENT)}
@@ -543,7 +597,7 @@ a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-r
 <div class="lists">
   <section class="film"><h2>The film, latest cut</h2>
     <figure><button class="vopen" type="button" data-vid="{FILMSRC}" data-name="First Light, the latest cut" aria-label="Play large: First Light, the latest cut of the whole film"><img src="{FILMPOSTER}" alt="First Light, the latest cut of the whole film" width="640" height="360"><span class="tri" aria-hidden="true"></span></button></figure>
-    <p>Cut of {e(FILMWHEN)} EST. 3:38, with sound. {'720p' if HI else 'Small copy'}, {FILMMB:.0f} MB{', the largest the board can hold; the full-quality film is the file First_Light.mp4 in the project' if HI else ''}: nothing loads until you press Play. It opens large and starts from the beginning.</p>
+    <p>Cut of {e(FILMWHEN)} EST. 3:35, with sound. {'720p' if HI else 'Small copy'}, {FILMMB:.0f} MB{', the largest the board can hold; the full-quality film is the file First_Light.mp4 in the project' if HI else ''}: nothing loads until you press Play. It opens large and starts from the beginning.</p>
   </section>
   <section class="you"><h2>Waiting on you</h2><ul>{cutneeds}{needs or ('' if cutneeds else '<li><span class="ask">Nothing right now. Claude is working on the shots below.</span></li>' if coming else '<li><span class="ask">Nothing. Every shot is in the film.</span></li>')}</ul></section>
   {'<section><h2>Coming to you next</h2><ul>'+coming+'</ul></section>' if coming else ''}
