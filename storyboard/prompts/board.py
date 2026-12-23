@@ -63,7 +63,8 @@ COMING = [
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
-RECENT = ['Shot 4 (the boy walks) is in the film, with the band of the baby sack on his mother and no dust. The cut at the top is the new one.',
+RECENT = ['His father points (shot 11) is the earlier shot again: he points past the stone at something we do not see, with only a breath of red on the horizon. The cut at the top is the new one.',
+          'Shot 4 (the boy walks) is in the film, with the band of the baby sack on his mother and no dust.',
           'The ring round the boy\u2019s eye: settled. Shot 1 comes from the Proteus version when the 4K film is next put together (your pick).',
           'No Heel Stone any more (the film is the winter solstice). The hands-raised shot stays as it is in the film, and the sunrise shot is being remade (card K).']
 CUTCOMING = []
@@ -346,19 +347,13 @@ CUTFIX = [
  # The earlier version is clips/kling_l/shot11.mp4, the shot as it was in the first cut (7 to 18 Dec): no bright spot, a soft red line on the horizon, he points past the stone.
  # B is that shot with the red at a quarter (prompts/r9_grades.py dawn 0.25 on shot11.mp4 -> shot11_orig_dim25.mp4). Taking the red out altogether in code was tried three ways
  # (prompts/r10_noglow11.py) and left blotches where the red was: not shown. A real render of that: one Kling 4.0 edit pass, 13 s, about $3.68 (what the same pass cost on 18 Dec).
- ('m', 'His father points: the earlier shot, without the sun glow', 'shot 11, 2:06', 'pick',
-  'Both are the earlier shot from the first cut: no bright spot, and he points past the stone at something we do not see. '
-  'A is that shot exactly as it was, with its soft red line on the horizon (it grows by the end). B is the same shot with the red at a quarter: barely there. '
-  'Both are free and ready, and one click puts either in the film. I would pick B: still night, only a breath of red, nothing risen. '
-  'Taking the red out altogether cannot be done cleanly in code (I tried three ways and each left blotches where the red was, so I am not showing them). That would be a real render: one edit pass, about $3.68.',
-  [('A between the shots before and after', (B+'/clips/ctx/shot11_orig_in_context.mp4', 21)),
-   ('B between the shots before and after', (B+'/clips/ctx/shot11_orig_dim25_in_context.mp4', 21)),
-   ('In the film now, A and B: start, middle, end', R10+'/s11_back_compare.jpg')],
-  [('Put B in the film (free)', 'Shot 11, his father points: put B (the earlier shot with the red on the horizon at a quarter) in the film. Free.'),
-   ('Put A in the film (free)', 'Shot 11, his father points: put A (the earlier shot as it was in the first cut: a soft red line on the horizon, no bright spot) in the film. Free.'),
-   ('No red at all: a real render, about $3.68', 'Yes, run one edit pass of the father-pointing shot (shot 11) on Kling 4.0 Video Editing to take the red light off the horizon altogether (night sky only), 13 seconds at full quality, about $3.68.')],
-  [('you', 'Those lone trilithons look ridiculous. You\u2019re not using the photos of the real Stonehenge for reference, you\u2019re not checking your work. Let\u2019s do this: simply remove the sun glow, let\u2019s go back to an earlier version of dad pointing where we didn\u2019t see what he\u2019s pointing at.'),
-   ('claude', 'You are right, and I am sorry: the real great trilithon stands inside the circle, never alone in a field, and I did not check those pictures against real photos. They are gone. Here is the earlier shot, two ways.')]),
+ # 23 Dec, 6:30 PM EST: his click on card M (verified: owner, from the page, the button's exact words): "Shot 11, his father points: put B (the earlier shot with the red on the horizon at a quarter) in the film. Free."
+ ('m', 'His father points: B is going into the film', 'shot 11, 2:06', 'working',
+  'You picked B: the earlier shot, with the red on the horizon at a quarter. Cutting it into the film now, then checking that nothing else in the film changed. The new cut will be at the top of the board.',
+  [('B between the shots before and after', (B+'/clips/ctx/shot11_orig_dim25_in_context.mp4', 21))],
+  [],
+  [('you', 'Put B (the earlier shot with the red on the horizon at a quarter) in the film.'),
+   ('claude', 'Cutting it in now.')]),
  ('k', 'Sunrise: the sun already up, the Heel Stone beside it', 'shot 13, 2:32', 'ok',
   'Yes, that makes sense. The sun now starts where it stood at the old 2:45 and keeps rising, slowly, to about half its disc. The Heel Stone is moved so that it stands right against the sun, '
   'just to its right (from the middle of the circle the midsummer sun comes up just left of the Heel Stone). The people, the framing and the length are untouched, and the people move as much as before (measured). '
@@ -477,7 +472,8 @@ CUTNOW = {
 }
 _F = ('k', 'title', 'tc', 'state', 'note', 'figs', 'acts', 'log')
 CUTFIX = [tuple({**dict(zip(_F, c)), **CUTNOW.get(c[0], {})}[f] for f in _F) for c in CUTFIX]
-CUTFIX = [c for c in CUTFIX if c[0] not in ('l', 'i', 'j')]   # card J is done: the new shot 4 is in the film since 23 Dec 5:40 PM EST (his click, verified).
+CUTFIX = [c for c in CUTFIX if c[0] not in ('l', 'i', 'j', 'm')]   # card M is done: B (the earlier father shot, red at a quarter) is in the film since 23 Dec 6:35 PM EST (his click, verified).
+#   # card J is done: the new shot 4 is in the film since 23 Dec 5:40 PM EST (his click, verified).
 #   # card I is settled too: 23 Dec, 4:04 PM EST, his click (verified): "Eye ring: use the whole Proteus shot for shot 1 in the 4K film. Free." (in master_4k.py: PICK)
 #   # card L (a Heel Stone in the hands-raised shot) is closed: no Heel Stone anywhere (the user, 23 Dec). Shot 15 stays as it is in the film.
 waits('film', os.path.getsize(B+'/First_Light.mp4'))   # a new cut of the film is something new for the user to watch
