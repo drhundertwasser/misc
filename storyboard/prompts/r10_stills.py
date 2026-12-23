@@ -5,7 +5,7 @@ import sys,urllib.request
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0,'/home/user/misc/storyboard/prompts')
 import r8_stills as S8
-B=S8.B; R9=B+'/stills/r9'; R=B+'/stills/r10'
+B=S8.B; R8=B+'/stills/r8'; R9=B+'/stills/r9'; R=B+'/stills/r10'
 # ---- shot 4 (0:39, the boy walks between his parents): his mother carries the child on her back in the next shot, so here, from the front, we must see the sling's fastening.
 S4KEEP=("Keep image 1 exactly as it is: the same very low camera looking up, the same ten-year-old boy in the centre with the burning torch of bound sticks in his left hand, the same man at the left in the plain brown hide tunic, "
         "the same woman at the right in the long tan hide coat tied at the waist, the same starry night sky, the same dim villagers with torches far behind, the same framing, the same colours, torchlight, film grain, smoke and sparks. "
@@ -122,6 +122,36 @@ J['s4w_a']=([R+'/s4t_c.jpg'],"Keep this picture exactly as it is: the same boy w
             "from the bunched knot on her shoulder down to her hip, the same starry sky, the same dim villagers and small fires far behind, the same grass, framing, colours and film grain. Change ONE thing only: the air near the ground is clean. "
             "Remove every flying speck, crumb of earth, bit of debris, spark and ember from the air around their legs and feet and just above the grass. No dust and no dirt hangs or flies in the air. The grass is damp and undisturbed. "
             "The torch in the boy's hand keeps its flame, and the far fires behind stay as they are. Nothing else changes.")
+# 23 Dec, about 4:20 PM EST, the user in the chat: the film is the WINTER solstice sunrise; the Heel Stone "is not involved"; "we need to reconceive the 'after the boy's eyes' shot. And remove the
+# heelstone from all shots." The sun should come up in the great trilithon, as shot 15 (hands raised) already shows. (Fact, told to him: at the real Stonehenge the great trilithon frames the
+# midwinter sunSET; the midwinter sunrise is in the south-east. English Heritage.) Concept pictures for a new shot 13, the boy's point of view. Nothing is rendered from them without his yes.
+G13=("Make a new picture in exactly the photographic style, light and mood of image 1: the first moment of sunrise, the sky above still night-blue with a band of deep orange low on the horizon, deep blacks, "
+     "strong contrast, 16mm film grain, people in hide and fur clothes seen from behind as dark shapes with a thin warm rim of light on their hair and shoulders. As in image 1, we stand in the crowd: "
+     "the same kind of people stand close in front of us with their backs to us, out of focus at the bottom and sides of the frame, and we look past their heads and shoulders. "
+     "But here they face THE GREAT TRILITHON, the same one as in image 2: the tallest structure of the temple, two enormous rough grey sarsen uprights with one massive lintel across their tops, "
+     "seen straight on from the front, exactly in the middle of the frame, towering over the people. Its faces toward us are in shadow, dark blue-grey, rough and pitted. "
+     "Through the tall gap between its two uprights we see the far flat horizon, and THE SUN HAS JUST RISEN THERE: a small, sharp, round white-gold disc, its whole disc just clear of the horizon, "
+     "exactly in the middle of the gap, with a soft orange glow in the sky round it. Its light comes through the gap toward us and lies as a long narrow band on the dark grass. "
+     "Left and right of the great trilithon, further off, the lower lintelled stones of the temple stand dark against the sky. ")
+G13END=(" Nothing stands in the gap but the sun: no lone standing stone on the horizon, no people in the gap. No lens flare, no streak of light across the picture, no drawn rays. "
+        "Nobody raises their arms, nobody turns round, no faces are seen. No torches, no fire. Nothing modern.")
+J.update({
+ 's13g_a':([R8+'/s2dawn_last.jpg',R9+'/t15n3_start.jpg'],G13+"FRAMING: the camera is at the eye height of a ten-year-old boy, level. The great trilithon fills the middle of the frame from the grass to near the top edge."+G13END),
+ 's13g_b':([R8+'/s2dawn_last.jpg',R9+'/t15n3_start.jpg'],G13+"FRAMING: a long lens, close: the gap between the two uprights and the sun in it fill the middle of the frame, the lintel just inside the top edge; "
+           "the dark shoulders and heads of two adults close to us frame the left and right edges, so that we look between them, from the eye height of a ten-year-old boy."+G13END),
+ 's13g_c':([R8+'/s2dawn_last.jpg',R9+'/t15n3_start.jpg'],G13+"FRAMING: the camera is low, at the eye height of a ten-year-old boy, and tilted up a little: the great trilithon looms very tall above us, its lintel high in the frame, "
+           "the sun low in the gap; the adults in front of us are tall dark shapes, seen from the waist up, at the sides of the frame."+G13END),
+ 's13g_d':([R8+'/s2dawn_last.jpg',R9+'/t15n3_start.jpg'],G13+"FRAMING: wide and symmetrical, as in image 1: the heads and shoulders of the crowd run across the bottom of the frame, the great trilithon stands in the exact centre a little further off, "
+           "about half the height of the frame, with the lower lintelled stones spreading left and right behind it like wings."+G13END),
+})
+# s13g_b and s13g_d came back with another stone standing inside the gap beside the sun (it would read as a Heel Stone): redone with the gap empty.
+G13OPEN=(" THE GAP IS EMPTY AND OPEN from the grass to the lintel: inside it we see only the bare far horizon, the sky and the sun. No other stone, pillar or trilithon is visible inside the gap or behind it.")
+J.update({
+ 's13g_b2':([R8+'/s2dawn_last.jpg',R9+'/t15n3_start.jpg'],G13+"FRAMING: a long lens, close: the gap between the two uprights and the sun in it fill the middle of the frame, the lintel just inside the top edge; "
+           "the dark shoulders and heads of two adults close to us frame the left and right edges, so that we look between them, from the eye height of a ten-year-old boy."+G13OPEN+G13END),
+ 's13g_d2':([R8+'/s2dawn_last.jpg',R9+'/t15n3_start.jpg'],G13+"FRAMING: wide and symmetrical, as in image 1: the heads and shoulders of the crowd run across the bottom of the frame, the great trilithon stands in the exact centre a little further off, "
+           "about half the height of the frame, with the lower lintelled stones spreading left and right behind it like wings."+G13OPEN+G13END),
+})
 def run(n):
     imgs,p=J[n]; open(f'{R}/{n}.txt','w').write(p)
     for t in range(3):

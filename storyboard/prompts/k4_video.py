@@ -948,6 +948,8 @@ NODUST10=(" THE AIR NEAR THE GROUND IS CLEAN: nothing is kicked up by anybody's 
 HEEL15=(" THE HEEL STONE: far away beyond the arch, a little to the RIGHT of the sun, stands one lone rough standing stone, small and hazy in the glare, exactly as in @image_1 and @image_2: its left side touches the sun's glare "
         "and the sun stands at its upper left shoulder. It is solid rock: it never moves, grows, shrinks, fades or changes shape, and it keeps its place just right of the sun for the whole shot. "
         "The sun does not move behind it or over it. Nobody stands or walks in front of it, and no other new stone appears.")
+# 23 Dec, the user: the film is the WINTER solstice sunrise, the sun rising in the great trilithon; NO Heel Stone in any shot. New wording must say midwinter, never midsummer,
+# and must never put a lone standing stone on the horizon. (Older style texts below still say midsummer: change the ones a new job uses.)
 J={
 # cheap draft of the mother shot, 10 seconds like the shot in the film
 'motherD10d':dict(out='shot05_k45_draftD',dur=10,draft=True,start=B+'/stills/r8/m6d.jpg',p=MOTHERPOV2,style=STYLENIGHT),
@@ -1122,8 +1124,8 @@ J={
 'boyR10a':dict(out='shot04_r10_draftA',dur=12,draft=True,start=B+'/stills/r10/s4w_a.jpg',end=B+'/stills/r10/s4v_a.jpg',p=BOYS('rise')+SLING10+NODUST10+PINS,style=STYLEGRAVE),
 # Shot 15 (hands raised): "in the two shots we have of the sun rising in the arch, the sun isn't right against the Heel Stone ... Let's fix it." / "don't change the symmetry and
 # composition of the shots. simply place the heel stone in the shot where it needs to be". The same take as D4 (in the film), from the same pictures with the stone added, in two sizes.
-'handsR10a':dict(out='shot15_r10_draftA',dur=15,draft=True,start=B+'/stills/r10/s15r_a.jpg',end=B+'/stills/r10/s15q_a.jpg',p=HANDS15D+HEEL15+PINS,style=STYLEHANDS),
-'handsR10b':dict(out='shot15_r10_draftB',dur=15,draft=True,start=B+'/stills/r10/s15r_b.jpg',end=B+'/stills/r10/s15q_b.jpg',p=HANDS15D+HEEL15+PINS,style=STYLEHANDS),
+#VOID (23 Dec: no Heel Stone anywhere; shot 15 stays as in the film) 'handsR10a':dict(out='shot15_r10_draftA',dur=15,draft=True,start=B+'/stills/r10/s15r_a.jpg',end=B+'/stills/r10/s15q_a.jpg',p=HANDS15D+HEEL15+PINS,style=STYLEHANDS),
+#VOID (23 Dec: no Heel Stone anywhere; shot 15 stays as in the film) 'handsR10b':dict(out='shot15_r10_draftB',dur=15,draft=True,start=B+'/stills/r10/s15r_b.jpg',end=B+'/stills/r10/s15q_b.jpg',p=HANDS15D+HEEL15+PINS,style=STYLEHANDS),
 }
 def req(url,d=None):
     r=urllib.request.Request(url,data=json.dumps(d).encode() if d is not None else None,headers={'Authorization':'Key '+K,'Content-Type':'application/json'})

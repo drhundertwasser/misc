@@ -64,13 +64,13 @@ COMING = [
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
 RECENT = ['The frozen start of the 2:20 close-up is cut (its first 2.25 seconds). The film now runs 3:35; the cut at the top is the new one.',
-          'The heavy breathing at 2:54 is gone: the sound of an old clip was still lying under the family shot.',
+          'No Heel Stone any more (the film is the winter solstice). The hands-raised shot stays as it is in the film, and the sunrise shot is being remade (card K).',
           'Starlight is the 4K version. The 4K films on the 4K card are still the 3:38 cut: the 4K is remade when the fixes below are in the film.']
 CUTCOMING = []
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
 # their price per second, and the number of stills at about $0.03. Add every new paid render to the fix-round figure.
-SPENT = [('this round of fixes, since 17 Dec', 183.72), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 23.4)]   # 23 Dec: 15 more stills, about $0.60
+SPENT = [('this round of fixes, since 17 Dec', 183.72), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 23.6)]   # 23 Dec: 15 more stills, about $0.60
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
  5:  [('you', 'Put the finished 23-second take in the film.'), ('claude', 'Done: it is in the film.')],
@@ -386,9 +386,33 @@ def cutfig(k, j, lab, src):
     return f'<figure><button class="zoom" type="button" data-cap="{e(lab)}" aria-label="Enlarge: {e(lab)}"><img src="{im}" data-full="{full(im)}" alt="{e(lab)}" width="640" height="360" loading="lazy" decoding="async"></button>{cap}</figure>'
 # where each fix stands now: letter -> the fields of its card that have changed since it was first shown (state, note, figs, acts, log). Updated every time the user answers.
 CUTNOW = {
- # 23 Dec, 3:44 PM EST: he clicked "Run shot 1 through Starlight again, softer: $2.60" on card I (verified with read_comments: owner, from the page; the text is the button's own).
- # 23 Dec, 3:50 PM EST, his note on card J (verified: owner, from the page): "That sling isn't anything like what she wears elsewhere. Be more careful. Study in depth all the other
- # shots. Make no mistakes."
+ # 23 Dec, about 4:20 PM EST, in the chat (after his two notes of 3:56 and 3:58 PM on cards K and L, which asked for a real-looking Heel Stone touching the sun): "I just did a little more research on
+ # the winter solstice sunrise at Stonehenge and learned that the heel stone is not involved ... At winter solstice sunrise, the sun rises in the center of the great trilithon, as you've been
+ # showing, but our sunrise shot prior to that, after the boy's eyes receive the light, doesn't feature the sun on the trilithon. The father pointing shot is fine ... But we need to reconceive the
+ # 'after the boy's eyes' shot. And remove the heelstone from all shots. Thoughts?"  So: the Heel Stone work is stopped, card L is closed, card K becomes the new shot.
+ # (The record: on 6 Dec he asked for the winter solstice sunrise; I told him the Heel Stone belongs to the midsummer sunrise and the great trilithon to the midwinter sunSET, and the storyboard
+ # stayed midsummer with the Heel Stone. From 23 Dec the film is the winter solstice sunrise, the sun in the great trilithon, no Heel Stone.)
+ 'k': dict(title='Sunrise: a new shot. The sun in the great trilithon, no Heel Stone', state='pick',
+           note='My thoughts. Yes to both. The Heel Stone goes: it belongs to the midsummer sunrise, which is what we settled on back on 6 Dec and why I kept putting it in. In the film it is only in this one shot. '
+                'One fact to weigh: at the real Stonehenge the great trilithon frames the midwinter sunset; the midwinter sunrise comes up in the south-east, off the main axis (English Heritage). '
+                'So a winter sunrise in the great trilithon is a film-maker\u2019s license. I would take it: the longest night, the cold and the fear all belong to winter, the film never names the day, '
+                'and the hands-raised shot already shows it this way. '
+                'The new shot: the boy\u2019s own view from inside the crowd, the great trilithon ahead of him, the sun just up in its gap. It also explains the band of light across his eyes. '
+                'Four framings below, each also shown between the shots before and after. I would pick A. Any of them is a new take ($0.74 for a draft, then $2.96 to finish); nothing is rendered yet. '
+                'Pick one and I will show sun heights on it.',
+           figs=[('In the film now: the sun between the circle\u2019s stones, a lone stone beside it', R10+'/s13_film_now.jpg'),
+                 ('A: straight on, between two people', R10+'/s13g_a.jpg'),
+                 ('B: closer', R10+'/s13g_b2.jpg'),
+                 ('C: lower, in the thick of the crowd', R10+'/s13g_c.jpg'),
+                 ('D: wide and symmetrical, nearest to the shot in the film', R10+'/s13g_d2.jpg'),
+                 ('Each framing between the shots before and after', R10+'/s13g_context.jpg')],
+           acts=[('I pick A', 'Shot 13, the new sunrise (the sun in the great trilithon): I pick framing A.'),
+                 ('I pick B', 'Shot 13, the new sunrise (the sun in the great trilithon): I pick framing B.'),
+                 ('I pick C', 'Shot 13, the new sunrise (the sun in the great trilithon): I pick framing C.'),
+                 ('I pick D', 'Shot 13, the new sunrise (the sun in the great trilithon): I pick framing D.')],
+           log=[('you', 'The film is the winter solstice sunrise, so the Heel Stone is not involved. The sun rises in the centre of the great trilithon, but the shot after the boy\u2019s eyes doesn\u2019t show that. '
+                        'We need to reconceive that shot, and remove the Heel Stone from all shots. Thoughts?'),
+                ('claude', 'Agreed on both. My thoughts and four framings of the new shot are below.')]),
  # Studied (23 Dec): in the film she carries the child on her BACK, in a sack of pale stitched hide slung from her right shoulder (the mother take, 0:51 to 1:04); in the family shot (2:46)
  # the child is in her arms. The first pictures put a hammock sling across her front: wrong. New pictures: s4w_a (start), s4v_a (end): from the front only the band shows.
  'j': dict(state='ok',
@@ -422,6 +446,7 @@ CUTNOW = {
 }
 _F = ('k', 'title', 'tc', 'state', 'note', 'figs', 'acts', 'log')
 CUTFIX = [tuple({**dict(zip(_F, c)), **CUTNOW.get(c[0], {})}[f] for f in _F) for c in CUTFIX]
+CUTFIX = [c for c in CUTFIX if c[0] != 'l']   # card L (a Heel Stone in the hands-raised shot) is closed: no Heel Stone anywhere (the user, 23 Dec). Shot 15 stays as it is in the film.
 waits('film', os.path.getsize(B+'/First_Light.mp4'))   # a new cut of the film is something new for the user to watch
 cutcards = []
 for k, title, tc, state, note, figs, acts, log in CUTFIX:
