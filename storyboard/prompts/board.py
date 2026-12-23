@@ -66,11 +66,11 @@ LATER = []
 RECENT = ['The frozen start of the 2:20 close-up is cut (its first 2.25 seconds). The film now runs 3:35; the cut at the top is the new one.',
           'The heavy breathing at 2:54 is gone: the sound of an old clip was still lying under the family shot.',
           'Starlight is the 4K version. The 4K films on the 4K card are still the 3:38 cut: the 4K is remade when the fixes below are in the film.']
-CUTCOMING = []
+CUTCOMING = [('i', 'The ring round the boy\u2019s eye: shot 1 is going through Starlight again at a softer setting ($2.60).')]
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
 # their price per second, and the number of stills at about $0.03. Add every new paid render to the fix-round figure.
-SPENT = [('this round of fixes, since 17 Dec', 181.12), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 23.1)]   # 23 Dec: 15 more stills, about $0.60
+SPENT = [('this round of fixes, since 17 Dec', 183.72), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 23.1)]   # 23 Dec: 15 more stills, about $0.60
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
  5:  [('you', 'Put the finished 23-second take in the film.'), ('claude', 'Done: it is in the film.')],
@@ -255,10 +255,10 @@ for n, tc, sec, title, state, note, extra in SHOTS:
            f'<button class="act alt send" type="submit" disabled>Send to Claude</button><p class="sent" role="status" aria-live="polite"></p></form></div>')
     grid = n in TILES   # a card that is a grid of versions: full width, and no film frame above it
     cards[n] = (f'''<article class="card {state}{' wide' if len(pics) > 1 or grid else ''}" id="shot-{num.lower()}">
-  {'' if grid else f'<div class="pics n{len(pics)}">{figs}</div>'}
   <div class="meta"><span class="num">{num}</span><h3>{e(title)}</h3><span class="tc">{tc}</span><span class="chip {state}">{LABEL[state]}</span></div>
   {log}
   {f'<p class="note">{e(note)}</p>' if note else ''}
+  {'' if grid else f'<div class="pics n{len(pics)}">{figs}</div>'}
   {acts}
   {say}
 </article>''')
@@ -386,6 +386,11 @@ def cutfig(k, j, lab, src):
     return f'<figure><button class="zoom" type="button" data-cap="{e(lab)}" aria-label="Enlarge: {e(lab)}"><img src="{im}" data-full="{full(im)}" alt="{e(lab)}" width="640" height="360" loading="lazy" decoding="async"></button>{cap}</figure>'
 # where each fix stands now: letter -> the fields of its card that have changed since it was first shown (state, note, figs, acts, log). Updated every time the user answers.
 CUTNOW = {
+ # 23 Dec, 3:44 PM EST: he clicked "Run shot 1 through Starlight again, softer: $2.60" on card I (verified with read_comments: owner, from the page; the text is the button's own).
+ 'i': dict(state='working', acts=[],
+           note='Running now: shot 1 through Starlight again at the softer setting (sharpness 2 of 5), $2.60. When it is back, the same frame from both runs goes here side by side, with the new shot as a clip. '
+                'If the ring is still there, the free fallback is the whole of shot 1 from Proteus.',
+           log=[('you', 'Yes, run shot 1 through Starlight again at a softer setting, $2.60.'), ('claude', 'Running. The result comes to this card.')]),
  # 22 Dec, 12:07 PM EST, his note on the 4K card: "let's go with Proteus. Starlight looks too sharp, proteus is higher res but still feels filmic. Do the whole film"
  # (verified: owner, from the page). He asks for it to be made: that is the yes. Topaz Proteus, 2x, the whole film: about $10 to $11 ($0.50 per 10 seconds at 4K).
  # 22 Dec, about 12:45 PM EST, in the chat: "also render a copy of the full film in Starlight so I can compare and show to AIC as a lesson". His asking is the yes: about $52.
@@ -405,9 +410,10 @@ for k, title, tc, state, note, figs, acts, log in CUTFIX:
     say = (f'<div class="say">{more}<form class="sayform" id="sayform-cuts{k}" data-where="Fix {K} ({e(title)})"{"" if waiting else " hidden"}>'
            f'<label for="note-cuts{k}">{"Or tell Claude something else about fix " if acts else "Your note to Claude about fix "}{K}</label><textarea id="note-cuts{k}" rows="2" maxlength="3000"></textarea>'
            f'<button class="act alt send" type="submit" disabled>Send to Claude</button><p class="sent" role="status" aria-live="polite"></p></form></div>')
-    cutcards.append(f'<article class="card {state} wide" id="cuts-{k}">\n  <div class="pics n{len(figs)}">{fg}</div>\n'
+    # The user, 23 Dec: "explanatory text should be *above* what it's explaining, not below." So: the title, the exchange and the note first, then the pictures, then the buttons.
+    cutcards.append(f'<article class="card {state} wide" id="cuts-{k}">\n'
                     f'  <div class="meta"><span class="num">{K}</span><h3>{e(title)}</h3><span class="tc">{tc}</span><span class="chip {state}">{LABEL[state]}</span></div>\n'
-                    f'  {lg}\n  <p class="note">{e(note)}</p>\n  {ac}\n  {say}\n</article>')
+                    f'  {lg}\n  <p class="note">{e(note)}</p>\n  <div class="pics n{len(figs)}">{fg}</div>\n  {ac}\n  {say}\n</article>')
 def cutrow(tc, names, verdict, words, fix):
     inner = f'<span class="num">{tc}</span><span class="chip {verdict}">{CUTWORD[verdict]}</span><span class="ask"><b>{e(names)}.</b> {e(words)}</span>'
     return f'<li><a href="#cuts-{fix}">{inner}</a></li>' if fix else f'<li><a class="plain">{inner}</a></li>'
@@ -497,7 +503,7 @@ h2 {{ font: 600 13px/1 var(--body); letter-spacing: .12em; text-transform: upper
 .card.pick, .card.ok, .card.check {{ border-color: var(--you); }}
 .card.working {{ border-color: var(--working); }}
 .card:target {{ outline: 2px solid var(--gold); outline-offset: 2px; }}
-.pics {{ display: grid; gap: 2px; background: var(--night); }}
+.pics {{ display: grid; gap: 2px; background: var(--night); margin-bottom: 14px; }}   /* the pictures come after the words that explain them */
 .pics.n2 {{ grid-template-columns: repeat(2, 1fr); }} .pics.n3 {{ grid-template-columns: repeat(3, 1fr); }} .pics.n4 {{ grid-template-columns: repeat(4, 1fr); }} .pics.n5, .pics.n6, .pics.n7, .pics.n8, .pics.n9 {{ grid-template-columns: repeat(3, 1fr); }}
 #cuts-f .pics.n5 {{ grid-template-columns: repeat(2, 1fr); }} #cuts-f .pics.n5 figure:first-child {{ grid-column: span 2; }} #cuts-f .pics.n3 {{ grid-template-columns: repeat(2, 1fr); }} #cuts-f .pics.n3 figure:first-child {{ grid-column: span 2; }} #cuts-f .pics.n2 {{ grid-template-columns: 1fr; }} #cuts-g .pics.n3 {{ grid-template-columns: repeat(2, 1fr); }} #cuts-g .pics.n3 figure:first-child {{ grid-column: span 2; }} #cuts-g .pics.n2, #cuts-f .pics.n1 {{ grid-template-columns: 1fr; }}   /* the comparison picture on top, then the four drafts two by two */
 @media (min-width: 621px) {{ #cuts-h .pics.n6 {{ grid-template-columns: repeat(4, 1fr); }} #cuts-h .pics.n6 figure:nth-child(-n+2) {{ grid-column: span 2; }} }}
@@ -576,7 +582,7 @@ figcaption {{ position: absolute; left: 8px; top: 8px; background: rgba(15, 20, 
 .sayform .send {{ justify-self: start; }}
 .sayform .sent {{ grid-column: 1 / -1; }}
 .lists section.tell {{ padding-bottom: 18px; }}
-.lists section.film {{ padding-bottom: 14px; }} .lists section.film figure {{ margin: 0; border-radius: 6px; overflow: hidden; }} .lists section.film p {{ margin: 10px 0 0; color: var(--dim); font-size: 14px; }}
+.lists section.film {{ padding-bottom: 14px; }} .lists section.film figure {{ margin: 0; border-radius: 6px; overflow: hidden; }} .lists section.film p {{ margin: 0 0 10px; color: var(--dim); font-size: 14px; }}
 .sent:empty {{ display: none; }}
 .sent.copy {{ color: var(--ink); }}
 .sent .quote {{ display: block; margin-top: 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--night); user-select: all; -webkit-user-select: all; }}
@@ -596,8 +602,8 @@ a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; border-r
 </header>
 <div class="lists">
   <section class="film"><h2>The film, latest cut</h2>
-    <figure><button class="vopen" type="button" data-vid="{FILMSRC}" data-name="First Light, the latest cut" aria-label="Play large: First Light, the latest cut of the whole film"><img src="{FILMPOSTER}" alt="First Light, the latest cut of the whole film" width="640" height="360"><span class="tri" aria-hidden="true"></span></button></figure>
     <p>Cut of {e(FILMWHEN)} EST. 3:35, with sound. {'720p' if HI else 'Small copy'}, {FILMMB:.0f} MB{', the largest the board can hold; the full-quality film is the file First_Light.mp4 in the project' if HI else ''}: nothing loads until you press Play. It opens large and starts from the beginning.</p>
+    <figure><button class="vopen" type="button" data-vid="{FILMSRC}" data-name="First Light, the latest cut" aria-label="Play large: First Light, the latest cut of the whole film"><img src="{FILMPOSTER}" alt="First Light, the latest cut of the whole film" width="640" height="360"><span class="tri" aria-hidden="true"></span></button></figure>
   </section>
   <section class="you"><h2>Waiting on you</h2><ul>{cutneeds}{needs or ('' if cutneeds else '<li><span class="ask">Nothing right now. Claude is working on the shots below.</span></li>' if coming else '<li><span class="ask">Nothing. Every shot is in the film.</span></li>')}</ul></section>
   {'<section><h2>Coming to you next</h2><ul>'+coming+'</ul></section>' if coming else ''}
