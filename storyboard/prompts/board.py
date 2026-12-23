@@ -422,20 +422,18 @@ CUTNOW = {
  # first / last frame against their pictures: 2.4 / 2.9 (the film's take: 1.9 / 2.5). It can be finished at full quality until 5:25 PM EST.
  # 23 Dec, 5:11 PM EST, his click on card J, verified (owner, from the page): "Yes, the draft of shot 4 (the boy walks) with the band of the baby sack across his mother's chest and no dust
  # flying up is right. Finish it at full quality, $2.36."  Submitted 5:12 PM EST, inside the draft's hour (it ran out at 5:25 PM EST).
- 'j': dict(state='working',
-           note='You approved the draft; it is being finished at full quality ($2.36). What I checked on the draft, against the film: the band is on her from the first frame to the last, from the knot on her right shoulder down to her left hip; '
-                'no dust flies up from the ground; the walking pace is the same (about 1.4 steps a second); no cut; her coat, the boy, his father and the camera move are as in the film\u2019s take. '
-                'This is the low-resolution draft, so it looks soft here; the full-quality shot is being made now.',
-           figs=[('The draft between the shots before and after', (B+'/clips/ctx/shot04_r10_draftA_in_context.mp4', 16)),
-                 ('The draft alone', (B+'/clips/kling_l/shot04_r10_draftA.mp4', 6)),
-                 ('The band: in the film (left), the draft (right)', R10+'/s4_draft_band.jpg'),
-                 ('The dust: in the film (left), the draft (right)', R10+'/s4_draft_ground.jpg'),
-                 ('In the film, from behind (left), and the new picture, from the front (right)', R10+'/s4_sack_pair.jpg')],
-           acts=[],
-           log=[('you', 'Yes, run the 12-second draft, $0.59.'),
-                ('claude', 'Back at 4:26 PM EST and checked. The band is there all through, the dust is gone.'),
-                ('you', 'Yes, the draft is right. Finish it at full quality, $2.36.'),
-                ('claude', 'Finishing since 5:12 PM EST. I check the full-quality shot the same way, then show it here in context before it goes in the film.')]),
+ # The finished shot came back 5:17 PM EST (clips/kling_l/shot04_r10_draftA_full.mp4, 289 frames, 1888x1072, as the film's take). The same take as the approved draft (frame by frame at the
+ # draft's size: mean difference 2.5, max 3.0). Steps a second as the draft: boy 1.4 to 1.55, parents 1.3 to 1.4. No cut. First / last frame against their pictures: 2.0 / 2.6.
+ 'j': dict(state='ok',
+           note='The full-quality shot is back, and it is the same take as the draft you approved. Checked again: the band is on her from the first frame to the last, no dust, '
+                'the same walking pace as the film, no cut. The shot keeps its sound and its length (12 seconds). Putting it in the film is free.',
+           figs=[('The new shot between the shots before and after', (B+'/clips/ctx/shot04_r10_full_in_context.mp4', 16)),
+                 ('The new shot alone, full quality', (B+'/clips/kling_l/shot04_r10_draftA_full.mp4', 6)),
+                 ('The band: in the film now (left), new (right)', R10+'/s4_full_band.jpg'),
+                 ('The dust: in the film now (left), new (right)', R10+'/s4_full_ground.jpg')],
+           acts=[('Put it in the film (free)', 'Shot 4, the boy walks: put the full-quality shot with the band of the baby sack across his mother\u2019s chest and no dust in the film.')],
+           log=[('you', 'Yes, the draft is right. Finish it at full quality, $2.36.'),
+                ('claude', 'Back at 5:17 PM EST and checked. Same take as the draft, now sharp.')]),
  # The softer Starlight run of shot 1 (sharpness 2 of 5, $2.60) came back 23 Dec: fine detail 0.49 -> 0.45 (Proteus 0.34); the ring is a little softer but still there.
  'i': dict(state='pick',
            note='The softer run is back, and it does not cure it: the ring is a little softer but still there (first picture and the clip: Proteus, Starlight, Starlight softer). '
