@@ -242,6 +242,34 @@ NOCHILD=("remove the fair-haired child in the fur top who stands with their back
 J.update({'s13n_i2':([R+'/s13n_i.jpg'],KEEPI+NOCHILD),
           's13n_i3':([R+'/s13n_i.jpg'],KEEPI+NOCHILD+" And one thing in the light: every person standing in the crowd casts a long dark shadow straight toward us across the grass, and the two uprights of the great trilithon "
                      "cast long dark shadows toward us too, with a lane of gold sunlight between them running from the gap to the camera. No lens flare streak, no star-shaped spikes on the sun.")})
+# 23 Dec, 6:31 PM EST, the user on card K: "Show me 5 options for width of trilithon legs."
+# Five widths of the two uprights on new frame 1 (the same view as the film's hands-raised shot). The lintel and the outer edges of the uprights stay; the inner edges move, so the gap changes with the legs.
+# In the film now: each upright 0.126 of the frame width, the gap 0.149 (gap / upright 1.18). Every result is measured (scratch tool gap.py) before it is shown.
+LEGKEEP=("Keep image 1 exactly as it is: the same framing and camera, the same people in the same places, the same sun in the same place on the horizon, the same sky, mist, grass, film grain and colour, "
+         "the same lintel stone lying across the top (same place, same size, same shape), and the same other stones at the left and right edges. "
+         "Change ONLY the two tall upright stones of the great trilithon, the two that carry the lintel: ")
+LEGEND=(" The uprights are still rough, weathered, slightly uneven grey sarsen stones with the same surface and the same dawn light on them, not smooth pillars. "
+        "The sun stays exactly in the middle of the gap, low on the horizon. No lens flare streak, no star-shaped spikes on the sun. Every person stays as in image 1.")
+def _thin(frac,gap): return (LEGKEEP+"make both uprights more slender: each one is now "+frac+" as thick as it is in image 1. Each upright still stands under its own end of the lintel, with its OUTER edge exactly where it is now; "
+        "only its INNER edge moves outward, away from the middle. So the open gap between the two uprights is wider than in image 1: "+gap+", and through the wider gap we see more open dawn sky and far horizon."+LEGEND)
+def _thick(frac,gap): return (LEGKEEP+"make both uprights broader: each one is now "+frac+" as thick as it is in image 1. Each upright's OUTER edge stays exactly where it is now; "
+        "only its INNER edge moves inward, toward the middle. So the open gap between the two uprights is narrower than in image 1: "+gap+"."+LEGEND)
+_l=[R+'/s13n_i2.jpg']
+J.update({'s13leg_1':(_l,_thin("only a little more than half","the gap is more than three times as wide as one upright")),
+          's13leg_2':(_l,_thin("about four fifths","the gap is twice as wide as one upright")),
+          's13leg_4':(_l,_thick("about one and a quarter times","the gap is only about half as wide as one upright, a tall doorway of bright sky")),
+          's13leg_5':(_l,_thick("nearly one and a half times","the gap is a tall narrow slit of bright sky, only about a quarter as wide as one upright, just wide enough for the sun to shine through"))})
+# Measured: s13leg_1 came out at 0.100 of the frame width per upright and s13leg_2 at 0.107 (too close to tell apart), and s13leg_1 lost the small distant stones in the gap.
+# So s13leg_2 is the "a little slimmer" option and a clearly slimmer one is made here, with the distant stones kept.
+def _thin2(frac,gap): return (LEGKEEP+"make both uprights much more slender: each one is now "+frac+" as thick as it is in image 1, a tall slim standing stone. Each upright still stands under its own end of the lintel, "
+        "with its OUTER edge exactly where it is now; only its INNER edge moves outward, away from the middle. So the open gap between the two uprights is much wider than in image 1: "+gap+". "
+        "Everything that image 1 shows inside the gap stays: the sun, the glowing mist, the small distant stones and the people standing there."+LEGEND)
+J.update({'s13leg_0a':(_l,_thin2("only half","the gap is four times as wide as one upright")),
+          's13leg_0b':(_l,_thin2("only two fifths","the gap is five times as wide as one upright"))})
+# s13leg_0b (0.087 of the frame width per upright) is the slimmest option. s13leg_2 lost the distant stones in the gap, so the "a little slimmer" option is made again with them kept.
+J['s13leg_2b']=(_l,LEGKEEP+"make both uprights a little more slender: each one is now about four fifths as thick as it is in image 1. Each upright still stands under its own end of the lintel, "
+        "with its OUTER edge exactly where it is now; only its INNER edge moves outward a little, away from the middle. So the open gap between the two uprights is a little wider than in image 1: about one and a half times as wide as one upright. "
+        "Everything that image 1 shows inside the gap stays: the sun, the glowing mist, the small distant stones and the people standing there."+LEGEND)
 def run(n):
     imgs,p=J[n]; open(f'{R}/{n}.txt','w').write(p)
     for t in range(3):
