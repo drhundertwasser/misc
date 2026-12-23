@@ -442,16 +442,20 @@ CUTNOW = {
  # flying up is right. Finish it at full quality, $2.36."  Submitted 5:12 PM EST, inside the draft's hour (it ran out at 5:25 PM EST).
  # The finished shot came back 5:17 PM EST (clips/kling_l/shot04_r10_draftA_full.mp4, 289 frames, 1888x1072, as the film's take). The same take as the approved draft (frame by frame at the
  # draft's size: mean difference 2.5, max 3.0). Steps a second as the draft: boy 1.4 to 1.55, parents 1.3 to 1.4. No cut. First / last frame against their pictures: 2.0 / 2.6.
- 'j': dict(state='ok',
+ # 23 Dec, 5:28 PM EST, his click on card J, verified (owner, from the page): "Shot 4, the boy walks: put the full-quality shot with the band of the baby sack across his mother's chest and no
+ # dust in the film."  Free: assemble_n.py 4.
+ 'j': dict(state='working',
            note='The full-quality shot is back, and it is the same take as the draft you approved. Checked again: the band is on her from the first frame to the last, no dust, '
                 'the same walking pace as the film, no cut. The shot keeps its sound and its length (12 seconds). Putting it in the film is free.',
            figs=[('The new shot between the shots before and after', (B+'/clips/ctx/shot04_r10_full_in_context.mp4', 16)),
                  ('The new shot alone, full quality', (B+'/clips/kling_l/shot04_r10_draftA_full.mp4', 6)),
                  ('The band: in the film now (left), new (right)', R10+'/s4_full_band.jpg'),
                  ('The dust: in the film now (left), new (right)', R10+'/s4_full_ground.jpg')],
-           acts=[('Put it in the film (free)', 'Shot 4, the boy walks: put the full-quality shot with the band of the baby sack across his mother\u2019s chest and no dust in the film.')],
+           acts=[],
            log=[('you', 'Yes, the draft is right. Finish it at full quality, $2.36.'),
-                ('claude', 'Back at 5:17 PM EST and checked. Same take as the draft, now sharp.')]),
+                ('claude', 'Back at 5:17 PM EST and checked. Same take as the draft, now sharp.'),
+                ('you', 'Put it in the film.'),
+                ('claude', 'Cutting it in now. The new cut will be at the top of the board in a few minutes.')]),
  # The softer Starlight run of shot 1 (sharpness 2 of 5, $2.60) came back 23 Dec: fine detail 0.49 -> 0.45 (Proteus 0.34); the ring is a little softer but still there.
  'i': dict(state='pick',
            note='The softer run is back, and it does not cure it: the ring is a little softer but still there (first picture and the clip: Proteus, Starlight, Starlight softer). '

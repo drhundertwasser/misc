@@ -87,7 +87,10 @@ if 'audio' not in sys.argv:
         # the user's pick (21 Dec): a new take of the same shot (the boy under the stars, the camera low in the grass and rising to him), in which his father (left) and his mother (right)
         # walk in line with him, side by side, seen from the front and cut off at the shoulders, so that the cut to the three pairs of feet from behind (the next shot) follows.
         # Approved as a draft, finished at full quality. The same 12 seconds; the shot's sound is unchanged. Before it: shot04.mp4.
-        src=f'{C}/shot04_r9_draftN5_full.mp4'
+        # 23 Dec (the user: "in the shot at 0:39, the mom doesn't appear to be wearing the backpack with baby" and "weird dust is flying up from the ground all around the boy's feet"):
+        # the same shot again, with the band of the baby sack across his mother's chest (the child is on her back, as in the next shot) and no dust. Approved as a draft, finished at
+        # full quality, approved for the film 23 Dec 5:28 PM EST. The same 12 seconds; the shot's sound is unchanged. Before it: shot04_r9_draftN5_full.mp4.
+        src=f'{C}/shot04_r10_draftA_full.mp4'
         vf='scale=1920:-2,crop=1920:1080,fps=24,setsar=1'     # 1888x1072 render: fill the frame without stretching
     if n in (5,6):
         # the user's pick (21 Dec): ONE continuous 23-second take in place of the mother shot and the march shot: their walking feet in the thick of the crowd, the tilt up,
