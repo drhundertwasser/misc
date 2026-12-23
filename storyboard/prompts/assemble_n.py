@@ -73,7 +73,8 @@ if 'audio' not in sys.argv:
         src=f'{C}/shot08_r8_hair9.mp4'     # the approved wind-in-hair version (hair test D): the hair streams the same way as the flames for the whole shot
         vf='fps=24,scale=3840:2160,crop=2370:1334:820:455,scale=1920:1080,setsar=1'    # same fixed framing as before (tops of the stones out of frame); the render itself is locked off
     if ti=='Father points':
-        src=f'{C}/shot11_k4edit2_dim50.mp4'   # the dawn glow at half brightness (prompts/r9_grades.py dawn)     # the same shot, same performance and camera move, with only the horizon light changed: the first light of dawn is small, on the horizon, where he points (the shot's sound is unchanged)
+        # 23 Dec (the user, card M: "simply remove the sun glow, let's go back to an earlier version of dad pointing where we didn't see what he's pointing at"; his pick: B): the shot as it was in the first cut, with the red on the horizon at a quarter (r9_grades.dawn 0.25 on shot11.mp4). Before: shot11_k4edit2_dim50.mp4.
+        src=f'{C}/shot11_orig_dim25.mp4'   #     # the same shot, same performance and camera move, with only the horizon light changed: the first light of dawn is small, on the horizon, where he points (the shot's sound is unchanged)
     if ti=='His father':
         src=f'{C}/shot16_mc_v2_film.mp4'     # the new take (the user's pick, 20 Dec): draft 4's movement and closed-mouth smile on the film's side-lit picture, rendered from the code-made movement, then made film-ready by r8_father_mc.py (24 fps, 10.0 s, the side-to-side rocking near the end taken out, the sunlight growing as in version B). Before it: shot16_sunB.mp4
         vf='scale=1920:-2,crop=1920:1080,fps=24,setsar=1'     # already 1920x1080, 24 fps, 10.0 s: nothing is changed here. The shot's sound is unchanged
