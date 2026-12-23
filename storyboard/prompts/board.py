@@ -63,7 +63,7 @@ COMING = [
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
-RECENT = ['New cut at the top (22 Dec, afternoon): the swap is undone (his father points \u2192 the light in his eyes \u2192 the sunrise), the sunrise shot is 1 second shorter at its head, and the birds peak on the full color at the end. The film runs 3:38.', 'The low-camera mother take is in the film.']
+RECENT = ['Both 4K films (Proteus and Starlight) are approved. They are in the chat, with the 1080p film.', 'The latest cut is at the top (3:38): the swap undone (his father points \u2192 the light in his eyes \u2192 the sunrise), the sunrise shot 1 second shorter, the birds peaking on the full color.']
 CUTCOMING = []
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
@@ -297,24 +297,9 @@ CUTFIX = [
  # about 2 levels darker; Starlight has 35% more fine detail on the crowd and 48% more on the face, the same brightness, and that detail changes from frame to frame in about the same
  # proportion as the source's own fine detail (so no extra shimmer by the numbers; only the eye can judge it in motion). By eye on the crops: Proteus = the plain upscale; Starlight =
  # sharper skin, lashes, iris, beard hairs and cloth, natural, the same face; the far torches stay soft blobs in all three.
- ('h', '4K upscale tests', 'two 5-second clips', 'pick',
-  'Two 5-second clips, each taken to 4K three ways and shown here at 4K pixel size (open the pictures and clips large). The tests cost about $3.10. '
-  'What I see. Topaz Proteus (the faithful model): no visible gain over the free plain upscale. Topaz Starlight: clearly sharper skin, eyelashes, iris and beard on the face, '
-  'and sharper heads, hair and cloth in the crowd; it looks natural, not waxy, and it is the same face. The far torches stay soft in all three. '
-  'By my measurements Starlight\u2019s new detail is as steady from frame to frame as the film\u2019s own detail, but shimmer is for your eye to judge: watch the clips, '
-  'and the 4K files I sent you in the chat, on your own screen. '
-  'My advice: 4K is worth it for YouTube and big screens, with Starlight; not needed for X. Do it once, after you have watched the new cut and called the picture locked. '
-  'The whole film with Starlight would cost up to about $55. Magnific was not used: it needs your own API key, which I do not have here.',
-  [('His father\u2019s face at 4K pixel size: plain, Proteus, Starlight', R9+'/up_face.jpg'),
-   ('The face, moving: plain, Proteus, Starlight', (B+'/clips/up/face_compare.mp4', 2.5)),
-   ('The march at 4K pixel size: plain, Proteus, Starlight', R9+'/up_crowd.jpg'),
-   ('The march, moving: plain, Proteus, Starlight', (B+'/clips/up/crowd_compare.mp4', 2.5))],
-  [('4K with Starlight, up to $55', 'The film is locked. Make a 4K version of the whole film with Topaz Starlight, up to about $55.'),
-   ('Plain 4K for YouTube, free', 'The film is locked. Make a plain 4K copy of the film for YouTube, with no added detail. Free.'),
-   ('No 4K', 'No 4K version: keep the film at 1080p.')],
-  [('you', 'Show me a couple of tests, so we can see if it\u2019s worth it.'), ('claude', 'Done, about $3.10. Starlight is the one that shows a real gain.')]),
- # The ending (card G): his pick of 22 Dec, the dip to the sunlight color as 1 s fade out, 1 s held, 1 s up to the credits, is in the film; at 11:02 AM EST he clicked
- # "The ending is right" (verified: owner, from the page, the button's exact words). Finished: the card is off the board.
+ # Then (22 Dec): he picked Proteus for the whole film ("Starlight looks too sharp, proteus is higher res but still feels filmic"), about $10, and asked for a Starlight copy too,
+ # to compare and to show as a lesson, about $52. Both were joined for the latest cut (swap of 12 and 13 undone, sunrise 1 s shorter, birds peaking on the color), checked against
+ # the film frame by frame and sent in the chat (H.265, 213 MB and 372 MB). 22 Dec, 11:45 PM EST: he clicked "Both 4K files are right". Card off the board.
 ]
 def cutfig(k, j, lab, src):
     cap = f'<figcaption>{e(lab)}</figcaption>'
@@ -330,21 +315,6 @@ CUTNOW = {
  # 22 Dec, 12:07 PM EST, his note on the 4K card: "let's go with Proteus. Starlight looks too sharp, proteus is higher res but still feels filmic. Do the whole film"
  # (verified: owner, from the page). He asks for it to be made: that is the yes. Topaz Proteus, 2x, the whole film: about $10 to $11 ($0.50 per 10 seconds at 4K).
  # 22 Dec, about 12:45 PM EST, in the chat: "also render a copy of the full film in Starlight so I can compare and show to AIC as a lesson". His asking is the yes: about $52.
- 'h': dict(state='check', title='The film in 4K: Proteus and Starlight',
-           note='<b>Both 4K films are in the chat</b>, for the latest cut (3:38): too big for this board. '
-                '<b>Proteus</b> (your pick; about $10; 213 MB): smooth and filmic, a hair darker than the film in the midtones (under 1%). '
-                '<b>Starlight</b> (for comparing; about $52; 372 MB): clearly more texture in skin, hair, cloth and stone, the film\u2019s own brightness. '
-                'Both: 3840\u00d72160, H.265, same cut, same frames, same sound, checked against the film frame by frame; credits redrawn at 4K. '
-                'The pictures show the same frames at 4K pixel size.',
-           figs=[('His father: the film enlarged, Proteus, Starlight', R9+'/up4k3_father.jpg'),
-                 ('Hands raised: the film enlarged, Proteus, Starlight', R9+'/up4k3_hands.jpg'),
-                 ('The boy\u2019s eyes: the film enlarged, Proteus, Starlight', R9+'/up4k3_eyes.jpg'),
-                 ('The march: the film enlarged, Proteus, Starlight', R9+'/up4k3_march.jpg')],
-           acts=[('Both 4K files are right', 'Both 4K files (Proteus and Starlight) are right.')],
-           log=[('you', 'Let\u2019s go with Proteus. Starlight looks too sharp, Proteus is higher res but still feels filmic. Do the whole film.'),
-                ('you', 'Also render a copy of the full film in Starlight so I can compare and show to AIC as a lesson.'),
-                ('you', 'Swap the boy\u2019s close-up and the sunrise back. The birds should climax at the peak of the fade to color. Cut one second off the head of the sunrise wide shot.'),
-                ('claude', 'All in: the film (new cut at the top) and both 4K films of that cut, sent in the chat.')]),
 }
 _F = ('k', 'title', 'tc', 'state', 'note', 'figs', 'acts', 'log')
 CUTFIX = [tuple({**dict(zip(_F, c)), **CUTNOW.get(c[0], {})}[f] for f in _F) for c in CUTFIX]
