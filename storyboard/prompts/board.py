@@ -340,22 +340,25 @@ CUTFIX = [
    ('claude', 'Both are right. One new take for the two; the pictures it starts and ends on are below.')]),
  # 23 Dec, about 5:30 PM EST, in the chat: "While we're at it, let's fix the father pointing shot. It bothers me that he's pointing to the side and that the sun appears already risen by just a bit.
  # But I like seeing his fingers pointing. Thoughts?"  Three ideas as stills (stills/r10/s11m_a/b/c.jpg). A new take of 13 s: draft 13 x $0.049 = $0.64, finish 13 x $0.197 = $2.56.
- ('m', 'His father points: at the great trilithon, before any sun', 'shot 11, 2:06', 'pick',
-  'My thoughts: agreed on both. Now that the sun rises in the great trilithon, he should point at it. Then the next two shots pay it off: the light reaches the boy\u2019s eyes, and the sun stands in that very gap. '
-  'And the dawn here should be only a dull red band with no bright spot, so nothing has risen yet. Three ways, all keeping his pointing fingers. '
-  'A keeps the film\u2019s framing between the two stones, seen a little from behind, his finger on the trilithon in the distance. B is over his shoulder, his hand large. '
-  'C is from the front: we see their faces and his finger, but not yet what he points at. I would pick A: it is closest to the shot you liked, and it shows where the sun will come. '
-  'Any of them is a new 13-second take: $0.64 for a draft, $2.56 to finish. Nothing is rendered yet. The pictures are as dark as the shot; open them large.',
-  [('In the film now: he points to the side, a bright spot on the horizon', R10+'/ref_s11_film.jpg'),
-   ('A: the film\u2019s framing, from a little behind', R10+'/s11m_a.jpg'),
-   ('B: over his shoulder', R10+'/s11m_b.jpg'),
-   ('C: from the front', R10+'/s11m_c.jpg'),
-   ('A, B and C between the shots before and after', R10+'/s11m_context.jpg')],
-  [('I pick A', 'Shot 11, his father points: I pick A (the film\u2019s framing, seen a little from behind, his finger on the great trilithon).'),
-   ('I pick B', 'Shot 11, his father points: I pick B (over his shoulder, his hand large, the great trilithon ahead).'),
-   ('I pick C', 'Shot 11, his father points: I pick C (from the front: their faces and his finger).')],
-  [('you', 'Let\u2019s fix the father pointing shot. It bothers me that he\u2019s pointing to the side and that the sun appears already risen by just a bit. But I like seeing his fingers pointing. Thoughts?'),
-   ('claude', 'Agreed. He should point at the great trilithon, and the dawn should be only a dull red band. Three ways below.')]),
+ # 23 Dec, 5:57 PM EST, his note on card M (verified: owner, from the page): "Those lone trilithons look ridiculous. You're not using the photos of the real Stonehenge for reference, you're not
+ # checking your work. Let's do this: simply remove the sun glow, let's go back to an earlier version of dad pointing where we didn't see what he's pointing at."
+ # So: no new take and no trilithon in this shot. The stills s11m_a/b/c are dropped (a great trilithon standing alone in a field: wrong, the real one stands inside the circle).
+ # The earlier version is clips/kling_l/shot11.mp4, the shot as it was in the first cut (7 to 18 Dec): no bright spot, a soft red line on the horizon, he points past the stone.
+ # B is that shot with the red at a quarter (prompts/r9_grades.py dawn 0.25 on shot11.mp4 -> shot11_orig_dim25.mp4). Taking the red out altogether in code was tried three ways
+ # (prompts/r10_noglow11.py) and left blotches where the red was: not shown. A real render of that: one Kling 4.0 edit pass, 13 s, about $3.68 (what the same pass cost on 18 Dec).
+ ('m', 'His father points: the earlier shot, without the sun glow', 'shot 11, 2:06', 'pick',
+  'Both are the earlier shot from the first cut: no bright spot, and he points past the stone at something we do not see. '
+  'A is that shot exactly as it was, with its soft red line on the horizon (it grows by the end). B is the same shot with the red at a quarter: barely there. '
+  'Both are free and ready, and one click puts either in the film. I would pick B: still night, only a breath of red, nothing risen. '
+  'Taking the red out altogether cannot be done cleanly in code (I tried three ways and each left blotches where the red was, so I am not showing them). That would be a real render: one edit pass, about $3.68.',
+  [('A between the shots before and after', (B+'/clips/ctx/shot11_orig_in_context.mp4', 21)),
+   ('B between the shots before and after', (B+'/clips/ctx/shot11_orig_dim25_in_context.mp4', 21)),
+   ('In the film now, A and B: start, middle, end', R10+'/s11_back_compare.jpg')],
+  [('Put B in the film (free)', 'Shot 11, his father points: put B (the earlier shot with the red on the horizon at a quarter) in the film. Free.'),
+   ('Put A in the film (free)', 'Shot 11, his father points: put A (the earlier shot as it was in the first cut: a soft red line on the horizon, no bright spot) in the film. Free.'),
+   ('No red at all: a real render, about $3.68', 'Yes, run one edit pass of the father-pointing shot (shot 11) on Kling 4.0 Video Editing to take the red light off the horizon altogether (night sky only), 13 seconds at full quality, about $3.68.')],
+  [('you', 'Those lone trilithons look ridiculous. You\u2019re not using the photos of the real Stonehenge for reference, you\u2019re not checking your work. Let\u2019s do this: simply remove the sun glow, let\u2019s go back to an earlier version of dad pointing where we didn\u2019t see what he\u2019s pointing at.'),
+   ('claude', 'You are right, and I am sorry: the real great trilithon stands inside the circle, never alone in a field, and I did not check those pictures against real photos. They are gone. Here is the earlier shot, two ways.')]),
  ('k', 'Sunrise: the sun already up, the Heel Stone beside it', 'shot 13, 2:32', 'ok',
   'Yes, that makes sense. The sun now starts where it stood at the old 2:45 and keeps rising, slowly, to about half its disc. The Heel Stone is moved so that it stands right against the sun, '
   'just to its right (from the middle of the circle the midsummer sun comes up just left of the Heel Stone). The people, the framing and the length are untouched, and the people move as much as before (measured). '
