@@ -7,7 +7,7 @@ Edit SHOTS and NEEDS below whenever something changes, run this again, and repub
 The board is the artifact with slug c9949bf4-705d-451d-bf36-cb22c5dd595f (republish everything in status/ to it).
 The artifact declares the 'comments' capability: a button on a card sends its sentence to Claude as a comment, which wakes the chat.
 """
-import shutil, os, subprocess, html
+import shutil, os, subprocess, html, json
 from PIL import Image
 B = '/home/user/misc/storyboard'; OUT = B+'/status'; os.makedirs(OUT+'/img', exist_ok=True)
 FILM = B+'/First_Light.mp4'; R = B+'/stills/r8'; R9 = B+'/stills/r9'; CL = B+'/clips/kling_l'
@@ -63,7 +63,7 @@ COMING = [
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
-RECENT = ['The whole film exists twice in 4K, once through Proteus and once through Starlight, for you to compare. Both files are in the chat.', 'The latest cut is at the top (3:38): the swap undone (his father points \u2192 the light in his eyes \u2192 the sunrise), the sunrise shot 1 second shorter, the birds peaking on the full color.']
+RECENT = ['Both whole 4K films (Proteus and Starlight) now play on this board, on the 4K card: swap between them at the same moment with the arrow keys.', 'The latest cut is at the top (3:38): the swap undone (his father points \u2192 the light in his eyes \u2192 the sunrise), the sunrise shot 1 second shorter, the birds peaking on the full color.']
 CUTCOMING = []
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
@@ -303,21 +303,26 @@ CUTFIX = [
  # 22 Dec, about 11:48 PM EST, in the chat: "I'm confused, I wanted to run the whole film through Proteus, and another copy through Starlight, so I could compare". That is what was
  # made; my button and my "approved, card off the board" read as if the comparing were closed. Both files sent again at 11:49 PM EST and the card put back, with no sign-off button.
  ('h', 'The film in 4K: Proteus and Starlight', 'the whole film, twice', 'check',
-  'The whole film has been run through <b>Proteus</b> and, as a second copy, through <b>Starlight</b>. They are two separate 4K films, the same cut (3:38), and both are '
-  '<b>in the chat</b> (the newest two files there, 22 Dec, late evening): <b>First_Light_4K_Proteus.mp4</b> is Proteus (213 MB, about $10) and <b>First_Light_4K_Starlight.mp4</b> is Starlight '
-  '(372 MB, about $52). Download both and play them side by side. They are too big for this board (its limit is 32 MB a file), so here are the same frames from each, at 4K pixel size.',
-  [('His father: the film enlarged, Proteus, Starlight', R9+'/up4k3_father.jpg'),
+  '<b>Both whole 4K films are now on this board.</b> Press play on either one: it loads (213 MB for Proteus, 372 MB for Starlight, so give it a moment), then plays large. '
+  'To compare, use <b>Previous / Next or the left and right arrow keys</b>: the other film opens at the same moment, and if you had paused, it stays paused on the same frame. '
+  'They are the same files as in the chat (First_Light_4K_Proteus.mp4 and First_Light_4K_Starlight.mp4), stored here in pieces and put back together exactly. '
+  'Under them: the same frames from each, at 4K pixel size.',
+  [('4K Proteus: the whole film (213 MB)', {'k4': 'proteus', 't': 200}),
+   ('4K Starlight: the whole film (372 MB)', {'k4': 'starlight', 't': 200}),
+   ('His father: the film enlarged, Proteus, Starlight', R9+'/up4k3_father.jpg'),
    ('Hands raised: the film enlarged, Proteus, Starlight', R9+'/up4k3_hands.jpg'),
    ('The boy\u2019s eyes: the film enlarged, Proteus, Starlight', R9+'/up4k3_eyes.jpg'),
    ('The march: the film enlarged, Proteus, Starlight', R9+'/up4k3_march.jpg')],
   [],
-  [('you', 'I\u2019m confused, I wanted to run the whole film through Proteus, and another copy through Starlight, so I could compare.'),
-   ('claude', 'That is what these two files are. I sent both again in the chat and put this card back.'),
-   ('you', 'Include Proteus in the name of the appropriate version.'),
-   ('claude', 'Done: it is now First_Light_4K_Proteus.mp4, sent again in the chat under that name.')]),
+  [('you', 'Are the two 4K films on the board? Can\u2019t we use a new tool? Figure it out and make it happen.'),
+   ('claude', 'Done: both whole films play here now. The board takes 32 MB a file, so each film is stored in pieces that this page joins back together.')]),
 ]
+K4 = json.load(open(B+'/prompts/k4_assets.json'))   # the two whole 4K films, each stored with the board as assets in pieces of 31 MiB (an asset can be at most 32 MiB): asset ids in film order
 def cutfig(k, j, lab, src):
     cap = f'<figcaption>{e(lab)}</figcaption>'
+    if isinstance(src, dict):   # a whole 4K film: the page fetches its pieces, puts them back together byte for byte and plays the result in the large view
+        a = K4[src['k4']]; im = thumb(B+'/First_Light.mp4', f'cuts_{k}{j}', src['t']); parts = ','.join('/_blob/'+i for i in a['ids'])
+        return f'<figure><button class="vopen" type="button" data-parts="{parts}" data-bytes="{a["bytes"]}" data-name="{e(lab)}" aria-label="Play large: {e(lab)}"><img src="{im}" alt="{e(lab)}" width="640" height="360" loading="lazy" decoding="async"><span class="tri" aria-hidden="true"></span></button>{cap}</figure>'
     if isinstance(src, tuple):   # a clip with its sound: it opens in the large view and plays there
         cs, t = src; os.makedirs(OUT+'/vid', exist_ok=True); v = f'vid/cuts_{k}{j}.mp4'
         if not os.path.exists(OUT+'/'+v) or os.path.getmtime(OUT+'/'+v) < os.path.getmtime(cs): shutil.copyfile(cs, OUT+'/'+v)
@@ -441,6 +446,7 @@ h2 {{ font: 600 13px/1 var(--body); letter-spacing: .12em; text-transform: upper
 .pics {{ display: grid; gap: 2px; background: var(--night); }}
 .pics.n2 {{ grid-template-columns: repeat(2, 1fr); }} .pics.n3 {{ grid-template-columns: repeat(3, 1fr); }} .pics.n4 {{ grid-template-columns: repeat(4, 1fr); }} .pics.n5, .pics.n6, .pics.n7, .pics.n8, .pics.n9 {{ grid-template-columns: repeat(3, 1fr); }}
 #cuts-f .pics.n5 {{ grid-template-columns: repeat(2, 1fr); }} #cuts-f .pics.n5 figure:first-child {{ grid-column: span 2; }} #cuts-f .pics.n3 {{ grid-template-columns: repeat(2, 1fr); }} #cuts-f .pics.n3 figure:first-child {{ grid-column: span 2; }} #cuts-f .pics.n2 {{ grid-template-columns: 1fr; }} #cuts-g .pics.n3 {{ grid-template-columns: repeat(2, 1fr); }} #cuts-g .pics.n3 figure:first-child {{ grid-column: span 2; }} #cuts-g .pics.n2, #cuts-f .pics.n1 {{ grid-template-columns: 1fr; }}   /* the comparison picture on top, then the four drafts two by two */
+@media (min-width: 621px) {{ #cuts-h .pics.n6 {{ grid-template-columns: repeat(4, 1fr); }} #cuts-h .pics.n6 figure:nth-child(-n+2) {{ grid-column: span 2; }} }}
 .pics.n10 {{ grid-template-columns: repeat(4, 1fr); }} .pics.n10 figure:nth-child(-n+2) {{ grid-column: span 2; }}   /* the frame before and the frame after on top, then two rows of four */
 .pics.n11 {{ grid-template-columns: repeat(6, 1fr); }} .pics.n11 figure {{ grid-column: span 2; }} .pics.n11 figure:nth-child(-n+2) {{ grid-column: span 3; }}   /* two on top, then three rows of three */
 figure {{ margin: 0; position: relative; min-width: 0; }}
@@ -595,18 +601,37 @@ big.addEventListener('touchend', e => {{
 }});
 
 // The versions of a shot play large, one at a time. Previous and Next (or the arrow keys) swap versions at the same moment in the shot, to compare them.
-const bigv = document.getElementById('bigv'), vv = bigv.querySelector('video'), plays = [...document.querySelectorAll('.play[data-vid], .vopen[data-vid]')], $v = i => document.getElementById(i); let vi = -1, vfrom = null, grp = [];
+const bigv = document.getElementById('bigv'), vv = bigv.querySelector('video'), plays = [...document.querySelectorAll('.play[data-vid], .vopen[data-vid], .vopen[data-parts]')], $v = i => document.getElementById(i); let vi = -1, vfrom = null, grp = [];
 // .vopen: a clip on a card, or the film. It opens here and plays from the start; Previous and Next go through the clips of the same card, each from its beginning.
 const isClip = b => b.classList.contains('vopen'), pickOf = b => isClip(b) ? null : b.parentElement.querySelector('.act');
+// A whole 4K film is too big for one file here (32 MB at most), so it is stored in pieces. The page fetches the pieces, puts them back together in order
+// (the same bytes as the file, checked by its length) and plays the result. Once put together, a film stays ready until the page is closed.
+const whole = {{}}, can4k = () => !!vv.canPlayType('video/mp4; codecs="hvc1.1.6.L150.B0"'), on = b => grp[vi] === b && !bigv.hidden;
+const join = b => whole[b.dataset.parts] || (whole[b.dataset.parts] = (async () => {{
+  const urls = b.dataset.parts.split(','); let done = 0;
+  const say = () => {{ if (on(b)) $v('vname').textContent = b.dataset.name + ': loading, ' + Math.round(100 * done / urls.length) + '%'; }}; say();
+  const got = await Promise.all(urls.map(u => fetch(u).then(r => {{ if (!r.ok) throw new Error('piece ' + r.status); return r.blob(); }}).then(x => {{ done++; say(); return x; }})));
+  const f = new Blob(got, {{ type: 'video/mp4' }}); if (f.size !== +b.dataset.bytes) throw new Error('length');
+  return URL.createObjectURL(f);
+}})().catch(err => {{ delete whole[b.dataset.parts]; throw err; }}));
+let onmeta = null;
+vv.addEventListener('error', () => {{ const b = grp[vi]; if (b && b.dataset.parts && on(b) && vv.getAttribute('src')) $v('vname').textContent = 'This app could not play the 4K film. Open the board in Safari, or use the file in the chat.'; }});
 const show = (i, keep) => {{
-  const t = keep ? vv.currentTime : 0; vi = (i + grp.length) % grp.length; const b = grp[vi], pk = pickOf(b);
-  vv.src = b.dataset.vid; vv.loop = !b.closest('section.film'); $v('vname').textContent = b.dataset.name + (grp.length > 1 ? ' (' + (vi + 1) + ' of ' + grp.length + ')' : '');
+  const t = keep ? vv.currentTime : 0, held = keep && vv.paused && t > 0; vi = (i + grp.length) % grp.length; const b = grp[vi], pk = pickOf(b);
+  const title = b.dataset.name + (grp.length > 1 ? ' (' + (vi + 1) + ' of ' + grp.length + ')' : '');
+  vv.loop = !b.closest('section.film') && !b.dataset.parts; $v('vname').textContent = title;
   $v('vpick').hidden = !pk; if (pk) {{ $v('vpick').disabled = pk.disabled; $v('vpick').textContent = pk.textContent; }}
   $v('vprev').hidden = $v('vnext').hidden = grp.length < 2;
-  vv.addEventListener('loadedmetadata', () => {{ if (t) vv.currentTime = Math.min(t, Math.max(0, vv.duration - .2)); vv.play().catch(() => {{}}); }}, {{ once: true }});
+  if (onmeta) vv.removeEventListener('loadedmetadata', onmeta);
+  onmeta = () => {{ onmeta = null; if (t) vv.currentTime = Math.min(t, Math.max(0, vv.duration - .2)); if (!held) vv.play().catch(() => {{ if (b.dataset.parts && on(b)) $v('vname').textContent = title + ': ready, press play'; }}); }};
+  vv.addEventListener('loadedmetadata', onmeta, {{ once: true }});
+  if (!b.dataset.parts) {{ vv.src = b.dataset.vid; return; }}
+  vv.removeAttribute('src'); vv.load();
+  if (!can4k()) {{ $v('vname').textContent = 'This app cannot play 4K H.265 video. Open the board in Safari, or use the file in the chat.'; return; }}
+  join(b).then(u => {{ if (!on(b)) return; $v('vname').textContent = title; vv.src = u; }}, () => {{ if (on(b)) $v('vname').textContent = b.dataset.name + ': could not load here. Use the file in the chat.'; }});
 }};
 const vshut = () => {{ if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {{}}); vv.pause(); vv.removeAttribute('src'); vv.load(); bigv.hidden = true; if (vfrom) vfrom.focus(); }};
-const home = b => b.closest('.card, section.film'), same = () => !isClip(grp[0]);   // the versions of a shot swap at the same moment; clips start at their beginning
+const home = b => b.closest('.card, section.film'), same = () => !isClip(grp[0]) || !!grp[0].dataset.parts;   // the versions of a shot, and the two 4K films, swap at the same moment; clips start at their beginning
 plays.forEach(b => b.addEventListener('click', () => {{
   vfrom = b; grp = isClip(b) ? plays.filter(x => isClip(x) && home(x) === home(b)) : plays.filter(x => !isClip(x));
   bigv.hidden = false; show(grp.indexOf(b), false); $v('vclose').focus();
