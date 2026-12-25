@@ -377,6 +377,16 @@ CUTFIX = [
    ('Yes, run draft B: $0.74', 'Yes, run a 15-second draft of the hands-raised shot (shot 15) with the Heel Stone just right of the sun, version B (the larger stone), on Kling 4.5 Preview, $0.74.')],
   [('you', 'In the two shots of the sun rising in the arch, the sun isn\u2019t right against the Heel Stone. Don\u2019t change the composition; simply place the Heel Stone where it needs to be, a little to the right of the sun.'),
    ('claude', 'The wide sunrise is card K. This shot needs a new take; pick the stone.')]),
+ # 24 Dec, about 8:15 PM EST, in the chat: "note that the shot of the boy with the sun in his eyes still looks frozen at the start or extremely slow-motion. it needs to look normal."
+ # Measured: the whole 12.75 s move about 0.015 px a frame (at 480 wide) apart from the two blinks. The head cut of 23 Dec did not mend it; only a new render can.
+ ('n', 'Light in his eyes: it looks frozen', '2:19 to 2:32, shot 12', 'pick',
+  'You are right, and it is the whole shot, not only its start: apart from the two blinks nothing moves (measured: about 0.015 of a pixel a frame). Only the light changes. '
+  'Cutting more off the head cannot help. It needs a new render from the same first and last frames, asking for a living boy: breathing, hair in the breeze, small head movement, the people behind him shifting, '
+  'real-time pace, the same growing light and two blinks. Draft first; finishing is $2.96.',
+  [('In the film now', (B+'/First_Light.mp4', 145.0))] if False else [],
+  [('Run the draft with natural movement, $0.74', 'Yes, run a 15-second draft of the light-in-his-eyes close-up (shot 12) with natural movement (breathing, hair, small head movement, the people behind him shifting), on Kling 4.5 Preview, $0.74.')],
+  [('you', 'The shot of the boy with the sun in his eyes still looks frozen at the start or extremely slow-motion. It needs to look normal.'),
+   ('claude', 'Measured: the whole shot is nearly still. It needs a new render.')]),
  # 24 Dec, 7:57 PM EST and again 8:01 PM (one render), his click (verified: owner, from the page): "Yes, run Topaz Starlight at 4K on shot 4 (the boy walks, 12 seconds, $3.12) and shot 11 (his father points, 13 seconds, $3.38), $6.50 in all."
  ('h', 'The film in 4K: Starlight, the changed shots', 'the whole film', 'working',
   'Your yes is in (two clicks, one run). Starlight is running on shot 4 (the boy walks) and shot 11 (his father points): $6.50. '
@@ -430,16 +440,16 @@ CUTNOW = {
  # So FAR and NEAR (the great trilithon) are withdrawn. The film's shot stays, people and arches as they are; the sun is higher and the Heel Stone is out (his 23 Dec decision).
  # 24 Dec, 8:10 PM EST, his click on card K (verified: owner, from the page): "Yes, run a 15-second draft of the sunrise shot (shot 13) as it is in the film (the same people and arches, no Heel Stone),
  # with the sun starting at height 2 (half its disc above the horizon), on Kling 4.5 Preview, $0.74."
- 'k': dict(title='Sunrise: the last shot still open', state='working',
-           note='Your pick is in: Sun 2. The 15-second draft is running ($0.74): the film\u2019s own framing, people and arches, no Heel Stone, the sun from half its disc to about three quarters. '
-                'When it is back I check it (stones still, people alive, no flare, no breath, the sun\u2019s pace) and show it here between the shots before and after. Finishing it at full quality is then $2.96.',
-           figs=[('Sun 2: the draft starts here', R10+'/s13q_2.jpg'),
-                 ('Sun 2: the draft ends here', R10+'/s13q_2e.jpg')],
-           acts=[],
-           log=[('you', 'It should not be the great trilithon. It should be the original stones and people. We are only changing the sun.'),
-                ('claude', 'Done that way. Only the sun changes, and the Heel Stone beside it is gone, as you decided on the 23rd. Four sun heights to pick from.'),
-                ('you', 'Sun 2: run the draft, $0.74'),
-                ('claude', 'Running.')]),
+ 'k': dict(title='Sunrise: the draft at Sun 2', state='pick',
+           note='The draft is back and checked. The film\u2019s framing, people and arches; no Heel Stone; no flare; no breath. The stones do not move (1 pixel at most, from the camera easing in). '
+                'The sun starts at half its disc and rises only a little, to about 60 percent: gentle and natural. The people move about as much as in the film\u2019s shot now (0.15 against 0.19 on my measure): quiet, not frozen. '
+                'It is a low-resolution draft, so it is soft; finishing makes it full quality. The finish must start by 9:10 PM EST (a draft can be finished for one hour).',
+           figs=[('In context: his eyes, the DRAFT sunrise, his family, hands raised (with sound)', (B+'/clips/ctx/shot13_r11_sun2_ctx.mp4', 20)),
+                 ('The draft alone (no sound)', (B+'/clips/ctx/shot13_r11_sun2_bare.mp4', 7))],
+           acts=[('Finish it at full quality, $2.96', 'Yes, the draft of the sunrise shot (shot 13) at Sun 2 is right. Finish it at full quality, $2.96.'),
+                 ('Sun higher: draft at Sun 3, $0.74', 'Yes, run a 15-second draft of the sunrise shot (shot 13) as it is in the film (the same people and arches, no Heel Stone), with the sun starting at height 3 (three quarters of its disc above the horizon), on Kling 4.5 Preview, $0.74.')],
+           log=[('you', 'Sun 2: run the draft, $0.74'),
+                ('claude', 'Back and checked. Watch it in context.')]),
  # Studied (23 Dec): in the film she carries the child on her BACK, in a sack of pale stitched hide slung from her right shoulder (the mother take, 0:51 to 1:04); in the family shot (2:46)
  # the child is in her arms. The first pictures put a hammock sling across her front: wrong. New pictures: s4w_a (start), s4v_a (end): from the front only the band shows.
  # 23 Dec, 4:05 PM EST, his click on card J, verified (owner, from the page): "Yes, run a 12-second draft of shot 4 (the boy walks) with the band of the baby sack across his mother's chest
