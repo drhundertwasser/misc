@@ -443,21 +443,18 @@ CUTNOW = {
  # So FAR and NEAR (the great trilithon) are withdrawn. The film's shot stays, people and arches as they are; the sun is higher and the Heel Stone is out (his 23 Dec decision).
  # 24 Dec, 8:10 PM EST, his click on card K (verified: owner, from the page): "Yes, run a 15-second draft of the sunrise shot (shot 13) as it is in the film (the same people and arches, no Heel Stone),
  # with the sun starting at height 2 (half its disc above the horizon), on Kling 4.5 Preview, $0.74."
- 'k': dict(title='Sunrise: Sun 1 draft is on its way', state='working',
-           note='The draft is back and checked. The film\u2019s framing, people and arches; no Heel Stone; no flare; no breath. The stones do not move (1 pixel at most, from the camera easing in). '
-                'The sun starts at half its disc and rises only a little, to about 60 percent: gentle and natural. The people move about as much as in the film\u2019s shot now (0.15 against 0.19 on my measure): quiet, not frozen. '
-                'It is a low-resolution draft, so it is soft; finishing makes it full quality. The finish must start by 9:10 PM EST (a draft can be finished for one hour).',
-           figs=[('In context: his eyes, the DRAFT sunrise, his family, hands raised (with sound)', (B+'/clips/ctx/shot13_r11_sun2_ctx.mp4', 20)),
-                 ('The draft alone (no sound)', (B+'/clips/ctx/shot13_r11_sun2_bare.mp4', 7)),
-                 ('Sun 1: a draft would start here (a low red cap)', R10+'/s13q_1.jpg'),
-                 ('Sun 1: and end here (half the disc)', R10+'/s13q_1e.jpg')],
-           acts=[('Finish Sun 2 at full quality, $2.96', 'Yes, the draft of the sunrise shot (shot 13) at Sun 2 is right. Finish it at full quality, $2.96.')],
-           log=[('you', 'Sun 2: run the draft, $0.74'),
-                ('claude', 'Back and checked. Watch it in context.'),
-                ('you', 'My bad, I should have chosen the sun lower (Sun 1?)'),
-                ('claude', 'No harm: $0.74. Sun 1 starts as a low red cap and ends at half the disc.'),
-                ('you', 'Sun lower: draft at Sun 1, $0.74'),
-                ('claude', 'Your yes is in (two clicks, one run). It runs right after the close-up draft.')]),
+ 'k': dict(title='Sunrise: the draft at Sun 1', state='pick',
+           note='The film\u2019s framing, people and arches; no Heel Stone; no flare; no breath; the stones do not move. '
+                'Sun 1 starts as a low red cap and rises steadily to about half its disc: you see it climb, which Sun 2 hardly does. It stays nearly night. '
+                'The people move about as much as in the film\u2019s shot now. Drafts are low resolution, so soft; finishing makes it full quality. '
+                'Finish limits (one hour from each draft): Sun 2 by 9:10 PM EST, Sun 1 by 9:35 PM EST.',
+           figs=[('Sun 1 in context: his eyes, the DRAFT sunrise, his family, hands raised (with sound)', (B+'/clips/ctx/shot13_r11_sun1_ctx.mp4', 20)),
+                 ('Sun 1 alone (no sound)', (B+'/clips/ctx/shot13_r11_sun1_bare.mp4', 7)),
+                 ('For comparison, Sun 2 in context (with sound)', (B+'/clips/ctx/shot13_r11_sun2_ctx.mp4', 20))],
+           acts=[('Finish Sun 1 at full quality, $2.96', 'Yes, the draft of the sunrise shot (shot 13) at Sun 1 is right. Finish it at full quality, $2.96.'),
+                 ('Finish Sun 2 at full quality, $2.96', 'Yes, the draft of the sunrise shot (shot 13) at Sun 2 is right. Finish it at full quality, $2.96.')],
+           log=[('you', 'My bad, I should have chosen the sun lower (Sun 1?)'),
+                ('claude', 'Here it is. Watch it in context.')]),
  # Studied (23 Dec): in the film she carries the child on her BACK, in a sack of pale stitched hide slung from her right shoulder (the mother take, 0:51 to 1:04); in the family shot (2:46)
  # the child is in her arms. The first pictures put a hammock sling across her front: wrong. New pictures: s4w_a (start), s4v_a (end): from the front only the band shows.
  # 23 Dec, 4:05 PM EST, his click on card J, verified (owner, from the page): "Yes, run a 12-second draft of shot 4 (the boy walks) with the band of the baby sack across his mother's chest
