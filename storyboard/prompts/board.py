@@ -63,7 +63,8 @@ COMING = [
 # agreed, but to be done last, when nothing else will change (one line each)
 LATER = []
 # what was finished since the user last answered (one line each, shown under the title)
-RECENT = ['His father points (shot 11) is the earlier shot again: he points past the stone at something we do not see, with only a breath of red on the horizon. The cut at the top is the new one.',
+RECENT = ['24 Dec: the new sunrise (the sun a low red cap rising to half its disc, no Heel Stone) and the close-up of the boy with natural movement are in the film. Checked: only those two shots changed; the sound is identical. No shot is open now.',
+          'His father points (shot 11) is the earlier shot again: he points past the stone at something we do not see, with only a breath of red on the horizon. The cut at the top is the new one.',
           'Shot 4 (the boy walks) is in the film, with the band of the baby sack on his mother and no dust.',
           'The ring round the boy\u2019s eye: settled. Shot 1 comes from the Proteus version when the 4K film is next put together (your pick).',
           'No Heel Stone any more (the film is the winter solstice). The hands-raised shot stays as it is in the film, and the sunrise shot is being remade (card K).']
@@ -71,7 +72,7 @@ CUTCOMING = []
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
 # their price per second, and the number of stills at about $0.03. Add every new paid render to the fix-round figure.
-SPENT = [('this round of fixes, since 17 Dec', 201.31), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 25.0)]   # 23 Dec: 15 more stills, about $0.60
+SPENT = [('this round of fixes, since 17 Dec', 208.27), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 25.0)]   # 23 Dec: 15 more stills, about $0.60
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
  5:  [('you', 'Put the finished 23-second take in the film.'), ('claude', 'Done: it is in the film.')],
@@ -388,10 +389,9 @@ CUTFIX = [
   [('you', 'Finish it at full quality, $2.96'),
    ('claude', 'Done and checked. Watch it in context.')]),
  # 24 Dec, 7:57 PM EST and again 8:01 PM (one render), his click (verified: owner, from the page): "Yes, run Topaz Starlight at 4K on shot 4 (the boy walks, 12 seconds, $3.12) and shot 11 (his father points, 13 seconds, $3.38), $6.50 in all."
- ('h', 'The film in 4K: Starlight, the changed shots', 'the whole film', 'working',
-  'Your yes is in (two clicks, one run). Starlight is running on shot 4 (the boy walks) and shot 11 (his father points): $6.50. '
-  'Still to come: the sunrise, when it is finished ($3.90). Then I join the 4K film afresh (free), check it against the film frame by frame, and send you the file. '
-  'Both films below are still the older 3:38 cut. Proteus stays as it is, for the comparison.',
+ ('h', 'The film in 4K: Starlight', 'the whole film', 'working',
+  'The last step. Four shots changed since the 4K films below were made: 4, 11, the close-up (12) and the sunrise (13). All four go through Starlight, then the 4K film is joined afresh, '
+  'checked against the film frame by frame, and sent to you. The live status is in the Right now line at the top. Both films below are still the older 3:38 cut.',
   [('4K Starlight: the whole film, the 3:38 cut (372 MB)', {'k4': 'starlight', 't': 198}),
    ('4K Proteus: the whole film, the 3:38 cut (213 MB)', {'k4': 'proteus', 't': 198})],
   [],
@@ -401,8 +401,8 @@ CUTFIX = [
    ('claude', 'The 4K pass of the three changed shots, then the join and the check. Shots 4 and 11 can start now.'),
    ('you', 'But we\u2019re still working on shots aren\u2019t we'),
    ('claude', 'Yes, one: the sunrise. Shots 4 and 11 are settled, which is why they could go early. It only saves waiting later, and it can just as well wait until the sunrise is done.'),
-   ('you', 'Start Starlight on shots 4 and 11 now: $6.50'),
-   ('claude', 'Running.')]),
+   ('you', 'Just do everything needed to get to the finished 4K version, you don\u2019t need my permission for anything, I grant it.'),
+   ('claude', 'Understood. Starlight on the last two shots is $6.96; then the join and the check.')]),
 ]
 K4 = json.load(open(B+'/prompts/k4_assets.json'))   # the two whole 4K films, each stored with the board as assets in pieces of 31 MiB (an asset can be at most 32 MiB): asset ids in film order
 def cutfig(k, j, lab, src):
@@ -493,7 +493,8 @@ CUTNOW = {
 }
 _F = ('k', 'title', 'tc', 'state', 'note', 'figs', 'acts', 'log')
 CUTFIX = [tuple({**dict(zip(_F, c)), **CUTNOW.get(c[0], {})}[f] for f in _F) for c in CUTFIX]
-CUTFIX = [c for c in CUTFIX if c[0] not in ('l', 'i', 'j', 'm')]   # card M is done: B (the earlier father shot, red at a quarter) is in the film since 23 Dec 6:35 PM EST (his click, verified).
+CUTFIX = [c for c in CUTFIX if c[0] not in ('l', 'i', 'j', 'm', 'k', 'n')]   # 24 Dec: K (the Sun 1 sunrise) and N (the close-up with movement) are in the film (his clicks, 8:42 and 8:44 PM EST).
+#   # card M is done: B (the earlier father shot, red at a quarter) is in the film since 23 Dec 6:35 PM EST (his click, verified).
 #   # card J is done: the new shot 4 is in the film since 23 Dec 5:40 PM EST (his click, verified).
 #   # card I is settled too: 23 Dec, 4:04 PM EST, his click (verified): "Eye ring: use the whole Proteus shot for shot 1 in the 4K film. Free." (in master_4k.py: PICK)
 #   # card L (a Heel Stone in the hands-raised shot) is closed: no Heel Stone anywhere (the user, 23 Dec). Shot 15 stays as it is in the film.

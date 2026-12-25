@@ -22,7 +22,8 @@ WAY=WAYS[os.environ.get('FL_WAY','proteus')]; PRE=WAY['pre']
 OUT=B+'/'+WAY['out']
 ORDER=['01','02','03','04','0506','07','08','09','10','11','12','13','14','15','16']     # film order (22 Dec: the swap of 12 and 13 is undone, so the light in his eyes plays before the sunrise again)
 SECS={'01':10,'02':11,'03':13,'04':12,'0506':23,'07':11,'08':11,'09':20,'10':10,'11':13,'12':12.75,'13':14,'14':12,'15':15,'16':10}
-HEAD={'13':24,'12':54}     # frames cut off the head of an upscaled shot. 22 Dec (the user): "Cut one second off the head of the wide shot sunrise shot". The upscaled clip is the whole 15 s.
+HEAD={}     # 24 Dec: shots 12 and 13 are new takes, upscaled at the film's own length (head cuts already made). Before (the old takes, upscaled whole): HEAD={'13':24,'12':54}
+#     # frames cut off the head of an upscaled shot. 22 Dec (the user): "Cut one second off the head of the wide shot sunrise shot". The upscaled clip is the whole 15 s.
 # 23 Dec (the user): the frozen start of the close-up at 2:20 is cut: 54 frames (2.25 s) off the head of shot 12, which then runs 12.75 s. In the film since 23 Dec; here from the next join.
 # 23 Dec, 4:04 PM EST, his pick on card I (the ring round the boy's lower eye in the Starlight version of shot 1), verified: owner, from the page:
 # "Eye ring: use the whole Proteus shot for shot 1 in the 4K film. Free."  So the Starlight film takes shot 1 from the Proteus upscale.
