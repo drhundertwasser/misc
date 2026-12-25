@@ -71,7 +71,7 @@ CUTCOMING = []
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
 # their price per second, and the number of stills at about $0.03. Add every new paid render to the fix-round figure.
-SPENT = [('this round of fixes, since 17 Dec', 186.67), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 24.7)]   # 23 Dec: 15 more stills, about $0.60
+SPENT = [('this round of fixes, since 17 Dec', 193.17), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 25.0)]   # 23 Dec: 15 more stills, about $0.60
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
  5:  [('you', 'Put the finished 23-second take in the film.'), ('claude', 'Done: it is in the film.')],
@@ -377,17 +377,22 @@ CUTFIX = [
    ('Yes, run draft B: $0.74', 'Yes, run a 15-second draft of the hands-raised shot (shot 15) with the Heel Stone just right of the sun, version B (the larger stone), on Kling 4.5 Preview, $0.74.')],
   [('you', 'In the two shots of the sun rising in the arch, the sun isn\u2019t right against the Heel Stone. Don\u2019t change the composition; simply place the Heel Stone where it needs to be, a little to the right of the sun.'),
    ('claude', 'The wide sunrise is card K. This shot needs a new take; pick the stone.')]),
- ('h', 'The film in 4K: Starlight, the changed shots', 'the whole film', 'pick',
-  'This is the version you upload. Both films below are still the older 3:38 cut. Three shots have changed since: 4 (the boy walks), 11 (his father points) and the sunrise (13). '
-  'Shots 4 and 11 are final, so their Starlight pass can start now and run while we settle the sunrise: 25 seconds at $0.26 a second, $6.50. '
-  'The sunrise follows when it is finished: $3.90. Then I join the 4K film afresh (free), check it against the film frame by frame, and send you the file. Proteus stays as it is, for the comparison.',
+ # 24 Dec, 7:57 PM EST and again 8:01 PM (one render), his click (verified: owner, from the page): "Yes, run Topaz Starlight at 4K on shot 4 (the boy walks, 12 seconds, $3.12) and shot 11 (his father points, 13 seconds, $3.38), $6.50 in all."
+ ('h', 'The film in 4K: Starlight, the changed shots', 'the whole film', 'working',
+  'Your yes is in (two clicks, one run). Starlight is running on shot 4 (the boy walks) and shot 11 (his father points): $6.50. '
+  'Still to come: the sunrise, when it is finished ($3.90). Then I join the 4K film afresh (free), check it against the film frame by frame, and send you the file. '
+  'Both films below are still the older 3:38 cut. Proteus stays as it is, for the comparison.',
   [('4K Starlight: the whole film, the 3:38 cut (372 MB)', {'k4': 'starlight', 't': 198}),
    ('4K Proteus: the whole film, the 3:38 cut (213 MB)', {'k4': 'proteus', 't': 198})],
-  [('Start Starlight on shots 4 and 11 now: $6.50', 'Yes, run Topaz Starlight at 4K on shot 4 (the boy walks, 12 seconds, $3.12) and shot 11 (his father points, 13 seconds, $3.38), $6.50 in all.')],
+  [],
   [('you', 'Looks fantastic in Starlight, that\u2019s the version to use.'),
    ('claude', 'Noted. Your notes on it are mended in the film, except the sunrise, which is the card above.'),
    ('you', 'Let\u2019s wrap this up \u2026 in full quality. What remains?'),
-   ('claude', 'The 4K pass of the three changed shots, then the join and the check. Shots 4 and 11 can start now.')]),
+   ('claude', 'The 4K pass of the three changed shots, then the join and the check. Shots 4 and 11 can start now.'),
+   ('you', 'But we\u2019re still working on shots aren\u2019t we'),
+   ('claude', 'Yes, one: the sunrise. Shots 4 and 11 are settled, which is why they could go early. It only saves waiting later, and it can just as well wait until the sunrise is done.'),
+   ('you', 'Start Starlight on shots 4 and 11 now: $6.50'),
+   ('claude', 'Running.')]),
 ]
 K4 = json.load(open(B+'/prompts/k4_assets.json'))   # the two whole 4K films, each stored with the board as assets in pieces of 31 MiB (an asset can be at most 32 MiB): asset ids in film order
 def cutfig(k, j, lab, src):
@@ -419,24 +424,27 @@ CUTNOW = {
  # The sunrise shot is the last picture still open: the film still has the old one (the sun on the horizon, the Heel Stone beside it). The two fast buttons keep the film's legs, so no other shot has to be remade.
  # 24 Dec, 7:49 PM EST, his note on card K (verified: owner, from the page): "Why are w repeating the hands shot so closely. The sun is supposed to be barely risen"
  # True on both counts: frames 1 and 2 were made from the hands-raised frame and kept its view and its risen sun. Withdrawn. The sunrise is remade as its own shot: nearly night, the sun barely risen, a different view.
+ # 24 Dec, 7:52 to 7:55 PM EST, three notes on card K (verified: owner, from the page), written on the film's own sunrise frame:
+ #  "The sun is supposed to be whatever it would be *after* the boy has it in his eyes. So probably more than a sliver on the horizon. But definitely not full blast as in the hands shot"
+ #  "Yes but this framing (people and arches as is)"   "Btw we don't need the great trilithon in this shot, I like saving that for the hands shot. These stones as is are good for this shot"
+ # So FAR and NEAR (the great trilithon) are withdrawn. The film's shot stays, people and arches as they are; the sun is higher and the Heel Stone is out (his 23 Dec decision).
  'k': dict(title='Sunrise: the last shot still open', state='pick',
-           note='Remade from the film\u2019s own sunrise shot, so it keeps that look: nearly night, the same people close in front of the boy, the sun barely risen. '
-                'Only the stones are new: the great trilithon with the sun in the middle of its gap, the other stones around it, no Heel Stone. '
-                'Over the shot the sun grows from a sliver to a low segment, never half; the second picture of each pair is where it ends. '
-                'FAR stands further back, with the monument round the trilithon. NEAR is closer. I would pick FAR: it is the least like the hands-raised shot. '
-                'Measured, the gap against one leg: 1.2 in the film\u2019s hands-raised shot, 1.2 in FAR, 1.1 in NEAR. '
-                'The draft is $0.74; you see it between the shots before and after; finishing it is $2.96.',
-           figs=[('FAR: how it starts', R10+'/s13p_b.jpg'),
-                 ('FAR: how it ends', R10+'/s13p_b_end.jpg'),
-                 ('NEAR: how it starts', R10+'/s13p_c2.jpg'),
-                 ('NEAR: how it ends', R10+'/s13p_c2_end.jpg'),
-                 ('Each between the shots before and after', R10+'/s13p_context.jpg')],
-           acts=[('FAR: run the draft, $0.74', 'Yes, run a 15-second draft of the new sunrise shot (shot 13) from the frame FAR (nearly night, the sun a sliver in the gap of the great trilithon, seen from further back), on Kling 4.5 Preview, $0.74.'),
-                 ('NEAR: run the draft, $0.74', 'Yes, run a 15-second draft of the new sunrise shot (shot 13) from the frame NEAR (nearly night, the sun a sliver in the gap of the great trilithon, seen from closer), on Kling 4.5 Preview, $0.74.')],
-           log=[('you', 'Let\u2019s wrap this up, I\u2019d like to upload it tonight if possible or tomorrow at the latest, in full quality. What remains?'),
-                ('claude', 'This shot, then the 4K pass of the changed shots (the card below).'),
-                ('you', 'Why are we repeating the hands shot so closely. The sun is supposed to be barely risen.'),
-                ('claude', 'Right on both. Remade from the film\u2019s own dark sunrise shot: nearly night, the sun a sliver, with the great trilithon in place of the row of stones.')]),
+           note='The film\u2019s own sunrise shot: the same framing, the same people, the same arches (measured: the stones have not moved by a pixel). No great trilithon; it is saved for the hands shot. '
+                'Two things change: the Heel Stone is out, and the sun is higher. Four heights for where the shot STARTS; over the shot the sun climbs about a quarter of its disc more. '
+                '1: a low red cap. 2: half the disc. 3: three quarters. 4: the whole disc, just clear of the land. '
+                'I would pick 2: plainly more than a sliver, bright enough for the light on his eyes, and it leaves the full sun to the hands shot. '
+                'Each button runs the draft at that height ($0.74). You see it between the shots before and after; finishing it is $2.96.',
+           figs=[('The gap close up: the film now, the four heights, and the hands shot for scale', R10+'/s13q_close.jpg'),
+                 ('Sun 1: a low red cap', R10+'/s13q_1.jpg'),
+                 ('Sun 2: half the disc', R10+'/s13q_2.jpg'),
+                 ('Sun 3: three quarters', R10+'/s13q_3.jpg'),
+                 ('Sun 4: the whole disc, just clear', R10+'/s13q_4.jpg'),
+                 ('Each between the shots before and after', R10+'/s13q_context.jpg')],
+           acts=[(f'Sun {n}: run the draft, $0.74', f'Yes, run a 15-second draft of the sunrise shot (shot 13) as it is in the film (the same people and arches, no Heel Stone), with the sun starting at height {n} ({w}), on Kling 4.5 Preview, $0.74.')
+                 for n, w in ((1, 'a low red cap, about a quarter of its disc'), (2, 'half its disc above the horizon'), (3, 'three quarters of its disc above the horizon'), (4, 'the whole disc, just clear of the land'))],
+           log=[('you', 'The sun is supposed to be whatever it would be after the boy has it in his eyes. So probably more than a sliver on the horizon. But definitely not full blast as in the hands shot. This framing (people and arches as is). We don\u2019t need the great trilithon in this shot, I like saving that for the hands shot.'),
+                ('you', 'It should not be the great trilithon. It should be the original stones and people. We are only changing the sun.'),
+                ('claude', 'Done that way: the film\u2019s own stones and people, measured against the film. Only the sun changes, and the Heel Stone beside it is gone, as you decided on the 23rd. Four sun heights to pick from.')]),
  # Studied (23 Dec): in the film she carries the child on her BACK, in a sack of pale stitched hide slung from her right shoulder (the mother take, 0:51 to 1:04); in the family shot (2:46)
  # the child is in her arms. The first pictures put a hammock sling across her front: wrong. New pictures: s4w_a (start), s4v_a (end): from the front only the band shows.
  # 23 Dec, 4:05 PM EST, his click on card J, verified (owner, from the page): "Yes, run a 12-second draft of shot 4 (the boy walks) with the band of the baby sack across his mother's chest
@@ -521,20 +529,23 @@ CHIME = r"""<script>
 (() => {
   const NOW = __WAITING__, KEY = 'first-light-board-waiting';   // one token per card that is waiting on you
   let seen = [];
-  try { seen = JSON.parse(localStorage.getItem(KEY) || '[]'); localStorage.setItem(KEY, JSON.stringify(NOW)); } catch (e) {}
+  try { seen = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+  const mark = () => { try { localStorage.setItem(KEY, JSON.stringify(NOW)); } catch (e) {} };
   const fresh = NOW.some(x => !seen.includes(x));   // something to check that this browser has not shown yet
   document.documentElement.dataset.newToCheck = String(fresh);
-  if (!fresh) return;                              // nothing new for you to check: no sound
+  if (!fresh) { mark(); return; }                  // nothing new for you to check: no sound
   try {
-    const A = new (window.AudioContext || window.webkitAudioContext)();
-    const ring = () => [[880, 0], [1174.66, 0.2], [1318.5, 0.4]].forEach(([f, t]) => {
+    const A = new (window.AudioContext || window.webkitAudioContext)(); let rung = false;
+    const ring = () => { if (rung) return; rung = true; mark(); [[880, 0], [1174.66, 0.2], [1318.5, 0.4]].forEach(([f, t]) => {
       const o = A.createOscillator(), g = A.createGain(), t0 = A.currentTime + t;
       o.type = 'sine'; o.frequency.value = f;
       g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.2, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.9);
       o.connect(g); g.connect(A.destination); o.start(t0); o.stop(t0 + 1);
-    });
-    if (A.state === 'running') ring();
-    else { let late = false; setTimeout(() => { late = true; if (A.state !== 'running') A.close(); }, 2500); A.resume().then(() => { if (!late) ring(); }, () => {}); }
+    }); };
+    const attempt = () => { if (rung) return; if (A.state === 'running') ring(); else A.resume().then(() => { if (A.state === 'running') ring(); }, () => {}); };
+    attempt();
+    // a browser (above all on a phone) refuses sound until the page has been touched: ring at the first tap, click or key instead of staying silent
+    ['pointerdown', 'touchend', 'keydown'].forEach(ev => addEventListener(ev, attempt, true));
   } catch (e) {}
 })();
 </script>""".replace('__WAITING__', json.dumps(WAITING))

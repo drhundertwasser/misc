@@ -298,6 +298,37 @@ P13END=("Keep image 1 exactly as it is: the same framing, the same stones in the
         "and their hair has moved in a breath of wind. Nobody raises their arms. No lens flare, no rays, no star-shaped spikes.")
 J.update({'s13p_c2':([R+'/s13p_c.jpg'],P13FIX), 's13p_b_end':([R+'/s13p_b.jpg'],P13END)})
 J['s13p_c2_end']=([R+'/s13p_c2.jpg'],P13END)
+# 24 Dec, 7:52 to 7:55 PM EST, the user on card K, about the film's own sunrise shot: "The sun is supposed to be whatever it would be *after* the boy has it in his eyes. So probably more than a sliver
+# on the horizon. But definitely not full blast as in the hands shot" / "Yes but this framing (people and arches as is)" / "Btw we don't need the great trilithon in this shot, I like saving that for the
+# hands shot. These stones as is are good for this shot". So: the film's shot exactly (stills/r10/ref_s13_film_start.jpg, its first frame), the Heel Stone out (his 23 Dec decision), and the sun higher.
+Q13=("Keep image 1 exactly as it is: the same framing and camera, the same people in the same places seen from behind, the same row of great uprights with the long line of lintels across their tops, "
+     "every stone in the same place with the same shape and size, the same grass, the same film grain. Change only two things. "
+     "ONE: remove the small lone stone that stands far off on the horizon inside the middle gap. Inside the middle gap there is now nothing but the far flat horizon, the sun and the sky. "
+     "TWO: the sun has risen further. In the middle gap, exactly where the red glow on the horizon is brightest in image 1, ")
+Q13END=(" It is a clean round disc with a sharp edge, cut off flat along the bottom by the horizon where it is still partly below it. No lens flare, no streak of light, no rays, no star-shaped spikes, no white glare. "
+        "It is still the first minutes of dawn and NOT daylight: the sky overhead stays dark blue-violet, the stones and the people stay dark shapes, and only their edges that face the sun catch the warm light. "
+        "The long shadows of the uprights fall toward us across the grass.")
+def _q(disc,light): return Q13+disc+" "+light+Q13END
+J.update({'s13q_1':([R+'/ref_s13_film_start.jpg'],_q("about a quarter of the sun's disc stands above the horizon: a low, deep red-orange cap.",
+              "The glow round it is deep red and orange, low along the horizon, a little stronger than in image 1.")),
+          's13q_2':([R+'/ref_s13_film_start.jpg'],_q("exactly half of the sun's disc stands above the horizon: a glowing orange half-circle sitting on the land.",
+              "The glow round it is orange, warmer and a little wider than in image 1, and a thin warm rim lies on the people's hair and shoulders.")),
+          's13q_3':([R+'/ref_s13_film_start.jpg'],_q("about three quarters of the sun's disc stands above the horizon: a bright orange-gold disc with only its lowest part still below the land.",
+              "The glow round it is orange-gold and reaches a little way up the sky in the gap; a warm rim lies on the people's hair and shoulders and warm light touches the inner faces of the two uprights beside the gap.")),
+          's13q_4':([R+'/ref_s13_film_start.jpg'],_q("the whole disc of the sun has just cleared the horizon: a bright gold disc whose lower edge just touches the land.",
+              "The glow round it is gold, reaching up the sky in the gap; a warm gold rim lies on the people's hair and shoulders, warm light touches the inner faces of the two uprights beside the gap, and a strip of warm light lies on the grass in the gap."))})
+# How each of the four ends: the film's own LAST frame of the shot (ref_s13_film_end.jpg: the people where they stand at the end, the camera a little closer), the Heel Stone out,
+# and the sun about a quarter of its disc higher than where that option starts.
+Q13E=Q13.replace("exactly where the red glow on the horizon is brightest in image 1, ","exactly where the sliver of sun sits on the horizon in image 1, ")
+def _qe(disc,light): return Q13E+disc+" "+light+Q13END
+J.update({'s13q_1e':([R+'/ref_s13_film_end.jpg'],_qe("exactly half of the sun's disc stands above the horizon: a glowing orange half-circle sitting on the land.",
+              "The glow round it is orange, warm and low along the horizon, and a thin warm rim lies on the people's hair and shoulders.")),
+          's13q_2e':([R+'/ref_s13_film_end.jpg'],_qe("about three quarters of the sun's disc stands above the horizon: a bright orange-gold disc with only its lowest part still below the land.",
+              "The glow round it is orange-gold and reaches a little way up the sky in the gap; a warm rim lies on the people's hair and shoulders and warm light touches the inner faces of the two uprights beside the gap.")),
+          's13q_3e':([R+'/ref_s13_film_end.jpg'],_qe("the whole disc of the sun has just cleared the horizon: a bright gold disc whose lower edge just touches the land.",
+              "The glow round it is gold, reaching up the sky in the gap; a warm gold rim lies on the people's hair and shoulders, warm light touches the inner faces of the two uprights beside the gap, and a strip of warm light lies on the grass in the gap.")),
+          's13q_4e':([R+'/ref_s13_film_end.jpg'],_qe("the whole disc of the sun stands a little above the horizon: a bright gold disc with a narrow strip of glowing sky between its lower edge and the land.",
+              "The glow round it is gold, reaching up the sky in the gap; a warm gold rim lies on the people's hair and shoulders, warm light touches the inner faces of the two uprights beside the gap, and a strip of warm light lies on the grass in the gap."))})
 def run(n):
     imgs,p=J[n]; open(f'{R}/{n}.txt','w').write(p)
     for t in range(3):

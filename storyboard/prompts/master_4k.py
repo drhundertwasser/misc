@@ -81,6 +81,38 @@ if cmd=='up':
             except Exception as e: print('wait',n,repr(e)[:200],flush=True)
         time.sleep(20)
     print('ALL DONE',{n:st[n]['done'] for n in ORDER})
+if cmd=='redo':
+    # A shot that has changed in the film since the first run goes through again:   FL_WAY=starlight python3 -B prompts/master_4k.py redo 04 11      (PAID: the same price by the second)
+    # First write its new source:  FL_HQ=<scratch>/m4k/hq python3 -B prompts/assemble_n.py 4 11   (free). Each run is keyed by the source file's own fingerprint, so the same picture is never paid for twice.
+    # 24 Dec, 7:57 PM EST (and again 8:01 PM: one render), the user's click on card H, verified (owner, from the page):
+    # "Yes, run Topaz Starlight at 4K on shot 4 (the boy walks, 12 seconds, $3.12) and shot 11 (his father points, 13 seconds, $3.38), $6.50 in all."
+    import hashlib, shutil
+    sf=M+'/'+WAY['state']; st=json.load(open(sf)); todo=sys.argv[2:]; assert todo and all(n in ORDER for n in todo),todo
+    keys={}
+    for n in todo:
+        f=src(n); assert nframes(f)==SECS[n]*24+HEAD.get(n,0),(n,nframes(f))
+        k=f"redo_{n}_{hashlib.md5(open(f,'rb').read()).hexdigest()[:10]}"; keys[n]=k
+        if k in st: continue      # this very picture has been sent before: never pay twice
+        url=up(f); r=req('https://queue.fal.run/'+WAY['ep'],{'video_url':url,'model':WAY['model'],'upscale_factor':2})
+        st[k]={'url':url,'status_url':r['status_url'],'response_url':r['response_url'],'done':False}; json.dump(st,open(sf,'w')); print('submitted',n,k,flush=True)
+    while any(st[k]['done'] is False for k in keys.values()):
+        for n,k in keys.items():
+            if st[k]['done'] is not False: continue
+            try:
+                if req(st[k]['status_url'])['status']=='COMPLETED':
+                    r=req(st[k]['response_url'])
+                    if 'video' not in r: print('failed',n,json.dumps(r)[:600],flush=True); st[k]['done']='error'; json.dump(st,open(sf,'w')); continue
+                    new=f'{M}/{PRE}{n}_new.mp4'; urllib.request.urlretrieve(r['video']['url'],new); assert nframes(new)==SECS[n]*24+HEAD.get(n,0),(n,nframes(new))
+                    old=f'{M}/{PRE}{n}.mp4'
+                    if os.path.exists(old): shutil.move(old,f'{M}/{PRE}{n}_before_{k[-10:]}.mp4')      # the earlier upscale is kept beside it
+                    shutil.move(new,old); st[k]['done']=True; json.dump(st,open(sf,'w')); print('done',n,nframes(old),'frames',flush=True)
+            except urllib.error.HTTPError as e:
+                body=e.read().decode(errors='ignore')[:600]; print('error',n,e.code,body,flush=True)
+                if e.code in (400,404,422): st[k]['done']='error'; json.dump(st,open(sf,'w'))
+            except AssertionError: raise
+            except Exception as e: print('wait',n,repr(e)[:200],flush=True)
+        if any(st[k]['done'] is False for k in keys.values()): time.sleep(20)
+    print('ALL DONE',{n:st[k]['done'] for n,k in keys.items()})
 if cmd=='join':
     for n in ORDER: assert nframes(upf(n))==SECS[n]*24+HEAD.get(n,0),(n,nframes(upf(n)))
     ins=['-f','lavfi','-i',f'color=black:s=3840x2160:r=24:d={LEAD}']; fc=['[0:v]setsar=1,format=yuv420p[l]']; lab=['[l]']

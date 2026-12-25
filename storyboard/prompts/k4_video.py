@@ -1158,6 +1158,31 @@ STYLESUN6=STYLESUN2.replace("the first moment of midsummer sunrise","the first m
 assert 'midsummer' not in STYLESUN6 and 'midsummer' not in SUNRISE6
 J.update({'sunriseR11far':dict(out='shot13_r11_draftFar',dur=15,draft=True,start=B+'/stills/r10/s13p_b.jpg',end=B+'/stills/r10/s13p_b_end.jpg',p=SUNRISE6+PINS,style=STYLESUN6),
           'sunriseR11near':dict(out='shot13_r11_draftNear',dur=15,draft=True,start=B+'/stills/r10/s13p_c2.jpg',end=B+'/stills/r10/s13p_c2_end.jpg',p=SUNRISE6+PINS,style=STYLESUN6)})
+# 24 Dec, 7:52 to 7:55 PM EST (the user, card K, on the film's own sunrise shot): "The sun is supposed to be whatever it would be *after* the boy has it in his eyes. So probably more than a sliver on the
+# horizon. But definitely not full blast as in the hands shot" / "this framing (people and arches as is)" / "we don't need the great trilithon in this shot, I like saving that for the hands shot".
+# So the jobs just above (sunriseR11far / near, the great trilithon) are VOID. These are the film's shot again: its own first and last frames with the Heel Stone out and the sun higher
+# (stills/r10/s13q_<n>.jpg and s13q_<n>e.jpg; n = how high the sun starts, 1 a low cap, 2 half, 3 three quarters, 4 the whole disc). No lens flare. NOT run until he says yes.
+def SUNRISE7(a,b): return ("0 to 15 seconds, one continuous shot. Seen from a small boy's eye height among the villagers, who stand with their backs to us inside the ring of great standing stones, facing the rising sun. "
+          "THE SUN: it has already risen a little. At the start "+a+", in the middle gap between two uprights, exactly as in @image_1. "
+          "It rises very slowly and steadily the whole time, at a calm natural pace. It never slides, jumps or visibly races. By 15 seconds "+b+", exactly as in @image_2. No more of the sun than that is ever seen in this shot. "
+          "It is always a clean round disc with a sharp edge, cut off flat along the bottom by the horizon while part of it is still below the land. Nothing else is in the middle gap: only the far horizon, the sun and the sky. There is no stone on the horizon. "
+          "THE GLOW: the light grows slowly with the sun. The glow on the horizon warms and spreads a little; warm light finds the edges of the stones beside the gap; the warm rim on the people's hair and shoulders grows a little; "
+          "the long shadows of the stones on the grass, reaching toward the camera, grow a little clearer. All of this arrives gradually and evenly, with no flash and no flicker. "
+          "The sky overhead stays dark for the whole shot and the stones and the people stay dark shapes: this is the first minutes of dawn, not daylight. "
+          "There is no lens flare at all: no streak of light, no star, no rays, no ghost spots, no white glare over the picture. "
+          "THE PEOPLE: all through the long night they feared the sun might never come back. Now they watch it return, in awe. They are living people, watching: this is never a freeze-frame or a photograph. "
+          "For the whole shot every one of them keeps moving a little, each in their own time: they shift their weight from one foot to the other; heads tilt, lift and turn a little, toward the light and toward a neighbour; "
+          "shoulders rise and fall slowly as they breathe; their hair, the fur at their collars and the edges of their hide cloaks keep stirring in the dawn breeze. At about 6 seconds the person at the far left edge slowly bows their head a little. "
+          "At about 10 seconds the long-haired person at the right lifts their head a little higher toward the light. All of it is small, slow and reverent. Nobody raises their arms, nobody kneels, nobody walks, nobody turns round, nobody speaks, nobody smiles. "
+          "NO BREATH: there is no visible breath anywhere in the shot: no vapour, no wisps, no puffs or clouds from anyone's mouth, and no smoke, dust or mist. The air is perfectly clear. "
+          "CAMERA: the hand-held camera edges very slowly and steadily forward between the shoulders, a small move, so that by the end everything is slightly larger in the frame, exactly as in @image_2.")
+_sun7={1:("only a low cap of its deep red-orange disc, about a quarter of it, stands above the horizon","half of its disc stands above the horizon"),
+       2:("half of its orange disc stands above the horizon","about three quarters of its disc stands above the horizon"),
+       3:("about three quarters of its orange-gold disc stands above the horizon","its whole disc has just cleared the horizon, its lower edge touching the land"),
+       4:("its whole gold disc has just cleared the horizon, its lower edge touching the land","its whole disc stands a little above the horizon")}
+STYLESUN7=STYLESUN2.replace("the first moment of midsummer sunrise, the sky still night-dark","the first minutes of sunrise, the sky overhead still dark")
+assert 'midsummer' not in STYLESUN7
+J.update({f'sunriseR11s{n}':dict(out=f'shot13_r11_draftSun{n}',dur=15,draft=True,start=B+f'/stills/r10/s13q_{n}.jpg',end=B+f'/stills/r10/s13q_{n}e.jpg',p=SUNRISE7(*_sun7[n])+PINS,style=STYLESUN7) for n in (1,2,3,4)})
 sf=S+'/k4_video_state.json'; st=json.load(open(sf)) if os.path.exists(sf) else {}
 if sys.argv[1:2]==['finish']:
     # full-quality version of an approved draft: the same take, finished at 1080p. Writes clips/kling_l/<out>_full.mp4
