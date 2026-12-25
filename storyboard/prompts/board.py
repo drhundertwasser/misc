@@ -377,15 +377,17 @@ CUTFIX = [
    ('Yes, run draft B: $0.74', 'Yes, run a 15-second draft of the hands-raised shot (shot 15) with the Heel Stone just right of the sun, version B (the larger stone), on Kling 4.5 Preview, $0.74.')],
   [('you', 'In the two shots of the sun rising in the arch, the sun isn\u2019t right against the Heel Stone. Don\u2019t change the composition; simply place the Heel Stone where it needs to be, a little to the right of the sun.'),
    ('claude', 'The wide sunrise is card K. This shot needs a new take; pick the stone.')]),
- ('h', 'The film in 4K: Starlight is the one', 'the whole film', 'working',
-  'Starlight is the 4K version, as you said. Both films below are still the 3:38 cut. When the fixes above are in the film, only the changed shots go through Starlight again (about $3 to $4 a shot) '
-  'and the 4K film is joined afresh; I will put the exact price on a button here first. Proteus stays as it is, for the comparison, unless you ask.',
+ ('h', 'The film in 4K: Starlight, the changed shots', 'the whole film', 'pick',
+  'This is the version you upload. Both films below are still the older 3:38 cut. Three shots have changed since: 4 (the boy walks), 11 (his father points) and the sunrise (13). '
+  'Shots 4 and 11 are final, so their Starlight pass can start now and run while we settle the sunrise: 25 seconds at $0.26 a second, $6.50. '
+  'The sunrise follows when it is finished: $3.90. Then I join the 4K film afresh (free), check it against the film frame by frame, and send you the file. Proteus stays as it is, for the comparison.',
   [('4K Starlight: the whole film, the 3:38 cut (372 MB)', {'k4': 'starlight', 't': 198}),
-   ('4K Proteus: the whole film, the 3:38 cut (213 MB)', {'k4': 'proteus', 't': 198}),
-   ('The boy\u2019s eyes: the film enlarged, Proteus, Starlight', R9+'/up4k3_eyes.jpg')],
-  [],
+   ('4K Proteus: the whole film, the 3:38 cut (213 MB)', {'k4': 'proteus', 't': 198})],
+  [('Start Starlight on shots 4 and 11 now: $6.50', 'Yes, run Topaz Starlight at 4K on shot 4 (the boy walks, 12 seconds, $3.12) and shot 11 (his father points, 13 seconds, $3.38), $6.50 in all.')],
   [('you', 'Looks fantastic in Starlight, that\u2019s the version to use.'),
-   ('claude', 'Noted. Your five notes: two are mended in the film, the other three are cards I to L.')]),
+   ('claude', 'Noted. Your notes on it are mended in the film, except the sunrise, which is the card above.'),
+   ('you', 'Let\u2019s wrap this up \u2026 in full quality. What remains?'),
+   ('claude', 'The 4K pass of the three changed shots, then the join and the check. Shots 4 and 11 can start now.')]),
 ]
 K4 = json.load(open(B+'/prompts/k4_assets.json'))   # the two whole 4K films, each stored with the board as assets in pieces of 31 MiB (an asset can be at most 32 MiB): asset ids in film order
 def cutfig(k, j, lab, src):
@@ -413,31 +415,31 @@ CUTNOW = {
  # New framings E, F, G built on those looks (described in words; his screenshots were not sent anywhere). Earlier framings B, C, D dropped; A kept for comparison.
  # 23 Dec, 6:00 PM EST, his note on card K (verified: owner, from the page): "In each sequence where you have 2 shots of the trilithon you have no consistency in the gap between the upright stones."
  # True: in the context sheet the new framing (E, F or G) and the film's hands-raised frame show different gaps. E, F and G are withdrawn; new framings are measured against the film's trilithon before they are shown.
- 'k': dict(title='Sunrise: a new shot. The sun in the great trilithon, no Heel Stone', state='pick',
-           note='Five widths of the legs, on frame 1. The lintel and the outer edges of the legs stay where they are; the legs grow inward, so the gap narrows as the legs widen. '
-                'Measured against the film\u2019s legs: 1 is 69%, 2 is 90%, 3 is the film now, 4 is 111%, 5 is 129%. The gap against one leg: 2.3, 1.5, 1.2, 0.85 and 0.34. '
-                '5 is the closest to the real stones, whose legs stand close with a narrow slit between them. '
-                'One thing to know: the hands-raised shot at 2:58 has the legs of 3. Any other pick means remaking that shot to match, a paid render that I will price when you pick. '
-                'The frame is a separate pick: 1 (these pictures) or 2 (a few steps back, long shadows). Your leg width goes onto whichever you choose. Nothing is rendered yet.',
-           figs=[('The five leg widths side by side, and the film\u2019s hands-raised shot', R10+'/s13leg_sheet.jpg'),
+ # 24 Dec, in the chat: "Let's wrap this up, I'd like to upload it tonight if possible or tomorrow at the latest, in full quality. What remains?"
+ # The sunrise shot is the last picture still open: the film still has the old one (the sun on the horizon, the Heel Stone beside it). The two fast buttons keep the film's legs, so no other shot has to be remade.
+ 'k': dict(title='Sunrise: the last shot still open', state='pick',
+           note='This is the one picture left. The film still has the old sunrise (the sun on the horizon, the Heel Stone beside it). '
+                'Fastest way to finish: keep the legs as they are in the film, so the hands-raised shot stays, and pick the frame: 2 (a few steps back, long shadows) or 1 (the same view as the hands-raised shot). '
+                'The draft is $0.74; you look at it between the shots before and after; finishing it is $2.96. '
+                'The other leg widths are still here: 1 is 69% of the film\u2019s legs, 2 is 90%, 4 is 111%, 5 is 129% (the closest to the real stones). Any of those also means remaking the hands-raised shot, about $3.70 more and another round of looking.',
+           figs=[('Frame 2: a few steps back, long shadows (legs as in the film)', R10+'/s13n_j.jpg'),
+                 ('Frame 1: the same view as the hands-raised shot (legs as in the film)', R10+'/s13n_i2.jpg'),
+                 ('Frames 1 and 2 between the shots before and after', R10+'/s13n_context.jpg'),
+                 ('The five leg widths side by side, and the film\u2019s hands-raised shot', R10+'/s13leg_sheet.jpg'),
                  ('Legs 1: the slimmest, 69%', R10+'/s13leg_0b.jpg'),
                  ('Legs 2: 90%', R10+'/s13leg_2b.jpg'),
-                 ('Legs 3: as in the film now (this is frame 1)', R10+'/s13n_i2.jpg'),
                  ('Legs 4: 111%', R10+'/s13leg_4.jpg'),
-                 ('Legs 5: the broadest, 129%, a narrow slit', R10+'/s13leg_5.jpg'),
-                 ('Frame 2: a few steps back, long shadows (legs as in the film)', R10+'/s13n_j.jpg'),
-                 ('Frames 1 and 2 between the shots before and after', R10+'/s13n_context.jpg')],
-           acts=[('Legs 1', 'Shot 13, the new sunrise: I pick leg width 1 (the slimmest, 69% of the film\u2019s legs).'),
+                 ('Legs 5: the broadest, 129%, a narrow slit', R10+'/s13leg_5.jpg')],
+           acts=[('Frame 2, legs as in the film: run the draft, $0.74', 'Yes, run a 15-second draft of the new sunrise shot (shot 13) from new frame 2 (a few steps back, long shadows), with the trilithon\u2019s legs as they are in the film, on Kling 4.5 Preview, $0.74.'),
+                 ('Frame 1, legs as in the film: run the draft, $0.74', 'Yes, run a 15-second draft of the new sunrise shot (shot 13) from new frame 1 (the same view as the hands-raised shot), with the trilithon\u2019s legs as they are in the film, on Kling 4.5 Preview, $0.74.'),
+                 ('Legs 1', 'Shot 13, the new sunrise: I pick leg width 1 (the slimmest, 69% of the film\u2019s legs).'),
                  ('Legs 2', 'Shot 13, the new sunrise: I pick leg width 2 (90% of the film\u2019s legs).'),
-                 ('Legs 3, as in the film', 'Shot 13, the new sunrise: I pick leg width 3 (the legs as they are in the film now).'),
                  ('Legs 4', 'Shot 13, the new sunrise: I pick leg width 4 (111% of the film\u2019s legs).'),
-                 ('Legs 5', 'Shot 13, the new sunrise: I pick leg width 5 (the broadest, 129% of the film\u2019s legs, a narrow slit).'),
-                 ('Frame 2', 'Shot 13, the new sunrise (the sun in the great trilithon): I pick new frame 2 (a few steps back, long shadows, the lane of light).'),
-                 ('Frame 1', 'Shot 13, the new sunrise (the sun in the great trilithon): I pick new frame 1 (the same view as the hands-raised shot, from the boy\u2019s height).')],
-           log=[('you', 'In each sequence where you have 2 shots of the trilithon you have no consistency in the gap between the upright stones.'),
-                ('claude', 'You are right. E, F and G are withdrawn. Two new frames made from the film\u2019s own frame of that trilithon, measured against it.'),
-                ('you', 'Show me 5 options for width of trilithon legs.'),
-                ('claude', 'Here they are, from slender to massive, each one measured. 3 is the film now.')]),
+                 ('Legs 5', 'Shot 13, the new sunrise: I pick leg width 5 (the broadest, 129% of the film\u2019s legs, a narrow slit).')],
+           log=[('you', 'Show me 5 options for width of trilithon legs.'),
+                ('claude', 'Five widths, from slender to massive, each one measured.'),
+                ('you', 'Let\u2019s wrap this up, I\u2019d like to upload it tonight if possible or tomorrow at the latest, in full quality. What remains?'),
+                ('claude', 'This shot, then the 4K pass of the changed shots (the card below). The two buttons at the front are the fastest way.')]),
  # Studied (23 Dec): in the film she carries the child on her BACK, in a sack of pale stitched hide slung from her right shoulder (the mother take, 0:51 to 1:04); in the family shot (2:46)
  # the child is in her arms. The first pictures put a hammock sling across her front: wrong. New pictures: s4w_a (start), s4v_a (end): from the front only the band shows.
  # 23 Dec, 4:05 PM EST, his click on card J, verified (owner, from the page): "Yes, run a 12-second draft of shot 4 (the boy walks) with the band of the baby sack across his mother's chest
