@@ -71,7 +71,7 @@ CUTCOMING = []
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
 # their price per second, and the number of stills at about $0.03. Add every new paid render to the fix-round figure.
-SPENT = [('this round of fixes, since 17 Dec', 195.39), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 25.0)]   # 23 Dec: 15 more stills, about $0.60
+SPENT = [('this round of fixes, since 17 Dec', 198.35), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 25.0)]   # 23 Dec: 15 more stills, about $0.60
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
  5:  [('you', 'Put the finished 23-second take in the film.'), ('claude', 'Done: it is in the film.')],
@@ -379,16 +379,17 @@ CUTFIX = [
    ('claude', 'The wide sunrise is card K. This shot needs a new take; pick the stone.')]),
  # 24 Dec, about 8:15 PM EST, in the chat: "note that the shot of the boy with the sun in his eyes still looks frozen at the start or extremely slow-motion. it needs to look normal."
  # Measured: the whole 12.75 s move about 0.015 px a frame (at 480 wide) apart from the two blinks. The head cut of 23 Dec did not mend it; only a new render can.
- ('n', 'Light in his eyes: the draft with movement', '2:19 to 2:32, shot 12', 'pick',
+ ('n', 'Light in his eyes: finishing at full quality', '2:19 to 2:32, shot 12', 'working',
   'The draft is back. Measured, it moves about five times as much as the shot in the film (0.08 against 0.015 of a pixel a frame), from the first second: he breathes, his head drifts, his hair stirs, the people behind him shift. '
   'The same boy, the same growing light, one blink at about 10 seconds. It is a low-resolution draft, so it is soft; finishing makes it full quality. As in the film, it plays from 2.25 seconds in. '
-  'The finish must start by 9:25 PM EST.',
+  'Your yes is in: it is being finished at full quality ($2.96).',
   [('In context: his father points, the DRAFT close-up, the sunrise now in the film (with sound)', (B+'/clips/ctx/shot12_r11_live_ctx.mp4', 19)),
    ('The draft alone (no sound)', (B+'/clips/ctx/shot12_r11_live_bare.mp4', 6))],
-  [('Finish it at full quality, $2.96', 'Yes, the draft of the light-in-his-eyes close-up (shot 12) with natural movement is right. Finish it at full quality, $2.96.'),
-   ('Try again: another draft, $0.74', 'Yes, run another 15-second draft of the light-in-his-eyes close-up (shot 12) with natural movement, on Kling 4.5 Preview, $0.74.')],
+  [],
   [('you', 'Run the draft with natural movement, $0.74'),
-   ('claude', 'Back and measured: it moves from the first second. Watch it in context.')]),
+   ('claude', 'Back and measured: it moves from the first second. Watch it in context.'),
+   ('you', 'Finish it at full quality, $2.96'),
+   ('claude', 'Your yes is in. It runs right after the Sun 1 draft; then I check it and show it here.')]),
  # 24 Dec, 7:57 PM EST and again 8:01 PM (one render), his click (verified: owner, from the page): "Yes, run Topaz Starlight at 4K on shot 4 (the boy walks, 12 seconds, $3.12) and shot 11 (his father points, 13 seconds, $3.38), $6.50 in all."
  ('h', 'The film in 4K: Starlight, the changed shots', 'the whole film', 'working',
   'Your yes is in (two clicks, one run). Starlight is running on shot 4 (the boy walks) and shot 11 (his father points): $6.50. '
