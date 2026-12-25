@@ -440,19 +440,14 @@ CUTNOW = {
  # So FAR and NEAR (the great trilithon) are withdrawn. The film's shot stays, people and arches as they are; the sun is higher and the Heel Stone is out (his 23 Dec decision).
  # 24 Dec, 8:10 PM EST, his click on card K (verified: owner, from the page): "Yes, run a 15-second draft of the sunrise shot (shot 13) as it is in the film (the same people and arches, no Heel Stone),
  # with the sun starting at height 2 (half its disc above the horizon), on Kling 4.5 Preview, $0.74."
- 'k': dict(title='Sunrise: Sun 1, finishing at full quality', state='working',
-           note='The film\u2019s framing, people and arches; no Heel Stone; no flare; no breath; the stones do not move. '
-                'Sun 1 starts as a low red cap and rises steadily to about half its disc: you see it climb, which Sun 2 hardly does. It stays nearly night. '
-                'The people move about as much as in the film\u2019s shot now. Drafts are low resolution, so soft; finishing makes it full quality. '
-                'Your pick: Sun 1, to be finished at full quality ($2.96). It is shown here again, checked, before it goes in the film.',
-           figs=[('Sun 1 in context: his eyes, the DRAFT sunrise, his family, hands raised (with sound)', (B+'/clips/ctx/shot13_r11_sun1_ctx.mp4', 20)),
-                 ('Sun 1 alone (no sound)', (B+'/clips/ctx/shot13_r11_sun1_bare.mp4', 7)),
-                 ('For comparison, Sun 2 in context (with sound)', (B+'/clips/ctx/shot13_r11_sun2_ctx.mp4', 20))],
-           acts=[],
-           log=[('you', 'My bad, I should have chosen the sun lower (Sun 1?)'),
-                ('claude', 'Here it is. Watch it in context.'),
-                ('you', 'Finish Sun 1 at full quality, $2.96'),
-                ('claude', 'Your yes is in.')]),
+ 'k': dict(title='Sunrise: Sun 1, finished', state='ok',
+           note='Finished at full quality (1920x1080). It is the draft you picked, sharp: the film\u2019s framing, people and arches; no Heel Stone, no flare, no breath; the stones do not move. '
+                'The sun rises steadily from a low red cap to about half its disc. As in the film, the first second is cut, so the film\u2019s length does not change. Putting it in the film is free.',
+           figs=[('In context: his eyes, the NEW sunrise, his family, hands raised (with sound)', (B+'/clips/ctx/shot13_r11_sun1_full_ctx.mp4', 20)),
+                 ('The new sunrise alone (no sound)', (B+'/clips/ctx/shot13_r11_sun1_full_bare.mp4', 7))],
+           acts=[('Put it in the film. Free.', 'Shot 13, the sunrise: put the finished Sun 1 shot in the film. Free.')],
+           log=[('you', 'Finish Sun 1 at full quality, $2.96'),
+                ('claude', 'Done and checked. Watch it in context.')]),
  # Studied (23 Dec): in the film she carries the child on her BACK, in a sack of pale stitched hide slung from her right shoulder (the mother take, 0:51 to 1:04); in the family shot (2:46)
  # the child is in her arms. The first pictures put a hammock sling across her front: wrong. New pictures: s4w_a (start), s4v_a (end): from the front only the band shows.
  # 23 Dec, 4:05 PM EST, his click on card J, verified (owner, from the page): "Yes, run a 12-second draft of shot 4 (the boy walks) with the band of the baby sack across his mother's chest

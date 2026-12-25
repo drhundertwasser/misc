@@ -114,7 +114,10 @@ if 'audio' not in sys.argv:
         # Then the user's pick (21 Dec): a new render, finished at full quality: the light is faintly on his face from the first frame and grows from deep red
         # to gold on every face, he blinks twice (about 3 and 12 s), and his pupils narrow a little as the light grows (prompts/r9_pupils.py moves the
         # picture's own pixels inside each iris; nothing is painted). Before it: shot12_spread2.mp4 with vf=base. The shot's sound is unchanged (it still comes from shot12.mp4).
-        src=f'{C}/shot12_r9_draftG_full_pupils.mp4'; pre_in=['-ss','2.25']     # the frozen first 2.25 s are cut off (23 Dec)
+        # 24 Dec (the user): "the shot of the boy with the sun in his eyes still looks frozen at the start or extremely slow-motion. it needs to look normal."
+        # Measured: the whole take hardly moved. A new render that asks for natural movement first (k4_video.py eyesR11live), finished at full quality; his click on card N, 8:42 PM EST:
+        # "Shot 12, light in his eyes: put the finished close-up with natural movement in the film. Free."  Before: shot12_r9_draftG_full_pupils.mp4. Same slot, same head cut, same sound.
+        src=f'{C}/shot12_r11_draftLive_full.mp4'; pre_in=['-ss','2.25']     # the frozen first 2.25 s are cut off (23 Dec)
         vf='scale=1920:-2,crop=1920:1080,fps=24,setsar=1'     # 1888x1072 render: fill the frame without stretching
     if i==0: vf+=f",fade=t=in:st=0:d={FADE_IN}"
     if ti=='His father': vf+=f",fade=t=out:st={d-DIP}:d={DIP}:color=0x{ENDCOL}"     # the last second of the last shot fades to the sunlight color
