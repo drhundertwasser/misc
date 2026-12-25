@@ -71,7 +71,7 @@ CUTCOMING = []
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
 # their price per second, and the number of stills at about $0.03. Add every new paid render to the fix-round figure.
-SPENT = [('this round of fixes, since 17 Dec', 198.35), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 25.0)]   # 23 Dec: 15 more stills, about $0.60
+SPENT = [('this round of fixes, since 17 Dec', 201.31), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 25.0)]   # 23 Dec: 15 more stills, about $0.60
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
  5:  [('you', 'Put the finished 23-second take in the film.'), ('claude', 'Done: it is in the film.')],
@@ -379,17 +379,14 @@ CUTFIX = [
    ('claude', 'The wide sunrise is card K. This shot needs a new take; pick the stone.')]),
  # 24 Dec, about 8:15 PM EST, in the chat: "note that the shot of the boy with the sun in his eyes still looks frozen at the start or extremely slow-motion. it needs to look normal."
  # Measured: the whole 12.75 s move about 0.015 px a frame (at 480 wide) apart from the two blinks. The head cut of 23 Dec did not mend it; only a new render can.
- ('n', 'Light in his eyes: finishing at full quality', '2:19 to 2:32, shot 12', 'working',
-  'The draft is back. Measured, it moves about five times as much as the shot in the film (0.08 against 0.015 of a pixel a frame), from the first second: he breathes, his head drifts, his hair stirs, the people behind him shift. '
-  'The same boy, the same growing light, one blink at about 10 seconds. It is a low-resolution draft, so it is soft; finishing makes it full quality. As in the film, it plays from 2.25 seconds in. '
-  'Your yes is in: it is being finished at full quality ($2.96).',
-  [('In context: his father points, the DRAFT close-up, the sunrise now in the film (with sound)', (B+'/clips/ctx/shot12_r11_live_ctx.mp4', 19)),
-   ('The draft alone (no sound)', (B+'/clips/ctx/shot12_r11_live_bare.mp4', 6))],
-  [],
-  [('you', 'Run the draft with natural movement, $0.74'),
-   ('claude', 'Back and measured: it moves from the first second. Watch it in context.'),
-   ('you', 'Finish it at full quality, $2.96'),
-   ('claude', 'Your yes is in. It runs right after the Sun 1 draft; then I check it and show it here.')]),
+ ('n', 'Light in his eyes: finished, with movement', '2:19 to 2:32, shot 12', 'ok',
+  'Finished at full quality (1920x1080). It is the draft you approved, sharp: measured, the same movement second by second (about five times the shot in the film), from the first second. '
+  'One blink at about 10 seconds. As in the film, it plays from 2.25 seconds in, so the length of the film does not change. Putting it in the film is free.',
+  [('In context: his father points, the NEW close-up, the sunrise now in the film (with sound)', (B+'/clips/ctx/shot12_r11_live_full_ctx.mp4', 19)),
+   ('The new close-up alone (no sound)', (B+'/clips/ctx/shot12_r11_live_full_bare.mp4', 6))],
+  [('Put it in the film. Free.', 'Shot 12, light in his eyes: put the finished close-up with natural movement in the film. Free.')],
+  [('you', 'Finish it at full quality, $2.96'),
+   ('claude', 'Done and checked. Watch it in context.')]),
  # 24 Dec, 7:57 PM EST and again 8:01 PM (one render), his click (verified: owner, from the page): "Yes, run Topaz Starlight at 4K on shot 4 (the boy walks, 12 seconds, $3.12) and shot 11 (his father points, 13 seconds, $3.38), $6.50 in all."
  ('h', 'The film in 4K: Starlight, the changed shots', 'the whole film', 'working',
   'Your yes is in (two clicks, one run). Starlight is running on shot 4 (the boy walks) and shot 11 (his father points): $6.50. '
@@ -443,18 +440,19 @@ CUTNOW = {
  # So FAR and NEAR (the great trilithon) are withdrawn. The film's shot stays, people and arches as they are; the sun is higher and the Heel Stone is out (his 23 Dec decision).
  # 24 Dec, 8:10 PM EST, his click on card K (verified: owner, from the page): "Yes, run a 15-second draft of the sunrise shot (shot 13) as it is in the film (the same people and arches, no Heel Stone),
  # with the sun starting at height 2 (half its disc above the horizon), on Kling 4.5 Preview, $0.74."
- 'k': dict(title='Sunrise: the draft at Sun 1', state='pick',
+ 'k': dict(title='Sunrise: Sun 1, finishing at full quality', state='working',
            note='The film\u2019s framing, people and arches; no Heel Stone; no flare; no breath; the stones do not move. '
                 'Sun 1 starts as a low red cap and rises steadily to about half its disc: you see it climb, which Sun 2 hardly does. It stays nearly night. '
                 'The people move about as much as in the film\u2019s shot now. Drafts are low resolution, so soft; finishing makes it full quality. '
-                'Finish limits (one hour from each draft): Sun 2 by 9:10 PM EST, Sun 1 by 9:35 PM EST.',
+                'Your pick: Sun 1, to be finished at full quality ($2.96). It is shown here again, checked, before it goes in the film.',
            figs=[('Sun 1 in context: his eyes, the DRAFT sunrise, his family, hands raised (with sound)', (B+'/clips/ctx/shot13_r11_sun1_ctx.mp4', 20)),
                  ('Sun 1 alone (no sound)', (B+'/clips/ctx/shot13_r11_sun1_bare.mp4', 7)),
                  ('For comparison, Sun 2 in context (with sound)', (B+'/clips/ctx/shot13_r11_sun2_ctx.mp4', 20))],
-           acts=[('Finish Sun 1 at full quality, $2.96', 'Yes, the draft of the sunrise shot (shot 13) at Sun 1 is right. Finish it at full quality, $2.96.'),
-                 ('Finish Sun 2 at full quality, $2.96', 'Yes, the draft of the sunrise shot (shot 13) at Sun 2 is right. Finish it at full quality, $2.96.')],
+           acts=[],
            log=[('you', 'My bad, I should have chosen the sun lower (Sun 1?)'),
-                ('claude', 'Here it is. Watch it in context.')]),
+                ('claude', 'Here it is. Watch it in context.'),
+                ('you', 'Finish Sun 1 at full quality, $2.96'),
+                ('claude', 'Your yes is in.')]),
  # Studied (23 Dec): in the film she carries the child on her BACK, in a sack of pale stitched hide slung from her right shoulder (the mother take, 0:51 to 1:04); in the family shot (2:46)
  # the child is in her arms. The first pictures put a hammock sling across her front: wrong. New pictures: s4w_a (start), s4v_a (end): from the front only the band shows.
  # 23 Dec, 4:05 PM EST, his click on card J, verified (owner, from the page): "Yes, run a 12-second draft of shot 4 (the boy walks) with the band of the baby sack across his mother's chest
