@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Light (code render)</title>
+<style>
+html,body{margin:0;background:#000;height:100%;overflow:hidden}
+canvas{display:block;width:100vw;height:56.25vw;max-height:100vh;max-width:177.78vh;margin:auto;position:absolute;inset:0}
+#ui{position:fixed;left:10px;bottom:8px;font:12px ui-monospace,monospace;color:#8a8070;z-index:2;user-select:none}
+#ui button{background:#1a1712;color:#d8cdb8;border:1px solid #3a3226;border-radius:4px;padding:4px 10px;font:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="ui"><button id="pp">Play</button> <span id="tc">0.0</span></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/Pass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script>
+/* First Light: the whole film rendered from code. Night to sunrise at the stone circle.
+   renderAt(t) draws the frame at time t seconds (0-180), deterministic, for frame-by-frame recording. */
+const V=(x,y,z)=>new THREE.Vector3(x,y,z),D2R=Math.PI/180;
+const W=1280,H=720;
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(1);renderer.setSize(W,H,false);
+renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(40,W/H,.05,6000);
+
+/* ---------- deterministic noise ---------- */
+function hash(x,y){let h=Math.sin(x*127.1+y*311.7)*43758.5453;return h-Math.floor(h)}
+function vnoise(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
+ const a=hash(xi,yi),b=hash(xi+1,yi),c=hash(xi,yi+1),d=hash(xi+1,yi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+function fbm(x,y,o=5){let s=0,a=.5,f=1;for(let i=0;i<o;i++){s+=a*vnoise(x*f,y*f);f*=2.03;a*=.5}return s}
+let seed=1;const R=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+
+/* ---------- sun & time of day ---------- */
+const SUN_AZ=50*D2R; // NE, summer solstice sunrise
+const sunFlat=V(Math.sin(SUN_AZ),0,-Math.cos(SUN_AZ));
+const sunDir=V(0,0,0);
+function sunElev(t){return THREE.MathUtils.lerp(-9,3.2,THREE.MathUtils.smoothstep(t,95,180))} // degrees
+function dawnK(t){return THREE.MathUtils.smoothstep(t,85,165)}
+
+/* ---------- sky dome ---------- */
+const skyMat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:{sunDir:{value:V(0,-1,0)},dawn:{value:0},time:{value:0}},
+vertexShader:`varying vec3 vDir;void main(){vDir=normalize((modelMatrix*vec4(position,1.)).xyz-cameraPosition);gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.);gl_Position.z=gl_Position.w;}`,
+fragmentShader:`varying vec3 vDir;uniform vec3 sunDir;uniform float dawn,time;
+float h(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+void main(){vec3 d=normalize(vDir);float el=d.y;
+ float sd=max(dot(d,normalize(sunDir)),0.);
+ vec3 nightZ=vec3(.004,.007,.02),nightH=vec3(.02,.03,.06);
+ vec3 dawnZ=vec3(.06,.13,.32),dawnH=vec3(.95,.55,.25);
+ vec3 dayZ=vec3(.18,.36,.7),dayH=vec3(1.,.82,.55);
+ float sunUp=clamp(sunDir.y*8.+.4,0.,1.);
+ vec3 Z=mix(mix(nightZ,dawnZ,dawn),dayZ,sunUp*.6),Hh=mix(nightH,mix(dawnH*.55,dayH,sunUp),dawn);
+ float hz=pow(1.-max(el,0.),5.);
+ vec3 col=mix(Z,Hh,hz);
+ // warm glow around the sun direction, strongest near the horizon
+ float glow=pow(sd,6.)*dawn*(.6+hz)+pow(sd,60.)*dawn*1.2;
+ col+=vec3(1.,.55,.2)*glow*.9;
+ // sun disc
+ float disc=smoothstep(.99975,.9999,sd);col+=vec3(30.,20.,11.)*disc*step(-.02,d.y);
+ // stars, fading with dawn
+ vec3 q=floor(d*420.);float s=step(.9972,h(q));float tw=.6+.4*sin(time*3.+h(q+1.)*40.);
+ col+=vec3(.9,.95,1.)*s*tw*(1.-dawn)*smoothstep(0.,.15,el)*1.6;
+ // milky way band
+ float mw=exp(-pow(dot(d,normalize(vec3(.4,.5,.75))),2.)*40.);col+=vec3(.03,.035,.05)*mw*(1.-dawn)*smoothstep(0.,.3,el);
+ if(el<0.)col=mix(col,Hh*.2,smoothstep(0.,-.05,el));
+ gl_FragColor=vec4(col,1.);}`});
+const sky=new THREE.Mesh(new THREE.SphereGeometry(5000,48,24),skyMat);scene.add(sky);
+scene.fog=new THREE.FogExp2(0x05070c,.0035);
+
+/* ---------- ground ---------- */
+const gTex=(()=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');const im=g.createImageData(512,512);
+ for(let y=0;y<512;y++)for(let x=0;x<512;x++){const n=fbm(x/40,y/40,5),m=vnoise(x/6,y/6),i=(y*512+x)*4;
+  im.data[i]=60+70*n+20*m;im.data[i+1]=70+80*n+25*m;im.data[i+2]=40+40*n;im.data[i+3]=255}g.putImageData(im,0,0);
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(400,400);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t})();
+const groundGeo=new THREE.PlaneGeometry(8000,8000,200,200);groundGeo.rotateX(-Math.PI/2);
+{const p=groundGeo.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),r=Math.hypot(x,z);
+ let y=(fbm(x/600,z/600,4)-.5)*40*Math.min(1,r/400)+(fbm(x/60,z/60,3)-.5)*1.2*Math.min(1,r/40);p.setY(i,y)}groundGeo.computeVertexNormals()}
+const ground=new THREE.Mesh(groundGeo,new THREE.MeshStandardMaterial({map:gTex,roughness:1,color:0x8a8f70}));ground.receiveShadow=true;scene.add(ground);
+const groundY=(x,z)=>{const r=Math.hypot(x,z);return (fbm(x/600,z/600,4)-.5)*40*Math.min(1,r/400)+(fbm(x/60,z/60,3)-.5)*1.2*Math.min(1,r/40)};
+
+/* ---------- stones ---------- */
+const stoneTex=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');const im=g.createImageData(256,256);
+ for(let y=0;y<256;y++)for(let x=0;x<256;x++){const n=fbm(x/22,y/22,6),l=vnoise(x/3,y/3)*.25,i=(y*256+x)*4;const v=95+110*n+30*l;
+  im.data[i]=v*1.02;im.data[i+1]=v;im.data[i+2]=v*.9;im.data[i+3]=255}g.putImageData(im,0,0);
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;return t})();
+const stoneMat=new THREE.MeshStandardMaterial({map:stoneTex,bumpMap:stoneTex,bumpScale:.06,roughness:.95,color:0x9a958a});
+function stoneGeo(w,h,d,s){const g=new THREE.BoxGeometry(w,h,d,8,16,6);const p=g.attributes.position;
+ for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);const n=fbm(x*1.3+s,y*.9+z*1.3+s*2,4)-.5;const taper=1-.18*Math.max(0,y/h+.1);
+  const k=1+n*.22;p.setXYZ(i,x*k*taper,y+(fbm(x+s,z+s,2)-.5)*.25,z*k*taper)}g.computeVertexNormals();
+ const uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*w*.4+s,uv.getY(i)*h*.4);return g}
+const stones=new THREE.Group();scene.add(stones);
+function addStone(w,h,d,x,y,z,ry,s){const m=new THREE.Mesh(stoneGeo(w,h,d,s),stoneMat);m.position.set(x,y+h/2,z);m.rotation.y=ry;m.castShadow=m.receiveShadow=true;stones.add(m);return m}
+// outer sarsen circle: 30 uprights, radius 15m, continuous lintels; axis opens to the NE (sun)
+const N=30,RAD=15;let lastLintel=null;
+for(let i=0;i<N;i++){const a=i/N*Math.PI*2+SUN_AZ;const x=Math.sin(a)*RAD,z=-Math.cos(a)*RAD;addStone(2.1,4.1,1.1,x,groundY(x,z)-.3,z,-a,i*3.1)}
+const lintels=[];
+for(let i=0;i<N;i++){const a=(i+.5)/N*Math.PI*2+SUN_AZ;const x=Math.sin(a)*RAD,z=-Math.cos(a)*RAD;
+ const m=addStone(3.3,.8,1,x,3.8,z,-a,i*7.7);lintels.push(m)}
+// the last lintel, the one being raised: in the gap facing the Heel Stone
+const LAST=lintels[N-1];const lastRest=LAST.position.clone();
+// horseshoe of 5 trilithons, open to the NE
+const tri=[[-2,7.2,6.5],[-1,8.2,7],[0,9,7.5],[1,8.2,7],[2,7.2,6.5]];
+tri.forEach(([k,r,h],j)=>{const a=SUN_AZ+Math.PI+k*.62;const cx=Math.sin(a)*r,cz=-Math.cos(a)*r;const tx=Math.cos(a),tz=Math.sin(a);
+ addStone(2.2,h,1.3,cx+tx*1.3,groundY(cx,cz)-.4,cz+tz*1.3,-a,j*5+1);addStone(2.2,h,1.3,cx-tx*1.3,groundY(cx,cz)-.4,cz-tz*1.3,-a,j*5+2);
+ addStone(5,1,1.3,cx,h-.4,cz,-a,j*5+3)});
+// heel stone, out along the axis
+const HEEL=sunFlat.clone().multiplyScalar(78);
+const heel=addStone(2.6,5,2.2,HEEL.x,groundY(HEEL.x,HEEL.z)-.4,HEEL.z,.3,99);heel.rotation.z=.12;
+// timber scaffold and ropes for the last lintel
+const timberMat=new THREE.MeshStandardMaterial({color:0x4a3624,roughness:1});
+const scaffold=new THREE.Group();scene.add(scaffold);
+{const c=lastRest.clone();const out=V(c.x,0,c.z).normalize();const side=V(-out.z,0,out.x);
+ for(let k=0;k<10;k++){const lvl=k*.42;for(const s of[-1,1]){const log=new THREE.Mesh(new THREE.CylinderGeometry(.13,.15,3.6,8),timberMat);
+  log.rotation.z=Math.PI/2;log.position.copy(c).addScaledVector(out,2.1+s*.0).addScaledVector(side,s*1.4);log.position.y=.2+lvl;log.lookAt(log.position.clone().add(out));log.rotateX(Math.PI/2);log.castShadow=true;scaffold.add(log)}}
+ for(const s of[-1,1]){const pole=new THREE.Mesh(new THREE.CylinderGeometry(.12,.16,7.5,8),timberMat);pole.position.copy(c).addScaledVector(out,1.2).addScaledVector(side,s*1.9);pole.position.y=3.7;pole.rotation.z=s*.12;pole.castShadow=true;scaffold.add(pole)}}
+const ropeMat=new THREE.LineBasicMaterial({color:0x6a5434});const ropes=[];
+for(let i=0;i<6;i++){const g=new THREE.BufferGeometry().setFromPoints([V(0,0,0),V(0,1,0)]);const l=new THREE.Line(g,ropeMat);scene.add(l);ropes.push(l)}
+
+/* ---------- village ---------- */
+const VILLAGE=V(-520,0,320);
+const thatchMat=new THREE.MeshStandardMaterial({color:0x5a4630,roughness:1}),wallMat=new THREE.MeshStandardMaterial({color:0x6b5a44,roughness:1});
+const huts=[];seed=11;
+for(let i=0;i<22;i++){const a=R()*Math.PI*2,r=8+R()*45;const x=VILLAGE.x+Math.cos(a)*r,z=VILLAGE.z+Math.sin(a)*r,y=groundY(x,z);const s=.8+R()*.5;
+ const g=new THREE.Group();const wall=new THREE.Mesh(new THREE.CylinderGeometry(3.2*s,3.3*s,1.8,20,1,true),wallMat);wall.position.y=.9;
+ const roof=new THREE.Mesh(new THREE.ConeGeometry(4.2*s,4.2*s,20),thatchMat);roof.position.y=1.8+2.1*s;wall.castShadow=roof.castShadow=true;wall.receiveShadow=true;
+ g.add(wall,roof);g.position.set(x,y,z);g.rotation.y=R()*6;scene.add(g);huts.push(g)}
+// interior of the family hut (opening shot)
+const HUT=V(-520,groundY(-520,320),320);
+
+/* ---------- torches, people, sparks ---------- */
+function glowTex(){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const gr=g.createRadialGradient(32,32,0,32,32,32);
+ gr.addColorStop(0,'rgba(255,240,200,1)');gr.addColorStop(.2,'rgba(255,170,70,.9)');gr.addColorStop(.5,'rgba(255,90,20,.25)');gr.addColorStop(1,'rgba(255,60,0,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)}
+const GT=glowTex();
+const MAXT=900;const tPos=new Float32Array(MAXT*3),tSize=new Float32Array(MAXT);
+const tGeo=new THREE.BufferGeometry();tGeo.setAttribute('position',new THREE.BufferAttribute(tPos,3));tGeo.setAttribute('size',new THREE.BufferAttribute(tSize,1));
+const tMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{map:{value:GT},scale:{value:H/2/Math.tan(20*D2R)}},
+vertexShader:`attribute float size;uniform float scale;varying float vA;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min(size*scale/-mv.z,400.);vA=clamp(size*scale/-mv.z/2.,0.,1.)*.5+.5;gl_Position=projectionMatrix*mv;}`,
+fragmentShader:`uniform sampler2D map;varying float vA;void main(){vec4 c=texture2D(map,gl_PointCoord);gl_FragColor=vec4(c.rgb*2.2,c.a);}`});
+const torchPts=new THREE.Points(tGeo,tMat);torchPts.frustumCulled=false;scene.add(torchPts);
+const personMat=new THREE.MeshStandardMaterial({color:0x2a2018,roughness:1});
+const personGeo=(()=>{const b=new THREE.CapsuleGeometry(.24,1.0,4,8);b.translate(0,.75,0);return b})();
+const headGeo=new THREE.SphereGeometry(.13,10,8);
+const MAXP=1100;const people=new THREE.InstancedMesh(personGeo,personMat,MAXP),heads=new THREE.InstancedMesh(headGeo,personMat,MAXP);
+people.castShadow=heads.castShadow=true;people.frustumCulled=heads.frustumCulled=false;scene.add(people,heads);
+const LIGHTS=[];for(let i=0;i<10;i++){const l=new THREE.PointLight(0xff8a3a,0,26,2);if(i<2){l.castShadow=true;l.shadow.mapSize.set(512,512);l.shadow.bias=-.004}scene.add(l);LIGHTS.push(l)}
+const moon=new THREE.DirectionalLight(0x6f86c8,.0);moon.position.set(-300,500,200);scene.add(moon);
+const sun=new THREE.DirectionalLight(0xffb070,0);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-60,right:60,top:60,bottom:-60,near:1,far:600});sun.shadow.bias=-.0008;scene.add(sun,sun.target);
+const hemi=new THREE.HemisphereLight(0x3a4a70,0x0a0806,.15);scene.add(hemi);
+// sparks/ash/dust particles
+const MAXS=1500;const sPos=new Float32Array(MAXS*3),sSize=new Float32Array(MAXS);
+const sGeo=new THREE.BufferGeometry();sGeo.setAttribute('position',new THREE.BufferAttribute(sPos,3));sGeo.setAttribute('size',new THREE.BufferAttribute(sSize,1));
+const sparks=new THREE.Points(sGeo,tMat.clone());sparks.frustumCulled=false;scene.add(sparks);
+const dMat=new THREE.PointsMaterial({color:0xd9b98a,size:.05,transparent:true,opacity:.5,depthWrite:false,map:GT,blending:THREE.AdditiveBlending});
+const MAXDU=3000;const duPos=new Float32Array(MAXDU*3);const duGeo=new THREE.BufferGeometry();duGeo.setAttribute('position',new THREE.BufferAttribute(duPos,3));
+const dust=new THREE.Points(duGeo,dMat);dust.frustumCulled=false;scene.add(dust);
+// low ground mist: big soft sprites
+const mistTex=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');const im=g.createImageData(256,256);
+ for(let y=0;y<256;y++)for(let x=0;x<256;x++){const dx=x/128-1,dy=y/128-1,r=Math.min(1,Math.hypot(dx,dy));const n=fbm(x/30,y/30,5);const i=(y*256+x)*4;
+  im.data[i]=im.data[i+1]=im.data[i+2]=255;im.data[i+3]=255*Math.max(0,(1-r)*(1-r))*n}g.putImageData(im,0,0);return new THREE.CanvasTexture(c)})();
+const mists=[];seed=77;
+for(let i=0;i<140;i++){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:mistTex,color:0x8090a8,transparent:true,opacity:.12,depthWrite:false,fog:true}));
+ const a=R()*Math.PI*2,r=R()*700;m.position.set(Math.cos(a)*r-150,1.5+R()*2,Math.sin(a)*r+100);m.scale.set(60+R()*80,10+R()*8,1);m.userData.ph=R()*10;scene.add(m);mists.push(m)}
+
+/* ---------- procession path: village to circle ---------- */
+const path=new THREE.CatmullRomCurve3([V(-520,0,320),V(-420,0,300),V(-300,0,200),V(-200,0,180),V(-110,0,90),V(-50,0,50),V(-22,0,18)]);
+seed=5;const walkers=[];for(let i=0;i<700;i++)walkers.push({u:R(),off:(R()-.5)*14,torch:R()<.55,h:.85+R()*.25,ph:R()*10,child:R()<.18});
+seed=9;const ring=[];for(let i=0;i<900;i++){const a=R()*Math.PI*2;let r=19+R()*22;ring.push({a,r,torch:R()<.35,h:.85+R()*.25,child:R()<.18,ph:R()*10})}
+// builders at the scaffold
+seed=21;const builders=[];for(let i=0;i<26;i++)builders.push({a:R()*Math.PI*2,r:3+R()*7,torch:R()<.4,h:.9+R()*.2,ph:R()*10});
+
+/* ---------- post: bloom + grain/vignette/god rays ---------- */
+const composer=new THREE.EffectComposer(renderer);composer.setSize(W,H);
+composer.addPass(new THREE.RenderPass(scene,cam));
+const bloom=new THREE.UnrealBloomPass(new THREE.Vector2(W,H),.9,.6,.75);composer.addPass(bloom);
+const finalPass=new THREE.ShaderPass({uniforms:{tDiffuse:{value:null},time:{value:0},sunPos:{value:new THREE.Vector2(.5,.5)},rays:{value:0},fade:{value:1},grain:{value:.07}},
+vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+fragmentShader:`uniform sampler2D tDiffuse;uniform float time,rays,fade,grain;uniform vec2 sunPos;varying vec2 vUv;
+float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+void main(){vec4 c=texture2D(tDiffuse,vUv);
+ if(rays>0.){vec2 d=(vUv-sunPos)/48.;vec2 p=vUv;float w=1.;vec3 acc=vec3(0.);
+  for(int i=0;i<48;i++){p-=d;vec3 s=texture2D(tDiffuse,p).rgb;acc+=max(s-.55,0.)*w;w*=.955;}
+  c.rgb+=acc*rays*.09*vec3(1.,.8,.55);}
+ float v=smoothstep(1.15,.35,length((vUv-.5)*vec2(1.3,1.)));c.rgb*=mix(.55,1.,v);
+ float g=h(vUv*vec2(1280.,720.)+fract(time*7.13)*100.)-.5;c.rgb+=g*grain*(.4+.6*(1.-c.rgb));
+ c.rgb=pow(c.rgb,vec3(1.03,1.,.97));c.rgb*=fade;gl_FragColor=c;}`});
+composer.addPass(finalPass);
+
+/* ---------- the shot list: camera keyframes ---------- */
+const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+const lerpV=(a,b,k)=>a.clone().lerp(b,k);
+const hut=(x,y,z)=>V(HUT.x+x,HUT.y+y,HUT.z+z);
+const circ=(a,r,y)=>V(Math.sin(SUN_AZ+a)*r,y,-Math.cos(SUN_AZ+a)*r);
+const pathAt=(u,y,side=0)=>{const p=path.getPointAt(Math.min(.999,Math.max(0,u)));const tg=path.getTangentAt(Math.min(.999,Math.max(0,u)));p.addScaledVector(V(-tg.z,0,tg.x),side);p.y=groundY(p.x,p.z)+y;return p};
+// each shot: [start, end, fn(k,t) -> {p, look, fov, hand}]
+const SHOTS=[
+ [0,10,(k,t)=>({p:hut(.6,1.0,1.8),look:hut(.15,1.25,0),fov:20,hand:.004})], // the flame ignites, close
+ [10,20,(k,t)=>({p:lerpV(hut(2,.55,3),hut(1.2,.7,2.2),ease(k)),look:hut(-1,.3,-.5),fov:34,hand:.006})], // light finds the sleeping family
+ [20,32,(k,t)=>{const s=hut(0,1.35,4);const e=hut(0,1.35,12);return {p:lerpV(s,e,ease(k)),look:hut(10*Math.sign(1),1.4,80),fov:42,hand:.012}}], // out under the stars
+ [32,44,(k,t)=>{const c=lastRest.clone();return {p:circ(.0,RAD+7-k*1.5,1.2+k*.4),look:V(c.x,c.y+1.2-k*.4,c.z),fov:30,hand:.01}}], // builders: the last lintel on its crib
+ [44,52,(k,t)=>({p:circ(-.25,RAD+3,.8),look:lerpV(circ(-.05,RAD,3.2),circ(0,RAD,4.5),k),fov:55,hand:.014})], // looking up at the hauling
+ [52,62,(k,t)=>({p:circ(.06,RAD-1,1.6),look:HEEL.clone().setY(groundY(HEEL.x,HEEL.z)+2.5),fov:9,hand:.003})], // the supervisor: long lens on the Heel Stone
+ [62,80,(k,t)=>{const u=.06+k*.1;return {p:pathAt(u,1.3,1.5),look:pathAt(u+.06,1.4,0),fov:46,hand:.015}}], // walking in the procession
+ [80,96,(k,t)=>{const u=.25;const b=pathAt(u,2,0);return {p:lerpV(b.clone().add(V(-6,1,10)),b.clone().add(V(-60,180,180)),ease(k)),look:lerpV(pathAt(.3,0),pathAt(.62,0),ease(k)),fov:38,hand:0}}], // crane: the river of torches
+ [96,110,(k,t)=>{const u=.9+k*.08;return {p:pathAt(u,1.25,.6),look:V(0,4,0),fov:36,hand:.012}}], // first sight of the circle
+ [110,120,(k,t)=>({p:circ(Math.PI+.15,4,1.0),look:circ(Math.PI+.15,7.5,9.5),fov:68,hand:.008})], // inside, looking up at the trilithons
+ [120,130,(k,t)=>({p:circ(.18,RAD-5,1.3),look:lastRest.clone().add(V(0,.4,0)),fov:42,hand:.01})], // the lintel lands
+ [130,145,(k,t)=>({p:circ(Math.PI,6.5-k*1,1.05),look:HEEL.clone().setY(groundY(HEEL.x,HEEL.z)+2),fov:22,hand:.006})], // through the uprights to the Heel Stone
+ [145,165,(k,t)=>({p:HEEL.clone().multiplyScalar(-6.5).setY(4),look:HEEL.clone().add(sunFlat.clone().multiplyScalar(400)).setY(5),fov:2.2,hand:0})], // the gods: sun beside the Heel Stone, locked off
+ [165,180,(k,t)=>({p:lerpV(circ(Math.PI*.9,26,2),circ(Math.PI*.85,70,48),ease(k)),look:lerpV(V(0,3,0),HEEL.clone().multiplyScalar(.5),ease(k)),fov:40,hand:0})], // rising away, flooded with gold
+];
+function hh(t,s){return V(Math.sin(t*1.3+s)*.6+Math.sin(t*3.1+s*2)*.3+Math.sin(t*7.7)*.1,Math.sin(t*1.1+s+2)*.5+Math.sin(t*2.7+s)*.3,Math.sin(t*.9+s)*.4)}
+
+/* ---------- scene state per time ---------- */
+const tmp=new THREE.Object3D();
+function place(t){
+ // time of day
+ const el=sunElev(t)*D2R,dk=dawnK(t);
+ sunDir.copy(sunFlat).multiplyScalar(Math.cos(el)).setY(Math.sin(el)).normalize();
+ skyMat.uniforms.sunDir.value.copy(sunDir);skyMat.uniforms.dawn.value=dk;skyMat.uniforms.time.value=t;
+ const up=THREE.MathUtils.smoothstep(sunElev(t),-1,3);
+ sun.intensity=up*3.2;sun.position.copy(sunDir).multiplyScalar(300);sun.target.position.set(0,0,0);
+ moon.intensity=.07*(1-dk);hemi.intensity=.05+dk*.35+up*.5;hemi.color.setRGB(.25+dk*.2+up*.4,.3+dk*.25+up*.3,.45+dk*.2);
+ const fc=new THREE.Color().setRGB(.012,.016,.03).lerp(new THREE.Color(.22,.2,.24),dk*.6).lerp(new THREE.Color(.75,.55,.38),up*.6);
+ scene.fog.color.copy(fc);scene.fog.density=.004-dk*.0012;
+ mists.forEach(m=>{m.material.color.copy(fc).multiplyScalar(1.6).addScalar(.05);m.material.opacity=.10+dk*.08;m.position.x+=0;m.material.rotation=Math.sin(t*.05+m.userData.ph)*.1});
+ renderer.toneMappingExposure=1.25-up*.35;
+ // the last lintel: high on its crib, then lowered home at t=124
+ const L=1-ease((t-112)/12);const lp=lastRest.clone();const out=V(lp.x,0,lp.z).normalize();
+ LAST.position.copy(lp).addScaledVector(out,0).setY(lp.y+L*1.6+(t<112?0:0));
+ scaffold.visible=t<128;
+ const ends=[];for(let i=0;i<6;i++){const a=LAST.position.clone().add(V((i%3-1)*1.1,.3,0));const b=a.clone().addScaledVector(out,10+i*1.5).setY(.6);
+  ropes[i].geometry.setFromPoints([a,b]);ropes[i].visible=t<126}
+ // torches & people
+ let nt=0,np=0;const torchList=[];
+ const addPerson=(x,y,z,h,yaw,torch,ph,child)=>{if(np>=MAXP)return;const s=child?.62:h;tmp.position.set(x,y,z);tmp.rotation.set(0,yaw,0);tmp.scale.set(s,s,s);tmp.updateMatrix();people.setMatrixAt(np,tmp.matrix);
+  tmp.position.y=y+1.62*s;tmp.scale.setScalar(s);tmp.updateMatrix();heads.setMatrixAt(np,tmp.matrix);np++;
+  if(torch&&nt<MAXT){const fx=x+Math.cos(yaw)*.35,fz=z-Math.sin(yaw)*.35,fy=y+2.0*s+.05*Math.sin(t*9+ph);tPos.set([fx,fy,fz],nt*3);tSize[nt]=.55+.12*Math.sin(t*13+ph*3)+.08*Math.sin(t*31+ph);torchList.push(V(fx,fy,fz));nt++}};
+ const addTorch=(x,y,z,s=.6,ph=0)=>{if(nt>=MAXT)return;tPos.set([x,y+.05*Math.sin(t*9+ph),z],nt*3);tSize[nt]=s*(1+.2*Math.sin(t*13+ph*3)+.12*Math.sin(t*29+ph));torchList.push(V(x,y,z));nt++};
+ // opening flame: ignites at 2.5s
+ if(t<34){const ig=ease((t-2.2)/1.2);const hp=t<20?hut(.15,1.25,0):hut(0,1.85,5+Math.max(0,t-20)*.75);if(ig>0){addTorch(hp.x,hp.y,hp.z,(t<10?.9:.6)*ig*(1+Math.max(0,1-(t-2.2)/1.5)),0)}
+  // the father's silhouette carrying the torch out
+  if(t>=20){addPerson(hp.x+.3,groundY(hp.x,hp.z),hp.z-.2,1,Math.PI,false,0,false)}
+  // sleeping family on the floor
+  if(t<20){for(const [x,z,s] of[[-1.2,-.4,.9],[-.4,-.9,.7],[-1.9,.3,1]]){tmp.position.set(HUT.x+x,HUT.y+.25,HUT.z+z);tmp.rotation.set(0,.4,Math.PI/2);tmp.scale.setScalar(s);tmp.updateMatrix();people.setMatrixAt(np,tmp.matrix);
+   tmp.position.set(HUT.x+x+.95*s,HUT.y+.25,HUT.z+z);tmp.updateMatrix();heads.setMatrixAt(np,tmp.matrix);np++}}
+  // village doorways
+  huts.forEach((g,i)=>{if(i%3===0)addTorch(g.position.x+2.6,g.position.y+1.2,g.position.z+2.2,.5,i)});}
+ // builders
+ if(t>=30&&t<132){const c=lastRest;builders.forEach((b,i)=>{const x=c.x+Math.cos(b.a)*b.r+V(c.x,0,c.z).normalize().x*5,z=c.z+Math.sin(b.a)*b.r+V(c.x,0,c.z).normalize().z*5;
+  addPerson(x,groundY(x,z),z,b.h,Math.atan2(c.x-x,c.z-z)+Math.PI,b.torch,b.ph,false)})}
+ // procession
+ if(t>=60&&t<112){const sp=(t-60)*.0045;walkers.forEach(w=>{let u=(w.u*.55+sp)%1.02;if(u>.99)return;const p=pathAt(u,0,w.off);const tg=path.getTangentAt(Math.min(.999,u));
+  addPerson(p.x,p.y+Math.abs(Math.sin(t*4+w.ph))*.04,p.z,w.h,Math.atan2(tg.x,tg.z),w.torch,w.ph,w.child)})}
+ // the crowd around the circle
+ if(t>=96){const fill=ease((t-96)/14);ring.forEach((r,i)=>{if(i/ring.length>fill)return;const a=r.a;if(Math.abs(((a-SUN_AZ+Math.PI*3)%(Math.PI*2))-Math.PI)<.12&&r.r<30)return;
+  const x=Math.sin(a)*r.r,z=-Math.cos(a)*r.r;const torch=r.torch&&t<162;addPerson(x,groundY(x,z),z,r.h,Math.atan2(-sunFlat.x,-sunFlat.z)+Math.PI+(t<140?Math.sin(r.ph)*1.2:0),torch,r.ph,r.child)})}
+ people.count=heads.count=np;people.instanceMatrix.needsUpdate=heads.instanceMatrix.needsUpdate=true;
+ tGeo.setDrawRange(0,nt);tGeo.attributes.position.needsUpdate=tGeo.attributes.size.needsUpdate=true;
+ tMat.uniforms.scale.value=H/2/Math.tan(cam.fov/2*D2R);sparks.material.uniforms.scale.value=tMat.uniforms.scale.value;
+ // nearest torches get real lights
+ torchList.sort((a,b)=>a.distanceToSquared(cam.position)-b.distanceToSquared(cam.position));
+ LIGHTS.forEach((l,i)=>{const p=torchList[i];if(p){l.position.copy(p);l.intensity=(2.4+.5*Math.sin(t*11+i)+.3*Math.sin(t*23+i*2))*(1-up*.7);l.distance=t<20?14:30}else l.intensity=0});
+ // sparks rising from nearby torches
+ let ns=0;for(let i=0;i<Math.min(torchList.length,25);i++){const p=torchList[i];for(let j=0;j<40&&ns<MAXS;j++){const ph=(t*.7+j*.137+i*.31)%1;const sd=i*100+j;
+  sPos.set([p.x+(hash(sd,1)-.5)*.4*ph+Math.sin(t*2+sd)*.15*ph,p.y+ph*2.4,p.z+(hash(sd,2)-.5)*.4*ph],ns*3);sSize[ns]=.035*(1-ph);ns++}}
+ sGeo.setDrawRange(0,ns);sGeo.attributes.position.needsUpdate=sGeo.attributes.size.needsUpdate=true;
+ // dust: around the scaffold, a burst when the lintel lands, golden motes at sunrise
+ const burst=Math.max(0,t-124);let nd=0;
+ for(let i=0;i<MAXDU;i++){const a=hash(i,3)*Math.PI*2,r=hash(i,4);let p;
+  if(t>=120&&t<140){const c=lastRest;const sp=burst>0?Math.min(1,burst*1.5)*(1+r*2):0;p=V(c.x+Math.cos(a)*(r*1.5+sp*1.2),c.y-.4-hash(i,5)*(burst*.5)+Math.sin(a*3)*.2,c.z+Math.sin(a)*(r*1.5+sp*1.2));if(burst<=0&&i>500)continue}
+  else{p=V(cam.position.x+(hash(i,6)-.5)*14+Math.sin(t*.3+i)*.4,cam.position.y+(hash(i,7)-.5)*5+Math.sin(t*.2+i*.7)*.3,cam.position.z+(hash(i,8)-.5)*14)}
+  duPos.set([p.x,p.y,p.z],nd*3);nd++}
+ duGeo.setDrawRange(0,nd);duGeo.attributes.position.needsUpdate=true;dMat.opacity=(t>=120&&t<140?.7*Math.max(.15,1-burst/10):.18+up*.5);dMat.size=t>=120&&t<140?.06:.03;
+ dMat.color.setRGB(.9,.75+up*.1,.55);
+}
+function frameAt(t){
+ const sh=SHOTS.find(s=>t>=s[0]&&t<s[1])||SHOTS[SHOTS.length-1];const k=(t-sh[0])/(sh[1]-sh[0]);const c=sh[2](Math.min(1,k),t);
+ cam.fov=c.fov;cam.updateProjectionMatrix();
+ const p=c.p.clone().addScaledVector(hh(t,1),c.hand*4);const gy=groundY(p.x,p.z);if(p.y<gy+.3)p.y=gy+.3;
+ cam.position.copy(p);cam.lookAt(c.look.clone().addScaledVector(hh(t,7),c.hand*3*(c.p.distanceTo(c.look))));
+ place(t);
+ // god rays toward the sun
+ const sp=sunDir.clone().multiplyScalar(1000).add(cam.position).project(cam);
+ finalPass.uniforms.sunPos.value.set(sp.x*.5+.5,sp.y*.5+.5);finalPass.uniforms.rays.value=sp.z<1&&Math.abs(sp.x)<1.6&&Math.abs(sp.y)<1.6?THREE.MathUtils.smoothstep(sunElev(t),-3,1):0;
+ finalPass.uniforms.time.value=t;
+ // fades: from black, cut to black at the end
+ finalPass.uniforms.fade.value=Math.min(1,Math.max(0,(t-1.8)/.6),Math.max(0,(180-t)/1.2));
+ bloom.strength=t<20?1.2:.85;
+ composer.render();
+}
+window.renderAt=t=>frameAt(t);
+// live playback
+let playing=false,t0=0,tStart=0;
+document.getElementById('pp').onclick=()=>{playing=!playing;document.getElementById('pp').textContent=playing?'Pause':'Play';tStart=performance.now()-t0*1000};
+function loop(now){if(playing){t0=((now-tStart)/1000)%180}frameAt(t0);document.getElementById('tc').textContent=t0.toFixed(1);requestAnimationFrame(loop)}
+if(!location.search.includes('rec'))requestAnimationFrame(loop);
+</script>
+</body>
+</html>
