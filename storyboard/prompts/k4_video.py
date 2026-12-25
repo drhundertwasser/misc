@@ -1137,6 +1137,27 @@ def up(path,ctype):      # put a file in fal's own storage and get its address (
 def uri(p,tag):
     t=f'{S}/k4v_{tag}.jpg'; subprocess.run(['ffmpeg','-y','-loglevel','error','-i',p,'-vf','scale=1920:1080','-q:v','2',t],check=True)
     return 'data:image/jpeg;base64,'+base64.b64encode(open(t,'rb').read()).decode()
+# 24 Dec (the user, card K): "Why are w repeating the hands shot so closely. The sun is supposed to be barely risen". And 23 Dec: the film is the winter solstice, the sun rises in the middle of the
+# great trilithon, no Heel Stone anywhere; this shot is the boy's own view. So the sunrise is the film's own dark sunrise shot again (nearly night, the people's backs close, the sun a sliver)
+# with the great trilithon of the hands-raised shot in place of the row of stones. No lens flare (he took the flare out on 19 Dec). NOT run until he says yes.
+SUNRISE6=("0 to 15 seconds, one continuous shot. Seen from a small boy's eye height among the villagers, who stand with their backs to us inside the great stone monument, facing the tallest of its stone arches: "
+          "two massive uprights with one huge lintel across their tops. The sun is rising exactly in the middle of the gap between the two uprights. "
+          "THE SUN: at the start it is barely risen: only a thin sliver, the top edge of a deep red-orange disc, on the far flat horizon in the middle of the gap, exactly as in @image_1. "
+          "It rises very slowly and steadily the whole time, at a calm natural pace. It never slides, jumps or visibly races. By 15 seconds a low segment of its disc, still less than half of it, shows above the horizon, exactly as in @image_2. "
+          "No more of the sun than that is ever seen in this shot. Nothing else is in the gap: only the far horizon, the sun and the glow. There is no stone on the horizon. "
+          "THE GLOW: this shot is about the glow of dawn, not about the sun. The red on the horizon slowly warms and spreads a little around the sun; a little more red light finds the edges of the stones that face the gap; "
+          "a thin warm rim grows on the people's hair and shoulders; the long shadows of the two uprights on the grass, reaching toward the camera, grow a little clearer. All of this arrives gradually and evenly, with no flash and no flicker. "
+          "The sky overhead stays night-dark for the whole shot and the stones stay dark shapes. There is no lens flare at all: no streak of light, no star, no rays, no ghost spots, no white glare. "
+          "THE PEOPLE: all through the long night they feared the sun might never come back. Now they watch it return, in awe. They are living people, watching: this is never a freeze-frame or a photograph. "
+          "For the whole shot every one of them keeps moving a little, each in their own time: they shift their weight from one foot to the other; heads tilt, lift and turn a little, toward the light and toward a neighbour; "
+          "shoulders rise and fall slowly as they breathe; their hair, the fur at their collars and the edges of their hide clothes keep stirring in the dawn breeze. At about 5 seconds the person at the left slowly lifts their head a little. "
+          "At about 9 seconds the long-haired person at the right turns their head slightly toward the light. All of it is small, slow and reverent. Nobody raises their arms, nobody kneels, nobody walks, nobody turns round, nobody speaks, nobody smiles. "
+          "NO BREATH: there is no visible breath anywhere in the shot: no vapour, no wisps, no puffs from anyone's mouth, and no smoke, dust or mist. The air is perfectly clear. "
+          "CAMERA: the hand-held camera holds its place among the shoulders for the whole shot, with only a very slight natural breathing drift. It does not push in, pull back, pan or tilt.")
+STYLESUN6=STYLESUN2.replace("the first moment of midsummer sunrise","the first moment of sunrise").replace("the narrow gaps they have","the gaps they have")
+assert 'midsummer' not in STYLESUN6 and 'midsummer' not in SUNRISE6
+J.update({'sunriseR11far':dict(out='shot13_r11_draftFar',dur=15,draft=True,start=B+'/stills/r10/s13p_b.jpg',end=B+'/stills/r10/s13p_b_end.jpg',p=SUNRISE6+PINS,style=STYLESUN6),
+          'sunriseR11near':dict(out='shot13_r11_draftNear',dur=15,draft=True,start=B+'/stills/r10/s13p_c2.jpg',end=B+'/stills/r10/s13p_c2_end.jpg',p=SUNRISE6+PINS,style=STYLESUN6)})
 sf=S+'/k4_video_state.json'; st=json.load(open(sf)) if os.path.exists(sf) else {}
 if sys.argv[1:2]==['finish']:
     # full-quality version of an approved draft: the same take, finished at 1080p. Writes clips/kling_l/<out>_full.mp4

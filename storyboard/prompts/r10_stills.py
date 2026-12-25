@@ -270,6 +270,34 @@ J.update({'s13leg_0a':(_l,_thin2("only half","the gap is four times as wide as o
 J['s13leg_2b']=(_l,LEGKEEP+"make both uprights a little more slender: each one is now about four fifths as thick as it is in image 1. Each upright still stands under its own end of the lintel, "
         "with its OUTER edge exactly where it is now; only its INNER edge moves outward a little, away from the middle. So the open gap between the two uprights is a little wider than in image 1: about one and a half times as wide as one upright. "
         "Everything that image 1 shows inside the gap stays: the sun, the glowing mist, the small distant stones and the people standing there."+LEGEND)
+# 24 Dec, 7:49 PM EST, the user on card K: "Why are w repeating the hands shot so closely. The sun is supposed to be barely risen"
+# The frames above (s13n_*) were the hands-raised frame over again with the sun fully up: withdrawn. The sunrise is remade from the film's OWN sunrise shot (stills/r10/ref_s13_film_end.jpg, 2:45:
+# nearly night, the sun a sliver, the people's backs close to the camera) and only its stones change: the great trilithon of the hands-raised shot (image 2) instead of the row of uprights, and no Heel Stone.
+P13KEEP=("Image 1 is the shot to keep: the same nearly-night light, the same dark indigo sky with the band of deep red and orange glow low on the horizon, the same dark grass, the same film grain, "
+         "and the same people in the foreground, close to the camera, dark shapes seen from behind from the eye height of a boy standing among them. Do not brighten anything: it is the very first moment of sunrise and everything is still dark. "
+         "Change only the stones. Remove the whole row of uprights with its long line of lintels, and remove the small lone stone that stands on the horizon beside the sun. ")
+P13TRI=("In their place we face the stones of image 2, seen in the dark{far}: in the middle of the frame stands the great trilithon of image 2, with exactly the proportions it has in image 2: "
+        "two massive rough uprights, the open gap between them a little wider than one upright, and one single huge lintel lying across the tops of just these two uprights. It is the tallest thing in the frame{size}; "
+        "there is dark sky above its lintel and on both sides of it. To the left and to the right of it, lower and a little further off, stand the other stones of image 2: the lower trilithon on the left and the lower trilithon on the right, "
+        "and more standing stones of the same monument beyond them. All the stones are near-black silhouettes against the dark sky, with only the faintest red light on the edges that face the gap. ")
+P13SUN=("The sun is barely risen: only a thin sliver, the top edge of a deep red-orange disc, sits on the far flat horizon exactly in the middle of the gap of the great trilithon. Nothing else is in the gap: only the far horizon, "
+        "the sliver of sun and the red glow. The long faint shadows of the two uprights fall toward us across the grass. No lens flare, no rays, no star-shaped spikes, no mist glow.")
+_p=[R+'/ref_s13_film_end.jpg',R+'/ref_s15_start.jpg']
+J.update({'s13p_a':(_p,P13KEEP+P13TRI.format(far='',size=', filling about two thirds of the height of the frame')+P13SUN),
+          's13p_b':(_p,P13KEEP+P13TRI.format(far=' and from further back',size=', but it fills only about half of the height of the frame, so we see the monument around it')+P13SUN),
+          's13p_c':(_p,P13KEEP+P13TRI.format(far='',size=', filling about two thirds of the height of the frame, and we see it between the dark backs of the people in the foreground')+P13SUN)})
+# Measured: s13p_b has the film's trilithon (gap / upright 1.21 against the film's 1.19) and nothing in the gap. s13p_a and s13p_c came out with a narrower gap (0.9 to 0.97) and a small stone beside the sun: not shown as they are.
+# s13p_c2: the closer view, mended. s13p_b_end / s13p_c2_end: how the shot ends, the sun at about half its disc (what he approved for this shot on 23 Dec), with the people slightly moved so the take is not frozen.
+P13FIX=("Keep image 1 exactly as it is: the same framing, the same nearly-night light, sky, glow, grass and film grain, the same people in the foreground, the same stones. Change only two things. "
+        "One: remove the small dark stone that stands inside the gap of the great trilithon, low down beside the sun; inside the gap there is now nothing but the far flat horizon, the sliver of sun and the red glow. "
+        "Two: the two uprights of the great trilithon stand a little further apart: the open gap between them is now a little wider than one upright is thick. The lintel still lies across the tops of both. The sun stays exactly in the middle of the gap.")
+P13END=("Keep image 1 exactly as it is: the same framing, the same stones in the same places with the same shapes, the same nearly-night sky, grass and film grain. Change only this: a little time has passed. "
+        "The sun has risen a little: now about half of its deep red-orange disc stands above the far horizon, in the same place, exactly in the middle of the gap of the great trilithon. The glow around it on the horizon is a little stronger and warmer, "
+        "and the edges of the stones that face the gap catch a little more red light. Everything else is still dark; the sky overhead is still night-dark. "
+        "The people in the foreground are the same people in the same places, still seen from behind, but each has moved slightly as living people do: one has lifted their head a little, another has shifted their weight and turned their head slightly toward the sun, "
+        "and their hair has moved in a breath of wind. Nobody raises their arms. No lens flare, no rays, no star-shaped spikes.")
+J.update({'s13p_c2':([R+'/s13p_c.jpg'],P13FIX), 's13p_b_end':([R+'/s13p_b.jpg'],P13END)})
+J['s13p_c2_end']=([R+'/s13p_c2.jpg'],P13END)
 def run(n):
     imgs,p=J[n]; open(f'{R}/{n}.txt','w').write(p)
     for t in range(3):

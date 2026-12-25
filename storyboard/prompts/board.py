@@ -71,7 +71,7 @@ CUTCOMING = []
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
 # their price per second, and the number of stills at about $0.03. Add every new paid render to the fix-round figure.
-SPENT = [('this round of fixes, since 17 Dec', 186.67), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 24.5)]   # 23 Dec: 15 more stills, about $0.60
+SPENT = [('this round of fixes, since 17 Dec', 186.67), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 24.7)]   # 23 Dec: 15 more stills, about $0.60
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
  5:  [('you', 'Put the finished 23-second take in the film.'), ('claude', 'Done: it is in the film.')],
@@ -417,29 +417,26 @@ CUTNOW = {
  # True: in the context sheet the new framing (E, F or G) and the film's hands-raised frame show different gaps. E, F and G are withdrawn; new framings are measured against the film's trilithon before they are shown.
  # 24 Dec, in the chat: "Let's wrap this up, I'd like to upload it tonight if possible or tomorrow at the latest, in full quality. What remains?"
  # The sunrise shot is the last picture still open: the film still has the old one (the sun on the horizon, the Heel Stone beside it). The two fast buttons keep the film's legs, so no other shot has to be remade.
+ # 24 Dec, 7:49 PM EST, his note on card K (verified: owner, from the page): "Why are w repeating the hands shot so closely. The sun is supposed to be barely risen"
+ # True on both counts: frames 1 and 2 were made from the hands-raised frame and kept its view and its risen sun. Withdrawn. The sunrise is remade as its own shot: nearly night, the sun barely risen, a different view.
  'k': dict(title='Sunrise: the last shot still open', state='pick',
-           note='This is the one picture left. The film still has the old sunrise (the sun on the horizon, the Heel Stone beside it). '
-                'Fastest way to finish: keep the legs as they are in the film, so the hands-raised shot stays, and pick the frame: 2 (a few steps back, long shadows) or 1 (the same view as the hands-raised shot). '
-                'The draft is $0.74; you look at it between the shots before and after; finishing it is $2.96. '
-                'The other leg widths are still here: 1 is 69% of the film\u2019s legs, 2 is 90%, 4 is 111%, 5 is 129% (the closest to the real stones). Any of those also means remaking the hands-raised shot, about $3.70 more and another round of looking.',
-           figs=[('Frame 2: a few steps back, long shadows (legs as in the film)', R10+'/s13n_j.jpg'),
-                 ('Frame 1: the same view as the hands-raised shot (legs as in the film)', R10+'/s13n_i2.jpg'),
-                 ('Frames 1 and 2 between the shots before and after', R10+'/s13n_context.jpg'),
-                 ('The five leg widths side by side, and the film\u2019s hands-raised shot', R10+'/s13leg_sheet.jpg'),
-                 ('Legs 1: the slimmest, 69%', R10+'/s13leg_0b.jpg'),
-                 ('Legs 2: 90%', R10+'/s13leg_2b.jpg'),
-                 ('Legs 4: 111%', R10+'/s13leg_4.jpg'),
-                 ('Legs 5: the broadest, 129%, a narrow slit', R10+'/s13leg_5.jpg')],
-           acts=[('Frame 2, legs as in the film: run the draft, $0.74', 'Yes, run a 15-second draft of the new sunrise shot (shot 13) from new frame 2 (a few steps back, long shadows), with the trilithon\u2019s legs as they are in the film, on Kling 4.5 Preview, $0.74.'),
-                 ('Frame 1, legs as in the film: run the draft, $0.74', 'Yes, run a 15-second draft of the new sunrise shot (shot 13) from new frame 1 (the same view as the hands-raised shot), with the trilithon\u2019s legs as they are in the film, on Kling 4.5 Preview, $0.74.'),
-                 ('Legs 1', 'Shot 13, the new sunrise: I pick leg width 1 (the slimmest, 69% of the film\u2019s legs).'),
-                 ('Legs 2', 'Shot 13, the new sunrise: I pick leg width 2 (90% of the film\u2019s legs).'),
-                 ('Legs 4', 'Shot 13, the new sunrise: I pick leg width 4 (111% of the film\u2019s legs).'),
-                 ('Legs 5', 'Shot 13, the new sunrise: I pick leg width 5 (the broadest, 129% of the film\u2019s legs, a narrow slit).')],
-           log=[('you', 'Show me 5 options for width of trilithon legs.'),
-                ('claude', 'Five widths, from slender to massive, each one measured.'),
-                ('you', 'Let\u2019s wrap this up, I\u2019d like to upload it tonight if possible or tomorrow at the latest, in full quality. What remains?'),
-                ('claude', 'This shot, then the 4K pass of the changed shots (the card below). The two buttons at the front are the fastest way.')]),
+           note='Remade from the film\u2019s own sunrise shot, so it keeps that look: nearly night, the same people close in front of the boy, the sun barely risen. '
+                'Only the stones are new: the great trilithon with the sun in the middle of its gap, the other stones around it, no Heel Stone. '
+                'Over the shot the sun grows from a sliver to a low segment, never half; the second picture of each pair is where it ends. '
+                'FAR stands further back, with the monument round the trilithon. NEAR is closer. I would pick FAR: it is the least like the hands-raised shot. '
+                'Measured, the gap against one leg: 1.2 in the film\u2019s hands-raised shot, 1.2 in FAR, 1.1 in NEAR. '
+                'The draft is $0.74; you see it between the shots before and after; finishing it is $2.96.',
+           figs=[('FAR: how it starts', R10+'/s13p_b.jpg'),
+                 ('FAR: how it ends', R10+'/s13p_b_end.jpg'),
+                 ('NEAR: how it starts', R10+'/s13p_c2.jpg'),
+                 ('NEAR: how it ends', R10+'/s13p_c2_end.jpg'),
+                 ('Each between the shots before and after', R10+'/s13p_context.jpg')],
+           acts=[('FAR: run the draft, $0.74', 'Yes, run a 15-second draft of the new sunrise shot (shot 13) from the frame FAR (nearly night, the sun a sliver in the gap of the great trilithon, seen from further back), on Kling 4.5 Preview, $0.74.'),
+                 ('NEAR: run the draft, $0.74', 'Yes, run a 15-second draft of the new sunrise shot (shot 13) from the frame NEAR (nearly night, the sun a sliver in the gap of the great trilithon, seen from closer), on Kling 4.5 Preview, $0.74.')],
+           log=[('you', 'Let\u2019s wrap this up, I\u2019d like to upload it tonight if possible or tomorrow at the latest, in full quality. What remains?'),
+                ('claude', 'This shot, then the 4K pass of the changed shots (the card below).'),
+                ('you', 'Why are we repeating the hands shot so closely. The sun is supposed to be barely risen.'),
+                ('claude', 'Right on both. Remade from the film\u2019s own dark sunrise shot: nearly night, the sun a sliver, with the great trilithon in place of the row of stones.')]),
  # Studied (23 Dec): in the film she carries the child on her BACK, in a sack of pale stitched hide slung from her right shoulder (the mother take, 0:51 to 1:04); in the family shot (2:46)
  # the child is in her arms. The first pictures put a hammock sling across her front: wrong. New pictures: s4w_a (start), s4v_a (end): from the front only the band shows.
  # 23 Dec, 4:05 PM EST, his click on card J, verified (owner, from the page): "Yes, run a 12-second draft of shot 4 (the boy walks) with the band of the baby sack across his mother's chest
