@@ -57,7 +57,8 @@ if 'audio' not in sys.argv:
         # finished at full quality, with the same sun and sky glow (version 9: no lens flare, the sun on the horizon, a very wide glow) laid over it by
         # prompts/r8_sunglow.py. The glow's sky matte is fixed: it used to spill a thin bright line onto every stone edge ('outlined in crayon').
         # Before it: shot13_glow09.mp4
-        src=f'{C}/shot13_r9_draftV_full_glow.mp4'; pre_in=['-ss','1']     # the first second is cut off (22 Dec)
+        src=f'{C}/shot13_r11_draftSun1_full.mp4'   # 24 Dec, 8:44 PM EST, his click on card K: "Shot 13, the sunrise: put the finished Sun 1 shot in the film. Free." The film's own framing, no Heel Stone, the sun from a low cap to half its disc. Before: shot13_r9_draftV_full_glow.mp4
+        #; pre_in=['-ss','1']     # the first second is cut off (22 Dec)
         vf='scale=1920:-2,crop=1920:1080,fps=24,setsar=1'     # 1888x1072: fill the frame without stretching
     if ti=='His family in the sun':
         src=f'{C}/shot14_k45_draft_full.mp4'     # the new family shot (mother, sister, father and the boy together in the first sun), approved as a draft and finished at full quality
