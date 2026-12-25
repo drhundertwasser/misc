@@ -1183,6 +1183,25 @@ _sun7={1:("only a low cap of its deep red-orange disc, about a quarter of it, st
 STYLESUN7=STYLESUN2.replace("the first moment of midsummer sunrise, the sky still night-dark","the first minutes of sunrise, the sky overhead still dark")
 assert 'midsummer' not in STYLESUN7
 J.update({f'sunriseR11s{n}':dict(out=f'shot13_r11_draftSun{n}',dur=15,draft=True,start=B+f'/stills/r10/s13q_{n}.jpg',end=B+f'/stills/r10/s13q_{n}e.jpg',p=SUNRISE7(*_sun7[n])+PINS,style=STYLESUN7) for n in (1,2,3,4)})
+# 24 Dec, about 8:15 PM EST, the user in the chat: "the shot of the boy with the sun in his eyes still looks frozen at the start or extremely slow-motion. it needs to look normal."
+# Measured: the take in the film (eyesR9g) hardly moves at all. Its prompt asked for a still head, people standing completely still and a locked-off camera, and that won. This one asks for life first.
+# 8:25 PM EST, his click on card N (owner, from the page): "Yes, run a 15-second draft of the light-in-his-eyes close-up (shot 12) with natural movement ..., on Kling 4.5 Preview, $0.74."
+LIVE12=("0 to 15 seconds, one continuous shot, in normal real-time motion from the very first frame: never a freeze-frame, never a still photograph, never slow motion. "
+        "Close-up of a ten-year-old boy standing in a crowd at the first light of sunrise. He is a living, breathing child and he MOVES NATURALLY THE WHOLE TIME, starting in the first second: "
+        "his chest and shoulders rise and fall with each breath, about one breath every three seconds; his head is never locked: it drifts, tilts and settles a little as he shifts his weight from foot to foot; "
+        "he swallows once; his lips part a little more as the light comes; a steady dawn breeze keeps lifting and moving the loose strands of hair round his face for the whole shot. "
+        "He looks straight ahead toward the rising sun, which is where the camera is, in awe: eyes wide, brow relaxed, no frown, no squint, no smile, no tears. He blinks naturally, two or three quick blinks in the shot. "
+        "THE PEOPLE BEHIND HIM, out of focus, are alive too and move the whole time: they breathe, blink, sway, shift from foot to foot, one turns his head a little toward a neighbour and back, "
+        "one slowly lifts his chin toward the light; their hair and the fur at their collars stir in the same breeze. Nobody walks away, nobody crosses the frame, nobody speaks, nobody smiles, nobody raises a hand. "
+        "THE LIGHT: the sun is rising in front of them. At the start a faint deep red-orange warmth already lies softly across his eyes and the bridge of his nose and on the upper faces of the people behind him, exactly as @image_1. "
+        "It grows steadily for the whole shot, from deep red to orange to gold, spreading gently toward his temples, with soft feathered edges, no flicker and no jump, the way daylight grows; "
+        "a tiny point of reflected sun appears in each of his eyes and his pupils narrow a little. It is never a line, a bar, a beam or a spotlight and never sweeps across a face. "
+        "Everywhere else the faces stay in cool blue shade. By the end it is exactly as @image_2. The air is clear: no visible breath, no vapour, no smoke crossing his face.")
+STYLE12L=(" STYLE: documentary footage on grainy 16mm film, one single continuous take with no cut. Hand-held camera on a long lens, held on the boy's face, with a slight natural breathing drift: never locked off, never shaky, "
+          "no zoom, no push in. Real-time natural motion at normal speed from the first frame to the last. Neolithic Britain 2500 BC, the first minutes of sunrise: cool blue light before dawn and the first soft, warm sunlight of the day. "
+          "People are weathered, grave and unsmiling, in awe; nobody speaks. The boy and every person stay the same people as in the first frame: the same faces, hair and hide clothes. "
+          "SOUND: natural only: wind, distant birds. No music, no voices, no speech.")
+J['eyesR11live']=dict(out='shot12_r11_draftLive',dur=15,draft=True,start=B+'/stills/r9/l12_first_soft.jpg',end=B+'/stills/r9/l12_soft_fh.jpg',p=LIVE12+PINS,style=STYLE12L)
 sf=S+'/k4_video_state.json'; st=json.load(open(sf)) if os.path.exists(sf) else {}
 if sys.argv[1:2]==['finish']:
     # full-quality version of an approved draft: the same take, finished at 1080p. Writes clips/kling_l/<out>_full.mp4
