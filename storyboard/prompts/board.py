@@ -71,7 +71,7 @@ CUTCOMING = []
 # the money (the user, 21 Dec: "add ... a 'total spent' stat somewhere. it can be a small font."). An ESTIMATE: fal does not report what it charges. Worked out on 21 Dec from the record of
 # video jobs (61 Kling 4.0 / 4.5 jobs with their lengths and prices, plus the edit passes, the motion-control take and the relight test), the lengths of the earlier clips on disk at
 # their price per second, and the number of stills at about $0.03. Add every new paid render to the fix-round figure.
-SPENT = [('this round of fixes, since 17 Dec', 193.17), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 25.0)]   # 23 Dec: 15 more stills, about $0.60
+SPENT = [('this round of fixes, since 17 Dec', 193.91), ('the first cut, 7 to 17 Dec', 213.0), ('stills', 25.0)]   # 23 Dec: 15 more stills, about $0.60
 # the last exchange on a card: shot -> [('you' or 'claude', words)]. Updated every time the user clicks a button or sends a note.
 LOG = {
  5:  [('you', 'Put the finished 23-second take in the film.'), ('claude', 'Done: it is in the film.')],
@@ -428,23 +428,18 @@ CUTNOW = {
  #  "The sun is supposed to be whatever it would be *after* the boy has it in his eyes. So probably more than a sliver on the horizon. But definitely not full blast as in the hands shot"
  #  "Yes but this framing (people and arches as is)"   "Btw we don't need the great trilithon in this shot, I like saving that for the hands shot. These stones as is are good for this shot"
  # So FAR and NEAR (the great trilithon) are withdrawn. The film's shot stays, people and arches as they are; the sun is higher and the Heel Stone is out (his 23 Dec decision).
- 'k': dict(title='Sunrise: the last shot still open', state='pick',
-           note='The film\u2019s own sunrise shot: the same framing, the same people, the same arches (measured: the stones have not moved by a pixel). No great trilithon; it is saved for the hands shot. '
-                'Two things change: the Heel Stone is out, and the sun is higher. Four heights for where the shot STARTS; over the shot the sun climbs about a quarter of its disc more. '
-                '1: a low red cap. 2: half the disc. 3: three quarters. 4: the whole disc, just clear of the land. '
-                'I would pick 2: plainly more than a sliver, bright enough for the light on his eyes, and it leaves the full sun to the hands shot. '
-                'Each button runs the draft at that height ($0.74). You see it between the shots before and after; finishing it is $2.96.',
-           figs=[('The gap close up: the film now, the four heights, and the hands shot for scale', R10+'/s13q_close.jpg'),
-                 ('Sun 1: a low red cap', R10+'/s13q_1.jpg'),
-                 ('Sun 2: half the disc', R10+'/s13q_2.jpg'),
-                 ('Sun 3: three quarters', R10+'/s13q_3.jpg'),
-                 ('Sun 4: the whole disc, just clear', R10+'/s13q_4.jpg'),
-                 ('Each between the shots before and after', R10+'/s13q_context.jpg')],
-           acts=[(f'Sun {n}: run the draft, $0.74', f'Yes, run a 15-second draft of the sunrise shot (shot 13) as it is in the film (the same people and arches, no Heel Stone), with the sun starting at height {n} ({w}), on Kling 4.5 Preview, $0.74.')
-                 for n, w in ((1, 'a low red cap, about a quarter of its disc'), (2, 'half its disc above the horizon'), (3, 'three quarters of its disc above the horizon'), (4, 'the whole disc, just clear of the land'))],
-           log=[('you', 'The sun is supposed to be whatever it would be after the boy has it in his eyes. So probably more than a sliver on the horizon. But definitely not full blast as in the hands shot. This framing (people and arches as is). We don\u2019t need the great trilithon in this shot, I like saving that for the hands shot.'),
-                ('you', 'It should not be the great trilithon. It should be the original stones and people. We are only changing the sun.'),
-                ('claude', 'Done that way: the film\u2019s own stones and people, measured against the film. Only the sun changes, and the Heel Stone beside it is gone, as you decided on the 23rd. Four sun heights to pick from.')]),
+ # 24 Dec, 8:10 PM EST, his click on card K (verified: owner, from the page): "Yes, run a 15-second draft of the sunrise shot (shot 13) as it is in the film (the same people and arches, no Heel Stone),
+ # with the sun starting at height 2 (half its disc above the horizon), on Kling 4.5 Preview, $0.74."
+ 'k': dict(title='Sunrise: the last shot still open', state='working',
+           note='Your pick is in: Sun 2. The 15-second draft is running ($0.74): the film\u2019s own framing, people and arches, no Heel Stone, the sun from half its disc to about three quarters. '
+                'When it is back I check it (stones still, people alive, no flare, no breath, the sun\u2019s pace) and show it here between the shots before and after. Finishing it at full quality is then $2.96.',
+           figs=[('Sun 2: the draft starts here', R10+'/s13q_2.jpg'),
+                 ('Sun 2: the draft ends here', R10+'/s13q_2e.jpg')],
+           acts=[],
+           log=[('you', 'It should not be the great trilithon. It should be the original stones and people. We are only changing the sun.'),
+                ('claude', 'Done that way. Only the sun changes, and the Heel Stone beside it is gone, as you decided on the 23rd. Four sun heights to pick from.'),
+                ('you', 'Sun 2: run the draft, $0.74'),
+                ('claude', 'Running.')]),
  # Studied (23 Dec): in the film she carries the child on her BACK, in a sack of pale stitched hide slung from her right shoulder (the mother take, 0:51 to 1:04); in the family shot (2:46)
  # the child is in her arms. The first pictures put a hammock sling across her front: wrong. New pictures: s4w_a (start), s4v_a (end): from the front only the band shows.
  # 23 Dec, 4:05 PM EST, his click on card J, verified (owner, from the page): "Yes, run a 12-second draft of shot 4 (the boy walks) with the band of the baby sack across his mother's chest
